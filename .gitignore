@@ -1,0 +1,38 @@
+# Secrets & local tool settings
+kaggle.json
+**/kaggle.json
+.claude/
+
+# Personal paperwork (kept locally, not shared)
+*R2AI*.pdf
+
+# Model weights & checkpoints — best checkpoints are attached to a GitHub Release instead
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+*.engine
+
+# Archives (each one has an extracted copy next to it)
+*.tar.gz
+*.zip
+
+# Build outputs of the CUDA extensions
+build/
+dist/
+*.egg
+*.egg-info/
+*.so
+
+# Datasets (downloaded on the training server, never committed)
+data/
+datasets/
+
+# Large sample media from upstream repos
+*.mp4
+
+# Python caches
+__pycache__/
+*.pyc
+.ipynb_checkpoints/

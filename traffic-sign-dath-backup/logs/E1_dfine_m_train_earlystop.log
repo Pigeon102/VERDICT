@@ -1,0 +1,7 @@
+[early-stop] watching /home/jovyan/work/traffic-sign-dath/results/E1_detector_bakeoff/dfine_m/log.txt for pid 3387425, patience=7
+[early-stop] epoch 0: new best mAP50:95=0.3421
+[early-stop] epoch 1: new best mAP50:95=0.5905
+[early-stop] epoch 2: new best mAP50:95=0.6662
+[early-stop] epoch 3: new best mAP50:95=0.7172
+[early-stop] epoch 4: new best mAP50:95=0.7384
+[early-stop] epoch 5: new best mAP50:95=0.7582
