@@ -1,0 +1,246 @@
+diff --git a/engine/backbone/hgnetv2.py b/engine/backbone/hgnetv2.py
+index a26f38b..f3beaaa 100644
+--- a/engine/backbone/hgnetv2.py
++++ b/engine/backbone/hgnetv2.py
+@@ -495,13 +495,15 @@ class HGNetv2(nn.Module):
+                     print(f"Loaded stage1 {name} HGNetV2 from local file.")
+                 else:
+                     # If the file doesn't exist locally, download from the URL
+-                    if torch.distributed.get_rank() == 0:
++                    if (not torch.distributed.is_available()) or (not torch.distributed.is_initialized()) or torch.distributed.get_rank() == 0:
+                         print(GREEN + "If the pretrained HGNetV2 can't be downloaded automatically. Please check your network connection." + RESET)
+                         print(GREEN + "Please check your network connection. Or download the model manually from " + RESET + f"{download_url}" + GREEN + " to " + RESET + f"{local_model_dir}." + RESET)
+                         state = torch.hub.load_state_dict_from_url(download_url, map_location='cpu', model_dir=local_model_dir)
+-                        torch.distributed.barrier()
++                        if torch.distributed.is_available() and torch.distributed.is_initialized():
++                            torch.distributed.barrier()
+                     else:
+-                        torch.distributed.barrier()
++                        if torch.distributed.is_available() and torch.distributed.is_initialized():
++                            torch.distributed.barrier()
+                         state = torch.load(local_model_dir)
+ 
+                     print(f"Loaded stage1 {name} HGNetV2 from URL.")
+@@ -509,7 +511,7 @@ class HGNetv2(nn.Module):
+                 self.load_state_dict(state)
+ 
+             except (Exception, KeyboardInterrupt) as e:
+-                if torch.distributed.get_rank() == 0:
++                if (not torch.distributed.is_available()) or (not torch.distributed.is_initialized()) or torch.distributed.get_rank() == 0:
+                     print(f"{str(e)}")
+                     logging.error(RED + "CRITICAL WARNING: Failed to load pretrained HGNetV2 model" + RESET)
+                     logging.error(GREEN + "Please check your network connection. Or download the model manually from " \
+diff --git a/engine/core/yaml_config.py b/engine/core/yaml_config.py
+index 68acda8..e3f9399 100644
+--- a/engine/core/yaml_config.py
++++ b/engine/core/yaml_config.py
+@@ -18,7 +18,7 @@ from ._config import BaseConfig
+ from .workspace import create
+ from .yaml_utils import load_config, merge_config, merge_dict
+ 
+-from ..rtv4.dinov3_teacher import DINOv3TeacherModel
++from ..rtv4.dinov3_teacher import DINOv3TeacherModel, DINOv3HFTeacherModel
+ from ..rtv4.dinov2_teacher import DINOv2TeacherModel
+ from ..misc import dist_utils # Assuming remove_module_prefix is there, or define it from _solver.py as needed.
+ 
+@@ -63,6 +63,16 @@ class YAMLConfig(BaseConfig):
+                     print(f"Error creating DINOv3TeacherModel: {e}")
+                     teacher_model_cfg['type'] = model_type
+                     raise
++            elif model_type == "DINOv3HFTeacherModel":
++                try:
++                    self._teacher_model = DINOv3HFTeacherModel(**teacher_model_cfg)
++                    teacher_model_cfg['type'] = model_type
++                    if dist_utils.is_main_process():
++                        print("Successfully loaded and configured DINOv3 (HF) Teacher Model.")
++                except Exception as e:
++                    print(f"Error creating DINOv3HFTeacherModel: {e}")
++                    teacher_model_cfg['type'] = model_type
++                    raise
+             elif model_type == "DINOv2TeacherModel":
+                 try:
+                     self._teacher_model = DINOv2TeacherModel(**teacher_model_cfg)
+diff --git a/engine/misc/logger.py b/engine/misc/logger.py
+index fd02090..b1e7489 100644
+--- a/engine/misc/logger.py
++++ b/engine/misc/logger.py
+@@ -5,6 +5,8 @@ Mostly copy-paste from torchvision references.
+ """
+ 
+ import time
++
++from tqdm.auto import tqdm
+ import pickle
+ import datetime
+ from collections import defaultdict, deque
+@@ -212,26 +214,36 @@ class MetricLogger(object):
+                 'data: {data}'
+             ])
+         MB = 1024.0 * 1024.0
++        pbar = tqdm(total=len(iterable), desc=header, dynamic_ncols=True, leave=False, mininterval=1.0)
+         for obj in iterable:
+             data_time.update(time.time() - end)
+             yield obj
+             iter_time.update(time.time() - end)
++            postfix = {}
++            if 'loss' in self.meters:
++                postfix['loss'] = str(self.meters['loss'])
++            if 'lr' in self.meters:
++                postfix['lr'] = str(self.meters['lr'])
++            if postfix:
++                pbar.set_postfix(postfix, refresh=False)
++            pbar.update(1)
+             if i % print_freq == 0 or i == len(iterable) - 1:
+                 eta_seconds = iter_time.global_avg * (len(iterable) - i)
+                 eta_string = str(datetime.timedelta(seconds=int(eta_seconds)))
+                 if torch.cuda.is_available():
+-                    print(log_msg.format(
++                    tqdm.write(log_msg.format(
+                         i, len(iterable), eta=eta_string,
+                         meters=str(self),
+                         time=str(iter_time), data=str(data_time),
+                         memory=torch.cuda.max_memory_allocated() / MB))
+                 else:
+-                    print(log_msg.format(
++                    tqdm.write(log_msg.format(
+                         i, len(iterable), eta=eta_string,
+                         meters=str(self),
+                         time=str(iter_time), data=str(data_time)))
+             i += 1
+             end = time.time()
++        pbar.close()
+         total_time = time.time() - start_time
+         total_time_str = str(datetime.timedelta(seconds=int(total_time)))
+         print('{} Total time: {} ({:.4f} s / it)'.format(
+diff --git a/engine/rtv4/dinov3_teacher.py b/engine/rtv4/dinov3_teacher.py
+index 05d197c..75f672a 100644
+--- a/engine/rtv4/dinov3_teacher.py
++++ b/engine/rtv4/dinov3_teacher.py
+@@ -83,3 +83,59 @@ class DINOv3TeacherModel(nn.Module):
+                 f"[Teacher Model] Spatial size: {teacher_feature_map.shape[2:]}")
+ 
+             return teacher_feature_map.detach()
++
++
++@register()
++class DINOv3HFTeacherModel(nn.Module):
++    """
++    Adapter that loads DINOv3 via the HuggingFace 'transformers' library
++    (facebook/dinov3-*-pretrain-* checkpoints) instead of torch.hub + a local
++    facebookresearch/dinov3 checkout + a raw .pth (which requires accepting
++    Meta's license on ai.meta.com and is not scriptable). Produces the same
++    (B, C, H, W) patch-token feature map as DINOv3TeacherModel.forward().
++    """
++
++    def __init__(self,
++                 hf_repo_id: str = "facebook/dinov3-vitb16-pretrain-lvd1689m",
++                 patch_size: int = 16,
++                 mean=(0.485, 0.456, 0.406),
++                 std=(0.229, 0.224, 0.225)):
++        super().__init__()
++        from transformers import DINOv3ViTModel
++
++        self.patch_size = patch_size
++        _logger.info(f"[Teacher Model] Loading DINOv3 teacher from HF hub: {hf_repo_id}")
++        self.model = DINOv3ViTModel.from_pretrained(hf_repo_id)
++        self.model.eval()
++        for param in self.model.parameters():
++            param.requires_grad = False
++
++        cfg = self.model.config
++        self.num_prefix_tokens = 1 + getattr(cfg, "num_register_tokens", 0)  # [CLS] + register tokens
++        self.teacher_feature_dim = cfg.hidden_size
++
++        self.normalize_transform = transforms.Normalize(mean=mean, std=std)
++        self.avgpool_2x2 = nn.AvgPool2d(kernel_size=2, stride=2)
++
++        _logger.info(
++            f"[Teacher Model] DINOv3 (HF) initialized. Feature dimension: {self.teacher_feature_dim}. "
++            f"Prefix tokens stripped: {self.num_prefix_tokens}."
++        )
++
++    def forward(self, images: torch.Tensor):
++        processed_images = self.avgpool_2x2(self.normalize_transform(images))
++
++        with torch.no_grad():
++            out = self.model(processed_images)
++            patch_tokens = out.last_hidden_state[:, self.num_prefix_tokens:, :]
++
++            B, N_patches, C_teacher = patch_tokens.shape
++            H_patches_out = W_patches_out = int(N_patches ** 0.5)
++            if H_patches_out * W_patches_out != N_patches:
++                raise ValueError(
++                    f"Number of patches {N_patches} is not a perfect square, cannot reshape to HxW. "
++                    f"Input image size: {images.shape[2:]}, patch_size: {self.patch_size}."
++                )
++
++            teacher_feature_map = patch_tokens.permute(0, 2, 1).reshape(B, C_teacher, H_patches_out, W_patches_out)
++            return teacher_feature_map.detach()
+diff --git a/engine/rtv4/hybrid_encoder.py b/engine/rtv4/hybrid_encoder.py
+index 4f3bc16..8c89023 100644
+--- a/engine/rtv4/hybrid_encoder.py
++++ b/engine/rtv4/hybrid_encoder.py
+@@ -427,6 +427,14 @@ class HybridEncoder(nn.Module):
+                 else:
+                     # pos_embed is registered as buffer (done in inference wrapper), already on correct device
+                     pos_embed = getattr(self, f'pos_embed{enc_ind}', None)
++                    if pos_embed is None or pos_embed.device != src_flatten.device:
++                        # Buffer missing or stale (e.g. eval-mode forward without the
++                        # deploy-time buffer registration/device move having run yet);
++                        # recompute on the right device. Deterministic given (w, h,
++                        # hidden_dim, pe_temperature), so this is numerically identical
++                        # to the registered buffer, just placement-safe.
++                        pos_embed = self.build_2d_sincos_position_embedding(
++                            w, h, self.hidden_dim, self.pe_temperature, device=src_flatten.device)
+ 
+                 memory :torch.Tensor = self.encoder[i](src_flatten, src_mask=None, pos_embed=pos_embed)
+ 
+diff --git a/engine/solver/det_engine.py b/engine/solver/det_engine.py
+index 6f7d055..ca1b6ad 100644
+--- a/engine/solver/det_engine.py
++++ b/engine/solver/det_engine.py
+@@ -6,6 +6,7 @@ Modified from DEIM: DETR with Improved Matching for Fast Convergence
+ Copyright (c) 2024 The DEIM Authors. All Rights Reserved.
+ """
+ 
++import os
+ import sys
+ import math
+ from typing import Iterable
+@@ -168,6 +169,9 @@ def evaluate(model: torch.nn.Module, criterion: torch.nn.Module, postprocessor,
+     criterion.eval()
+     coco_evaluator.cleanup()
+ 
++    dump_path = os.environ.get("DUMP_PREDS_JSON")
++    dump_records = [] if dump_path else None
++
+     metric_logger = MetricLogger(delimiter="  ")
+     # metric_logger.add_meter('class_error', SmoothedValue(window_size=1, fmt='{value:.2f}'))
+     header = 'Test:'
+@@ -194,6 +198,26 @@ def evaluate(model: torch.nn.Module, criterion: torch.nn.Module, postprocessor,
+         res = {target['image_id'].item(): output for target, output in zip(targets, results)}
+         if coco_evaluator is not None:
+             coco_evaluator.update(res)
++        if dump_records is not None:
++            for target, result in zip(targets, results):
++                img_id = int(target['image_id'].item())
++                boxes = result['boxes'].detach().cpu().tolist()
++                scores = result['scores'].detach().cpu().tolist()
++                labels = result['labels'].detach().cpu().tolist()
++                for box, score, label in zip(boxes, scores, labels):
++                    x1, y1, x2, y2 = box
++                    dump_records.append({
++                        'image_id': img_id,
++                        'category_id': int(label),
++                        'bbox': [x1, y1, x2 - x1, y2 - y1],
++                        'score': float(score),
++                    })
++
++    if dump_path:
++        import json
++        with open(dump_path, "w") as f:
++            json.dump(dump_records, f)
++        print(f"[export] wrote {len(dump_records)} predictions to {dump_path}")
+ 
+     # gather the stats from all processes
+     metric_logger.synchronize_between_processes()

@@ -1,0 +1,17 @@
+[early-stop] watching /home/jovyan/work/traffic-sign-dath/results/E1_detector_bakeoff/rtdetrv4_m/log.txt for pid 3834032, patience=7
+[early-stop] epoch 0: new best mAP50:95=0.1554
+[early-stop] epoch 1: new best mAP50:95=0.5679
+[early-stop] epoch 2: new best mAP50:95=0.6958
+[early-stop] epoch 3: new best mAP50:95=0.7535
+[early-stop] epoch 4: mAP50:95=0.7372 (best 0.7535 @ epoch 3)
+[early-stop] epoch 5: mAP50:95=0.7538 (best 0.7535 @ epoch 3)
+[early-stop] epoch 6: new best mAP50:95=0.7665
+[early-stop] epoch 7: new best mAP50:95=0.7763
+[early-stop] epoch 8: new best mAP50:95=0.7817
+[early-stop] epoch 9: new best mAP50:95=0.7846
+[early-stop] epoch 10: new best mAP50:95=0.7876
+[early-stop] epoch 11: new best mAP50:95=0.7907
+[early-stop] epoch 12: new best mAP50:95=0.7926
+[early-stop] epoch 13: mAP50:95=0.7929 (best 0.7926 @ epoch 12)
+[early-stop] epoch 14: new best mAP50:95=0.7956
+[early-stop] epoch 15: new best mAP50:95=0.7966

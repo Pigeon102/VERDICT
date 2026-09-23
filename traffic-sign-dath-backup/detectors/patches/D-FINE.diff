@@ -1,0 +1,112 @@
+diff --git a/src/misc/logger.py b/src/misc/logger.py
+index 0c1ca18..e953ea6 100644
+--- a/src/misc/logger.py
++++ b/src/misc/logger.py
+@@ -7,6 +7,8 @@ Mostly copy-paste from torchvision references.
+ import datetime
+ import pickle
+ import time
++
++from tqdm.auto import tqdm
+ from collections import defaultdict, deque
+ from typing import Dict
+ 
+@@ -214,15 +216,24 @@ class MetricLogger(object):
+                 ]
+             )
+         MB = 1024.0 * 1024.0
++        pbar = tqdm(total=len(iterable), desc=header, dynamic_ncols=True, leave=False, mininterval=1.0)
+         for obj in iterable:
+             data_time.update(time.time() - end)
+             yield obj
+             iter_time.update(time.time() - end)
++            postfix = {}
++            if "loss" in self.meters:
++                postfix["loss"] = str(self.meters["loss"])
++            if "lr" in self.meters:
++                postfix["lr"] = str(self.meters["lr"])
++            if postfix:
++                pbar.set_postfix(postfix, refresh=False)
++            pbar.update(1)
+             if i % print_freq == 0 or i == len(iterable) - 1:
+                 eta_seconds = iter_time.global_avg * (len(iterable) - i)
+                 eta_string = str(datetime.timedelta(seconds=int(eta_seconds)))
+                 if torch.cuda.is_available():
+-                    print(
++                    tqdm.write(
+                         log_msg.format(
+                             i,
+                             len(iterable),
+@@ -234,7 +245,7 @@ class MetricLogger(object):
+                         )
+                     )
+                 else:
+-                    print(
++                    tqdm.write(
+                         log_msg.format(
+                             i,
+                             len(iterable),
+@@ -246,6 +257,7 @@ class MetricLogger(object):
+                     )
+             i += 1
+             end = time.time()
++        pbar.close()
+         total_time = time.time() - start_time
+         total_time_str = str(datetime.timedelta(seconds=int(total_time)))
+         print(
+diff --git a/src/solver/det_engine.py b/src/solver/det_engine.py
+index b877b09..989ea04 100644
+--- a/src/solver/det_engine.py
++++ b/src/solver/det_engine.py
+@@ -7,6 +7,7 @@ Copyright (c) Facebook, Inc. and its affiliates. All Rights Reserved.
+ """
+ 
+ import math
++import os
+ import sys
+ from typing import Dict, Iterable, List
+ 
+@@ -166,6 +167,9 @@ def evaluate(
+     criterion.eval()
+     coco_evaluator.cleanup()
+ 
++    dump_path = os.environ.get("DUMP_PREDS_JSON")
++    dump_records = [] if dump_path else None
++
+     metric_logger = MetricLogger(delimiter="  ")
+     # metric_logger.add_meter('class_error', SmoothedValue(window_size=1, fmt='{value:.2f}'))
+     header = "Test:"
+@@ -207,6 +211,20 @@ def evaluate(
+         res = {target["image_id"].item(): output for target, output in zip(targets, results)}
+         if coco_evaluator is not None:
+             coco_evaluator.update(res)
++        if dump_records is not None:
++            for target, result in zip(targets, results):
++                img_id = int(target["image_id"].item())
++                boxes = result["boxes"].detach().cpu().tolist()
++                scores = result["scores"].detach().cpu().tolist()
++                labels = result["labels"].detach().cpu().tolist()
++                for box, score, label in zip(boxes, scores, labels):
++                    x1, y1, x2, y2 = box
++                    dump_records.append({
++                        "image_id": img_id,
++                        "category_id": int(label),
++                        "bbox": [x1, y1, x2 - x1, y2 - y1],
++                        "score": float(score),
++                    })
+ 
+         # validator format for metrics
+         for idx, (target, result) in enumerate(zip(targets, results)):
+@@ -229,6 +247,12 @@ def evaluate(
+                 {"boxes": result["boxes"], "labels": labels, "scores": result["scores"]}
+             )
+ 
++    if dump_path:
++        import json
++        with open(dump_path, "w") as f:
++            json.dump(dump_records, f)
++        print(f"[export] wrote {len(dump_records)} predictions to {dump_path}")
++
+     # Conf matrix, F1, Precision, Recall, box IoU
+     metrics = Validator(gt, preds).compute_metrics()
+     print("Metrics:", metrics)
