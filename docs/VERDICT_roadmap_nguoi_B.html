@@ -1,0 +1,372 @@
+<title>Roadmap Người B</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root {
+  --bg: #f6f7f8;
+  --surface: #ffffff;
+  --ink: #1b1e24;
+  --muted: #5b6270;
+  --rule: #dadde2;
+  --soft: #eef0f3;
+  --red: #c8102e;
+  --red-soft: #fbe9ec;
+  --blue: #1d5faf;
+  --blue-soft: #e7eff9;
+  --amber: #a15c00;
+  --amber-soft: #fbf0e0;
+  --sign-white: #ffffff;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121418; --surface: #1a1d22; --ink: #e6e8eb; --muted: #9aa1ad;
+    --rule: #2e333b; --soft: #22262d; --red: #f0566a; --red-soft: #3a1c22;
+    --blue: #6fa3e8; --blue-soft: #1b2a3f; --amber: #e0a24a; --amber-soft: #33271a;
+    --sign-white: #f4f5f7; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #121418; --surface: #1a1d22; --ink: #e6e8eb; --muted: #9aa1ad;
+  --rule: #2e333b; --soft: #22262d; --red: #f0566a; --red-soft: #3a1c22;
+  --blue: #6fa3e8; --blue-soft: #1b2a3f; --amber: #e0a24a; --amber-soft: #33271a;
+  --sign-white: #f4f5f7; color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: "Be Vietnam Pro", "Segoe UI", "Noto Sans", Arial, sans-serif;
+  font-size: 15px; line-height: 1.6;
+  padding-inline: 20px; padding-block: 32px 64px;
+}
+.wrap { max-width: 1040px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px; }
+h1, h2, h3 { text-wrap: balance; line-height: 1.25; margin: 0; }
+h1 { font-size: 2rem; font-weight: 700; letter-spacing: -0.01em; }
+h2 { font-size: 1.35rem; font-weight: 700; }
+h3 { font-size: 1rem; font-weight: 600; }
+p { margin: 0; max-width: 68ch; }
+a { color: var(--blue); }
+code, .mono { font-family: "JetBrains Mono", Consolas, monospace; font-size: 0.86em; }
+code { background: var(--soft); padding: 1px 5px; border-radius: 4px; }
+ul, ol { margin: 0; padding-left: 1.3em; display: flex; flex-direction: column; gap: 6px; max-width: 72ch; }
+ul ul { margin-top: 6px; }
+strong { font-weight: 600; }
+
+header { display: flex; flex-direction: column; gap: 12px; border-bottom: 1px solid var(--rule); padding-bottom: 24px; }
+.eyebrow { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.lead { font-size: 1.08rem; }
+.meta { font-size: 0.85rem; color: var(--muted); }
+nav.toc { display: flex; flex-wrap: wrap; gap: 8px; }
+nav.toc a { text-decoration: none; color: var(--ink); font-size: 0.85rem; border: 1px solid var(--rule); background: var(--surface); padding: 4px 10px; border-radius: 999px; }
+nav.toc a:hover, nav.toc a:focus-visible { border-color: var(--blue); color: var(--blue); outline: none; }
+
+section { display: flex; flex-direction: column; gap: 16px; scroll-margin-top: 16px; }
+.sub { display: flex; flex-direction: column; gap: 12px; }
+
+.owner { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.04em; padding: 2px 9px; border-radius: 999px; white-space: nowrap; }
+.owner.a { background: var(--amber-soft); color: var(--amber); }
+.owner.b { background: var(--blue-soft); color: var(--blue); }
+
+.sign { font-family: "JetBrains Mono", Consolas, monospace; font-size: 0.78em; font-weight: 500; white-space: nowrap; padding: 0 6px; border-radius: 999px; color: #1b1e24; background: var(--sign-white); }
+.sign.r { border: 2px solid #1d5faf; }
+.sign.s { border: 1.5px solid #1b1e24; border-radius: 3px; }
+
+.milestones { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+.milestones div { background: var(--surface); border: 1px solid var(--rule); border-top: 3px solid var(--red); border-radius: 8px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px; }
+.milestones .ms-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.milestones b { font-family: "JetBrains Mono", Consolas, monospace; font-weight: 500; color: var(--red); }
+.milestones .wk { font-size: 0.78rem; color: var(--muted); }
+.milestones span.txt { font-size: 0.88rem; }
+
+.note { background: var(--surface); border-left: 3px solid var(--blue); padding: 12px 16px; border-radius: 0 6px 6px 0; }
+.note p { max-width: none; }
+
+.table { overflow-x: auto; border: 1px solid var(--rule); border-radius: 8px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 0.88rem; }
+th, td { text-align: left; vertical-align: top; padding: 9px 12px; border-bottom: 1px solid var(--rule); }
+th { font-size: 0.74rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); background: var(--soft); white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+td.num, th.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+td.id { font-family: "JetBrains Mono", Consolas, monospace; font-weight: 500; white-space: nowrap; }
+table.wide { min-width: 860px; }
+tr.milestone td { background: var(--red-soft); }
+tr.hl td { background: var(--blue-soft); }
+.ms { display: inline-block; font-family: "JetBrains Mono", Consolas, monospace; font-size: 0.72rem; font-weight: 500; color: var(--red); border: 1px solid var(--red); border-radius: 4px; padding: 0 5px; margin-left: 4px; white-space: nowrap; }
+
+/* GPU-hours bar: one scale for every row, 10 hours = full width */
+.gpu { display: flex; align-items: center; gap: 8px; min-width: 150px; }
+.gpu .track { flex: 1; height: 8px; background: var(--soft); border-radius: 4px; overflow: hidden; }
+.gpu .fill { display: block; height: 100%; width: calc(var(--h) * 10%); background: var(--blue); border-radius: 4px; }
+.gpu .val { font-variant-numeric: tabular-nums; font-size: 0.82rem; color: var(--muted); white-space: nowrap; min-width: 58px; text-align: right; }
+
+.steps { counter-reset: none; }
+
+footer { font-size: 0.82rem; color: var(--muted); border-top: 1px solid var(--rule); padding-top: 16px; }
+
+@media (max-width: 480px) { h1 { font-size: 1.6rem; } body { font-size: 14.5px; } }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+</style>
+
+<div class="wrap">
+
+<header>
+  <div class="eyebrow">VERDICT · DATH 261 · Nhóm 6</div>
+  <h1>Roadmap Người B: pipeline và train model M1</h1>
+  <p class="lead">Người B dựng pipeline M1 và chạy mọi thí nghiệm trên một server RTX 3090 (24GB), từ tuần 1 (28/09/2026) đến tuần 12. Đích cuối là bảng kết quả X3 (ablation I0–I4 + oracle) và X6 (zone end-to-end + ablation A, C, G, E) trên tập gold D9.</p>
+  <p class="meta">Cập nhật 26/09/2026 · <span class="owner b">Người B · pipeline + model</span> · Kiến trúc đã chốt: <code>docs/VERDICT_architecture_M1.md</code></p>
+  <nav class="toc" aria-label="Mục lục">
+    <a href="#tom-tat">Tóm tắt</a>
+    <a href="#server">Tuần 1: server</a>
+    <a href="#thu-tu">Thứ tự công việc</a>
+    <a href="#perception">Perception</a>
+    <a href="#x3">X3 và X6</a>
+    <a href="#giao-nhan">Nhận/giao với A</a>
+    <a href="#rui-ro">Rủi ro</a>
+  </nav>
+</header>
+
+<section id="tom-tat">
+  <h2>Tóm tắt</h2>
+  <div class="milestones">
+    <div><div class="ms-head"><b>M0</b><span class="wk">tuần 2</span></div><span class="txt">Server chạy ổn; pipeline chạy rỗng end-to-end trên 3 clip ra <code>zones.json</code> + trace</span></div>
+    <div><div class="ms-head"><b>M1</b><span class="wk">tuần 4</span></div><span class="txt">Detector theo mã QCVN (X1) không thấp hơn E1; perception chạy trên RoadBuddy và own dashcam</span></div>
+    <div><div class="ms-head"><b>M2</b><span class="wk">tuần 7</span></div><span class="txt">Bảng I0–I4 trên D8; X5 có recall sự kiện; X2 có CER</span></div>
+    <div><div class="ms-head"><b>M3</b><span class="wk">tuần 9</span></div><span class="txt">Pipeline chạy hết clip dev không lỗi</span></div>
+    <div><div class="ms-head"><b>M4</b><span class="wk">tuần 10</span></div><span class="txt">Bảng kết quả X3 + X6 trên gold, sinh tự động</span></div>
+  </div>
+  <div class="note"><p><strong>Phụ thuộc vào Người A:</strong> ontology v0.1 (tuần 2), v0.5 (tuần 4), video own dashcam D7 (tuần 3), nhãn sự kiện D6 (tuần 4), biển phụ D2 và OCR D3 (tuần 5), episode D8 (tuần 7), gold D9 (tuần 9). Trong lúc chờ, Người B luôn có việc làm được trên RoadBuddy và checkpoint E1.</p></div>
+</section>
+
+<section id="server">
+  <h2>Tuần 1: dựng server RTX 3090</h2>
+  <p>Mục tiêu tuần 1 là một server chạy job dài không sợ mất kết quả. Lần trước nhóm mất checkpoint E2 epoch 37 vì server hết hạn, và mất nhiều giờ vì xung đột phiên bản numpy/torch; các bước dưới đây là để không lặp lại.</p>
+  <ol>
+    <li><strong>Hai môi trường conda riêng</strong> (Python 3.10, torch bản chuẩn từ pytorch.org, không dùng bản NGC):
+      <ul>
+        <li><code>verdict-train</code>: ultralytics, vietocr, Depth Anything 3, code temporal, clingo.</li>
+        <li><code>verdict-mllm</code>: vLLM, transformers, peft. vLLM tự ghim phiên bản torch của nó, nên để chung môi trường sẽ lặp lại đúng lỗi lần trước.</li>
+        <li>Mỗi môi trường xuất <code>requirements.lock</code> và commit vào repo.</li>
+      </ul>
+    </li>
+    <li><strong>Cấu trúc code</strong> trong repo <code>verdict-dath</code>: <code>pipeline/stages/</code> (mỗi stage một lệnh CLI), <code>pipeline/run.py</code>, <code>configs/</code>, <code>eval/</code>, <code>results/&lt;exp&gt;/&lt;run&gt;/</code>.</li>
+    <li><strong>Job tự resume</strong>: <code>scripts/run_resumable.sh</code> chạy trong tmux; thấy <code>last.pt</code> thì resume, process chết thì khởi động lại (tối đa N lần), ghi log. Checkpoint mỗi epoch.</li>
+    <li><strong>Đồng bộ ra ngoài</strong>: cron mỗi đêm dùng rclone đẩy <code>results/</code> và checkpoint best lên Google Drive (hoặc HF Hub private). Dữ liệu gốc cũng nằm trên Drive.</li>
+    <li><strong>Theo dõi thí nghiệm</strong>: mỗi run ghi <code>config.yaml</code>, <code>commit.txt</code>, <code>metrics.json</code>; metric detector dùng lại <code>scripts/compute_metrics.py</code> của E1.</li>
+    <li><strong>Mỗi lúc chỉ một job GPU</strong>: 24GB không đủ để train detector và chạy MLLM cùng lúc.</li>
+  </ol>
+  <h3>Ngân sách VRAM trên 3090 (ước tính, đo lại trong tuần 1)</h3>
+  <div class="table">
+    <table>
+      <thead><tr><th>Việc</th><th>Config</th><th>VRAM</th></tr></thead>
+      <tbody>
+        <tr><td>Train YOLO26-M</td><td>imgsz 640, batch 16, AMP</td><td class="num">~12–17GB (E1 đo ~17GB khi tắt AMP)</td></tr>
+        <tr><td>Train YOLO26-M</td><td>imgsz 960, batch 6</td><td class="num">~15GB (đã đo ở E2)</td></tr>
+        <tr><td>VietOCR</td><td>inference hoặc fine-tune</td><td class="num">&lt; 3GB</td></tr>
+        <tr><td>MLLM 3B</td><td>vLLM, bf16</td><td class="num">~8–10GB</td></tr>
+        <tr><td>MLLM 7B</td><td>vLLM, bf16, context ~8k, ít ảnh mỗi gói</td><td class="num">~18–22GB, sát trần</td></tr>
+        <tr><td>LoRA MLLM</td><td>3B bf16, hoặc 7B QLoRA 4-bit</td><td class="num">~12–18GB</td></tr>
+        <tr><td>Model temporal X5</td><td>trên feature đã cache</td><td class="num">&lt; 4GB</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><strong>Xong tuần 1 khi:</strong> hai môi trường cài xong và có lock file; một job test (train YOLO26-M 2 epoch) bị kill giữa chừng tự resume được; cron đồng bộ đã chạy một lần.</p>
+</section>
+
+<section id="thu-tu">
+  <h2>Thứ tự công việc</h2>
+  <p>Tuần 1–2 không cần gì từ Người A; từ tuần 3 mỗi việc mở ra khi dữ liệu tương ứng tới. Tổng GPU ước tính khoảng 60–70 giờ trên 3090. Cột GPU dùng chung một thang: đầy vạch = 10 giờ. Hàng tô đỏ là tuần có mốc.</p>
+  <div class="table">
+    <table class="wide">
+      <thead><tr><th class="num">Tuần</th><th class="num">Từ ngày</th><th>Việc của Người B</th><th>Cần có trước</th><th>GPU ước tính</th></tr></thead>
+      <tbody>
+        <tr><td class="num">1</td><td class="num">28/09</td><td>Dựng server. Tải lại dữ liệu công khai: HF 82 lớp, VNTS, video RoadBuddy</td><td>—</td><td><div class="gpu"><span class="track"><span class="fill" style="--h:1"></span></span><span class="val">~1 giờ</span></div></td></tr>
+        <tr class="milestone"><td class="num">2 <span class="ms">M0</span></td><td class="num">05/10</td><td>Pipeline chạy rỗng trên 3 clip. Stage detect + track + chọn crop bằng checkpoint E1 trên RoadBuddy. Smoke test 2–3 MLLM với đầu ra JSON ràng buộc</td><td>Ontology v0.1 (cuối tuần)</td><td><div class="gpu"><span class="track"><span class="fill" style="--h:3"></span></span><span class="val">~3 giờ</span></div></td></tr>
+        <tr><td class="num">3</td><td class="num">12/10</td><td><strong>X1a</strong>: fine-tune detector theo mã QCVN từ checkpoint E1. Chạy detector trên RoadBuddy + D7 để tạo pre-label biển phụ cho A</td><td>Class map (v0.1), D1, D7</td><td><div class="gpu"><span class="track"><span class="fill" style="--h:6"></span></span><span class="val">~6 giờ</span></div></td></tr>
+        <tr class="milestone"><td class="num">4 <span class="ms">M1</span></td><td class="num">19/10</td><td>X1 eval. <strong>X4</strong> tọa độ s. Cache feature frame cho X5. Bộ dựng Scene Observation Graph + gói bằng chứng</td><td>Ontology v0.5, D7</td><td><div class="gpu"><span class="track"><span class="fill" style="--h:4"></span></span><span class="val">~4 giờ</span></div></td></tr>
+        <tr><td class="num">5</td><td class="num">26/10</td><td><strong>X1b</strong> thêm lớp biển phụ. <strong>X2</strong> VietOCR + grammar. Bắt đầu <strong>X5</strong>. X3 thử I0–I2 trên vài episode</td><td>D2, D3, D6</td><td><div class="gpu"><span class="track"><span class="fill" style="--h:8"></span></span><span class="val">~8 giờ</span></div></td></tr>
+        <tr><td class="num">6</td><td class="num">02/11</td><td>X5 tiếp. X3: prompt, few-shot, ràng buộc đầu ra trên dev</td><td>Một phần D8</td><td><div class="gpu"><span class="track"><span class="fill" style="--h:6"></span></span><span class="val">~6 giờ</span></div></td></tr>
+        <tr class="milestone"><td class="num">7 <span class="ms">M2</span></td><td class="num">09/11</td><td>Xong X5. <strong>X3 chạy đủ I0–I4 + I4-oracle trên D8</strong>, hiệu chỉnh confidence, chọn ngưỡng abstain</td><td>D8</td><td><div class="gpu"><span class="track"><span class="fill" style="--h:10"></span></span><span class="val">~10 giờ</span></div></td></tr>
+        <tr><td class="num">8</td><td class="num">16/11</td><td>X3 LoRA nếu I4 zero-shot chưa đạt. <strong>X6</strong> ghép toàn pipeline trên clip dev, baseline Z0/Z1</td><td>Ontology v1.0</td><td><div class="gpu"><span class="track"><span class="fill" style="--h:8"></span></span><span class="val">~6–10 giờ</span></div></td></tr>
+        <tr class="milestone"><td class="num">9 <span class="ms">M3</span></td><td class="num">23/11</td><td>Sửa lỗi pipeline trên dev; chuẩn bị <code>eval/</code> đọc gold</td><td>D9 đóng băng</td><td><div class="gpu"><span class="track"><span class="fill" style="--h:2"></span></span><span class="val">~2 giờ</span></div></td></tr>
+        <tr class="milestone"><td class="num">10 <span class="ms">M4</span></td><td class="num">30/11</td><td><strong>X3 + X6 trên gold</strong>: I0–I4, ablation A, C, G, E</td><td>D9</td><td><div class="gpu"><span class="track"><span class="fill" style="--h:4"></span></span><span class="val">~4 giờ</span></div></td></tr>
+        <tr><td class="num">11</td><td class="num">07/12</td><td>Viết chương phương pháp và kết quả</td><td>—</td><td><div class="gpu"><span class="track"><span class="fill" style="--h:0"></span></span><span class="val">—</span></div></td></tr>
+        <tr><td class="num">12</td><td class="num">14/12</td><td>Dự phòng, demo</td><td>—</td><td><div class="gpu"><span class="track"><span class="fill" style="--h:0"></span></span><span class="val">—</span></div></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="perception">
+  <h2>Perception: X1, X2, X4, X5</h2>
+  <p>Perception không phải chỗ tạo novelty, nên mọi config đều bắt đầu từ thứ đã chạy được ở E1/E2 và chỉ đổi khi số đo báo cần.</p>
+
+  <div class="sub">
+    <h3>X1 — Detector biển (tuần 3–5)</h3>
+    <div class="table">
+      <table class="wide">
+        <thead><tr><th></th><th>X1a: biển chính theo mã QCVN</th><th>X1b: thêm biển phụ <span class="sign s">S.5xx</span></th></tr></thead>
+        <tbody>
+          <tr><td><strong>Dữ liệu</strong></td><td>D1 (HF 82 lớp + VNTS, split cố định do A chia)</td><td>D1 + D2</td></tr>
+          <tr><td><strong>Khởi đầu từ</strong></td><td><code>e1_yolo26m_best.pt</code> (Release <code>checkpoints-v1</code>), không train lại từ COCO</td><td>Checkpoint X1a</td></tr>
+          <tr><td><strong>Config</strong></td><td>imgsz 640, batch 16, AMP, epochs 60, patience 7</td><td>Như X1a; thử thêm imgsz 960 batch 6 vì biển phụ nhỏ</td></tr>
+          <tr><td><strong>Metric</strong></td><td>mAP50:95, recall biển nhỏ (<code>compute_metrics.py</code>), mAP trên ~200 frame own dashcam</td><td>Recall biển phụ, độ chính xác ghép biển chính–phụ</td></tr>
+          <tr><td><strong>Xong khi</strong></td><td>mAP50:95 ≥ 0,85 trên test công khai</td><td>Recall biển phụ đủ cao để X3 có dữ liệu (ngưỡng chốt tuần 5)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul>
+      <li>Nếu ontology ánh xạ 82 lớp sang mã QCVN theo tỉ lệ 1:1 thì X1a chỉ là đổi tên lớp, không cần train lại. Chỉ train khi gộp thêm VNTS hoặc gộp/tách lớp.</li>
+      <li>Biển phụ thử trước cách đơn giản nhất: thêm lớp vào cùng detector. Nếu recall thấp thì chuyển sang detector thứ hai (YOLO26-S) chạy trên vùng dưới biển chính, đã phóng to.</li>
+      <li><strong>Tracker + chọn crop</strong>: <code>model.track(tracker="bytetrack.yaml")</code>; điểm crop = diện tích box × confidence × độ nét (phương sai Laplacian); giữ top-3 crop mỗi track.</li>
+      <li><strong>Ghép biển chính–phụ</strong> (luật, không học): biển phụ nằm dưới, trùng ≥ 50% theo chiều ngang, khoảng cách dọc &lt; 0,5 × chiều cao biển chính, cùng xuất hiện trong đa số frame của track.</li>
+      <li>Đầu ra: <code>tracks.jsonl</code>, <code>sign_groups.jsonl</code>, <code>crops/</code>.</li>
+    </ul>
+  </div>
+
+  <div class="sub">
+    <h3>X2 — OCR biển phụ (tuần 5)</h3>
+    <ol>
+      <li>Chỉ chạy trên biển phụ loại có chữ (<span class="sign s">S.501</span> <span class="sign s">S.502</span> <span class="sign s">S.508</span> <span class="sign s">S.509</span>); loại hình vẽ lấy thẳng từ lớp detector.</li>
+      <li>Tách dòng: nhị phân hoá (Otsu), chiếu histogram theo chiều ngang, cắt theo khoảng trống.</li>
+      <li>VietOCR pretrained (<code>vgg_transformer</code>) trên từng dòng; chạy trên top-3 crop của track rồi vote.</li>
+      <li>Grammar chuẩn hoá bằng regex: khoảng giờ (<code>6h-22h</code>, <code>6:00 - 22:00</code>), mét (<code>500m</code>), tấn, danh sách loại xe. Không khớp grammar thì giá trị là <code>unknown</code>.</li>
+    </ol>
+    <p>Metric: CER trên D3 và tỉ lệ chuẩn hoá đúng giá trị. Nếu CER cao hơn ngưỡng chốt ở tuần 5 (đề xuất 10%) thì fine-tune trên D3 + ảnh biển phụ tổng hợp (render chữ lên nền biển, rẻ và không cần gán nhãn). Đầu ra: <code>ocr.jsonl</code>.</p>
+  </div>
+
+  <div class="sub">
+    <h3>X4 — Tọa độ s (tuần 4–5)</h3>
+    <p>Chỉ có video RGB, nên s là ước lượng có kèm độ bất định σ. Thử hai phương án trong tuần 4, giữ phương án ít trôi hơn:</p>
+    <ul>
+      <li><strong>A</strong>: visual odometry đơn camera (ví dụ DPVO) cho quỹ đạo tương đối, lấy tỉ lệ thật từ độ sâu metric của Depth Anything 3.</li>
+      <li><strong>B</strong>: tỉ lệ từ mặt đường, giả định camera cao cố định ~1,2–1,5 m.</li>
+    </ul>
+    <p>Vị trí biển trên s = s của frame cuối còn thấy biển + khoảng cách tới biển từ độ sâu. Metric: độ trôi của s trên vài đoạn A đo được khoảng cách trên bản đồ, và độ ổn định của vị trí biển tính từ các frame khác nhau trong cùng track. Đầu ra: <code>ego_s.csv</code> (frame, s, σ).</p>
+  </div>
+
+  <div class="sub">
+    <h3>X5 — Sự kiện kết thúc (tuần 5–7)</h3>
+    <p>Trong 4 loại sự kiện, chỉ <strong>nút giao</strong> cần model riêng; biển hết cấm, <span class="sign r">R.420</span>/<span class="sign r">R.421</span> và biển cùng họ lấy thẳng từ detector X1.</p>
+    <ul>
+      <li>Feature: một image encoder đóng băng (ví dụ DINOv2-S) chạy 5 fps, cache một lần cho mọi clip.</li>
+      <li>Baseline trước: classifier từng frame "đang ở nút giao" + chọn đỉnh. Sau đó mới thử TemporalMaxer hoặc ActionFormer.</li>
+      <li>Nhãn: D6 (~300 sự kiện), có loại nút giao (ngã tư lớn / hẻm).</li>
+      <li>Metric: recall trong cửa sổ ±1 giây, precision, sai số vị trí (m). <strong>Ưu tiên recall</strong>: MLLM và ASP sẽ loại ứng viên thừa, nhưng không cứu được sự kiện bị bỏ sót.</li>
+      <li>Đầu ra: <code>events.jsonl</code>.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="x3">
+  <h2>Bước cốt lõi X3 và ghép X6</h2>
+  <p>X3 là thí nghiệm quan trọng nhất của M1, nên được chuẩn bị từ tuần 2 dù dữ liệu chính (D8) đến tuần 7 mới đủ. Năm biến thể I0–I4 và biến thể oracle chỉ là các cờ của bộ dựng gói, dùng chung một bộ đánh giá.</p>
+
+  <div class="sub">
+    <h3>Chọn MLLM (tuần 2)</h3>
+    <ul>
+      <li>Ứng viên: model open-weight 3–8B đọc chữ tốt và nhận nhiều ảnh, ví dụ Qwen2.5-VL 3B/7B, InternVL3 2B/8B. Kiểm tra bản mới nhất lúc chọn.</li>
+      <li>Chạy qua vLLM, đầu ra ràng buộc theo <code>output_schema.json</code> (guided JSON).</li>
+      <li>Tiêu chí trên ~30 gói tự dựng từ RoadBuddy: tỉ lệ JSON hợp lệ, đọc đúng biển và biển phụ, thời gian mỗi gói trên 3090, VRAM. Chọn một model chính và một model dự phòng.</li>
+    </ul>
+  </div>
+
+  <div class="sub">
+    <h3>Bộ dựng gói bằng chứng (tuần 4)</h3>
+    <ul>
+      <li>Mỗi quy định ứng viên (mỗi nhóm biển) một gói, theo <code>evidence_packet.schema.json</code>.</li>
+      <li>Ảnh: 1 crop biển chính, crop từng biển phụ, tối đa k crop sự kiện.</li>
+      <li>Timeline: chỉ giữ sự kiện có loại nằm trong <code>ends_at</code> của các họ biển ứng viên, tối đa 5 sự kiện gần nhất.</li>
+      <li>Subgraph QCVN: mã biển trong top-k của detector, kèm nghĩa, biển phụ hợp lệ, <code>ends_at</code>.</li>
+    </ul>
+    <div class="table">
+      <table>
+        <thead><tr><th>Biến thể</th><th>Cờ bộ dựng gói</th></tr></thead>
+        <tbody>
+          <tr><td class="id">I0</td><td>8 frame chia đều trong clip, không có khối cấu trúc</td></tr>
+          <tr><td class="id">I1</td><td>+ crop biển chính và biển phụ</td></tr>
+          <tr><td class="id">I2</td><td>+ OCR đã chuẩn hoá + top-k lớp detector</td></tr>
+          <tr class="hl"><td class="id">I3</td><td>+ timeline trục s</td></tr>
+          <tr class="hl"><td class="id">I4</td><td>+ subgraph QCVN; IR qua validator + ASP</td></tr>
+          <tr><td class="id">I4-oracle</td><td>Như I4 nhưng mọi thành phần lấy từ nhãn D8</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="sub">
+    <h3>Prompt và giải mã</h3>
+    <ul>
+      <li>System prompt nói rõ vai trò: đọc và chuyển bằng chứng thành IR, không phán xử; không chắc thì ghi <code>unknown</code>.</li>
+      <li>Few-shot 2–3 ví dụ lấy từ phần train của D8.</li>
+      <li>Chạy chính ở nhiệt độ 0. Để có confidence: lấy 5 mẫu ở nhiệt độ 0,7, confidence mỗi trường = tỉ lệ đồng thuận; hiệu chỉnh trên phần dev của D8 rồi chọn ngưỡng abstain theo đường risk–coverage.</li>
+    </ul>
+  </div>
+
+  <div class="sub">
+    <h3>Metric</h3>
+    <ul>
+      <li>F1 rút quy định theo cách của MapDR: một quy định đúng khi mọi trường chính đúng.</li>
+      <li>Accuracy từng trường; độ chính xác của <code>termination.event</code>.</li>
+      <li>ZoneIoU theo frame và theo s; tỉ lệ IR bị validator loại; ECE; risk–coverage.</li>
+    </ul>
+  </div>
+
+  <div class="sub">
+    <h3>LoRA (tuần 8, chỉ khi cần)</h3>
+    <p>Chỉ làm nếu I4 zero/few-shot dưới ngưỡng chốt ở tuần 7. Train trên phần train của D8 (~200 quy định), 3–5 epoch; model 3B dùng LoRA bf16, model 7B dùng QLoRA 4-bit. Chỉ đánh giá trên dev, không chạm D9.</p>
+  </div>
+
+  <div class="sub">
+    <h3>X6 — Ghép và ablation (tuần 8–10)</h3>
+    <ul>
+      <li>Tuần 8: chạy toàn pipeline trên clip dev; baseline Z0 (zone = các frame thấy biển) và Z1 (từ biển tới nút giao kế tiếp).</li>
+      <li>Ablation dùng lại output đã cache: A (zone theo frame vs theo s), C (MLLM tự ra zone, không IR + ASP), G (IR không qua validator + ASP), E (luôn quyết định vs có abstain).</li>
+      <li>Tuần 10: chạy một lần trên D9 qua <code>eval/</code>; bảng kết quả sinh tự động từ các <code>metrics.json</code>. Không chỉnh gì sau khi đã xem số trên gold.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="giao-nhan">
+  <h2>Nhận và giao với Người A</h2>
+  <p>Người B chỉ dùng bản ontology đã gắn tag và dataset có <code>manifest.json</code>; không tự sửa nhãn hay file build.</p>
+  <div class="table">
+    <table class="wide">
+      <thead><tr><th class="num">Tuần</th><th><span class="owner a">Nhận từ A</span></th><th><span class="owner b">Giao cho A</span></th></tr></thead>
+      <tbody>
+        <tr><td class="num">2</td><td>Ontology v0.1: <code>class_map.csv</code></td><td>—</td></tr>
+        <tr><td class="num">3</td><td>D1 đã chuẩn hoá + split; video D7 (3–5 giờ)</td><td><strong>Pre-label biển phụ</strong> (vùng dưới biển chính) trên RoadBuddy + D7 để A gán D2; ~200 frame own dashcam có pre-label biển chính để A sửa, dùng đánh giá X1</td></tr>
+        <tr><td class="num">4</td><td>Ontology v0.5: <code>output_schema.json</code>, <code>evidence_packet.schema.json</code>, <code>facts.lp</code>, rule ASP; nhãn sự kiện D6</td><td>Contact sheet dựng từ clip D7 để A gán D6 (nếu A cần)</td></tr>
+        <tr><td class="num">5</td><td>D2 (box biển phụ), D3 (~300 crop có chữ)</td><td>Crop biển phụ có chữ để A ghi D3</td></tr>
+        <tr><td class="num">5–7</td><td>D8 theo từng đợt</td><td>Gói bằng chứng dựng từ model cho các episode D8, để A gán đáp án trên đúng gói đó</td></tr>
+        <tr><td class="num">8</td><td>Ontology v1.0</td><td>Số liệu I0–I4 trên dev để cả hai rà lỗi theo họ biển</td></tr>
+        <tr><td class="num">9</td><td>D9 đóng băng (chỉ qua <code>eval/</code>)</td><td>—</td></tr>
+        <tr><td class="num">10</td><td>—</td><td>Bảng kết quả cuối cùng</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note"><p>Pre-label và gói bằng chứng từ model chỉ dùng cho train/dev. Tuyến đường của D9 không được xuất hiện trong bất kỳ thứ gì Người B dùng để train, chọn prompt hay chọn ngưỡng.</p></div>
+</section>
+
+<section id="rui-ro">
+  <h2>Rủi ro của Người B</h2>
+  <div class="table">
+    <table class="wide">
+      <thead><tr><th>Rủi ro</th><th>Dấu hiệu</th><th>Xử lý</th></tr></thead>
+      <tbody>
+        <tr><td><strong>MLLM 7B không vừa 24GB</strong> khi gói có nhiều ảnh</td><td>vLLM báo thiếu bộ nhớ, hoặc phải giảm context quá nhiều</td><td>Giảm số crop mỗi gói, giảm độ phân giải ảnh đưa vào; vẫn không được thì dùng model 3B làm chính</td></tr>
+        <tr><td><strong>Dữ liệu từ A đến trễ</strong></td><td>Tuần 3 chưa có D7, tuần 5 chưa có D2</td><td>Làm trước trên RoadBuddy: X1, X2, và X3 mức I0–I2 đều chạy được; nhận gán một phần D2 (không đụng gold)</td></tr>
+        <tr><td>X4 trôi quá nhiều</td><td>Độ trôi lớn trên các đoạn đo được</td><td>Báo cáo ZoneIoU theo frame song song với theo s; dùng s chỉ cho thứ tự và khoảng cách tương đối trong timeline</td></tr>
+        <tr><td>X5 bỏ sót nút giao nhỏ</td><td>Recall thấp ở loại "hẻm"</td><td>Hạ ngưỡng để ưu tiên recall; để MLLM + ASP loại ứng viên thừa</td></tr>
+        <tr><td><strong>I4 không hơn I2</strong></td><td>Bảng tuần 7</td><td>Đổi cách biểu diễn timeline (khoảng cách tương đối, gửi crop từng sự kiện); LoRA tuần 8; vẫn không hơn thì báo cáo kết quả âm</td></tr>
+        <tr><td>Xung đột phiên bản thư viện</td><td>Import lỗi sau khi cài gói mới</td><td>Hai môi trường riêng + lock file; cài gói mới thì thử trong môi trường sao chép trước</td></tr>
+        <tr><td>Mất kết quả khi server gặp sự cố</td><td>Job chết, ổ đĩa hỏng</td><td>Wrapper tự resume, checkpoint mỗi epoch, đồng bộ mỗi đêm ra Drive/HF</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>Bản có thể sửa và comment: <a href="https://claude.ai/code/artifact/80c6f9db-4f0d-49d4-b6b1-f1e22f1ca40d">Roadmap Người B — pipeline và train model M1</a> · Bản markdown trong repo: <code>docs/VERDICT_roadmap_nguoi_B.md</code> · Kế hoạch chung: <code>docs/VERDICT_ke_hoach_M1.md</code></footer>
+
+</div>

@@ -1,0 +1,1674 @@
+Mình nghĩ **luồng bạn vừa đưa ra là đúng hướng**, và sau khi đối chiếu với các công trình về multimodal tokenization, driving MLLM, trajectory/BEV injection và knowledge-graph fusion, mình sẽ chỉnh nó thành một architecture có **hai vòng reasoning** thay vì một đường thẳng.
+
+Điểm quan trọng nhất: **đừng để mỗi “perception model” tự nhét feature vào VLM theo cách riêng**. Ta cần một tầng trung gian thống nhất: **typed multimodal tokens + shared latent space + query-based fusion**.
+
+Các paper gần đây thực sự đi theo hướng này: Tracking Meets LMM học riêng trajectory encoder rồi đưa trajectory/ego-motion vào Query Former để fusion với visual features; OpenDriveVLA dùng hierarchical alignment để đưa các structured 2D/3D visual tokens và ego state vào cùng semantic space; BEV-InMLLM dùng instruction-aware BEV Q-Former để nén BEV thành các token có ích cho MLLM. ([arXiv][1])
+
+---
+
+# 1. Mình đồng ý với việc giảm perception xuống còn 2 nhánh chính
+
+Thay vì:
+
+```text
+detector
+lane model
+sign model
+traffic-light model
+OCR model
+tracking model
+...
+```
+
+mình sẽ conceptualize thành:
+
+```text
+                    RGB DASHCAM
+                         │
+              ┌──────────┴──────────┐
+              │                     │
+              ▼                     ▼
+  REGULATORY SCENE              AGENT / BEHAVIOR
+     PERCEPTION                   PERCEPTION
+              │                     │
+              └──────────┬──────────┘
+                         │
+                   MULTIMODAL
+                 TOKEN ENCODERS
+                         │
+                         ▼
+                    REGULATION
+                       VLM
+                         │
+                 Regulatory IR
+                         │
+                         ▼
+              Regulatory Zone Compiler
+                         │
+                  ┌──────┴──────┐
+                  ▼             ▼
+              ASP Zone       RGB Zone
+               State           Mask
+                  │             │
+                  └──────┬──────┘
+                         ▼
+                  FINAL VERIFIER
+                         │
+                    ASP / Ontology
+                         │
+                Compliant / Violation
+                       / Abstain
+```
+
+Mình rất thích cách này vì nó làm rõ:
+
+**Perception không phải reasoning.**
+
+**VLM không phải legal judge.**
+
+**ASP không phải perception.**
+
+---
+
+# 2. Nhánh 1: Regulatory Scene Perception
+
+Nhánh này chỉ quan tâm:
+
+> **“Những thứ trên đường có khả năng tạo hoặc điều chỉnh regulation là gì?”**
+
+Không quan tâm xe đang hành động thế nào.
+
+Nó gồm bốn information types:
+
+$$
+\boxed{
+Sign + Marking + Signal + Text
+}
+$$
+
+### Sign
+
+* traffic sign;
+* supplementary sign;
+* sign position;
+* sign visibility;
+* sign orientation.
+
+### Road marking
+
+* lane marking;
+* stop line;
+* directional arrow;
+* road boundary.
+
+### Traffic signal
+
+* red/yellow/green;
+* active/inactive;
+* signal position.
+
+### OCR/context
+
+* chữ trên biển phụ;
+* số;
+* giờ;
+* loại xe;
+* exception text.
+
+Điểm mình muốn thay đổi là **đừng coi OCR là một perception branch ngang hàng**. Nó là **semantic enrichment của regulatory object**.
+
+Ví dụ:
+
+```text
+S17
+├── visual_class = P.xxx
+├── bbox = ...
+├── OCR = "7:00 - 9:00"
+├── light/color = null
+├── lane_relation = ...
+└── visibility = ...
+```
+
+---
+
+# 3. Temporal Localization phải đứng trước nhánh này
+
+Cái bạn nói về việc không đưa toàn video vào VLM là **rất đúng**.
+
+Nhưng mình sẽ định nghĩa temporal localization là một:
+
+$$
+\boxed{\text{high-recall information gate}}
+$$
+
+chứ không phải một classifier tối ưu precision.
+
+Ví dụ:
+
+```text
+Video: 30,000 frames
+
+Temporal Selector
+       ↓
+120 candidate windows
+       ↓
+1,500 relevant frames
+```
+
+Mục tiêu:
+
+$$
+Recall_{event} \geq 99\%
+$$
+
+trước khi quan tâm đến giảm bao nhiêu frame.
+
+Nếu gate bỏ mất một biển thì tất cả các layer sau đều thất bại.
+
+Vì vậy nên có:
+
+```text
+Top-K temporal windows
++
+temporal margin
++
+periodic fallback frames
+```
+
+thay vì chỉ:
+
+```text
+keep frame if p(sign)>0.5
+```
+
+Các công trình về driving MLLM cũng đang đi theo hướng không đưa toàn bộ sequence vào LLM: Tracking Meets LMM nén tracking sequence thành learned embeddings, còn S4-Driver dùng sparse spatio-temporal visual representation để tránh chi phí lớn của toàn bộ video. ([arXiv][1])
+
+---
+
+# 4. Nhánh 2: Agent / Behavior Perception
+
+Nhánh này hoàn toàn tách khỏi regulation perception.
+
+Nó trả lời:
+
+> **“Các phương tiện đang ở đâu và đang làm gì?”**
+
+Output:
+
+```text
+Vehicle V1
+├── class = truck
+├── position
+├── lane
+├── trajectory
+├── velocity estimate
+├── heading
+└── behavior = turning_left
+
+Vehicle V2
+├── class = car
+├── position
+├── lane
+└── behavior = going_straight
+```
+
+Cái này rất gần với Tracking Meets LMM: paper học một trajectory encoder riêng, sau đó dùng Query Former để fusion track/ego-motion với visual information thay vì đẩy raw trajectories vào LLM. Họ báo cáo cải thiện đáng kể trên DriveLM. ([arXiv][1])
+
+---
+
+# 5. Vấn đề GPS và speed: mình nghĩ đây là chỗ phải sửa formulation
+
+Bạn nói rất đúng là architecture đang thiếu:
+
+> **“Tôi đang ở đâu trên đường và ego vehicle đang di chuyển thế nào?”**
+
+Nhưng với **RGB-only frontal dashcam**, ta không nên gọi output này là GPS.
+
+Ta nên gọi:
+
+# **Ego-centric Road State**
+
+$$
+E_t =
+(s_t,l_t,\theta_t,\Delta p_t,\Delta\theta_t,\hat v_t,\sigma_t)
+$$
+
+trong đó:
+
+* \(s_t\): longitudinal road progress;
+* \(l_t\): lateral/lane coordinate;
+* \(\theta_t\): road-relative heading;
+* \(\Delta p_t\): relative camera motion;
+* \(\Delta\theta_t\): relative rotation;
+* \(\hat v_t\): estimated speed;
+* \(\sigma_t\): uncertainty.
+
+---
+
+# 6. Tại sao không cần GPS cho Regulatory Zone?
+
+Thực ra **M1 không cần GPS**.
+
+Ta chỉ cần:
+
+$$
+Sign=s=82
+$$
+
+và:
+
+$$
+Intersection=s=241
+$$
+
+thì:
+
+$$
+Zone=[82,241]
+$$
+
+Đó là road-relative coordinate.
+
+Global GPS:
+
+$$
+(latitude,longitude)
+$$
+
+không cần thiết để xác định:
+
+> regulation này bắt đầu ở đâu và kết thúc ở đâu so với ego vehicle.
+
+Đây là một điểm mình nghĩ làm project khả thi hơn rất nhiều.
+
+---
+
+# 7. Nhưng speed thì khác
+
+RGB monocular có **scale ambiguity**; literature về monocular visual odometry vẫn coi scale estimation là vấn đề cốt lõi. Một công trình 2025 về monocular scale estimation cũng nêu trực tiếp rằng MVO gặp khó khăn trong scale estimation vì thiếu depth metric. ([ResearchGate][2])
+
+Do đó:
+
+### M1
+
+Không cần speed.
+
+### M2
+
+Có thể có:
+
+$$
+\hat v_t
+$$
+
+nhưng phải đi kèm:
+
+$$
+\sigma_v
+$$
+
+Ví dụ:
+
+```text
+estimated_speed = 42 km/h
+speed_uncertainty = ±7 km/h
+```
+
+Nếu regulation là speed limit 40 và uncertainty quá lớn:
+
+$$
+\boxed{Abstain}
+$$
+
+Thay vì:
+
+> model đoán 42 → violation.
+
+Điều này thực ra rất hợp với triết lý ASP/abstention của bạn.
+
+---
+
+# 8. Nếu sau này cần global location thì làm riêng một module
+
+Có thể có:
+
+$$
+RGB
+\rightarrow
+visual\ localization
+\rightarrow
+map retrieval
+\rightarrow
+GPS-like\ estimate
+$$
+
+nhưng mình **không đưa nó vào core architecture hiện tại**.
+
+Nếu sau này muốn có:
+
+```text
+latitude
+longitude
+road_id
+```
+
+thì đó sẽ là `Localization / Map Context Encoder`.
+
+Không để nó block M1.
+
+---
+
+# 9. Bây giờ đến phần quan trọng nhất: KG
+
+Mình nghĩ ở đây bạn vừa đưa ra một ý **rất đúng nhưng cần tách thành hai KG khác nhau**.
+
+Không nên chỉ có một KG.
+
+## KG 1 — Regulatory Knowledge Graph
+
+Đây là **static legal knowledge**:
+
+```text
+P.102
+ ├── means → No_Entry
+ ├── has_scope → Vehicle
+ ├── may_be_modified_by → S.505a
+ ├── may_have_time → S.508
+ └── terminates_by → S.501 / Junction / ...
+```
+
+Nó đến từ:
+
+$$
+QCVN + Legal\ Ontology
+$$
+
+---
+
+## KG 2 — Scene Observation Graph
+
+Đây là **dynamic video evidence**:
+
+```text
+S17
+ ├── located_at → s=82
+ ├── has_subsign → SUB17
+ ├── visible_at → t=421..463
+ ├── faces → forward
+ └── near → junction_03
+
+V08
+ ├── occupies → lane_2
+ ├── at → s=130
+ └── performs → left_turn
+```
+
+Đây đến từ perception.
+
+---
+
+# 10. Và VLM không nên nhận raw KG
+
+Ta phải lấy **relevant subgraph**:
+
+$$
+KG
+\rightarrow
+Query
+\rightarrow
+Relevant\ Subgraph
+\rightarrow
+Knowledge\ Encoder
+\rightarrow
+Knowledge\ Tokens
+$$
+
+Ví dụ chỉ cần:
+
+```text
+S17
+SUB17
+NoLeftTurn
+TimeCondition
+LaneScope
+TerminationRule
+```
+
+chứ không đưa toàn bộ QCVN graph.
+
+Đây cũng phù hợp với literature knowledge-augmented MLLM: MAIL xây một scene graph từ image rồi liên kết các entities với external concept graph, sau đó fusion hai graph qua các shared entities; các hướng graph-based MLLM gần đây cũng nhấn mạnh retrieval/reasoning trên subgraph thay vì nhồi toàn bộ knowledge base vào model. ([ACL Anthology][3])
+
+---
+
+# 11. Knowledge encoder nên làm gì?
+
+Không cần embed toàn bộ KG thành một vector duy nhất.
+
+Mình đề xuất:
+
+$$
+KG_{sub}
+\rightarrow
+Graph\ Transformer
+\rightarrow
+K_{knowledge}\ tokens
+$$
+
+Mỗi node/edge có:
+
+```text
+node embedding
++
+node type embedding
++
+relation embedding
++
+confidence
++
+source/provenance
+```
+
+Ví dụ:
+
+```text
+[T_SIGN]
+[P102]
+[T_SUPPLEMENT]
+[S508]
+[T_RULE]
+[NO_LEFT_TURN]
+[T_ZONE_END]
+[NEXT_INTERSECTION]
+```
+
+và relation:
+
+```text
+[P102] --means--> [NO_LEFT_TURN]
+[S508] --conditions--> [TIME]
+[P102] --modified_by--> [S508]
+```
+
+---
+
+# 12. Đây là chỗ “Knowledge Tokens” rất hợp lý
+
+Có những nghiên cứu gần đây đi xa hơn việc chỉ serialize KG thành text.
+
+Ví dụ TOFU cho multimodal KG discretize structural, visual và textual information thành modality-specific tokens rồi hierarchical fusion; ELMM thì dùng multi-view visual token compression để giảm redundancy và modality conflict trong MLLM-based KG completion. ([arXiv][4])
+
+Với VERDICT ta có thể làm tương tự ở quy mô nhỏ:
+
+$$
+\boxed{
+Knowledge
+\rightarrow
+K_1,\ldots,K_m
+}
+$$
+
+---
+
+# 13. Vấn đề lớn nhất của bạn: Encoder
+
+Mình nghĩ **đây chính là core architecture của M2**.
+
+Không nên:
+
+```text
+Detector feature
++
+OCR embedding
++
+KG embedding
++
+trajectory
++
+depth
++
+VLM image tokens
+
+→ concatenate
+→ LLM
+```
+
+Cách này rất dễ tạo:
+
+* dimensional mismatch;
+* modality conflict;
+* token explosion;
+* pretrained distribution shift.
+
+Literature gần đây cũng liên tục giải quyết chính vấn đề này bằng **query-based compression/alignment**: BEV-InMLLM dùng BEV Q-Former; Tracking Meets LMM dùng trajectory encoder + Query Former; OpenDriveVLA dùng hierarchical alignment để đưa structured 2D/3D tokens về semantic space chung. ([The CVF Open Access][5])
+
+---
+
+# 14. Kiến trúc Encoder mình đề xuất
+
+Mình sẽ gọi nó:
+
+# **Multimodal Regulatory Tokenizer (MRT)**
+
+Không phải một giant encoder duy nhất.
+
+Nó gồm:
+
+```mermaid id="6o9d3j"
+flowchart TB
+
+    V["Selected RGB Frames"]
+
+    V --> VE["Vision / Region Encoder"]
+    V --> OE["OCR / Text Encoder"]
+    
+    R["Traffic / Road Perception"] --> RE["Regulatory Object Encoder"]
+
+    K["Relevant Regulatory KG"] --> KE["Knowledge Graph Encoder"]
+
+    G["Ego-centric Road State"] --> GE["Geometry Encoder"]
+
+    T["Temporal Events"] --> TE["Temporal State Encoder"]
+
+    A["Vehicle Tracks / Behavior"] --> AE["Agent / Trajectory Encoder"]
+
+    VE --> X["Modality-specific Projectors"]
+    OE --> X
+    RE --> X
+    KE --> X
+    GE --> X
+    TE --> X
+    AE --> X
+
+    X --> Q["Query-based Multimodal Fusion"]
+    
+    Q --> Q1["Sign Query"]
+    Q --> Q2["Rule Query"]
+    Q --> Q3["Zone Query"]
+    Q --> Q4["Context Query"]
+    Q --> Q5["Agent Query"]
+
+    Q1 --> Z["Shared Regulatory Token Space"]
+    Q2 --> Z
+    Q3 --> Z
+    Q4 --> Z
+    Q5 --> Z
+
+    Z --> L["MLLM / VLM"]
+```
+
+Đây là thứ mình nghĩ **nên nghiên cứu kỹ nhất về encoder**.
+
+---
+
+# 15. Từng encoder làm nhiệm vụ gì?
+
+## A. Vision/Region Encoder
+
+Input:
+
+* selected full frames;
+* sign crop;
+* supplementary crop;
+* lane/marking crops;
+* traffic-light crop.
+
+Region-aware MLLM literature như GPT4RoI và Ferret cho thấy có thể đưa region-specific visual features cùng coordinate information vào LLM thay vì bắt model tự locate object từ full image. ([arXiv][6])
+
+Mình sẽ dùng:
+
+$$
+F_{vision}
+=
+[F_{global},F_{sign},F_{sub},F_{marking},F_{light}]
+$$
+
+---
+
+# 16. B. OCR Encoder
+
+OCR không nên biến thành một prompt dài.
+
+Ví dụ:
+
+```text
+"7:00-9:00"
+"XE TẢI"
+```
+
+nên thành token sequence:
+
+$$
+T_{ocr}
+=
+[token_1,\ldots,token_n]
+$$
+
+kèm:
+
+$$
+bbox,\ confidence,\ source\_object
+$$
+
+Sau đó projector:
+
+$$
+E_{ocr}=P_{ocr}(F_{OCR})
+$$
+
+Như vậy VLM biết:
+
+> dòng text này thuộc biển phụ S17.
+
+---
+
+# 17. C. Regulatory Object Encoder
+
+Đây là encoder mình nghĩ đáng thiết kế riêng.
+
+Input:
+
+```text
+object_id
+class
+bbox
+visual_feature
+OCR
+state
+timestamp
+```
+
+Output:
+
+$$
+z_{regobj}
+$$
+
+Một regulatory object token có thể conceptually là:
+
+$$
+z_i=
+E_{class}
++
+E_{visual}
++
+E_{bbox}
++
+E_{time}
++
+E_{confidence}
+$$
+
+Không phải concatenation đơn giản; nên có learned projection về cùng `d_model`.
+
+---
+
+# 18. D. Knowledge Encoder
+
+Input:
+
+$$
+G_{reg}^{sub}
+$$
+
+Output:
+
+$$
+K_1,\dots,K_m
+$$
+
+Mỗi knowledge token có:
+
+```text
+semantic
+relation
+source
+confidence
+version
+```
+
+Ví dụ:
+
+```text
+K1 = NO_LEFT_TURN
+K2 = S508_TIME
+K3 = TERMINATES_AT_JUNCTION
+K4 = VEHICLE_SCOPE_RULE
+```
+
+Đây là **legal priors**, không phải perception evidence.
+
+Mình rất muốn giữ source/version ở token metadata vì sau này ASP phải truy ra:
+
+> fact này đến từ visual evidence hay QCVN?
+
+---
+
+# 19. E. Geometry Encoder
+
+Đây là nơi giải quyết câu hỏi “GPS đâu?”
+
+Input:
+
+$$
+x_t =
+[
+s,
+l,
+\theta,
+\Delta x,
+\Delta y,
+\Delta\theta,
+\hat v,
+\sigma
+]
+$$
+
+sau đó:
+
+$$
+z_{geo}=MLP(Fourier(x_t))
+$$
+
+Mình sẽ thêm:
+
+$$
+E_{coordinate}
+$$
+
+và:
+
+$$
+E_{uncertainty}
+$$
+
+Điểm cuối rất quan trọng.
+
+VLM không chỉ nhận:
+
+```text
+speed = 42
+```
+
+mà:
+
+```text
+speed = 42
+uncertainty = 0.18
+```
+
+---
+
+# 20. F. Agent / trajectory encoder
+
+Đây là phần có precedent rất mạnh từ Tracking Meets LMM.
+
+Input mỗi vehicle:
+
+$$
+\tau_i=
+[(s_t,l_t,\theta_t,v_t,a_t)]_{t=1}^T
+$$
+
+→ Transformer/trajectory encoder
+
+→ compact agent tokens.
+
+Ví dụ:
+
+```text
+Agent_01
+Agent_02
+Ego
+```
+
+mỗi agent chỉ cần vài tokens.
+
+Tracking Meets LMM thực hiện gần đúng triết lý này: trajectory được encode riêng, projected vào shared space rồi Query Former fusion với visual information. ([ResearchGate][7])
+
+---
+
+# 21. G. Query-based fusion là phần mình chọn làm “nút cổ chai”
+
+Thay vì:
+
+$$
+N_{vision}+N_{KG}+N_{trajectory}+N_{OCR}
+$$
+
+tokens đổ hết vào LLM,
+
+ta có:
+
+$$
+Q
+\rightarrow
+CrossAttention(all\ modalities)
+$$
+
+Ví dụ chỉ có 16 learned queries:
+
+```text
+Q_sign       × 2
+Q_rule       × 4
+Q_zone       × 4
+Q_context    × 2
+Q_agent      × 4
+```
+
+Các queries tự lấy information cần thiết.
+
+Đây là cùng triết lý với Q-Former trong BEV-InMLLM và Query Former trong Tracking Meets LMM. ([The CVF Open Access][5])
+
+---
+
+# 22. Mình còn muốn query fusion có “type”
+
+Đừng để tất cả query giống nhau.
+
+Ví dụ:
+
+$$
+Q_{sign}
+$$
+
+chỉ attend:
+
+```text sign visual
+OCR
+supplement
+KG sign semantics
+```
+
+$$
+Q_{zone}
+$$
+
+attend:
+
+```text sign
+road geometry
+intersection
+termination rules
+```
+
+$$
+Q_{agent}
+$$
+
+attend:
+
+```text trajectories
+lanes
+zone
+behavior
+```
+
+Đây gọi là **typed cross-attention**.
+
+Nó làm fusion hợp lý hơn và giảm noise.
+
+---
+
+# 23. Sau encoder, VLM nhận gì?
+
+Cuối cùng MLLM nhận:
+
+```text
+[IMAGE TOKENS]
++
+[REGULATORY TOKENS]
++
+[KNOWLEDGE TOKENS]
++
+[ZONE/GEOMETRY TOKENS]
++
+[AGENT TOKENS]
++
+[TEXT INSTRUCTION]
+```
+
+Nhưng trong representation space:
+
+$$
+d_{vision}
+=
+d_{kg}
+=
+d_{geometry}
+=
+d_{trajectory}
+=
+d_{VLM}
+$$
+
+nhờ modality-specific projectors.
+
+OpenDriveVLA cũng đi theo hướng hierarchical alignment để project structured 2D/3D visual tokens vào unified semantic space trước khi đưa vào language model. ([arXiv][8])
+
+---
+
+# 24. VLM stage 1: Regulatory Parser
+
+Mình đồng ý với bạn:
+
+> **VLM dùng năng lực reasoning để parser information thành regulatory representation.**
+
+Nhưng **không cho nó output ASP code trực tiếp**.
+
+Output nên là:
+
+# Regulatory IR
+
+Ví dụ:
+
+```json
+{
+  "regulation_id": "R17",
+
+  "semantic": {
+    "type": "no_left_turn"
+  },
+
+  "scope": {
+    "lane": ["L2"],
+    "vehicle": ["truck"]
+  },
+
+  "condition": {
+    "time": ["07:00", "09:00"]
+  },
+
+  "termination": {
+    "type": "next_intersection"
+  },
+
+  "evidence": [
+    "S17",
+    "SUB17",
+    "JUNCTION_03"
+  ],
+
+  "confidence": 0.91
+}
+```
+
+---
+
+# 25. Sau đó mới:
+
+$$
+Regulatory\ IR
+\rightarrow
+Ontology\ Validator
+\rightarrow
+ASP\ Compiler
+$$
+
+Ví dụ:
+
+```text
+no_left_turn
+vehicle=truck
+lane=L2
+end=next_intersection
+```
+
+→ ASP facts/rules.
+
+Đây là chỗ **ontology trở thành type checker**.
+
+Nếu VLM hallucinate:
+
+```text
+vehicle = helicopter
+```
+
+ontology reject.
+
+Nếu nó tạo relation không tồn tại:
+
+```text
+SIGN --has_speed-- ...
+```
+
+ontology reject.
+
+---
+
+# 26. Đây là một điểm mình nghĩ sẽ rất mạnh
+
+Có thể thiết kế:
+
+$$
+\boxed{
+VLM = Parser
+}
+$$
+
+$$
+\boxed{
+Ontology = Type Checker
+}
+$$
+
+$$
+\boxed{
+ASP = Logical Verifier
+}
+$$
+
+Ba tầng này hoàn toàn khác nhau.
+
+```mermaid id="s5d8vj"
+flowchart LR
+    A["Multimodal Evidence"] --> B["VLM"]
+    B --> C["Regulatory IR"]
+
+    C --> D["Ontology Validator"]
+
+    D -->|valid| E["ASP Compiler"]
+    D -->|invalid| F["Repair / Abstain"]
+
+    E --> G["ASP Reasoning"]
+    G --> H["Regulatory State"]
+```
+
+Mình thích architecture này hơn rất nhiều so với:
+
+> VLM → ASP code → execute.
+
+---
+
+# 27. Ý tưởng “map ngược về RGB” của bạn cũng rất hay
+
+Và mình nghĩ **nó nên làm thật**.
+
+Sau khi có:
+
+$$
+Zone=[s_{start},s_{end}]
+$$
+
+geometry engine có thể project nó back:
+
+$$
+(s,l)
+\rightarrow
+image\ mask
+$$
+
+cho từng frame.
+
+Ví dụ:
+
+```text
+Frame 432
+┌──────────────────────┐
+│         sign         │
+│          ↓           │
+│   ╔══════════════╗   │
+│   ║ ACTIVE ZONE  ║   │
+│   ╚══════════════╝   │
+└──────────────────────┘
+```
+
+---
+
+# 28. Nhưng mask không chỉ để visualization
+
+Có thể dùng:
+
+$$
+Mask_{zone}
+\rightarrow
+ROI/Mask\ Encoder
+\rightarrow
+Zone\ Token
+$$
+
+rồi đưa lại vào VLM.
+
+Đó sẽ tạo ra một **closed-loop grounding**:
+
+```mermaid id="0r5xm8"
+flowchart TB
+    A["RGB + Perception"] --> B["Regulatory VLM"]
+    B --> C["Regulatory IR"]
+
+    C --> D["Zone Compiler"]
+    D --> E["Road Zone"]
+
+    E --> F["Project back to RGB"]
+    F --> G["Zone Mask"]
+
+    G --> H["Mask / Region Encoder"]
+
+    H --> I["VLM Verification"]
+    I --> J["Validated Regulation"]
+```
+
+Lúc đó VLM có thể tự kiểm tra:
+
+> “Tôi vừa suy ra regulation này áp dụng từ đây đến đây — hình ảnh/geometry có thực sự support vùng đó không?”
+
+Đây rất gần với **grounding-verification loop**, và mình nghĩ nó có tiềm năng thành một contribution nếu làm thực nghiệm tốt.
+
+---
+
+# 29. Nhưng đừng để VLM làm cả hai vòng từ đầu
+
+Mình sẽ staged:
+
+### Baseline
+
+$$
+RGB+tokens
+\rightarrow
+VLM
+\rightarrow
+IR
+$$
+
+### V1
+
+$$
+IR
+\rightarrow
+Zone
+$$
+
+### V2
+
+$$
+Zone
+\rightarrow
+RGB\ mask
+\rightarrow
+VLM\ verify
+$$
+
+Nếu V2 không cải thiện, bỏ nó.
+
+Không nên build architecture quá lớn trước khi có ablation.
+
+---
+
+# 30. Cuối cùng mới tới Vehicle/Behavior + ASP
+
+Khi Regulatory Zone đã được verified:
+
+```text
+R17
+zone = [82,241]
+lane = L2
+vehicle = truck
+```
+
+Agent branch:
+
+```text
+V01
+lane = L2
+s = 130
+behavior = left_turn
+vehicle = truck
+```
+
+Ta có:
+
+$$
+Applicable(V01,R17)=True
+$$
+
+sau đó:
+
+$$
+ForbiddenBehavior(V01,R17)=True
+$$
+
+ASP:
+
+$$
+Violation(V01,R17)
+$$
+
+---
+
+# 31. Và ontology phải kiểm định lần cuối
+
+Đúng như bạn đề xuất.
+
+Nhưng ontology validator phải kiểm tra **hai phía**:
+
+### Semantic validity
+
+```text
+P102
+→ known sign
+
+truck
+→ known regulatory class
+
+next_intersection
+→ valid termination mode
+```
+
+### Logical validity
+
+```text
+zone_start < zone_end
+lane exists
+vehicle class exists
+condition compatible
+exception compatible
+```
+
+Sau đó ASP mới được trusted.
+
+---
+
+# 32. Architecture hoàn chỉnh mà mình nghĩ nên freeze
+
+```mermaid id="l9d7x8"
+flowchart TB
+
+    V["RGB Frontal Dashcam"]
+
+    V --> T["High-Recall Temporal Localization"]
+    T --> SF["Selected Frames / Windows"]
+
+    SF --> RP["Regulatory Scene Perception"]
+    
+    RP --> SIGN["Sign / Supplement"]
+    RP --> MARK["Road Marking"]
+    RP --> LIGHT["Traffic Signal"]
+    RP --> OCR["OCR / Text"]
+
+    V --> GEO["Ego-centric Geometry"]
+    V --> AG["Agent / Vehicle Perception"]
+
+    SIGN --> KG1["Scene Observation KG"]
+    MARK --> KG1
+    LIGHT --> KG1
+    OCR --> KG1
+    GEO --> KG1
+
+    LK["Regulatory Knowledge Graph / Ontology"] --> KE["Knowledge Encoder"]
+    KG1 --> SGE["Scene/Relation Encoder"]
+
+    SIGN --> VE["Region Encoder"]
+    MARK --> VE
+    LIGHT --> VE
+    OCR --> TE["Text Encoder"]
+
+    GEO --> GE["Geometry Encoder"]
+    AG --> AE["Trajectory / Behavior Encoder"]
+
+    VE --> F["Typed Multimodal Query Fusion"]
+    TE --> F
+    KE --> F
+    SGE --> F
+    GE --> F
+    AE --> F
+
+    F --> TOK["Regulatory Latent Tokens"]
+
+    TOK --> VLM["Regulatory VLM"]
+
+    VLM --> IR["Regulatory IR"]
+
+    IR --> OV["Ontology Validator"]
+
+    OV --> ASPC["ASP Compiler"]
+
+    ASPC --> Z["Regulatory Zone State"]
+
+    Z --> RM["Road-to-RGB Projection"]
+    RM --> MASK["Zone / Evidence Mask"]
+
+    MASK --> ZV["Optional VLM Grounding Verification"]
+    ZV --> IR2["Verified Regulatory IR"]
+
+    IR2 --> ASZ["Verified Regulatory State"]
+
+    AG --> AT["Agent State Tokens"]
+
+    ASZ --> FINAL["Final ASP Compliance Verifier"]
+    AT --> FINAL
+
+    FINAL --> C["COMPLIANT"]
+    FINAL --> VIO["VIOLATION"]
+    FINAL --> AB["ABSTAIN"]
+
+    OV --> EX["Evidence / Provenance"]
+    FINAL --> EX
+```
+
+---
+
+# 33. Và đây là cách mình chia encoder
+
+| Information                         | Encoder                   | Output           |
+| ----------------------------------- | ------------------------- | ---------------- |
+| RGB selected frames                 | Vision/Region Encoder     | visual tokens    |
+| sign / supplement / light / marking | Regulatory Object Encoder | object tokens    |
+| OCR                                 | Text Encoder              | text tokens      |
+| Scene KG                            | Relation/Graph Encoder    | scene tokens     |
+| QCVN ontology KG                    | Knowledge Encoder         | knowledge tokens |
+| road position / ego-motion          | Geometry Encoder          | spatial tokens   |
+| temporal state                      | Temporal Encoder          | temporal tokens  |
+| vehicles / trajectories             | Track Encoder             | agent tokens     |
+
+Sau đó:
+
+$$
+\boxed{
+All \rightarrow Typed\ Query\ Fusion \rightarrow Regulatory\ Tokens
+}
+$$
+
+---
+
+# 34. Đây chính là chỗ mình nghĩ có thể tạo contribution riêng
+
+Không phải:
+
+> “chúng tôi dùng nhiều encoder.”
+
+Mà:
+
+# **Regulation-aware Multimodal Token Fusion**
+
+Ý tưởng:
+
+$$
+\text{heterogeneous perception}
+\rightarrow
+\text{typed tokens}
+\rightarrow
+\text{regulation-conditioned query fusion}
+\rightarrow
+\text{MLLM}
+$$
+
+Query không hỏi:
+
+> “What is in the image?”
+
+mà query cụ thể:
+
+```text
+Q_SIGN
+Q_SUPPLEMENT
+Q_REGULATION
+Q_ZONE
+Q_APPLICABILITY
+Q_EVIDENCE
+```
+
+Mỗi query truy xuất đúng information cần cho reasoning.
+
+Đây là nơi mình sẽ tập trung research nếu muốn architecture có novelty, thay vì cố invent detector hay VLM backbone mới.
+
+---
+
+# 35. Nhưng có một điều mình sẽ **không** làm
+
+Không cố encode:
+
+$$
+\text{entire KG}
++
+\text{entire video}
++
+\text{all tracks}
++
+\text{all geometry}
+$$
+
+vào VLM.
+
+Bởi vì literature về multimodal KG/MLLM cũng đang cho thấy **token redundancy và modality conflict** là vấn đề; ELMM chẳng hạn phải thiết kế token compression để giảm dư thừa visual tokens. ([arXiv][9])
+
+Mục tiêu phải là:
+
+$$
+\boxed{
+\text{Evidence compression, not information dumping}
+}
+$$
+
+---
+
+# 36. Thứ tự training mình đề xuất
+
+Đây cũng rất quan trọng.
+
+## Stage A — Train perception independently
+
+```text
+Detector
+OCR
+Lane
+Tracking
+Temporal localization
+Geometry
+```
+
+Không cần VLM.
+
+## Stage B — Train individual encoders
+
+```text
+Region encoder
+Geometry encoder
+Track encoder
+KG encoder
+```
+
+Mỗi encoder có auxiliary objective.
+
+## Stage C — Align encoders to VLM
+
+Freeze VLM.
+
+Train:
+
+$$
+Projection + Query\ Fusion
+$$
+
+## Stage D — Train Regulatory Parser
+
+Input:
+
+$$
+Tokens
+$$
+
+output:
+
+$$
+Regulatory\ IR
+$$
+
+## Stage E — Ontology-constrained verification
+
+$$
+IR
+\rightarrow
+Ontology
+\rightarrow
+ASP
+$$
+
+## Stage F — Optional grounding loop
+
+$$
+IR
+\rightarrow
+ZoneMask
+\rightarrow
+VLM
+\rightarrow
+IR_{refined}
+$$
+
+## Stage G — Final agent reasoning
+
+$$
+RegulatoryState
++
+AgentState
+\rightarrow
+ASP
+$$
+
+---
+
+# 37. Một điểm cực hay: VLM không cần “học luật” hoàn toàn
+
+VLM chỉ cần học:
+
+$$
+Visual\ Evidence
+\rightarrow
+Regulation\ Representation
+$$
+
+Còn legal facts nằm trong KG/ontology.
+
+Ví dụ model không cần memorize:
+
+> “S.508 có ý nghĩa gì?”
+
+Knowledge encoder retrieval đưa:
+
+```text
+S.508
+→ Time applicability
+```
+
+vào context.
+
+Điều này tương thích với các hướng knowledge-augmented MLLM gần đây: external graph được dùng để bổ sung kiến thức và giảm phụ thuộc vào parametric memory của model. MAIL và graph-based MLLM retrieval là những precedent khá gần. ([ACL Anthology][3])
+
+---
+
+# 38. Và đây là điểm mình nghĩ proposal hiện tại đang trở nên rất rõ
+
+Toàn bộ VERDICT có thể được nhìn như:
+
+$$
+\boxed{
+RGB
+\rightarrow
+Evidence
+\rightarrow
+Knowledge-grounded\ Regulatory\ Representation
+\rightarrow
+Formal\ Verification
+}
+$$
+
+Trong đó:
+
+### Perception
+
+> What do I see?
+
+### Encoder
+
+> What evidence from what I see is relevant?
+
+### VLM
+
+> What regulation does this evidence imply?
+
+### Ontology
+
+> Is that regulation semantically/legal-valid?
+
+### Geometry
+
+> Where does it apply?
+
+### ASP
+
+> Given this regulation and this vehicle behavior, is there a violation?
+
+### Abstention
+
+> Is the evidence sufficient to make that decision?
+
+Đây là phân tách vai trò mình thấy **rất clean**.
+
+---
+
+# 39. Và nút thắt thực sự của project đã chuyển sang đâu?
+
+Không còn là:
+
+> “Model nào tốt nhất?”
+
+mà là:
+
+$$
+\boxed{
+\textbf{How do we construct a compact, aligned, provenance-aware token space for heterogeneous regulatory evidence?}
+}
+$$
+
+Đây mới là encoder problem thật sự.
+
+Mình sẽ ưu tiên thử ba mức:
+
+### E0 — Structured text baseline
+
+```text
+perception → JSON/text → VLM
+```
+
+### E1 — Typed token baseline
+
+```text
+perception → modality encoders → projection → VLM
+```
+
+### E2 — Query-fusion model
+
+```text
+perception → modality encoders
+                 ↓
+           typed Q-Former
+                 ↓
+             VLM
+```
+
+và chỉ khi E2 có gain rõ mới thử:
+
+### E3 — Spatial/zone mask-conditioned fusion
+
+```text
+E2 + projected regulatory zone
+```
+
+### E4 — BEV/3D latent injection
+
+chỉ khi E3 vẫn chưa đủ.
+
+---
+
+**Mình nghiêng khá mạnh về E2 là architecture core.** Nó được hỗ trợ bởi nhiều precedent: GPT4RoI/Ferret chứng minh region tokens; Tracking Meets LMM chứng minh trajectory encoder + query fusion; BEV-InMLLM và OpenDriveVLA chứng minh structured spatial tokens + alignment; MAIL/graph-based MLLM work cho thấy scene/KG cần một cơ chế fusion thay vì nhét graph thành text. ([arXiv][6])
+
+Và mình sẽ **không đưa GPS vào core**. Với RGB-only, hãy biến nó thành **ego-centric road state**; nếu cần global location thì là một optional localization module. Còn speed là một state có uncertainty và phải có đường `Abstain` khi độ tin cậy không đủ. Điều này vừa thực tế về sensor, vừa làm architecture nhất quán với mục tiêu formal verification.
+
+[1]: https://arxiv.org/abs/2503.14498?utm_source=chatgpt.com "Tracking Meets Large Multimodal Models for Driving Scenario Understanding"
+[2]: https://www.researchgate.net/publication/397478743_Geometry-Constrained_Monocular_Scale_Estimation_Using_Semantic_Segmentation_for_Dynamic_Scenes?utm_source=chatgpt.com "Geometry-Constrained Monocular Scale Estimation Using Semantic Segmentation for Dynamic Scenes"
+[3]: https://aclanthology.org/2024.acl-long.132/?utm_source=chatgpt.com "Modality-Aware Integration with Large Language Models for Knowledge-Based Visual Question Answering - ACL Anthology"
+[4]: https://arxiv.org/abs/2602.15896?utm_source=chatgpt.com "Every Little Helps: Building Knowledge Graph Foundation Model with Fine-grained Transferable Multi-modal Tokens"
+[5]: https://openaccess.thecvf.com/content/CVPR2024/html/Ding_Holistic_Autonomous_Driving_Understanding_by_Birds-Eye-View_Injected_Multi-Modal_Large_Models_CVPR_2024_paper.html?utm_source=chatgpt.com "CVPR 2024 Open Access Repository"
+[6]: https://arxiv.org/abs/2307.03601?utm_source=chatgpt.com "GPT4RoI: Instruction Tuning Large Language Model on Region-of-Interest"
+[7]: https://www.researchgate.net/publication/389946861_Tracking_Meets_Large_Multimodal_Models_for_Driving_Scenario_Understanding?utm_source=chatgpt.com "(PDF) Tracking Meets Large Multimodal Models for Driving Scenario Understanding"
+[8]: https://arxiv.org/abs/2503.23463?utm_source=chatgpt.com "OpenDriveVLA: Towards End-to-end Autonomous Driving with Large Vision Language Action Model"
+[9]: https://arxiv.org/abs/2510.16753?utm_source=chatgpt.com "ELMM: Efficient Lightweight Multimodal Large Language Models for Multimodal Knowledge Graph Completion"
