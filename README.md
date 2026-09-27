@@ -4,6 +4,9 @@ Nhận diện biển báo giao thông Việt Nam từ video dashcam, làm nền 
 luận luật giao thông (Regulatory Zone → ASP). Repo này gom tài liệu đề tài, code
 thí nghiệm, kết quả và log từ các lần chạy trên server GPU.
 
+**Tài liệu đầy đủ** (tổng quan, thuật ngữ, nhật ký thí nghiệm, kiến trúc M1, kế hoạch,
+dữ liệu, hướng dẫn repo): bắt đầu từ [docs/README.md](docs/README.md).
+
 ## Cấu trúc
 
 | Đường dẫn | Nội dung |

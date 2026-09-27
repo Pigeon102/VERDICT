@@ -1,0 +1,45 @@
+# Tài liệu dự án VERDICT
+
+Thư mục này chứa toàn bộ tài liệu của VERDICT (Đồ án Tổng hợp HK261, Nhóm 6): dự án làm gì, đã làm được gì, kiến trúc, dữ liệu, kế hoạch và cách dùng repo. Cập nhật lần cuối 27/09/2026.
+
+## Đọc theo thứ tự nào
+
+**Người mới vào dự án** đọc theo thứ tự 1 → 4. **Người A** (dataset + ontology) đọc thêm 5, 6, 8. **Người B** (pipeline + model) đọc thêm 6, 7, 9.
+
+| # | File | Nội dung |
+| --- | --- | --- |
+| 1 | [00_tong_quan_du_an.md](00_tong_quan_du_an.md) | Dự án làm gì, vì sao khó, hướng tiếp cận, câu hỏi nghiên cứu, đóng góp, phạm vi M1/M2, thành viên, trạng thái |
+| 2 | [01_thuat_ngu.md](01_thuat_ngu.md) | Thuật ngữ và mọi mã viết tắt: Regulatory Zone, IR, D1–D9, X1–X6, I0–I4, mã biển QCVN |
+| 3 | [02_nhat_ky_thi_nghiem.md](02_nhat_ky_thi_nghiem.md) | Dòng thời gian quyết định; kết quả E1, E2; checkpoint; bài học hạ tầng |
+| 4 | [VERDICT_architecture_M1.md](VERDICT_architecture_M1.md) | Kiến trúc M1 đã chốt: thành phần, Regulatory IR, validator, ASP, phần để dành cho M2 |
+| 5 | [05_thiet_ke_ontology.md](05_thiet_ke_ontology.md) | Thiết kế ontology QCVN 41:2024: 6 tầng, YAML, biên dịch, rule ASP, quy trình |
+| 6 | [VERDICT_ke_hoach_M1.md](VERDICT_ke_hoach_M1.md) · [HTML](VERDICT_ke_hoach_M1.html) | Kế hoạch 12 tuần cho 2 người: bước cốt lõi, dataset, ontology, pipeline, thí nghiệm, lịch, mốc, rủi ro |
+| 7 | [VERDICT_roadmap_nguoi_B.md](VERDICT_roadmap_nguoi_B.md) · [HTML](VERDICT_roadmap_nguoi_B.html) | Roadmap train cho Người B trên RTX 3090: config khởi đầu, metric, giao nhận |
+| 8 | [03_du_lieu.md](03_du_lieu.md) | Nguồn dữ liệu công khai, license, dữ liệu tự tạo, quy tắc, hướng dẫn quay own dashcam |
+| 9 | [04_huong_dan_repo.md](04_huong_dan_repo.md) | Cấu trúc repo, script có sẵn, tải checkpoint, môi trường, quy ước |
+
+Tài liệu ở thư mục gốc repo: [proposal.md](../proposal.md) (proposal đầy đủ), [proposal dath.md](../proposal%20dath.md) (kế hoạch dữ liệu ban đầu), [literature_review.md](../literature_review.md) (related work), [experiment_roadmap_1.md](../experiment_roadmap_1.md), [lane_and_traffic_light.md](../lane_and_traffic_light.md), `architecture` (bản nháp kiến trúc đầy đủ, gồm phần M2).
+
+## Bản online
+
+| Tài liệu | Link |
+| --- | --- |
+| Kế hoạch M1 (doc, sửa và comment được) | https://claude.ai/code/artifact/7361a241-7dff-4180-bfb4-5b7dc40a3fb5 |
+| Roadmap Người B (doc) | https://claude.ai/code/artifact/80c6f9db-4f0d-49d4-b6b1-f1e22f1ca40d |
+| Roadmap Người B (trang HTML) | https://claude.ai/artifact/2D3nJ1PFJ1unpG2FCyGtna |
+| Báo cáo E1 | https://claude.ai/code/artifact/61e431c7-b29b-4802-8110-19f6f9544160 |
+| Tool gán nhãn (RoadBuddy) | https://claude.ai/code/artifact/1c3f4a29-ff27-4059-8933-759eed186b7c |
+
+Các link trên đang ở chế độ private; muốn thành viên khác mở được thì chủ sở hữu phải share từ menu Share.
+
+## Khi tài liệu mâu thuẫn nhau
+
+Thứ tự ưu tiên: **kiến trúc M1 đã chốt** > kế hoạch M1 > roadmap Người B > proposal và các file ở thư mục gốc. Proposal và `architecture` viết trước khi chốt, nên một số chỗ (GPS, BEV, encoder học được, temporal làm cổng lọc frame) không còn đúng với M1.
+
+## Câu hỏi còn mở
+
+- [ ] Hạn nộp thật của môn (kế hoạch đang giả định tuần 12 kết thúc khoảng 21/12/2026).
+- [ ] Giảng viên hướng dẫn và yêu cầu định dạng báo cáo cuối kỳ.
+- [ ] Xác nhận phân vai: Nhân là Người A, Nhựt là Người B (suy ra từ slide 13/09).
+- [ ] Ngưỡng đồng thuận gán gold zone và mức risk mục tiêu cho abstain (đề xuất trong kế hoạch, chưa chốt).
+- [ ] Có được phát hành dataset nhóm tự quay (D7, D9) công khai sau khi xong không.

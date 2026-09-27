@@ -1,0 +1,110 @@
+# Nhật ký thí nghiệm và quyết định
+
+Ghi lại những gì nhóm đã chạy, kết quả, các quyết định đã chốt và bài học hạ tầng, theo thứ tự thời gian. Số liệu chi tiết và lệnh chạy nằm trong README của từng thí nghiệm dưới `traffic-sign-dath-backup/results/`.
+
+## Dòng thời gian quyết định
+
+| Ngày | Quyết định / sự kiện | Lý do |
+| --- | --- | --- |
+| 13/09/2026 | Bắt đầu E1 trên server MIG H100 (slice 2g.20gb, 20GB VRAM) | Chọn detector biển báo cho M1 |
+| 13–14/09 | Dừng D-FINE-M ở epoch 4 và loại khỏi so sánh | Train quá chậm ở batch 8 (batch duy nhất ổn định trên slice MIG) |
+| 14/09 | Công bố báo cáo E1; chọn **YOLO26-M** | Tốt nhất ở mAP50:95, F1, recall biển nhỏ và nhanh hơn ~4 lần |
+| 14/09 | Chạy E2: gộp biển báo + đèn giao thông vào một YOLO26-M | Kiểm tra có gộp được thành một model không |
+| 14/09 | Chẩn đoán recall đèn thấp: do đèn trong ảnh BDD100K bị thu nhỏ còn ~8–10px khi train ở 640 | Đo kích thước box, thử eval ở imgsz cao hơn |
+| 14–15/09 | Train lại E2 ở imgsz 960; server reset 11 lần, rồi mất kết nối và **hết hạn** | Hạ tầng |
+| 15/09 | **Kết luận E2: tách module đèn giao thông riêng** | Model gộp chỉ đạt recall đèn 0,31; bản 960 không kịp hội tụ |
+| 15/09 | Dừng tải CULane | Tải 45,7GB liên tục bị đứt do server |
+| 23/09 | Tạo repo GitHub private `verdict-dath`; checkpoint best đưa lên Release `checkpoints-v1` | Chia sẻ với nhóm; weight quá nặng cho git |
+| 25/09 | Cập nhật literature review: thêm PAMR, DriveLM, TOKEN, Semantic-Drive… | Xác định lại novelty |
+| 25/09 | Thiết kế biển phụ + OCR + đưa bằng chứng vào MLLM; zone tính bằng luật, không để MLLM tự sinh | MLLM hay trả lời thiếu căn cứ; zone phải kiểm chứng được |
+| 25/09 | Lập kế hoạch M1 12 tuần, chia việc 2 người | — |
+| 25/09 | OCR đơn giản hoá: bbox → crop → VietOCR → grammar | Biển phụ ít chữ, font chuẩn; model nhỏ là đủ |
+| 25/09 | **Bỏ GPS**: chỉ có video RGB; s ước lượng từ video, gold gán theo frame | Nhóm không có log GPS/tốc độ |
+| 26/09 | **Chốt kiến trúc M1**: E0 (không encoder học được), Regulatory IR, ontology validator, ASP | 300 episode / 120 gold không đủ để train encoder; 12 tuần, 2 người |
+| 26/09 | D6 đổi từ "gán frame thấy rõ biển nhất" sang "gán sự kiện kết thúc zone" | Frame rõ nhất đã chọn tự động được từ track; thứ còn thiếu nhãn là sự kiện kết thúc |
+| 26/09 | Chuyển sang server RTX 3090 (24GB); lập roadmap cho Người B | — |
+
+## E1 — So sánh detector biển báo
+
+**Dữ liệu**: [star092304/Traffic-sign-detection-VietNam](https://huggingface.co/datasets/star092304/Traffic-sign-detection-VietNam) (HuggingFace, CC-BY-4.0): 82 lớp biển Việt Nam, 8.125 ảnh train / 1.016 val / 1.016 test, 640×640, ~15.600–18.300 box.
+
+**Cách đo công bằng**: cả 4 model được đo bằng cùng một script (`scripts/compute_metrics.py`): mAP bằng pycocotools; precision/recall/F1 tại ngưỡng cho F1 cao nhất; recall biển nhỏ; latency đo ở batch 1, bỏ 3 lần chạy đầu để khởi động GPU.
+
+**Kết quả trên tập test:**
+
+| Model | mAP50 | mAP50:95 | Precision | Recall | F1 | Recall biển nhỏ | Latency |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| **YOLO26-M** | 0,987 | **0,865** | 0,976 | 0,978 | **0,977** | **0,815** | **36 ms** |
+| RF-DETR-M | 0,987 | 0,839 | 0,972 | 0,972 | 0,972 | 0,760 | 140 ms |
+| RT-DETRv4-M | 0,964 | 0,800 | 0,915 | 0,919 | 0,917 | 0,753 | 135 ms |
+| D-FINE-M | — | — | — | — | — | — | — |
+
+D-FINE-M dừng ở epoch 4, chưa hội tụ nên không đưa vào bảng.
+
+**Lỗi đã phải sửa trong quá trình chạy** (chi tiết: `results/E1_detector_bakeoff/README.md`):
+
+1. Bản torch của NVIDIA (`2.4.0a0+…nv24.07`) bị các thư viện đọc nhầm là cũ hơn 2.4 → viết `scripts/patched_run.py` để vá.
+2. Ba lỗi upstream của RT-DETRv4: gọi hàm phân tán khi chỉ có 1 GPU, dispatch teacher model, `pos_embed` sai thiết bị. Ngoài ra phải viết adapter nạp teacher DINOv3 từ HuggingFace thay cho checkpoint cần đăng ký.
+3. **Lệch id lớp COCO** (1-based vs 0-based) khiến D-FINE/RT-DETRv4 học sai nhãn. Đây là lỗi ảnh hưởng tới tính đúng của kết quả, đã sửa bằng cách sinh lại annotation.
+4. Batch size tính theo cấu hình nhiều GPU gây crash bộ nhớ trên slice MIG → giảm còn batch 8.
+5. RF-DETR: thiếu `safe_globals` và `trust_checkpoint` → vá.
+6. Thêm thanh tiến độ tqdm cho D-FINE/RT-DETRv4 để theo dõi trong tmux.
+
+**Báo cáo trực quan**: https://claude.ai/code/artifact/61e431c7-b29b-4802-8110-19f6f9544160 (bảng metric, biểu đồ, đường train/val, ảnh so sánh box).
+
+## E2 — Gộp biển báo + đèn giao thông
+
+**Câu hỏi**: một detector có làm tốt cả biển báo lẫn đèn giao thông để khỏi cần module riêng không?
+
+**Dữ liệu** (`scripts/build_merged_sign_tl_dataset.py`): 82 lớp biển VN + lớp 82 = đèn giao thông lấy từ BDD100K (mirror Kaggle `a7madmostafa/bdd100k-yolo`). BDD100K lấy mẫu 6.000 ảnh train / 800 val (85% có đèn). Tổng: 14.125 ảnh train (24.190 box đèn), 1.816 ảnh val (3.199 box đèn).
+
+**Run imgsz 640 (hoàn thành)**: early stop ở epoch 73 (tốt nhất epoch 66), 5,23 giờ.
+
+| | Precision | Recall | mAP50 | mAP50:95 |
+| --- | --- | --- | --- | --- |
+| Tất cả lớp | 0,956 | 0,967 | 0,982 | 0,857 |
+| **Đèn giao thông** | 0,910 | **0,309** | 0,652 | 0,243 |
+
+**Chẩn đoán** (`scripts/diag_traffic_light.py`): ảnh biển VN vốn đã 640×640, nhưng ảnh BDD100K là 1280×720 và bị thu nhỏ khoảng 2 lần khi train ở 640. Đèn vốn nhỏ (cạnh trung bình ~19,5px so với ~61px của biển) nên còn khoảng 8–10px khi vào model.
+
+Kiểm chứng: chỉ eval lại checkpoint 640 ở độ phân giải cao hơn, không train lại.
+
+| imgsz lúc eval | mAP50:95 tổng | Recall đèn | mAP50 đèn |
+| --- | --- | --- | --- |
+| 640 | 0,855 | 0,309 | 0,652 |
+| 960 | 0,843 | 0,418 | 0,675 |
+| 1280 | 0,782 | 0,360 | 0,634 |
+
+**Run imgsz 960 (không hoàn thành)**: server reset 11 lần rồi hết hạn. Checkpoint đã kéo về dừng ở epoch 29 (mAP50:95 0,809); log cho thấy đã tới epoch 37 (~0,823) nhưng không kịp lấy file weight.
+
+**Kết luận**: **tách module.** Detector biển báo giữ nguyên từ E1. Đèn giao thông sẽ là model riêng, train ở độ phân giải gốc hoặc chia tile, sau đó phân loại màu đèn trên crop. Chi tiết: `results/E2_merged_sign_tl/README.md`.
+
+## Checkpoint đã lưu
+
+Release [`checkpoints-v1`](https://github.com/Pigeon102/verdict-dath/releases/tag/checkpoints-v1):
+
+| File | Model |
+| --- | --- |
+| `e1_yolo26m_best.pt` | E1 YOLO26-M — **detector dùng cho M1** |
+| `e1_rfdetr_m_best_total.pth` | E1 RF-DETR-M |
+| `e1_rtdetrv4_m_best_stg1.pth` | E1 RT-DETRv4-M |
+| `e1_dfine_m_best_stg1_unconverged.pth` | E1 D-FINE-M (chưa hội tụ) |
+| `e2_yolo26m_imgsz640_best.pt` | E2 model gộp, imgsz 640 |
+| `e2_yolo26m_imgsz960_epoch29_best.pt` | E2 model gộp, imgsz 960, dừng ở epoch 29 |
+
+## Bài học hạ tầng
+
+| Chuyện đã xảy ra | Bài học |
+| --- | --- |
+| Server MIG reset container 11 lần trong ~1 ngày; mất tmux, credential Kaggle, cấu hình ultralytics (đổi cả đường lưu checkpoint) | Chỉ tin ổ persistent; viết script khôi phục (`scripts/bootstrap_pod.sh`); job phải tự resume từ checkpoint |
+| Server hết hạn khi đang train, mất checkpoint epoch 37 | Đồng bộ checkpoint và kết quả ra nơi bền (Drive/HF) mỗi ngày |
+| Cài opencv cho UFLDv2 kéo numpy lên 2.x, làm hỏng `torch.from_numpy()` của bản torch NVIDIA | Luôn cài kèm `-c configs/torch_constraints.txt`; tách môi trường cho vLLM |
+| Tải CULane 45,7GB dạng một file zip, đứt ở 57–90% nhiều lần | Tải theo từng file có kiểm tra, hoặc tải trên máy ổn định rồi chép lên |
+| Weight quá nặng cho git (tổng ~5GB) | Git chỉ chứa code và kết quả; checkpoint best để ở GitHub Release |
+
+## Công cụ đã dựng
+
+| Công cụ | Trạng thái |
+| --- | --- |
+| Tool gán nhãn RoadBuddy: https://claude.ai/code/artifact/1c3f4a29-ff27-4059-8933-759eed186b7c | 150 contact sheet RoadBuddy, chưa có nhãn. Sẽ dựng lại cho own dashcam để gán D6 (sự kiện kết thúc) |
+| UFLDv2 (lane) | Code và custom CUDA op đã build được trên server cũ; phải build lại trên server mới. Dataset CULane chưa tải xong |
