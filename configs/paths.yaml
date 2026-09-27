@@ -1,0 +1,12 @@
+# Paths used by all code. Relative paths are resolved against `root`.
+# `root` can be overridden with the VERDICT_ROOT environment variable,
+# so each machine sets its own location without editing this file.
+root: .
+
+data: data                  # see data/README.md for the layer layout
+results: results            # results/<exp>/<run>/
+checkpoints: checkpoints    # downloaded from GitHub Release checkpoints-v1
+ontology: ontology
+ontology_build: ontology/build
+asp: asp
+cache: .cache/verdict       # per-stage cache (see verdict.utils.cache)

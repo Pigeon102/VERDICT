@@ -1,0 +1,9 @@
+kind: supplement
+code: S.505a
+group: supplement
+name: "Loại xe"
+modifies: vehicle_scope
+value: {type: vehicle_list}
+read_by: classifier   # pictogram, not OCR
+source: TODO
+verified: false

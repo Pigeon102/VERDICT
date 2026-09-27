@@ -1,0 +1,7 @@
+# Environment "verdict-train" on the RTX 3090 server.
+# Install torch first from pytorch.org (CUDA build matching the driver), then:
+-r requirements-dev.txt
+ultralytics
+vietocr
+opencv-python-headless
+# Depth Anything 3 and DPVO are installed from their repos (see experiments/x4_ego_s/README.md)

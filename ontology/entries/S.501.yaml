@@ -1,0 +1,9 @@
+kind: supplement
+code: S.501
+group: supplement
+name: "Phạm vi tác dụng của biển"
+modifies: extent_length_m
+value: {type: distance_m, grammar: "<n>m | <n>km"}
+read_by: ocr
+source: TODO
+verified: false

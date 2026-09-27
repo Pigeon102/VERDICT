@@ -1,0 +1,13 @@
+kind: main
+code: DP.135
+group: end_prohibition
+name: "Hết tất cả các lệnh cấm"
+norm: {deontic: informative, action: end_prohibitions}
+detector_classes: ["End of all prohibition"]   # TODO(A): check class name
+extent:
+  start: sign_position
+  ends_at: []
+supplements_allowed: []
+observability: {action: observable}
+source: TODO
+verified: false

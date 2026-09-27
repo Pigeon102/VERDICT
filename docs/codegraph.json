@@ -1,0 +1,1086 @@
+{
+ "modules": {
+  "verdict.eval.detection": {
+   "path": "src/verdict/eval/detection.py",
+   "kind": "module",
+   "summary": "Detection metrics (X1) via the shared E1 script.",
+   "imports": [
+    "verdict.utils.config"
+   ],
+   "defines": [
+    "compute"
+   ],
+   "imported_by": []
+  },
+  "verdict.eval.metrics": {
+   "path": "src/verdict/eval/metrics.py",
+   "kind": "module",
+   "summary": "Metrics for X2-X6 (detection metrics for X1 live in verdict.eval.detection).",
+   "imports": [],
+   "defines": [
+    "edit_distance",
+    "cer",
+    "event_recall",
+    "rule_key",
+    "rule_prf",
+    "zone_iou",
+    "risk_coverage",
+    "aurc"
+   ],
+   "imported_by": [
+    "experiments.x2_ocr",
+    "experiments.x3_mllm",
+    "experiments.x5_events",
+    "experiments.x6_zone"
+   ]
+  },
+  "verdict.events.collect": {
+   "path": "src/verdict/events/collect.py",
+   "kind": "module",
+   "summary": "Collect candidate termination events on the s axis (X5) -> events.jsonl.",
+   "imports": [
+    "verdict.geometry.ego_s",
+    "verdict.schemas.io"
+   ],
+   "defines": [
+    "from_tracks",
+    "video_end",
+    "merge"
+   ],
+   "imported_by": []
+  },
+  "verdict.events.features": {
+   "path": "src/verdict/events/features.py",
+   "kind": "module",
+   "summary": "Per-frame features for the intersection detector.",
+   "imports": [],
+   "defines": [
+    "extract"
+   ],
+   "imported_by": []
+  },
+  "verdict.events.intersection": {
+   "path": "src/verdict/events/intersection.py",
+   "kind": "module",
+   "summary": "Intersection event detector (X5).",
+   "imports": [
+    "verdict.geometry.ego_s",
+    "verdict.schemas.io"
+   ],
+   "defines": [
+    "peaks",
+    "from_scores"
+   ],
+   "imported_by": [
+    "experiments.x5_events"
+   ]
+  },
+  "verdict.geometry.ego_s": {
+   "path": "src/verdict/geometry/ego_s.py",
+   "kind": "module",
+   "summary": "Ego longitudinal position s(t) with uncertainty sigma(t), from RGB only (X4).",
+   "imports": [
+    "verdict.schemas.io"
+   ],
+   "defines": [
+    "constant_speed",
+    "estimate",
+    "s_at"
+   ],
+   "imported_by": [
+    "experiments.x4_ego_s",
+    "verdict.events.collect",
+    "verdict.events.intersection",
+    "verdict.geometry.sign_position"
+   ]
+  },
+  "verdict.geometry.sign_position": {
+   "path": "src/verdict/geometry/sign_position.py",
+   "kind": "module",
+   "summary": "s coordinate of a sign: where the ego vehicle passes it.",
+   "imports": [
+    "verdict.geometry.ego_s",
+    "verdict.schemas.io"
+   ],
+   "defines": [
+    "sign_s"
+   ],
+   "imported_by": [
+    "verdict.scene.graph"
+   ]
+  },
+  "verdict.mllm.client": {
+   "path": "src/verdict/mllm/client.py",
+   "kind": "module",
+   "summary": "Call an OpenAI-compatible MLLM server (vLLM) with optional guided JSON.",
+   "imports": [],
+   "defines": [
+    "to_openai",
+    "chat"
+   ],
+   "imported_by": [
+    "experiments.x3_mllm"
+   ]
+  },
+  "verdict.mllm.confidence": {
+   "path": "src/verdict/mllm/confidence.py",
+   "kind": "module",
+   "summary": "Confidence of an IR from agreement across sampled outputs.",
+   "imports": [
+    "verdict.schemas.ir"
+   ],
+   "defines": [
+    "key",
+    "field_agreement",
+    "per_field"
+   ],
+   "imported_by": []
+  },
+  "verdict.mllm.parse": {
+   "path": "src/verdict/mllm/parse.py",
+   "kind": "module",
+   "summary": "MLLM text -> RegulatoryIR. Tolerates code fences and text around the JSON.",
+   "imports": [
+    "verdict.schemas.ir"
+   ],
+   "defines": [
+    "extract_json",
+    "parse_ir"
+   ],
+   "imported_by": [
+    "experiments.x3_mllm"
+   ]
+  },
+  "verdict.mllm.prompts": {
+   "path": "src/verdict/mllm/prompts.py",
+   "kind": "module",
+   "summary": "Prompt templates: evidence packet -> chat messages.",
+   "imports": [
+    "verdict.schemas.packet"
+   ],
+   "defines": [
+    "image_paths",
+    "messages"
+   ],
+   "imported_by": [
+    "experiments.x3_mllm"
+   ]
+  },
+  "verdict.ontology.compiler": {
+   "path": "src/verdict/ontology/compiler.py",
+   "kind": "module",
+   "summary": "Compile the ontology into the 4 build artefacts used by the pipeline.",
+   "imports": [
+    "verdict.ontology.loader"
+   ],
+   "defines": [
+    "asp_facts",
+    "output_schema",
+    "packet_schema",
+    "build",
+    "main"
+   ],
+   "imported_by": []
+  },
+  "verdict.ontology.loader": {
+   "path": "src/verdict/ontology/loader.py",
+   "kind": "module",
+   "summary": "Load and check the QCVN 41:2024 ontology (ontology/schema.yaml + entries/*.yaml).",
+   "imports": [],
+   "defines": [
+    "OntologyError",
+    "Ontology",
+    "load_ontology"
+   ],
+   "imported_by": [
+    "experiments.x3_mllm",
+    "verdict.ontology.compiler",
+    "verdict.ontology.query",
+    "verdict.packet.builder",
+    "verdict.validator.validate"
+   ]
+  },
+  "verdict.ontology.query": {
+   "path": "src/verdict/ontology/query.py",
+   "kind": "module",
+   "summary": "Relevant QCVN subgraph for an evidence packet.",
+   "imports": [
+    "verdict.ontology.loader"
+   ],
+   "defines": [
+    "subgraph"
+   ],
+   "imported_by": [
+    "verdict.packet.builder"
+   ]
+  },
+  "verdict.packet.builder": {
+   "path": "src/verdict/packet/builder.py",
+   "kind": "module",
+   "summary": "Build the evidence packet for one regulation candidate (X3 ablation I0-I4).",
+   "imports": [
+    "verdict.ontology.loader",
+    "verdict.ontology.query",
+    "verdict.schemas.packet"
+   ],
+   "defines": [
+    "build"
+   ],
+   "imported_by": [
+    "experiments.x3_mllm"
+   ]
+  },
+  "verdict.perception.crop_select": {
+   "path": "src/verdict/perception/crop_select.py",
+   "kind": "module",
+   "summary": "Pick the best crops of a track for OCR and for the evidence packet.",
+   "imports": [],
+   "defines": [
+    "to_gray",
+    "laplacian_var",
+    "crop_score",
+    "select_top_k"
+   ],
+   "imported_by": [
+    "verdict.perception.ocr"
+   ]
+  },
+  "verdict.perception.detect_track": {
+   "path": "src/verdict/perception/detect_track.py",
+   "kind": "module",
+   "summary": "Detector + tracker: video -> tracks.jsonl (+ crops/).",
+   "imports": [
+    "verdict.schemas.io"
+   ],
+   "defines": [
+    "run"
+   ],
+   "imported_by": []
+  },
+  "verdict.perception.grouping": {
+   "path": "src/verdict/perception/grouping.py",
+   "kind": "module",
+   "summary": "Pair each supplementary sign track with the main sign mounted above it.",
+   "imports": [
+    "verdict.schemas.io"
+   ],
+   "defines": [
+    "horizontal_overlap",
+    "is_below",
+    "pair_ratio",
+    "group_signs"
+   ],
+   "imported_by": []
+  },
+  "verdict.perception.ocr": {
+   "path": "src/verdict/perception/ocr.py",
+   "kind": "module",
+   "summary": "OCR on supplementary sign crops.",
+   "imports": [
+    "verdict.perception.crop_select",
+    "verdict.perception.ocr_grammar",
+    "verdict.schemas.io"
+   ],
+   "defines": [
+    "otsu_threshold",
+    "split_lines",
+    "VietOcrRecognizer",
+    "recognize",
+    "read_supplement"
+   ],
+   "imported_by": [
+    "experiments.x2_ocr"
+   ]
+  },
+  "verdict.perception.ocr_grammar": {
+   "path": "src/verdict/perception/ocr_grammar.py",
+   "kind": "module",
+   "summary": "Parse OCR text of a supplementary sign into a typed value.",
+   "imports": [],
+   "defines": [
+    "parse_time_ranges",
+    "parse_distance",
+    "parse"
+   ],
+   "imported_by": [
+    "experiments.x2_ocr",
+    "verdict.perception.ocr"
+   ]
+  },
+  "verdict.pipeline.run": {
+   "path": "src/verdict/pipeline/run.py",
+   "kind": "module",
+   "summary": "Run the M1 pipeline stage by stage on one clip.",
+   "imports": [
+    "verdict.pipeline.stages",
+    "verdict.utils.cache",
+    "verdict.utils.config"
+   ],
+   "defines": [
+    "plan",
+    "main"
+   ],
+   "imported_by": []
+  },
+  "verdict.pipeline.stages": {
+   "path": "src/verdict/pipeline/stages.py",
+   "kind": "module",
+   "summary": "Registry of M1 pipeline stages: the single source of truth for the data flow.",
+   "imports": [],
+   "defines": [
+    "Stage",
+    "producers"
+   ],
+   "imported_by": [
+    "verdict.pipeline.run"
+   ]
+  },
+  "verdict.reasoning.asp_runner": {
+   "path": "src/verdict/reasoning/asp_runner.py",
+   "kind": "module",
+   "summary": "Run clingo on asp/zone.lp + ontology facts + regulation facts.",
+   "imports": [],
+   "defines": [
+    "ZoneResult",
+    "solve",
+    "interpret",
+    "run"
+   ],
+   "imported_by": []
+  },
+  "verdict.reasoning.facts": {
+   "path": "src/verdict/reasoning/facts.py",
+   "kind": "module",
+   "summary": "Regulatory IR + evidence packet -> ASP facts for asp/zone.lp.",
+   "imports": [
+    "verdict.schemas.ir",
+    "verdict.schemas.packet"
+   ],
+   "defines": [
+    "atom",
+    "q",
+    "to_facts"
+   ],
+   "imported_by": []
+  },
+  "verdict.scene.graph": {
+   "path": "src/verdict/scene/graph.py",
+   "kind": "module",
+   "summary": "Build the Scene Observation Graph of one clip.",
+   "imports": [
+    "verdict.geometry.sign_position",
+    "verdict.schemas.io",
+    "verdict.schemas.packet"
+   ],
+   "defines": [
+    "build"
+   ],
+   "imported_by": []
+  },
+  "verdict.schemas.io": {
+   "path": "src/verdict/schemas/io.py",
+   "kind": "module",
+   "summary": "Data contracts for perception-stage outputs.",
+   "imports": [],
+   "defines": [
+    "to_dict",
+    "from_dict",
+    "BBox",
+    "Detection",
+    "Track",
+    "SignGroup",
+    "OcrResult",
+    "EgoState",
+    "Event"
+   ],
+   "imported_by": [
+    "verdict.events.collect",
+    "verdict.events.intersection",
+    "verdict.geometry.ego_s",
+    "verdict.geometry.sign_position",
+    "verdict.perception.detect_track",
+    "verdict.perception.grouping",
+    "verdict.perception.ocr",
+    "verdict.scene.graph",
+    "verdict.utils.jsonl"
+   ]
+  },
+  "verdict.schemas.ir": {
+   "path": "src/verdict/schemas/ir.py",
+   "kind": "module",
+   "summary": "Regulatory IR: the structured output of the MLLM parser.",
+   "imports": [],
+   "defines": [
+    "IRFormatError",
+    "RegulatoryIR"
+   ],
+   "imported_by": [
+    "experiments.x3_mllm",
+    "verdict.mllm.confidence",
+    "verdict.mllm.parse",
+    "verdict.reasoning.facts",
+    "verdict.validator.validate"
+   ]
+  },
+  "verdict.schemas.packet": {
+   "path": "src/verdict/schemas/packet.py",
+   "kind": "module",
+   "summary": "Scene Observation Graph and the evidence packet given to the MLLM.",
+   "imports": [],
+   "defines": [
+    "SceneObservationGraph",
+    "EvidencePacket"
+   ],
+   "imported_by": [
+    "experiments.x3_mllm",
+    "verdict.mllm.prompts",
+    "verdict.packet.builder",
+    "verdict.reasoning.facts",
+    "verdict.scene.graph",
+    "verdict.validator.validate"
+   ]
+  },
+  "verdict.utils.cache": {
+   "path": "src/verdict/utils/cache.py",
+   "kind": "module",
+   "summary": "Per-stage cache keys.",
+   "imports": [],
+   "defines": [
+    "fingerprint",
+    "stage_key",
+    "is_cached",
+    "mark_done"
+   ],
+   "imported_by": [
+    "verdict.pipeline.run"
+   ]
+  },
+  "verdict.utils.config": {
+   "path": "src/verdict/utils/config.py",
+   "kind": "module",
+   "summary": "Load YAML configs and resolve project paths (never hard-code paths in code).",
+   "imports": [],
+   "defines": [
+    "load_yaml",
+    "deep_merge",
+    "project_paths",
+    "pipeline_config"
+   ],
+   "imported_by": [
+    "experiments.x1_detector",
+    "experiments.x2_ocr",
+    "experiments.x3_mllm",
+    "experiments.x4_ego_s",
+    "experiments.x5_events",
+    "experiments.x6_zone",
+    "verdict.eval.detection",
+    "verdict.pipeline.run",
+    "verdict.utils.rundir"
+   ]
+  },
+  "verdict.utils.jsonl": {
+   "path": "src/verdict/utils/jsonl.py",
+   "kind": "module",
+   "summary": "Read/write JSON Lines and the small CSV used for ego_s.",
+   "imports": [
+    "verdict.schemas.io"
+   ],
+   "defines": [
+    "write_jsonl",
+    "iter_jsonl",
+    "read_jsonl",
+    "write_ego_csv",
+    "read_ego_csv"
+   ],
+   "imported_by": [
+    "experiments.x2_ocr",
+    "experiments.x3_mllm",
+    "experiments.x6_zone"
+   ]
+  },
+  "verdict.utils.rundir": {
+   "path": "src/verdict/utils/rundir.py",
+   "kind": "module",
+   "summary": "Create results/<exp>/<run>/ with the exact config and git commit of a run.",
+   "imports": [
+    "verdict.utils.config"
+   ],
+   "defines": [
+    "git_commit",
+    "start_run"
+   ],
+   "imported_by": [
+    "experiments.x1_detector",
+    "experiments.x2_ocr",
+    "experiments.x3_mllm",
+    "experiments.x4_ego_s",
+    "experiments.x5_events",
+    "experiments.x6_zone"
+   ]
+  },
+  "verdict.validator.validate": {
+   "path": "src/verdict/validator/validate.py",
+   "kind": "module",
+   "summary": "Check a Regulatory IR against the ontology and its evidence packet.",
+   "imports": [
+    "verdict.ontology.loader",
+    "verdict.schemas.ir",
+    "verdict.schemas.packet"
+   ],
+   "defines": [
+    "Issue",
+    "ValidationResult",
+    "validate"
+   ],
+   "imported_by": [
+    "experiments.x3_mllm"
+   ]
+  },
+  "experiments.x1_detector": {
+   "path": "experiments/x1_detector/run.py",
+   "kind": "experiment",
+   "summary": "X1: fine-tune the E1 YOLO26-M detector (needs the `train` extra and a GPU).",
+   "imports": [
+    "verdict.utils.config",
+    "verdict.utils.rundir"
+   ],
+   "defines": [
+    "main"
+   ],
+   "imported_by": []
+  },
+  "experiments.x2_ocr": {
+   "path": "experiments/x2_ocr/run.py",
+   "kind": "experiment",
+   "summary": "X2: VietOCR + grammar on the D3 crops -> CER and value accuracy.",
+   "imports": [
+    "verdict.eval.metrics",
+    "verdict.perception.ocr",
+    "verdict.perception.ocr_grammar",
+    "verdict.utils.config",
+    "verdict.utils.jsonl",
+    "verdict.utils.rundir"
+   ],
+   "defines": [
+    "main"
+   ],
+   "imported_by": []
+  },
+  "experiments.x3_mllm": {
+   "path": "experiments/x3_mllm/run.py",
+   "kind": "experiment",
+   "summary": "X3: run one packet variant on D8 episodes through the MLLM, validator and ASP.",
+   "imports": [
+    "verdict.eval.metrics",
+    "verdict.mllm.client",
+    "verdict.mllm.parse",
+    "verdict.mllm.prompts",
+    "verdict.ontology.loader",
+    "verdict.packet.builder",
+    "verdict.schemas.ir",
+    "verdict.schemas.packet",
+    "verdict.utils.config",
+    "verdict.utils.jsonl",
+    "verdict.utils.rundir",
+    "verdict.validator.validate"
+   ],
+   "defines": [
+    "load_graph",
+    "main"
+   ],
+   "imported_by": []
+  },
+  "experiments.x4_ego_s": {
+   "path": "experiments/x4_ego_s/run.py",
+   "kind": "experiment",
+   "summary": "X4: estimate s(t) on map-measured segments and score ordering + relative error.",
+   "imports": [
+    "verdict.geometry.ego_s",
+    "verdict.utils.config",
+    "verdict.utils.rundir"
+   ],
+   "defines": [
+    "main"
+   ],
+   "imported_by": []
+  },
+  "experiments.x5_events": {
+   "path": "experiments/x5_events/run.py",
+   "kind": "experiment",
+   "summary": "X5: turn per-frame intersection scores into events and score recall against D6.",
+   "imports": [
+    "verdict.eval.metrics",
+    "verdict.events.intersection",
+    "verdict.utils.config",
+    "verdict.utils.rundir"
+   ],
+   "defines": [
+    "main"
+   ],
+   "imported_by": []
+  },
+  "experiments.x6_zone": {
+   "path": "experiments/x6_zone/run.py",
+   "kind": "experiment",
+   "summary": "X6: score predicted zones against the frozen gold set D9.",
+   "imports": [
+    "verdict.eval.metrics",
+    "verdict.utils.config",
+    "verdict.utils.jsonl",
+    "verdict.utils.rundir"
+   ],
+   "defines": [
+    "main"
+   ],
+   "imported_by": []
+  }
+ },
+ "import_edges": [
+  [
+   "verdict.eval.detection",
+   "verdict.utils.config"
+  ],
+  [
+   "verdict.events.collect",
+   "verdict.geometry.ego_s"
+  ],
+  [
+   "verdict.events.collect",
+   "verdict.schemas.io"
+  ],
+  [
+   "verdict.events.intersection",
+   "verdict.geometry.ego_s"
+  ],
+  [
+   "verdict.events.intersection",
+   "verdict.schemas.io"
+  ],
+  [
+   "verdict.geometry.ego_s",
+   "verdict.schemas.io"
+  ],
+  [
+   "verdict.geometry.sign_position",
+   "verdict.geometry.ego_s"
+  ],
+  [
+   "verdict.geometry.sign_position",
+   "verdict.schemas.io"
+  ],
+  [
+   "verdict.mllm.confidence",
+   "verdict.schemas.ir"
+  ],
+  [
+   "verdict.mllm.parse",
+   "verdict.schemas.ir"
+  ],
+  [
+   "verdict.mllm.prompts",
+   "verdict.schemas.packet"
+  ],
+  [
+   "verdict.ontology.compiler",
+   "verdict.ontology.loader"
+  ],
+  [
+   "verdict.ontology.query",
+   "verdict.ontology.loader"
+  ],
+  [
+   "verdict.packet.builder",
+   "verdict.ontology.loader"
+  ],
+  [
+   "verdict.packet.builder",
+   "verdict.ontology.query"
+  ],
+  [
+   "verdict.packet.builder",
+   "verdict.schemas.packet"
+  ],
+  [
+   "verdict.perception.detect_track",
+   "verdict.schemas.io"
+  ],
+  [
+   "verdict.perception.grouping",
+   "verdict.schemas.io"
+  ],
+  [
+   "verdict.perception.ocr",
+   "verdict.perception.crop_select"
+  ],
+  [
+   "verdict.perception.ocr",
+   "verdict.perception.ocr_grammar"
+  ],
+  [
+   "verdict.perception.ocr",
+   "verdict.schemas.io"
+  ],
+  [
+   "verdict.pipeline.run",
+   "verdict.pipeline.stages"
+  ],
+  [
+   "verdict.pipeline.run",
+   "verdict.utils.cache"
+  ],
+  [
+   "verdict.pipeline.run",
+   "verdict.utils.config"
+  ],
+  [
+   "verdict.reasoning.facts",
+   "verdict.schemas.ir"
+  ],
+  [
+   "verdict.reasoning.facts",
+   "verdict.schemas.packet"
+  ],
+  [
+   "verdict.scene.graph",
+   "verdict.geometry.sign_position"
+  ],
+  [
+   "verdict.scene.graph",
+   "verdict.schemas.io"
+  ],
+  [
+   "verdict.scene.graph",
+   "verdict.schemas.packet"
+  ],
+  [
+   "verdict.utils.jsonl",
+   "verdict.schemas.io"
+  ],
+  [
+   "verdict.utils.rundir",
+   "verdict.utils.config"
+  ],
+  [
+   "verdict.validator.validate",
+   "verdict.ontology.loader"
+  ],
+  [
+   "verdict.validator.validate",
+   "verdict.schemas.ir"
+  ],
+  [
+   "verdict.validator.validate",
+   "verdict.schemas.packet"
+  ],
+  [
+   "experiments.x1_detector",
+   "verdict.utils.config"
+  ],
+  [
+   "experiments.x1_detector",
+   "verdict.utils.rundir"
+  ],
+  [
+   "experiments.x2_ocr",
+   "verdict.eval.metrics"
+  ],
+  [
+   "experiments.x2_ocr",
+   "verdict.perception.ocr"
+  ],
+  [
+   "experiments.x2_ocr",
+   "verdict.perception.ocr_grammar"
+  ],
+  [
+   "experiments.x2_ocr",
+   "verdict.utils.config"
+  ],
+  [
+   "experiments.x2_ocr",
+   "verdict.utils.jsonl"
+  ],
+  [
+   "experiments.x2_ocr",
+   "verdict.utils.rundir"
+  ],
+  [
+   "experiments.x3_mllm",
+   "verdict.eval.metrics"
+  ],
+  [
+   "experiments.x3_mllm",
+   "verdict.mllm.client"
+  ],
+  [
+   "experiments.x3_mllm",
+   "verdict.mllm.parse"
+  ],
+  [
+   "experiments.x3_mllm",
+   "verdict.mllm.prompts"
+  ],
+  [
+   "experiments.x3_mllm",
+   "verdict.ontology.loader"
+  ],
+  [
+   "experiments.x3_mllm",
+   "verdict.packet.builder"
+  ],
+  [
+   "experiments.x3_mllm",
+   "verdict.schemas.ir"
+  ],
+  [
+   "experiments.x3_mllm",
+   "verdict.schemas.packet"
+  ],
+  [
+   "experiments.x3_mllm",
+   "verdict.utils.config"
+  ],
+  [
+   "experiments.x3_mllm",
+   "verdict.utils.jsonl"
+  ],
+  [
+   "experiments.x3_mllm",
+   "verdict.utils.rundir"
+  ],
+  [
+   "experiments.x3_mllm",
+   "verdict.validator.validate"
+  ],
+  [
+   "experiments.x4_ego_s",
+   "verdict.geometry.ego_s"
+  ],
+  [
+   "experiments.x4_ego_s",
+   "verdict.utils.config"
+  ],
+  [
+   "experiments.x4_ego_s",
+   "verdict.utils.rundir"
+  ],
+  [
+   "experiments.x5_events",
+   "verdict.eval.metrics"
+  ],
+  [
+   "experiments.x5_events",
+   "verdict.events.intersection"
+  ],
+  [
+   "experiments.x5_events",
+   "verdict.utils.config"
+  ],
+  [
+   "experiments.x5_events",
+   "verdict.utils.rundir"
+  ],
+  [
+   "experiments.x6_zone",
+   "verdict.eval.metrics"
+  ],
+  [
+   "experiments.x6_zone",
+   "verdict.utils.config"
+  ],
+  [
+   "experiments.x6_zone",
+   "verdict.utils.jsonl"
+  ],
+  [
+   "experiments.x6_zone",
+   "verdict.utils.rundir"
+  ]
+ ],
+ "stages": [
+  {
+   "name": "detect_track",
+   "version": "0.1",
+   "module": "verdict.perception.detect_track",
+   "inputs": [
+    "video.mp4",
+    "checkpoints/e1_yolo26m_best.pt"
+   ],
+   "outputs": [
+    "tracks.jsonl"
+   ],
+   "config": "detect_track",
+   "owner": "B",
+   "experiment": "X1",
+   "status": "stub"
+  },
+  {
+   "name": "crop_select",
+   "version": "0.1",
+   "module": "verdict.perception.crop_select",
+   "inputs": [
+    "video.mp4",
+    "tracks.jsonl"
+   ],
+   "outputs": [
+    "crops/",
+    "tracks.jsonl"
+   ],
+   "config": "crop_select",
+   "owner": "B",
+   "experiment": "X1",
+   "status": "ready"
+  },
+  {
+   "name": "grouping",
+   "version": "0.1",
+   "module": "verdict.perception.grouping",
+   "inputs": [
+    "tracks.jsonl"
+   ],
+   "outputs": [
+    "sign_groups.jsonl"
+   ],
+   "config": "grouping",
+   "owner": "B",
+   "experiment": "X2",
+   "status": "ready"
+  },
+  {
+   "name": "ocr",
+   "version": "0.1",
+   "module": "verdict.perception.ocr",
+   "inputs": [
+    "crops/",
+    "sign_groups.jsonl"
+   ],
+   "outputs": [
+    "ocr.jsonl"
+   ],
+   "config": "ocr",
+   "owner": "B",
+   "experiment": "X2",
+   "status": "stub"
+  },
+  {
+   "name": "ego_s",
+   "version": "0.1",
+   "module": "verdict.geometry.ego_s",
+   "inputs": [
+    "video.mp4"
+   ],
+   "outputs": [
+    "ego_s.csv"
+   ],
+   "config": "ego_s",
+   "owner": "B",
+   "experiment": "X4",
+   "status": "stub"
+  },
+  {
+   "name": "events",
+   "version": "0.1",
+   "module": "verdict.events.collect",
+   "inputs": [
+    "video.mp4",
+    "tracks.jsonl",
+    "ego_s.csv",
+    "ontology/build/class_map.csv"
+   ],
+   "outputs": [
+    "events.jsonl"
+   ],
+   "config": "events",
+   "owner": "B",
+   "experiment": "X5",
+   "status": "stub"
+  },
+  {
+   "name": "scene_graph",
+   "version": "0.1",
+   "module": "verdict.scene.graph",
+   "inputs": [
+    "tracks.jsonl",
+    "sign_groups.jsonl",
+    "ocr.jsonl",
+    "events.jsonl",
+    "ego_s.csv"
+   ],
+   "outputs": [
+    "scene_graph.json"
+   ],
+   "config": "packet",
+   "owner": "B",
+   "experiment": "X3",
+   "status": "ready"
+  },
+  {
+   "name": "packet",
+   "version": "0.1",
+   "module": "verdict.packet.builder",
+   "inputs": [
+    "scene_graph.json",
+    "ontology/build/"
+   ],
+   "outputs": [
+    "packets/<variant>.jsonl"
+   ],
+   "config": "packet",
+   "owner": "B",
+   "experiment": "X3",
+   "status": "ready"
+  },
+  {
+   "name": "mllm",
+   "version": "0.1",
+   "module": "verdict.mllm.client",
+   "inputs": [
+    "packets/<variant>.jsonl",
+    "ontology/build/output_schema.json"
+   ],
+   "outputs": [
+    "ir_raw.jsonl"
+   ],
+   "config": "mllm",
+   "owner": "B",
+   "experiment": "X3",
+   "status": "stub"
+  },
+  {
+   "name": "validate",
+   "version": "0.1",
+   "module": "verdict.validator.validate",
+   "inputs": [
+    "ir_raw.jsonl",
+    "packets/<variant>.jsonl",
+    "ontology/build/"
+   ],
+   "outputs": [
+    "ir.jsonl",
+    "validation.jsonl"
+   ],
+   "config": "reasoning",
+   "owner": "B",
+   "experiment": "X3",
+   "status": "ready"
+  },
+  {
+   "name": "reason",
+   "version": "0.1",
+   "module": "verdict.reasoning.asp_runner",
+   "inputs": [
+    "ir.jsonl",
+    "packets/<variant>.jsonl",
+    "asp/zone.lp",
+    "ontology/build/facts.lp"
+   ],
+   "outputs": [
+    "zones.jsonl"
+   ],
+   "config": "reasoning",
+   "owner": "A+B",
+   "experiment": "X6",
+   "status": "ready"
+  }
+ ]
+}

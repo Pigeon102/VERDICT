@@ -1,0 +1,60 @@
+"""Collect candidate termination events on the s axis (X5) -> events.jsonl.
+
+Sources:
+    detector      end signs (DP.*), zone signs, and a newer sign of the same family
+    intersection  verdict.events.intersection (learned / heuristic detector)
+    clip          one `video_end` event at the last frame
+
+Recall matters more than precision here: the MLLM chooses among candidates and
+ASP rejects choices that skip a confident earlier valid event.
+"""
+from __future__ import annotations
+
+from typing import Dict, List, Optional
+
+from verdict.geometry.ego_s import s_at
+from verdict.schemas.io import EgoState, Event, Track
+
+
+def from_tracks(tracks: List[Track], class_map: Dict[str, str], states: List[EgoState],
+                family: Optional[Dict[str, str]] = None) -> List[Event]:
+    """One event per tracked sign, typed by its QCVN code.
+
+    `family` maps a code to its family (e.g. P.127 -> "speed_limit"); a sign of
+    a family already seen earlier also yields a `same_family_sign` event.
+    """
+    family = family or {}
+    events: List[Event] = []
+    seen_family = set()
+    for t in sorted(tracks, key=lambda t: max(t.frames)):
+        if t.is_supplement:
+            continue
+        code = class_map.get(t.top_class)
+        if code is None:
+            continue
+        frame = max(t.frames)
+        conf = t.cls_topk[0][1] if t.cls_topk else 0.0
+        s = s_at(states, frame).s if states else None
+        events.append(Event(f"T{t.track_id}", code, frame, s, conf, "x1_detector"))
+        fam = family.get(code)
+        if fam:
+            if fam in seen_family:
+                events.append(Event(f"T{t.track_id}F", "same_family_sign", frame, s, conf, "x1_detector",
+                                    attrs={"family": fam, "code": code}))
+            seen_family.add(fam)
+    return events
+
+
+def video_end(states: List[EgoState]) -> Event:
+    last = states[-1]
+    return Event("END", "video_end", last.frame, last.s, 1.0, "clip")
+
+
+def merge(*groups: List[Event]) -> List[Event]:
+    """Concatenate, sort by s (then frame), and renumber ids E1, E2, ... in order."""
+    allev = [e for g in groups for e in g]
+    allev.sort(key=lambda e: (e.s if e.s is not None else float("inf"), e.frame))
+    for i, e in enumerate(allev, 1):
+        e.attrs = {**e.attrs, "source_id": e.event_id}
+        e.event_id = f"E{i}"
+    return allev

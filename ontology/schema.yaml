@@ -1,0 +1,32 @@
+# Ontology schema: the fields and enums every entry in entries/ must follow.
+# Checked by verdict.ontology.loader when loading and by tests/test_ontology.py.
+version: "0.1"
+
+# Tier 1 - sign catalogue
+groups:            # QCVN 41 sign groups
+  - prohibition    # P
+  - end_prohibition  # DP
+  - mandatory      # R
+  - warning        # W
+  - information    # I
+  - supplement     # S
+
+# Tier 2 - normative semantics
+deontic: [forbidden, obligatory, permitted, informative]
+
+# Tier 3 - what a supplementary sign can modify
+supplement_fields: [extent_length_m, start_offset_m, direction, lane_scope, vehicle_scope, time_window, turn_direction, explanation]
+value_types: [distance_m, time_range, vehicle_list, lane_list, direction, free_text, weight_t]
+read_by: [ocr, classifier]
+
+# Tier 5 - event vocabulary (types a zone can end at)
+event_types:
+  intersection: {observable: true}
+  same_family_sign: {observable: true}
+  video_end: {observable: true}
+  # End signs and zone signs are referenced by their QCVN code, e.g. "DP.135", "R.421".
+
+# Required fields per entry kind
+required:
+  main: [code, group, name, norm, extent, supplements_allowed, source, verified]
+  supplement: [code, group, name, modifies, value, read_by, source, verified]

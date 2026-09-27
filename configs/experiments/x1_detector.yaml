@@ -1,0 +1,19 @@
+# X1 - sign detector (main signs by QCVN code, then supplementary signs S.5xx)
+# Week 3-5. See docs/VERDICT_roadmap_nguoi_B.md.
+experiment: x1_detector
+init_weights: checkpoints/e1_yolo26m_best.pt   # start from E1, not from COCO
+data_yaml: data/03_detection_seed/d1_main/data.yaml
+train:
+  imgsz: 640
+  batch: 16
+  epochs: 60
+  patience: 7
+  amp: true
+  cos_lr: true
+variants:
+  x1a_main: {data_yaml: data/03_detection_seed/d1_main/data.yaml}
+  x1b_supp: {data_yaml: data/03_detection_seed/d1_d2_main_supp/data.yaml, imgsz: 960, batch: 6}
+eval:
+  public_test: true
+  own_dashcam_frames: data/07_test/x1_dashcam_200/   # ~200 frames corrected by A
+done_when: "mAP50:95 >= 0.85 on the public test split"

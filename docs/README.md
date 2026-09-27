@@ -4,7 +4,7 @@ Thư mục này chứa toàn bộ tài liệu của VERDICT (Đồ án Tổng h�
 
 ## Đọc theo thứ tự nào
 
-**Người mới vào dự án** đọc theo thứ tự 1 → 4. **Người A** (dataset + ontology) đọc thêm 5, 6, 8. **Người B** (pipeline + model) đọc thêm 6, 7, 9.
+**Người mới vào dự án** đọc theo thứ tự 1 → 4. **Người A** (dataset + ontology) đọc thêm 5, 6, 8. **Người B** (pipeline + model) đọc thêm 6, 7, 9, 10.
 
 | # | File | Nội dung |
 | --- | --- | --- |
@@ -17,6 +17,9 @@ Thư mục này chứa toàn bộ tài liệu của VERDICT (Đồ án Tổng h�
 | 7 | [VERDICT_roadmap_nguoi_B.md](VERDICT_roadmap_nguoi_B.md) · [HTML](VERDICT_roadmap_nguoi_B.html) | Roadmap train cho Người B trên RTX 3090: config khởi đầu, metric, giao nhận |
 | 8 | [03_du_lieu.md](03_du_lieu.md) | Nguồn dữ liệu công khai, license, dữ liệu tự tạo, quy tắc, hướng dẫn quay own dashcam |
 | 9 | [04_huong_dan_repo.md](04_huong_dan_repo.md) | Cấu trúc repo, script có sẵn, tải checkpoint, môi trường, quy ước |
+| 10 | [CODEGRAPH.md](CODEGRAPH.md) · [generated](codegraph.generated.md) | Bản đồ code: kiến trúc → module, các tầng, sửa việc X ở đâu, chỗ A/B chạm nhau; đồ thị import + luồng dữ liệu sinh tự động |
+
+Mỗi thư mục code (`configs/`, `ontology/`, `asp/`, `src/verdict/*/`, `experiments/*/`, `scripts/`, `data/`, `results/`, `tests/`) có `README.md` riêng mô tả nội dung, input/output và người phụ trách.
 
 Tài liệu ở thư mục gốc repo: [proposal.md](../proposal.md) (proposal đầy đủ), [proposal dath.md](../proposal%20dath.md) (kế hoạch dữ liệu ban đầu), [literature_review.md](../literature_review.md) (related work), [experiment_roadmap_1.md](../experiment_roadmap_1.md), [lane_and_traffic_light.md](../lane_and_traffic_light.md), `architecture` (bản nháp kiến trúc đầy đủ, gồm phần M2).
 

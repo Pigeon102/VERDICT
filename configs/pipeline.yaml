@@ -1,0 +1,49 @@
+# Default parameters for the M1 pipeline stages (verdict.pipeline.stages).
+# Experiment configs in configs/experiments/ override these.
+
+detect_track:
+  weights: checkpoints/e1_yolo26m_best.pt
+  imgsz: 640
+  conf: 0.25
+  tracker: bytetrack.yaml
+  frame_stride: 1
+
+crop_select:
+  top_k: 3                  # crops kept per track, ranked by area x conf x sharpness
+
+grouping:                   # main <-> supplementary sign pairing rule
+  min_horizontal_overlap: 0.5
+  max_vertical_gap_ratio: 0.5   # gap < ratio x main sign height
+  min_shared_frame_ratio: 0.5
+
+ocr:
+  engine: vietocr
+  vietocr_config: vgg_transformer
+  vote_over_top_k: 3
+  text_supplements: [S.501, S.502, S.508, S.509]
+
+ego_s:
+  method: vo_depth          # vo_depth | ground_plane | constant_speed (smoke test only)
+  camera_height_m: 1.3
+  fps: 30
+
+events:
+  feature_fps: 5
+  intersection_threshold: 0.3   # low on purpose: recall first, MLLM + ASP filter extras
+
+packet:
+  variant: I4               # I0 | I1 | I2 | I3 | I4 | I4-oracle
+  max_events: 5
+  detector_top_k: 3
+  i0_num_frames: 8
+
+mllm:
+  endpoint: http://localhost:8000/v1
+  model: TBD                # picked in week 2 (see docs/VERDICT_roadmap_nguoi_B.md)
+  temperature: 0.0
+  confidence_samples: 5
+  confidence_temperature: 0.7
+
+reasoning:
+  event_conf_min: 0.7       # events above this confidence can invalidate a later end choice
+  s_scale: 10               # ASP works on integers: s in metres x s_scale

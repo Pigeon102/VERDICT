@@ -1,0 +1,9 @@
+# X5 - termination events. Only intersections need a model; end signs come from X1.
+experiment: x5_events
+features:
+  encoder: dinov2_small
+  fps: 5
+baseline: frame_classifier_peak_picking
+model: temporalmaxer        # or actionformer
+labels: data/02_temporal_seed/d6_events/
+metric_window_s: 1.0

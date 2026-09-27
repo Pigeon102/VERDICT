@@ -1,0 +1,6 @@
+# Environment "verdict-mllm" on the RTX 3090 server. Kept separate because
+# vLLM pins its own torch version.
+-r requirements-dev.txt
+vllm
+transformers
+peft

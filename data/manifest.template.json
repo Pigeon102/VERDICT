@@ -1,0 +1,18 @@
+{
+  "dataset_id": "D6",
+  "name": "d6_events",
+  "description": "Termination events (intersection entry, end signs) per frame on own dashcam clips",
+  "version": "0.1",
+  "source": "own dashcam (D7)",
+  "license": "internal, not published",
+  "ontology_version": "onto-v0.1",
+  "annotators": ["A"],
+  "double_annotated_ratio": 0.2,
+  "split_by": "route",
+  "splits": {"train": [], "dev": [], "test": []},
+  "counts": {"clips": 0, "items": 0},
+  "format": "<clip_id>/events.json: [{\"type\": \"intersection\", \"frame\": 123}]",
+  "created": "YYYY-MM-DD",
+  "frozen": null,
+  "notes": ""
+}

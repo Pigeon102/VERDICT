@@ -1,0 +1,9 @@
+kind: supplement
+code: S.502
+group: supplement
+name: "Khoảng cách đến đối tượng báo hiệu"
+modifies: start_offset_m
+value: {type: distance_m, grammar: "<n>m"}
+read_by: ocr
+source: TODO
+verified: false

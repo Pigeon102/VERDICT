@@ -25,9 +25,26 @@ dist/
 *.egg-info/
 *.so
 
-# Datasets (downloaded on the training server, never committed)
-data/
+# Datasets (downloaded on the training server, never committed).
+# Only the layout docs and the manifest template under /data are tracked.
+/data/*
+!/data/README.md
+!/data/manifest.template.json
 datasets/
+
+# New experiment outputs (the legacy results under traffic-sign-dath-backup/ stay tracked)
+/results/*
+!/results/README.md
+
+# Generated ontology build (regenerate with `make onto-build`)
+!/ontology/build/
+/ontology/build/*
+!/ontology/build/README.md
+
+# Local environments
+.venv/
+*.egg-info/
+.pytest_cache/
 
 # Large sample media from upstream repos
 *.mp4
@@ -36,3 +53,8 @@ datasets/
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
+
+# Downloaded checkpoints (GitHub Release checkpoints-v1), run logs, stage cache
+/checkpoints/
+/logs/
+/.cache/

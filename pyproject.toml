@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "verdict"
+version = "0.1.0"
+description = "VERDICT: Regulatory Zone grounding from RGB dashcam video (M1)"
+readme = "README.md"
+requires-python = ">=3.9"
+authors = [
+  { name = "Nguyễn Thiện Nhân" },
+  { name = "Đặng Võ Minh Nhựt" },
+]
+# Core deps only: enough to run ontology build, packet building, validator,
+# eval and the unit tests. Heavy deps live in the optional groups below and
+# in configs/env/*.txt (server environments).
+dependencies = [
+  "pyyaml>=6.0",
+  "numpy>=1.23",
+]
+
+[project.optional-dependencies]
+asp = ["clingo>=5.6"]
+train = ["ultralytics", "vietocr", "opencv-python-headless", "torch", "torchvision"]
+mllm = ["vllm", "transformers", "peft"]
+dev = ["pytest>=7", "clingo>=5.6"]
+
+[project.scripts]
+verdict-onto-build = "verdict.ontology.compiler:main"
+verdict-run = "verdict.pipeline.run:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

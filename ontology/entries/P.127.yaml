@@ -1,0 +1,13 @@
+kind: main
+code: P.127
+group: prohibition
+name: "Tốc độ tối đa cho phép"
+norm: {deontic: forbidden, action: exceed_speed, param: {speed_kmh: int}}
+detector_classes: ["Speed limit 50hm/h", "Speed limit 70hm/h", "Speed limit 80hm/h"]   # TODO(A): complete from classid.csv
+extent:
+  start: sign_position
+  ends_at: [intersection, DP.134, DP.135, same_family_sign]   # TODO(A): verify; P.127a variant ends at R.421
+supplements_allowed: [S.501, S.502, S.505a, S.508]
+observability: {action: estimable_with_uncertainty}   # needs ego speed (M2)
+source: TODO
+verified: false

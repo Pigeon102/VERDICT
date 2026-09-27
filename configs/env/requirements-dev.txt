@@ -1,0 +1,5 @@
+# Laptop / CI: tests, ontology build, packet building, ASP. No GPU needed.
+pyyaml>=6.0
+numpy>=1.23
+pytest>=7
+clingo>=5.6

@@ -6,26 +6,54 @@ Repo GitHub (private): https://github.com/Pigeon102/VERDICT. Checkpoint model kh
 
 ```text
 VERDICT/
-├── README.md                     # Tóm tắt kết quả E1/E2, link checkpoint
-├── proposal.md, proposal dath.md # Proposal đề tài và kế hoạch dữ liệu ban đầu
-├── *.pdf                         # Proposal và slide báo cáo nhóm (13/09/2026)
-├── experiment_roadmap_1.md       # Roadmap thí nghiệm ban đầu (detector, temporal)
-├── lane_and_traffic_light.md     # Định hướng cho lane và đèn giao thông
-├── literature_review.md          # Related work, có ghi mức đã đọc từng bài
-├── architecture                  # Bản nháp kiến trúc đầy đủ (gồm cả phần M2)
-├── docs/                         # Tài liệu dự án (bắt đầu từ docs/README.md)
-└── traffic-sign-dath-backup/     # Code, config, log, kết quả từ server GPU cũ
-    ├── configs/                  # torch_constraints.txt, vn_bbox_data.yaml
-    ├── scripts/                  # Script dữ liệu, train, eval, metric (bảng dưới)
-    ├── detectors/                # D-FINE, RT-DETRv4, UFLDv2 (đã vá) + UPSTREAM.md + patches/
-    ├── results/
-    │   ├── E1_detector_bakeoff/  # README + metric, dự đoán, plot của 4 detector
-    │   └── E2_merged_sign_tl/    # README + kết quả model gộp biển + đèn
-    ├── logs/                     # Log train/eval
-    └── temporal/                 # 150 contact sheet RoadBuddy cho tool gán nhãn
+├── README.md                     # Tóm tắt dự án, kết quả E1/E2, link checkpoint
+├── pyproject.toml, Makefile      # Package `verdict` (src layout); lệnh test / onto-build / codegraph / check
+├── configs/                      # Mọi config: paths, tham số pipeline, config từng thí nghiệm, môi trường
+├── ontology/                     # Ontology QCVN 41:2024 (Người A): schema.yaml, entries/*.yaml, build/ (sinh ra)
+├── asp/                          # Rule clingo: zone.lp, priority.lp, verdict.lp + tests/cases/
+├── src/verdict/                  # Code pipeline M1, mỗi subpackage một khối kiến trúc (xem src/verdict/README.md)
+│   ├── schemas/ utils/ ontology/
+│   ├── perception/ geometry/ events/
+│   ├── scene/ packet/
+│   ├── mllm/ validator/ reasoning/
+│   └── pipeline/ eval/
+├── experiments/x1_detector … x6_zone/   # README + run.py cho từng thí nghiệm
+├── scripts/                      # gen_codegraph.py, setup_env.sh, run_resumable.sh, sync_results.sh
+├── tests/                        # Unit test chạy trên laptop (không GPU)
+├── data/                         # Chỉ README + manifest template trong git; dữ liệu đặt tại chỗ, chia tầng 00–07
+├── results/                      # Chỉ README trong git; results/<exp>/<run>/{config.yaml, commit.txt, metrics.json}
+├── docs/                         # Tài liệu (bắt đầu từ docs/README.md), CODEGRAPH.md + codegraph.generated.md
+├── proposal.md, proposal dath.md, *.pdf, literature_review.md, architecture, experiment_roadmap_1.md, lane_and_traffic_light.md
+└── traffic-sign-dath-backup/     # Code, config, log, kết quả E1/E2 từ server GPU cũ (giữ nguyên, chỉ đọc)
 ```
 
-Tên thư mục `traffic-sign-dath-backup` là do đây là bản sao lưu từ server cũ. Code mới của M1 sẽ nằm ở `pipeline/`, `ontology/`, `asp/`, `eval/` ở thư mục gốc theo [kế hoạch](VERDICT_ke_hoach_M1.md).
+Mỗi thư mục có `README.md` riêng. Quan hệ giữa các module (ai import ai, file nào chảy vào stage nào) xem ở [CODEGRAPH.md](CODEGRAPH.md) và bản sinh tự động [codegraph.generated.md](codegraph.generated.md).
+
+### Bắt đầu nhanh trên laptop
+
+```bash
+python -m venv .venv && source .venv/Scripts/activate   # Windows Git Bash; Linux: .venv/bin/activate
+pip install -e ".[dev]"                                   # pyyaml, numpy, pytest, clingo
+make check                                                # test + kiểm codegraph (không có make: python -m pytest -q)
+make onto-build                                           # sinh ontology/build/
+python -m verdict.pipeline.run --clip data/01_videos/demo/video.mp4   # in kế hoạch chạy các stage
+```
+
+### `traffic-sign-dath-backup/`
+
+```text
+traffic-sign-dath-backup/
+├── configs/                  # torch_constraints.txt, vn_bbox_data.yaml
+├── scripts/                  # Script dữ liệu, train, eval, metric (bảng dưới)
+├── detectors/                # D-FINE, RT-DETRv4, UFLDv2 (đã vá) + UPSTREAM.md + patches/
+├── results/
+│   ├── E1_detector_bakeoff/  # README + metric, dự đoán, plot của 4 detector
+│   └── E2_merged_sign_tl/    # README + kết quả model gộp biển + đèn
+├── logs/                     # Log train/eval
+└── temporal/                 # 150 contact sheet RoadBuddy cho tool gán nhãn
+```
+
+Tên thư mục là do đây là bản sao lưu từ server cũ. Thư mục này giữ nguyên làm hồ sơ E1/E2; code mới của M1 nằm ở `src/verdict/`, `experiments/`, `scripts/`. `verdict.eval.detection` vẫn gọi `compute_metrics.py` ở đây để số X1 so được với E1.
 
 ## 2. Script có sẵn
 

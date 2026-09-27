@@ -1,0 +1,9 @@
+kind: supplement
+code: S.508
+group: supplement
+name: "Thời gian"
+modifies: time_window
+value: {type: time_range, grammar: "HHh-HHh"}
+read_by: ocr
+source: TODO
+verified: false

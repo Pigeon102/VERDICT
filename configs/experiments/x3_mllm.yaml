@@ -1,0 +1,16 @@
+# X3 - core step: evidence packet -> MLLM -> Regulatory IR -> validator -> ASP
+experiment: x3_mllm
+model_candidates: [Qwen2.5-VL-3B-Instruct, Qwen2.5-VL-7B-Instruct, InternVL3-2B, InternVL3-8B]  # check latest at selection time
+variants: [I0, I1, I2, I3, I4, I4-oracle]
+dev_set: data/05_silver_zone/d8_episodes/dev/
+fewshot_pool: data/05_silver_zone/d8_episodes/train/
+few_shot_k: 3
+decoding:
+  temperature: 0.0
+  confidence_samples: 5
+  confidence_temperature: 0.7
+lora:                      # week 8, only if I4 is below the week-7 threshold
+  enabled: false
+  base: Qwen2.5-VL-3B-Instruct
+  epochs: 4
+  qlora_4bit: false

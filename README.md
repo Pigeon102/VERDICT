@@ -11,15 +11,19 @@ dữ liệu, hướng dẫn repo): bắt đầu từ [docs/README.md](docs/READM
 
 | Đường dẫn | Nội dung |
 |---|---|
-| `proposal.md`, `proposal dath.md`, `*.pdf` | Proposal và báo cáo nhóm |
-| `experiment_roadmap_1.md` | Roadmap thí nghiệm (detector bake-off, temporal localization) |
-| `lane_and_traffic_light.md` | Định hướng cho lane và đèn giao thông |
-| `traffic-sign-dath-backup/configs/` | Config dataset, pin phiên bản thư viện |
-| `traffic-sign-dath-backup/scripts/` | Chuyển đổi dataset, tính metric thống nhất, xuất dự đoán, dựng dataset gộp, script khôi phục server |
-| `traffic-sign-dath-backup/detectors/` | D-FINE, RT-DETRv4, UFLDv2 (đã kèm bản vá; xem `detectors/UPSTREAM.md`) |
-| `traffic-sign-dath-backup/results/` | Kết quả từng thí nghiệm, mỗi thư mục có README riêng |
-| `traffic-sign-dath-backup/logs/` | Log training |
-| `traffic-sign-dath-backup/temporal/` | Contact sheet RoadBuddy dùng để gán nhãn anchor |
+| [`docs/`](docs/README.md) | Toàn bộ tài liệu; bản đồ code ở [`docs/CODEGRAPH.md`](docs/CODEGRAPH.md) |
+| [`src/verdict/`](src/verdict/README.md) | Code pipeline M1 (perception → events → scene → packet → MLLM → validator → ASP) |
+| [`ontology/`](ontology/README.md) | Ontology QCVN 41:2024 dạng YAML, biên dịch ra `ontology/build/` |
+| [`asp/`](asp/README.md) | Rule clingo tính Regulatory Zone + test tình huống |
+| [`configs/`](configs/README.md) | Đường dẫn, tham số pipeline, config thí nghiệm, môi trường |
+| [`experiments/`](experiments/README.md) | X1–X6: README + script chạy cho từng thí nghiệm |
+| [`scripts/`](scripts/README.md) | Sinh codegraph, cài môi trường, chạy job chịu ngắt, sao lưu kết quả |
+| [`tests/`](tests/README.md) | Unit test chạy trên laptop (`make check`) |
+| [`data/`](data/README.md), [`results/`](results/README.md) | Quy ước dữ liệu và kết quả (nội dung không nằm trong git) |
+| `proposal.md`, `proposal dath.md`, `*.pdf`, `literature_review.md` | Proposal, báo cáo nhóm, related work |
+| `traffic-sign-dath-backup/` | Code, config, log, kết quả E1/E2 từ server GPU cũ (mỗi thư mục kết quả có README riêng) |
+
+Bắt đầu nhanh: `pip install -e ".[dev]"` rồi `make check` (xem [docs/04_huong_dan_repo.md](docs/04_huong_dan_repo.md)).
 
 ## Kết quả
 
