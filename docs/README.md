@@ -39,6 +39,7 @@ Tài liệu ở thư mục gốc repo: [proposal.md](../proposal.md) (proposal �
 | Báo cáo E1 | https://claude.ai/code/artifact/61e431c7-b29b-4802-8110-19f6f9544160 |
 | Tool gán nhãn (RoadBuddy, contact sheet) | https://claude.ai/code/artifact/1c3f4a29-ff27-4059-8933-759eed186b7c |
 | Verdict Zone Annotator (video player, zone/temporal/lane) | https://claude.ai/artifact/7YygN2vfL7Pwb4UVQ1QjKW |
+| VERDICT Zone Labeler (sinh từ ontology; bản gốc: `tools/annotator/`) | https://claude.ai/artifact/8BsRvErbSG6QrnpU5tYB2B |
 
 Các link trên đang ở chế độ private; muốn thành viên khác mở được thì chủ sở hữu phải share từ menu Share.
 

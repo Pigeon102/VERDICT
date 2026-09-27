@@ -4,7 +4,7 @@
 PY ?= python
 export PYTHONPATH := src
 
-.PHONY: help install-dev test check ci asp-mutation onto-build codegraph clean-build coverage refs ontology-report data roadbuddy prelabel packets selftest smoke-synthetic
+.PHONY: help install-dev test check ci asp-mutation annotator onto-build codegraph clean-build coverage refs ontology-report data roadbuddy prelabel packets selftest smoke-synthetic
 
 help:
 	@echo "install-dev  - install the package in editable mode with dev deps"
@@ -45,6 +45,7 @@ ci:
 	$(PY) -m verdict.ontology.compiler --ontology ontology --out ontology/build
 	$(PY) scripts/gen_codegraph.py --check
 	$(PY) scripts/ontology_report.py --check
+	$(PY) scripts/build_annotator.py --check
 
 clean-build:
 	rm -rf ontology/build/*.csv ontology/build/*.json ontology/build/*.lp
@@ -76,6 +77,9 @@ packets:
 MODEL ?= Qwen/Qwen2.5-VL-3B-Instruct
 smoke-synthetic:
 	$(PY) experiments/x3_mllm/smoke.py --model $(MODEL) --synthetic
+
+annotator:
+	$(PY) scripts/build_annotator.py
 
 asp-mutation:
 	$(PY) scripts/asp_mutation_check.py

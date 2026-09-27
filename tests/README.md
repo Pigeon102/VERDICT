@@ -23,6 +23,8 @@ Unit test chạy trên laptop, không cần GPU, không cần dữ liệu thật
 | `test_perception_io.py` | Điểm "giống biển phụ", ứng viên biển phụ, nối track frame thưa, helper pre-label, tìm nguồn clip |
 | `test_execute.py` | Chạy thật executor trên clip tổng hợp 7 frame: ứng viên biển phụ → crop → nhóm → pre-label → gói I4 → cache → validator → ASP; **skip nếu chưa có OpenCV** |
 | `test_import_annotations.py` | Importer nhãn của Verdict Zone Annotator: đổi mã, tìm clip, frame, báo lỗi, gold X6 theo `ego_s.csv`, `facts.lp` parse được bằng clingo |
+| `test_annotator.py` | Tool gán nhãn: file build khớp ontology; test JS `tests/annotator/core.test.mjs` (Node); file xuất bởi `VACore` import được vào pipeline (JS ↔ Python) |
+| `test_annotator_ui.py` | Thao tác giao diện tool trong Chrome/Edge headless (khoá điểm kết thúc cho `road_entry`, danh sách lý do, không cho chọn biển mốc, form sai không được thêm); skip nếu không có trình duyệt |
 | `test_mllm_server.py` | Client MLLM và `smoke.py --synthetic` với server OpenAI giả lập (không cần GPU) |
 
 Code cần GPU hoặc model (detector, VietOCR, vLLM) không có unit test; nó được kiểm bằng chạy thật trong `experiments/`.

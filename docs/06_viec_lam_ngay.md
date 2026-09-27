@@ -65,6 +65,8 @@ Người B giao thư mục `results/prelabel/roadbuddy_v1/` dạng YOLO: `images
 
 ### A4. Gán zone bằng Verdict Zone Annotator, rồi import vào pipeline
 
+> **Mới (27/09):** dùng tool sinh từ ontology [`tools/annotator/verdict_annotator.html`](../tools/annotator/README.md) — mã QCVN, lý do kết thúc và biển phụ lấy thẳng từ ontology, có tab gán sự kiện D6, xuất định dạng `verdict-annotations/2` mà importer đọc trực tiếp (không cần bảng ánh xạ). Phần dưới đây là cho tool cũ, vẫn dùng được. Chi tiết: [reports/06_tool_gan_nhan.md](reports/06_tool_gan_nhan.md).
+
 Tool [Verdict Zone Annotator](https://claude.ai/artifact/7YygN2vfL7Pwb4UVQ1QjKW) (mở video, đánh dấu t_start / t_end trên player, loại quy định, làn, phương tiện, polyline làn) là công cụ gán D8/D9. Luồng dữ liệu:
 
 ```text
