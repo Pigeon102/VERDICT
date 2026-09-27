@@ -22,7 +22,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Any, Dict, List, Optional
 
-TERMINATION_SPECIAL = ("open", "unknown")
+TERMINATION_SPECIAL = ("open", "unknown", "length")   # "length": ends after the S.501 length in extent.length_m
 REQUIRED_KEYS = ("regulation_id", "semantic", "termination", "evidence")
 
 
@@ -39,6 +39,7 @@ class RegulatoryIR:
     scope: Dict[str, Any] = field(default_factory=lambda: {"lane": ["unknown"], "vehicle": ["all"]})
     condition: Dict[str, Any] = field(default_factory=dict)
     start: Dict[str, Any] = field(default_factory=lambda: {"offset_m": 0})
+    extent: Dict[str, Any] = field(default_factory=dict)       # {"length_m": 300} read from S.501
     confidence: Optional[float] = None
 
     @property
@@ -66,6 +67,7 @@ class RegulatoryIR:
             "scope": self.scope,
             "condition": self.condition,
             "start": self.start,
+            "extent": self.extent,
             "termination": self.termination,
             "evidence": self.evidence,
             "confidence": self.confidence,

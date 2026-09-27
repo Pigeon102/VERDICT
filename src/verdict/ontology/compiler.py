@@ -69,12 +69,15 @@ def output_schema(onto: Ontology) -> Dict[str, Any]:
             },
             "condition": {"type": "object"},
             "start": {"type": "object", "properties": {"event": {"type": "string"}, "offset_m": {"type": "number"}}},
+            "extent": {"type": "object", "properties": {"length_m": {"type": "number", "minimum": 0}}},
             "termination": {
                 "type": "object",
                 "required": ["type", "event"],
                 "properties": {
-                    "type": {"enum": onto.event_types(terminating_only=True) + ["open", "unknown"]},
-                    "event": {"type": "string", "description": "event id from the packet timeline, 'open' or 'unknown'"},
+                    "type": {"enum": onto.event_types(terminating_only=True) + ["open", "unknown", "length"]},
+                    "event": {"type": "string",
+                              "description": "event id from the packet timeline, 'open', 'unknown', or 'length' "
+                                             "(ends after extent.length_m, from S.501)"},
                 },
             },
             "evidence": {"type": "array", "items": {"type": "string"}},

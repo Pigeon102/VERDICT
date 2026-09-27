@@ -20,6 +20,7 @@ warnings
     condition_without_s508    a time condition but no S.508 plate in the sign group (Điều 23)
     offset_without_s502       start.offset_m > 0 but no S.502 plate in the sign group (Điều 26.1)
     length_without_s501       termination.event = "length" but no S.501 plate in the sign group
+    length_mismatch           extent.length_m differs from the distance read on the S.501 plate
 
 The supplement-based warnings are only raised when the packet shows typed supplements (I2+) and no
 supplement with an unread code, because an unread plate may be exactly the missing S.5xx.
@@ -125,6 +126,12 @@ def validate(ir: RegulatoryIR, packet: EvidencePacket, onto: Ontology) -> Valida
         if k in det_params and det_params[k] != v:
             add(Issue("param_mismatch", f"semantic.param.{k}={v} but the detector class says {det_params[k]}",
                       level="warning"))
+
+    ir_len = (ir.extent or {}).get("length_m")
+    s501 = [s.get("value") or {} for s in (packet.sign_group or {}).get("supplements", []) if s.get("code") == "S.501"]
+    readings = [v.get("distance_m") for v in s501 if v.get("distance_m") is not None]
+    if ir_len is not None and readings and all(abs(float(ir_len) - r) > 1e-6 for r in readings):
+        add(Issue("length_mismatch", f"extent.length_m={ir_len} but S.501 reads {readings}", level="warning"))
 
     # fields that need a supplementary sign
     supp = _supplement_codes(packet, onto)

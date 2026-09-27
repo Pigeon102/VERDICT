@@ -35,3 +35,11 @@ def test_interpret():
     assert res["r1"].zone == (100.0, 250.0) and res["r1"].decided
     assert res["r2"].abstain == ["end_unknown"] and not res["r2"].decided
     assert res["r3"].zone == (50.0, None)
+
+
+def test_length_facts(graph, onto):
+    ir = RegulatoryIR.from_dict({"regulation_id": "S1", "semantic": {"sign": "P.130"},
+                                 "termination": {"type": "length", "event": "length"}, "evidence": [],
+                                 "extent": {"length_m": 300}})
+    facts = to_facts(ir, build(graph, "S1", onto, "I4"))
+    assert "chosen_length(s1)." in facts and "extent_len(s1,3000)." in facts

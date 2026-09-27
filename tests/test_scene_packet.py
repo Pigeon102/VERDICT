@@ -34,3 +34,8 @@ def test_max_events_and_bad_variant(graph, onto):
     assert len(build(graph, "S1", onto, "I3", max_events=2).timeline) == 2
     with pytest.raises(ValueError):
         build(graph, "S1", onto, "I9")
+
+
+def test_truncation_keeps_video_end(graph, onto):
+    tl = build(graph, "S1", onto, "I3", max_events=2).timeline
+    assert [e["type"] for e in tl] == ["intersection", "video_end"]      # DP.135 dropped, video_end kept

@@ -47,7 +47,10 @@ def _timeline(g: SceneObservationGraph, sid: str, allowed: Optional[Set[str]], m
             continue
         out.append({"id": eid, "type": ev["type"], "s": ev["s"], "conf": round(ev["conf"], 3), "crop": ev.get("crop")})
     out.sort(key=lambda e: e["s"])
-    return out[:max_events]
+    # keep video_end even when truncating: it is the only marker of where the clip (and an open zone) ends
+    ends = [e for e in out if e["type"] == "video_end"]
+    rest = [e for e in out if e["type"] != "video_end"]
+    return rest[: max(0, max_events - len(ends))] + ends
 
 
 def build(g: SceneObservationGraph, sid: str, onto: Ontology, variant: str = "I4",

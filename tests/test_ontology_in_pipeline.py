@@ -96,3 +96,12 @@ def test_param_mismatch_and_length(onto):
     assert "param_mismatch" in res.codes() and res.ok
     assert "length_not_allowed" in validate(_ir(sign="P.102", event="length", ttype="length"), p, onto).codes()
     assert "length_not_allowed" not in validate(_ir(sign="P.127", event="length", ttype="length"), p, onto).codes()
+
+
+def test_length_mismatch_warning(onto, graph):
+    p = build(graph, "S1", onto, "I4")
+    p.sign_group["supplements"] = [{"id": "SUB9", "code": "S.501", "text": ["300 m"],
+                                    "value": {"status": "ok", "distance_m": 300.0}}]
+    res = validate(_ir(event="length", ttype="length", extent={"length_m": 500}), p, onto)
+    assert "length_mismatch" in res.codes() and res.ok
+    assert "length_mismatch" not in validate(_ir(event="length", ttype="length", extent={"length_m": 300}), p, onto).codes()

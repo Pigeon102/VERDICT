@@ -28,7 +28,9 @@ ONTOLOGY_RULES = (
     "Nếu extent.kind là \"road_entry\" (biển không có phạm vi, không có biển hết cấm) thì termination.event = \"open\". "
     "Chỉ điền condition, scope.vehicle, scope.lane, start.offset_m khi có biển phụ tương ứng trong sign_group "
     "(S.508 thời gian, S.505a loại xe, S.504 làn, S.502 khoảng cách); nếu không, để mặc định. "
-    "Nếu biển có tham số (ví dụ tốc độ trong sign_group.main.params) thì ghi vào semantic.param."
+    "Nếu biển có tham số (ví dụ tốc độ trong sign_group.main.params) thì ghi vào semantic.param. "
+    "Nếu có biển phụ S.501 ghi độ dài phạm vi: ghi extent.length_m; nếu quy định hết khi hết độ dài đó (trước mọi "
+    "sự kiện kết thúc hợp lệ trong timeline) thì termination.event = \"length\"."
 )
 
 

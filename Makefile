@@ -4,7 +4,7 @@
 PY ?= python
 export PYTHONPATH := src
 
-.PHONY: help install-dev test check ci onto-build codegraph clean-build coverage refs ontology-report data roadbuddy prelabel packets selftest smoke-synthetic
+.PHONY: help install-dev test check ci asp-mutation onto-build codegraph clean-build coverage refs ontology-report data roadbuddy prelabel packets selftest smoke-synthetic
 
 help:
 	@echo "install-dev  - install the package in editable mode with dev deps"
@@ -76,6 +76,9 @@ packets:
 MODEL ?= Qwen/Qwen2.5-VL-3B-Instruct
 smoke-synthetic:
 	$(PY) experiments/x3_mllm/smoke.py --model $(MODEL) --synthetic
+
+asp-mutation:
+	$(PY) scripts/asp_mutation_check.py
 
 REFS_URL = https://datafiles.chinhphu.vn/cpp/files/vbpq/2024/11
 refs:

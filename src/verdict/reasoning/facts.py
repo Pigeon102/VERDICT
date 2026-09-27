@@ -1,14 +1,15 @@
 """Regulatory IR + evidence packet -> ASP facts for asp/zone.lp.
 
 ASP works on integers: s is written as round(s x s_scale) (decimetres by
-default) and confidences as percent. Facts emitted per regulation R:
+default), lengths the same way, and confidences as percent. Facts per regulation R:
 
-    regulation(R). reg_sign(R,"P.123a"). start_s(R,S0).
-    event(E,"intersection",S). event_conf(E,C).     one per timeline event
-    chosen_end(R,E) | chosen_open(R) | chosen_unknown(R)
+    regulation(R). reg_sign(R,"P.130"). start_s(R,S0).      S0 includes the S.502 offset
+    event(E,"intersection",S). event_conf(E,C).            one per timeline event
+    extent_len(R,L).                                        IR extent.length_m (S.501), if given
+    chosen_end(R,E) | chosen_open(R) | chosen_unknown(R) | chosen_length(R)
 
 Choosing the `video_end` event is the same as "open" (the zone did not end
-inside the clip). ends_at/2 comes from ontology/build/facts.lp.
+inside the clip). ends_at/2, extent_kind/2, supp_allowed/2 come from ontology/build/facts.lp.
 """
 from __future__ import annotations
 
@@ -42,8 +43,13 @@ def to_facts(ir: RegulatoryIR, packet: EvidencePacket, s_scale: int = 10) -> Lis
         types[e["id"]] = e["type"]
         facts.append(f"event({eid},{q(e['type'])},{round(e['s'] * s_scale)}).")
         facts.append(f"event_conf({eid},{round(e['conf'] * 100)}).")
+    length = (ir.extent or {}).get("length_m")
+    if length is not None:
+        facts.append(f"extent_len({r},{round(float(length) * s_scale)}).")
     chosen = ir.end_event
-    if chosen == "open" or types.get(chosen) == "video_end":
+    if chosen == "length":
+        facts.append(f"chosen_length({r}).")
+    elif chosen == "open" or types.get(chosen) == "video_end":
         facts.append(f"chosen_open({r}).")
     elif chosen == "unknown" or chosen not in types:
         facts.append(f"chosen_unknown({r}).")
