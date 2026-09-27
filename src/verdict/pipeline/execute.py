@@ -327,6 +327,10 @@ def validate(ctx: Context) -> None:
 
 
 def reason(ctx: Context) -> None:
+    """One row per regulation candidate of the clip, including the ones without a usable IR, so X6
+    counts them as abstentions (not as missed signs):
+        {clip_id, regulation, sign, start_s, zone, end_event, end_type, abstain, effective, confidence}
+    All regulations of the clip are solved together with asp/priority.lp."""
     from verdict.reasoning.asp_runner import run
     from verdict.reasoning.facts import atom, to_facts
     from verdict.schemas.ir import RegulatoryIR
@@ -335,22 +339,47 @@ def reason(ctx: Context) -> None:
     _need(ctx, "ir.jsonl", f"packets/{variant}.jsonl")
     s_scale = ctx.cfg["reasoning"]["s_scale"]
     packets = {p.candidate_id: p for p in read_packets(ctx.f(f"packets/{variant}.jsonl"))}
-    irs = [RegulatoryIR.from_dict(r) for r in read_jsonl(ctx.f("ir.jsonl"))]
+    irs = {r["regulation_id"]: RegulatoryIR.from_dict(r) for r in read_jsonl(ctx.f("ir.jsonl"))}
+    rejected = {}
+    if ctx.f("validation.jsonl").exists():
+        rejected = {r["candidate_id"]: r for r in read_jsonl(ctx.f("validation.jsonl")) if not r["ok"]}
     facts: List[str] = []
-    for ir in irs:
-        facts += to_facts(ir, packets[ir.regulation_id], s_scale)
+    for cid, ir in irs.items():
+        facts += to_facts(ir, packets[cid], s_scale)
     try:
         consts = {"conf_min": round(ctx.cfg["reasoning"]["event_conf_min"] * 100)}
-        res = run(facts, REPO_ROOT / "asp" / "zone.lp", ctx.onto_build["facts"], s_scale, consts) if irs else {}
+        res = run(facts, REPO_ROOT / "asp" / "zone.lp", ctx.onto_build["facts"], s_scale, consts,
+                  extra=[REPO_ROOT / "asp" / "priority.lp"]) if irs else {}
     except ImportError as e:
         raise StageError("clingo not installed (pip install clingo)") from e
     rows = []
-    for ir in irs:
-        r = res.get(atom(ir.regulation_id))
-        rows.append({"regulation": ir.regulation_id, "sign": ir.sign,
-                     "zone": list(r.zone) if r and r.zone else None,
-                     "end_event": r.end_event if r else None,
-                     "abstain": r.abstain if r else ["no_model"], "confidence": ir.confidence})
+    for cid, p in sorted(packets.items()):
+        ir = irs.get(cid)
+        start = p.s_sign
+        codes = (p.sign_group or {}).get("main", {}).get("codes") or []
+        row = {"clip_id": ctx.clip_id, "regulation": cid, "sign": None, "detector_sign": codes[0]["code"] if codes else None,
+               "start_s": start, "zone": None, "end_event": None, "end_type": None, "abstain": [],
+               "effective": False, "confidence": None}
+        if ir is None:
+            v = rejected.get(cid)
+            row["abstain"] = [f"validator:{c}" for c in v["issues"]] if v else ["no_ir"]
+            rows.append(row)
+            continue
+        if start is not None:
+            start += float(ir.start.get("offset_m", 0) or 0)
+        r = res.get(atom(cid))
+        types = {atom(e["id"]): (e["id"], e["type"]) for e in p.timeline}
+        end_id, end_type = types.get(r.end_event, (None, None)) if r and r.end_event else (None, None)
+        if r and r.zone and r.zone[1] is None:
+            end_type = "open"
+        elif r and r.zone and end_id is None:
+            end_type = "length" if ir.end_event == "length" else end_type
+        row.update(sign=ir.sign, start_s=start, zone=list(r.zone) if r and r.zone else None, end_event=end_id,
+                   end_type=end_type, abstain=list(r.abstain) if r else ["no_model"],
+                   effective=bool(r and r.zone and not r.suppressed), confidence=ir.confidence)
+        if r and r.overridden_on:
+            row["overridden_on"] = [{"aspect": a, "by": b} for a, b in r.overridden_on]
+        rows.append(row)
     write_jsonl(ctx.f("zones.jsonl"), rows)
 
 

@@ -3,6 +3,7 @@
 | File | Metric | Thí nghiệm |
 | --- | --- | --- |
 | `detection.py` | Gọi lại `traffic-sign-dath-backup/scripts/compute_metrics.py` (mAP50, mAP50:95, P/R/F1 tại ngưỡng F1 tốt nhất, recall biển nhỏ, latency) để số mới so được với E1/E2 | X1 |
+| `zone_match.py` | Ghép dự đoán với gold (cùng clip, cùng mã, khoảng cách điểm bắt đầu ≤ ngưỡng, ghép tối ưu) và chấm: coverage, ZoneIoU (trên phần quyết định và đầu cuối), độ đúng loại kết thúc, precision/recall quy định, risk–coverage | X6 |
 | `metrics.py` | `cer` (OCR) | X2 |
 | | `rule_prf`: precision/recall/F1 quy định, khớp theo (sign, end type, condition) như cách đo của MapDR | X3 |
 | | `event_recall`: sự kiện đúng kiểu trong cửa sổ ±`window_m` trên trục s | X5 |

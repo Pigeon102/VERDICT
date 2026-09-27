@@ -66,8 +66,9 @@ STAGES: List[Stage] = [
     Stage("validate", "0.1", "verdict.validator.validate",
           ("ir_raw.jsonl", "packets/<variant>.jsonl", "ontology/build/"), ("ir.jsonl", "validation.jsonl"),
           "reasoning", "B", "X3"),
-    Stage("reason", "0.1", "verdict.reasoning.asp_runner",
-          ("ir.jsonl", "packets/<variant>.jsonl", "asp/zone.lp", "ontology/build/facts.lp"), ("zones.jsonl",),
+    Stage("reason", "0.2", "verdict.reasoning.asp_runner",
+          ("ir.jsonl", "validation.jsonl", "packets/<variant>.jsonl", "asp/zone.lp", "asp/priority.lp",
+           "ontology/build/facts.lp"), ("zones.jsonl",),
           "reasoning", "A+B", "X6"),
 ]
 

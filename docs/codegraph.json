@@ -31,6 +31,24 @@
     "experiments.x2_ocr",
     "experiments.x3_mllm",
     "experiments.x5_events",
+    "verdict.eval.zone_match"
+   ]
+  },
+  "verdict.eval.zone_match": {
+   "path": "src/verdict/eval/zone_match.py",
+   "kind": "module",
+   "summary": "Match predicted regulations to gold regulations (X6) and score the zones.",
+   "imports": [
+    "verdict.eval.metrics"
+   ],
+   "defines": [
+    "Match",
+    "MatchResult",
+    "match",
+    "score",
+    "per_gold_rows"
+   ],
+   "imported_by": [
     "experiments.x6_zone"
    ]
   },
@@ -784,14 +802,15 @@
   "experiments.x6_zone": {
    "path": "experiments/x6_zone/run.py",
    "kind": "experiment",
-   "summary": "X6: score predicted zones against the frozen gold set D9.",
+   "summary": "X6: score predicted zones against the frozen gold set D9 (or any gold file).",
    "imports": [
-    "verdict.eval.metrics",
+    "verdict.eval.zone_match",
     "verdict.utils.config",
     "verdict.utils.jsonl",
     "verdict.utils.rundir"
    ],
    "defines": [
+    "load_predictions",
     "main"
    ],
    "imported_by": []
@@ -801,6 +820,10 @@
   [
    "verdict.eval.detection",
    "verdict.utils.config"
+  ],
+  [
+   "verdict.eval.zone_match",
+   "verdict.eval.metrics"
   ],
   [
    "verdict.events.collect",
@@ -1164,7 +1187,7 @@
   ],
   [
    "experiments.x6_zone",
-   "verdict.eval.metrics"
+   "verdict.eval.zone_match"
   ],
   [
    "experiments.x6_zone",
@@ -1399,12 +1422,14 @@
   },
   {
    "name": "reason",
-   "version": "0.1",
+   "version": "0.2",
    "module": "verdict.reasoning.asp_runner",
    "inputs": [
     "ir.jsonl",
+    "validation.jsonl",
     "packets/<variant>.jsonl",
     "asp/zone.lp",
+    "asp/priority.lp",
     "ontology/build/facts.lp"
    ],
    "outputs": [

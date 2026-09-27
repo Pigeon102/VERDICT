@@ -8,6 +8,7 @@ Nguồn: `src/verdict/pipeline/stages.py`. Hình thang = file trong thư mục l
 
 ```mermaid
 flowchart TD
+  n_f_asp_priority_lp[/"asp/priority.lp"/]
   n_f_asp_zone_lp[/"asp/zone.lp"/]
   n_f_checkpoints_e1_yolo26m_best_pt[/"checkpoints/e1_yolo26m_best.pt"/]
   n_f_clip_[/"clip/"/]
@@ -95,8 +96,10 @@ flowchart TD
   n_s_validate --> n_f_validation_jsonl
   n_s_reason(["reason<br/>X6 · A+B · ready"])
   n_f_ir_jsonl --> n_s_reason
+  n_f_validation_jsonl --> n_s_reason
   n_f_packets__variant__jsonl --> n_s_reason
   n_f_asp_zone_lp --> n_s_reason
+  n_f_asp_priority_lp --> n_s_reason
   n_f_ontology_build_facts_lp --> n_s_reason
   n_s_reason --> n_f_zones_jsonl
 ```
@@ -154,6 +157,7 @@ flowchart LR
   subgraph n_pkg_eval[eval]
     n_verdict_eval_detection[detection]
     n_verdict_eval_metrics[metrics]
+    n_verdict_eval_zone_match[zone_match]
   end
   subgraph n_pkg_events[events]
     n_verdict_events_collect[collect]
@@ -215,6 +219,7 @@ flowchart LR
     n_verdict_validator_validate[validate]
   end
   n_verdict_eval_detection --> n_verdict_utils_config
+  n_verdict_eval_zone_match --> n_verdict_eval_metrics
   n_verdict_events_collect --> n_verdict_geometry_ego_s
   n_verdict_events_collect --> n_verdict_schemas_io
   n_verdict_events_intersection --> n_verdict_geometry_ego_s
@@ -285,7 +290,8 @@ flowchart LR
 | Module | File | Mô tả | Định nghĩa | Import | Được dùng bởi |
 | --- | --- | --- | --- | --- | --- |
 | `verdict.eval.detection` | [detection.py](../src/verdict/eval/detection.py) | Detection metrics (X1) via the shared E1 script. | `compute` | `utils.config` | — |
-| `verdict.eval.metrics` | [metrics.py](../src/verdict/eval/metrics.py) | Metrics for X2-X6 (detection metrics for X1 live in verdict.eval.detection). | `edit_distance`, `cer`, `event_recall`, `rule_key`, `rule_prf`, `zone_iou`, `risk_coverage`, `aurc` | — | `experiments.x2_ocr`, `experiments.x3_mllm`, `experiments.x5_events`, `experiments.x6_zone` |
+| `verdict.eval.metrics` | [metrics.py](../src/verdict/eval/metrics.py) | Metrics for X2-X6 (detection metrics for X1 live in verdict.eval.detection). | `edit_distance`, `cer`, `event_recall`, `rule_key`, `rule_prf`, `zone_iou`, `risk_coverage`, `aurc` | — | `experiments.x2_ocr`, `experiments.x3_mllm`, `experiments.x5_events`, `eval.zone_match` |
+| `verdict.eval.zone_match` | [zone_match.py](../src/verdict/eval/zone_match.py) | Match predicted regulations to gold regulations (X6) and score the zones. | `Match`, `MatchResult`, `match`, `score`, `per_gold_rows` | `eval.metrics` | `experiments.x6_zone` |
 | `verdict.events.collect` | [collect.py](../src/verdict/events/collect.py) | Collect candidate termination events on the s axis (X5) -> events.jsonl. | `from_tracks`, `video_end`, `merge`, `classify_junctions` | `geometry.ego_s`, `schemas.io` | `pipeline.execute` |
 | `verdict.events.features` | [features.py](../src/verdict/events/features.py) | Per-frame features for the intersection detector. | `extract` | — | — |
 | `verdict.events.intersection` | [intersection.py](../src/verdict/events/intersection.py) | Intersection event detector (X5). | `peaks`, `from_scores` | `geometry.ego_s`, `schemas.io` | `experiments.x5_events`, `pipeline.execute` |
@@ -331,7 +337,7 @@ flowchart LR
 | x3_mllm | [run.py](../experiments/x3_mllm/run.py) | `eval.metrics`, `mllm.client`, `mllm.parse`, `mllm.prompts`, `ontology.loader`, `packet.builder`, `schemas.ir`, `schemas.packet`, `utils.config`, `utils.jsonl`, `utils.rundir`, `validator.validate` |
 | x4_ego_s | [run.py](../experiments/x4_ego_s/run.py) | `geometry.ego_s`, `utils.config`, `utils.rundir` |
 | x5_events | [run.py](../experiments/x5_events/run.py) | `eval.metrics`, `events.intersection`, `utils.config`, `utils.rundir` |
-| x6_zone | [run.py](../experiments/x6_zone/run.py) | `eval.metrics`, `utils.config`, `utils.jsonl`, `utils.rundir` |
+| x6_zone | [run.py](../experiments/x6_zone/run.py) | `eval.zone_match`, `utils.config`, `utils.jsonl`, `utils.rundir` |
 
 ## 6. Stage
 
@@ -349,4 +355,4 @@ flowchart LR
 | `packet` v0.2 | `verdict.packet.builder` | `scene_graph.json`, `ontology/build/` | `packets/<variant>.jsonl` | `packet` | B | X3 | ready |
 | `mllm` v0.1 | `verdict.mllm.client` | `packets/<variant>.jsonl`, `ontology/build/output_schema.json` | `ir_raw.jsonl` | `mllm` | B | X3 | ready-gpu |
 | `validate` v0.1 | `verdict.validator.validate` | `ir_raw.jsonl`, `packets/<variant>.jsonl`, `ontology/build/` | `ir.jsonl`, `validation.jsonl` | `reasoning` | B | X3 | ready |
-| `reason` v0.1 | `verdict.reasoning.asp_runner` | `ir.jsonl`, `packets/<variant>.jsonl`, `asp/zone.lp`, `ontology/build/facts.lp` | `zones.jsonl` | `reasoning` | A+B | X6 | ready |
+| `reason` v0.2 | `verdict.reasoning.asp_runner` | `ir.jsonl`, `validation.jsonl`, `packets/<variant>.jsonl`, `asp/zone.lp`, `asp/priority.lp`, `ontology/build/facts.lp` | `zones.jsonl` | `reasoning` | A+B | X6 | ready |

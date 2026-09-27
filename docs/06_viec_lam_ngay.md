@@ -207,7 +207,7 @@ Giới hạn hiện tại, cần nhớ khi đọc kết quả smoke:
 | X4 toạ độ s | D7 + khoảng cách mốc đo trên bản đồ; phương pháp `vo_depth` chưa viết | Tuần 4–5 |
 | X5 giao lộ | D6 (A); phần trích đặc trưng frame chưa viết | Tuần 5–7 |
 | X3 đầy đủ I0–I4 + oracle | D8 episode (A) | Tuần 7 |
-| X6 zone trên gold | D9 đóng băng (A), gán bằng Annotator + `import_annotations.py`; `experiments/x6_zone/run.py` còn phải ghép dự đoán với gold theo clip + mã biển + frame (hiện ghép theo id) | Tuần 9–10 |
+| X6 zone trên gold | D9 đóng băng (A), gán bằng Annotator + `import_annotations.py`; ghép dự đoán với gold đã xong (`verdict.eval.zone_match`) | Tuần 9–10 |
 
 ## 6. Xử lý sự cố
 

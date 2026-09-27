@@ -3,3 +3,5 @@ experiment: x6_zone
 baselines: [Z0_visible_frames, Z1_sign_to_next_intersection]
 ablations: [A_frame_vs_s, C_mllm_direct, G_no_validator_asp, E_always_decide]
 gold: data/07_test/d9_gold_zone/        # read only through verdict.eval
+match_gate_m: 20.0          # prediction and gold starts farther apart than this cannot match (s axis, m)
+iou_ok: 0.5                 # zone IoU counted as correct in risk-coverage and correct_at_iou
