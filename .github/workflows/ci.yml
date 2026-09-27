@@ -52,3 +52,6 @@ jobs:
 
       - name: Ontology graphs are up to date
         run: python scripts/ontology_graph.py --check
+
+      - name: Ontology browser is up to date
+        run: python scripts/build_ontology_browser.py --check

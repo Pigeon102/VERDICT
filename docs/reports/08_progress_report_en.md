@@ -164,6 +164,14 @@ verified: false                             # not yet reviewed by the ontology o
 
 ![Ontology overview](../assets/ontology_graph/overview.png)
 
+**Browsing the ontology.** For day-to-day use we also generate a browser in the style of the Gene Ontology browsers (tools/ontology_browser/ontology_browser.html, built from the same files). The ontology becomes 143 terms and 481 typed relations in eight aspects: road signs, supplementary plates, kinds of zone, zone-ending events, what a plate changes, norms, signals and priority, and the clauses of QCVN 41:2024 that each entry is derived from. On the left you search by code, English or Vietnamese name, or detector class, and browse a tree per aspect. In the middle, the column shows the taxonomy of the selected term (its parents above, its children below), and the other relations sit in lanes on the right: where its zone ends, which plates it accepts, its kind of zone, its norm, which sign ends it, what it overrides, and which clauses it comes from. On the right are the term's details, including the quote from the regulation and the open review notes.
+
+![Ontology browser, one term](../assets/report_week1/ontology_browser_term.png)
+
+A second tab draws the whole ontology as one map, one colour per aspect.
+
+![Ontology browser, map](../assets/report_week1/ontology_browser_map.png)
+
 **The main thing we learned from the regulation: not every prohibition ends at a junction.** Our first draft assumed they all did. Article 26 in fact defines different kinds of zone:
 
 | Kind of zone | Signs | The zone ends when | Source |
