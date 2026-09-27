@@ -81,6 +81,7 @@ verified: false
 notes:
 - detector_classes xác nhận từ checkpoint e1_yolo26m_best.pt (thành viên A, commit fcc0437).
 review_notes:
-- same_family_sign là giả định mô hình (biển tốc độ mới thay biển cũ), Điều 26.8 không nêu; A quyết định giữ hay
-  bỏ.
+- 'ĐÃ KIỂM (Claude, 27/09): GIỮ same_family_sign. Điều 26.8 không liệt kê, nhưng B.27 e (tr. 89) yêu cầu ''đặt biển
+  tốc độ tối đa trung gian'' với đoạn chuyển tiếp tối thiểu 150-250 m khi hạ tốc độ — chỉ có nghĩa nếu biển P.127
+  mới thay giá trị cũ từ vị trí đặt biển. Là suy luận (inferred), không phải quy định trực tiếp. A review.'
 - S.509 'Lối vào/Lối ra' dùng với P.127 ở đoạn nhập/tách làn (B.27 i).

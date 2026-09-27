@@ -26,7 +26,8 @@ source:
   quote: D.17 c) Đoạn đường qua khu vực đông dân cư được xác định bắt đầu bằng biển số R.420 "Bắt đầu khu đông dân
     cư" và kết thúc bằng biển số R.421 "Hết khu đông dân cư".
 verified: false
-class_mapping: draft
 review_notes:
+- 'ĐÃ KIỂM (Claude, 27/09): lớp 79 ''Residential area'' (classid.csv: ''Khu dân cư''); ảnh mẫu là biển nền xanh,
+  hình thành phố trắng = Hình D.19 R.420.'
 - Nút giao không kết thúc R.420 (Điều 34.3 loại R.420, R.421 khỏi quy tắc nhắc lại sau nút giao).
 - Trong R.420 gặp P.127 thì theo P.127 (D.17 d) → quy tắc ưu tiên.

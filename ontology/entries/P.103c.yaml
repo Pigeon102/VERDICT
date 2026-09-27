@@ -29,10 +29,12 @@ source:
   - 20
   quote: B.3 b) ... đặt biển số P.103b "Cấm xe ô tô rẽ phải" hay biển số P.103c "Cấm xe ô tô rẽ trái".
 verified: false
-class_mapping: draft
 review_notes:
-- 'MÂU THUẪN trong văn bản: Điều 22.1 (tr. 20) ghi ''P.103(b,c): Cấm xe ô tô rẽ trái; Cấm xe ô tô rẽ phải'' (b =
-  trái), còn Phụ lục B.3 (tr. 80-81) ghi P.103b = rẽ phải, P.103c = rẽ trái. Bản nháp theo B.3; A kiểm bằng Hình
-  B.3.'
+- 'ĐÃ KIỂM (Claude, 27/09): P.103c = CẤM Ô TÔ RẼ TRÁI. Điều 22.1 (tr. 20) liệt kê ''P.103(b,c): Cấm xe ô tô rẽ trái;
+  Cấm xe ô tô rẽ phải'' theo thứ tự ngược, nhưng lời văn B.3 b và Hình B.3 (tr. 81) vẽ P.103b mũi tên rẽ PHẢI, P.103c
+  mũi tên rẽ TRÁI → theo hình vẽ.'
+- 'Lớp 74 ''No left turn for cars'' (classid.csv: ''Cấm ô tô rẻ trái''): 10/12 ảnh mẫu là mũi tên rẽ trái (P.103c);
+  1 cảnh (2 ảnh augment) là mũi tên rẽ phải (P.103b) bị gán nhầm vào lớp này → nhiễu nhãn; P.103b không có lớp riêng.
+  Nhiều mẫu có biển phụ S.508 ''6:00-22:00''.'
 - P.103 nằm trong khoảng P.101-P.120 của Điều 26.3 (không phạm vi) nhưng là biển cấm rẽ nên để at_junction; A quyết
   định.

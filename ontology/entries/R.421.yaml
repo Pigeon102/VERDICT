@@ -25,6 +25,6 @@ source:
   - 127
   quote: D.18 Để báo hiệu hết đoạn đường qua phạm vi khu đông dân cư, đặt biển số R.421 "Hết khu đông dân cư".
 verified: false
-class_mapping: draft
 review_notes:
-- Tên lớp 'sparsely populated area' đoán là R.421; A kiểm ảnh mẫu (có thể là biển chỉ dẫn khác).
+- 'ĐÃ KIỂM (Claude, 27/09): lớp 80 ''sparsely populated area'' (classid.csv: ''Khu ít dân cư''); ảnh mẫu là hình
+  thành phố có vạch đỏ chéo = Hình D.20 R.421 ''Hết khu đông dân cư''.'

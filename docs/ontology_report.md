@@ -18,10 +18,10 @@
 | Biển chính / biển phụ | 31 / 6 |
 | Lớp detector (E1, 82 lớp) có mã QCVN | 39/82 |
 | Lớp cần tra mã / ngoài phạm vi M1 / không phải biển | 14 / 27 / 2 |
-| Tình huống ASP (theo luật / theo rule) | 7 / 9 |
-| Kết quả chạy tình huống ASP | 16/16 pass |
-| Câu hỏi mở cho Người A | 33 |
-| Ánh xạ lớp → mã còn là nháp | 20 |
+| Tình huống ASP (theo luật / theo rule) | 8 / 9 |
+| Kết quả chạy tình huống ASP | 17/17 pass |
+| Câu hỏi mở cho Người A | 36 |
+| Ánh xạ lớp → mã còn là nháp | 16 |
 
 ## 2. Điều khoản được mã hoá
 
@@ -37,7 +37,7 @@ Văn bản gốc: Thông tư 51/2024/TT-BGTVT kèm QCVN 41:2024/BGTVT ([docs/ref
 | 26.5 | P.128 |
 | 26.6 | P.123a, P.123b |
 | 26.7 | P.124a, P.124b, P.124c, P.124d, P.124e |
-| 26.8 | P.125, P.127, P.130, P.131a, P.131b, P.131c |
+| 26.8 | P.125, P.127, P.127a, P.130, P.131a, P.131b, P.131c |
 | 34.3 | R.420 |
 | B.1 | P.101 |
 | B.2 | P.102 |
@@ -111,7 +111,7 @@ Văn bản gốc: Thông tư 51/2024/TT-BGTVT kèm QCVN 41:2024/BGTVT ([docs/ref
 | P.124e | Cấm ô tô rẽ trái và quay đầu xe | Cấm (P) | at_junction | intersection (+ chỗ mở dải phân cách (Điều 26.7)) | No U-Turn and Left Turn for Cars | 26.7, B.24 e (tr. 23, 87) | ☐ |
 | P.125 | Cấm vượt | Cấm (P) | segment | intersection, DP.133, DP.135 | No Overtaking | 26.8, B.25 c (tr. 23, 88) | ☐ |
 | P.127 | Tốc độ tối đa cho phép | Cấm (P) | segment | intersection, DP.134, DP.135, same_family_sign | Speed limit 10km/h, Speed limit 20km/h, Speed limit 30km/h, Speed limit 40hm/h, Speed limit 50hm/h, Speed limit 60hm/h, Speed limit 70hm/h, Speed limit 80hm/h, Speed limit 90km/h, Speed limit 100km/h, Speed limit 110km/h, Speed limit 120km/h | 26.8, B.27, B.34 b (tr. 23, 89, 95) | ☐ |
-| P.127a | Tốc độ tối đa cho phép về ban đêm | Cấm (P) | segment | R.421, DP.135 | — | B.27a a (tr. 91) | ☐ |
+| P.127a | Tốc độ tối đa cho phép về ban đêm | Cấm (P) | segment | intersection, R.421, DP.135 | — | 26.8, B.27a a (tr. 23, 91) | ☐ |
 | P.128 | Cấm sử dụng còi | Cấm (P) | distance | DP.135 (+ hết độ dài ghi trên biển phụ S.501) | No Horns | 26.5, B.28 b (tr. 22, 93) | ☐ |
 | P.130 | Cấm dừng xe và đỗ xe | Cấm (P) | segment | intersection, DP.135, designated_stop_area | No Stopping & No Parking | 26.8, B.30 b (tr. 23, 93) | ☐ |
 | P.131a | Cấm đỗ xe | Cấm (P) | segment | intersection, DP.135, designated_stop_area | No Parking | 26.8, B.31 (tr. 23, 94) | ☐ |
@@ -138,7 +138,7 @@ Văn bản gốc: Thông tư 51/2024/TT-BGTVT kèm QCVN 41:2024/BGTVT ([docs/ref
 | P.124e | ✓ |  |  |  |  |  |  |
 | P.125 | ✓ |  |  | ✓ |  | ✓ |  |
 | P.127 | ✓ | ✓ |  |  | ✓ | ✓ |  |
-| P.127a |  |  |  |  |  | ✓ | ✓ |
+| P.127a | ✓ |  |  |  |  | ✓ | ✓ |
 | P.128 |  |  |  |  |  | ✓ |  |
 | P.130 | ✓ |  | ✓ |  |  | ✓ |  |
 | P.131a | ✓ |  | ✓ |  |  | ✓ |  |
@@ -227,7 +227,7 @@ Lớp cần tra mã (`ontology/unmapped.yaml`, Người A quyết định):
 | Lớp | Nhóm đoán | Mã ứng viên | Ghi chú |
 | --- | --- | --- | --- |
 | No Two or Three-wheeled Vehicles | prohibition | P.111b, P.111c, P.104 | không trùng tên biển nào ở Điều 22.1 |
-| No Moto Turn Left | prohibition | — | Điều 22.1 không có biển 'cấm xe máy rẽ trái'; có thể là P.104 + S.503/biểu tượng ghép |
+| No Moto Turn Left | prohibition | — | Điều 22.1 không có biển 'cấm xe máy rẽ'. classid.csv ghi tiếng Việt 'Cấm xe máy rẻ phải' (ngược tên tiếng Anh); ảnh mẫu mờ: xe máy + mũi tên rẽ. Có thể là biển của QCVN cũ; A xem ảnh rõ hơn |
 | Turn Right Only | mandatory | R.302a, R.302b, R.307 | biển hiệu lệnh hướng đi; A tra Phụ lục D |
 | Turn Left | mandatory | — | Phụ lục D (hướng đi phải theo) |
 | Turn Right | mandatory | — | Phụ lục D (hướng đi phải theo) |
@@ -258,9 +258,10 @@ Chưa có file kết quả lọc; chạy `scripts/scope_filter_roadbuddy.py` r�
 | legal | L02_speed_not_ended_by_dp133 | QCVN 41:2024 Phụ lục B.33 (tr. 95) - DP.133 only ends P.125 and P.126 | abstain(r1,end_type_not_allowed) | ✅ |
 | legal | L03_alley_does_not_end_parking_ban | QCVN 41:2024 Điều 26.9 (tr. 23) - junctions with alleys/driveways do not end a prohibition | abstain(r1,end_type_not_allowed); zone(r2,1000,3000) | ✅ |
 | legal | L04_road_entry_has_no_end | QCVN 41:2024 Điều 26.3 (tr. 22) - P.101..P.120 have no scope and no end sign | abstain(r1,end_type_not_allowed); zone_open(r2,1000) | ✅ |
-| legal | L05_night_speed_ends_at_r421 | QCVN 41:2024 Phụ lục B.27a a (tr. 91) - P.127a applies up to R.421 | zone(r1,0,6000) | ✅ |
+| legal | L05_night_speed_ends_at_r421 | QCVN 41:2024 Điều 26.8 + Phụ lục B.27a a (tr. 23, 91) - P.127a ends at the EARLIEST of the next junction, R.421, DP.135 | abstain(r1,earlier_valid_event_skipped) | ✅ |
 | legal | L06_dp135_ends_no_overtaking | QCVN 41:2024 Phụ lục B.25 c, B.35 b (tr. 88, 95) - DP.135 ends P.125 | zone(r1,1000,2500) | ✅ |
 | legal | L07_turn_ban_not_ended_by_dp135 | QCVN 41:2024 Điều 26.6, Phụ lục B.35 b (tr. 23, 95) - P.123 acts at its junction; DP.135 lists P.121, P.125-P.131 only | abstain(r1,end_type_not_allowed) | ✅ |
+| legal | L08_night_speed_ends_at_junction | QCVN 41:2024 Điều 26.8 (tr. 23) - P.127(a,b,c) ends at the next adjoining junction | zone(r1,0,1500); abstain(r2,end_type_not_allowed) | ✅ |
 | rule | 01_intersection_basic | Sign at s=100m, intersection at s=250m, MLLM picks the intersection. | zone(r1,1000,2500); zone_end_event(r1,e1) | ✅ |
 | rule | 02_skipped_earlier_event | MLLM picks the end sign at 250m but skips a confident intersection at 180m. | abstain(r1,earlier_valid_event_skipped) | ✅ |
 | rule | 03_low_conf_alley_ignored | A low-confidence "intersection" at 180m (e.g. a small alley) does not block | zone(r1,1000,2500) | ✅ |
@@ -288,12 +289,14 @@ Lấy từ trường `review_notes` của từng entry. Trả lời xong thì s�
 - **P.103a**
   - Quan sát được vì biết loại xe của chính xe ghi hình (ô tô).
 - **P.103c**
-  - MÂU THUẪN trong văn bản: Điều 22.1 (tr. 20) ghi 'P.103(b,c): Cấm xe ô tô rẽ trái; Cấm xe ô tô rẽ phải' (b = trái), còn Phụ lục B.3 (tr. 80-81) ghi P.103b = rẽ phải, P.103c = rẽ trái. Bản nháp theo B.3; A kiểm bằng Hình B.3.
+  - ĐÃ KIỂM (Claude, 27/09): P.103c = CẤM Ô TÔ RẼ TRÁI. Điều 22.1 (tr. 20) liệt kê 'P.103(b,c): Cấm xe ô tô rẽ trái; Cấm xe ô tô rẽ phải' theo thứ tự ngược, nhưng lời văn B.3 b và Hình B.3 (tr. 81) vẽ P.103b mũi tên rẽ PHẢI, P.103c mũi tên rẽ TRÁI → theo hình vẽ.
+  - Lớp 74 'No left turn for cars' (classid.csv: 'Cấm ô tô rẻ trái'): 10/12 ảnh mẫu là mũi tên rẽ trái (P.103c); 1 cảnh (2 ảnh augment) là mũi tên rẽ phải (P.103b) bị gán nhầm vào lớp này → nhiễu nhãn; P.103b không có lớp riêng. Nhiều mẫu có biển phụ S.508 '6:00-22:00'.
   - P.103 nằm trong khoảng P.101-P.120 của Điều 26.3 (không phạm vi) nhưng là biển cấm rẽ nên để at_junction; A quyết định.
 - **P.106a**
   - Lớp 'No Trucks' có thể gồm cả P.106b (có số tấn); A kiểm ảnh mẫu.
 - **P.107a**
-  - Tên lớp 'No bus' nhưng B.7a ghi rõ P.107a KHÔNG cấm xe buýt; A kiểm ảnh mẫu của lớp.
+  - ĐÃ KIỂM (Claude, 27/09): lớp 44 'No bus' (classid.csv: 'Cấm xe buýt') = P.107a. Hình B.7a vẽ đúng biểu tượng xe buýt gạch chéo; ảnh mẫu dataset là biển này kèm biển phụ 'CẤM XE Ô TÔ > 16 CHỖ' (đúng cách dùng ở B.7a b). Tên lớp theo hình vẽ; về luật P.107a cấm ô tô khách, KHÔNG cấm xe buýt.
+  - Ý nghĩa cho pipeline: biển phụ số chỗ ngồi thu hẹp vehicle_scope; xe ghi hình (ô tô con) thường không thuộc phạm vi cấm.
 - **P.117**
   - Không kiểm chứng được từ camera: cần chiều cao xe → vi phạm luôn abstain (ví dụ cho bảng khả năng kiểm chứng).
 - **P.123a**
@@ -303,11 +306,11 @@ Lấy từ trường `review_notes` của từng entry. Trả lời xong thì s�
   - Bỏ same_family_sign khỏi ends_at: Điều 26.8 không nêu; biển nhắc lại chỉ kéo dài lệnh cấm.
   - B.25 c viết 'P.133', 'P.135' (thiếu chữ D) — lỗi đánh máy trong văn bản, hiểu là DP.133, DP.135.
 - **P.127**
-  - same_family_sign là giả định mô hình (biển tốc độ mới thay biển cũ), Điều 26.8 không nêu; A quyết định giữ hay bỏ.
+  - ĐÃ KIỂM (Claude, 27/09): GIỮ same_family_sign. Điều 26.8 không liệt kê, nhưng B.27 e (tr. 89) yêu cầu 'đặt biển tốc độ tối đa trung gian' với đoạn chuyển tiếp tối thiểu 150-250 m khi hạ tốc độ — chỉ có nghĩa nếu biển P.127 mới thay giá trị cũ từ vị trí đặt biển. Là suy luận (inferred), không phải quy định trực tiếp. A review.
   - S.509 'Lối vào/Lối ra' dùng với P.127 ở đoạn nhập/tách làn (B.27 i).
 - **P.127a**
   - Không có lớp detector (checkpoint không có biển tốc độ ban đêm).
-  - MÂU THUẪN: Điều 26.8 cho P.127(a,b,c) hết hiệu lực ở nơi đường giao nhau tiếp giáp, còn B.27a ghi phạm vi tới R.421. Bản nháp theo B.27a (cụ thể hơn); A quyết định có thêm 'intersection' không.
+  - ĐÃ KIỂM (Claude, 27/09): Điều 26.8 gọi đích danh P.127(a,b,c) hết ở nút giao tiếp giáp; B.27a nói biển 'chỉ có hiệu lực ... trong phạm vi ... đến R.421' — đó là giới hạn trên. Đọc chung không mâu thuẫn: hết ở điểm SỚM NHẤT trong {nút giao, R.421, DP.135}. Đã thêm 'intersection'. A review.
   - Trong phạm vi P.127a, gặp P.127 thì theo P.127 (B.27a b) → quy tắc ưu tiên cho priority.lp.
 - **P.128**
   - Không kiểm chứng được: video chỉ có hình, không có âm thanh.
@@ -323,16 +326,17 @@ Lấy từ trường `review_notes` của từng entry. Trả lời xong thì s�
 - **P.139**
   - Điều 26 không nêu P.136-P.139; at_junction suy từ B.39.
 - **R.420**
+  - ĐÃ KIỂM (Claude, 27/09): lớp 79 'Residential area' (classid.csv: 'Khu dân cư'); ảnh mẫu là biển nền xanh, hình thành phố trắng = Hình D.19 R.420.
   - Nút giao không kết thúc R.420 (Điều 34.3 loại R.420, R.421 khỏi quy tắc nhắc lại sau nút giao).
   - Trong R.420 gặp P.127 thì theo P.127 (D.17 d) → quy tắc ưu tiên.
 - **R.421**
-  - Tên lớp 'sparsely populated area' đoán là R.421; A kiểm ảnh mẫu (có thể là biển chỉ dẫn khác).
+  - ĐÃ KIỂM (Claude, 27/09): lớp 80 'sparsely populated area' (classid.csv: 'Khu ít dân cư'); ảnh mẫu là hình thành phố có vạch đỏ chéo = Hình D.20 R.421 'Hết khu đông dân cư'.
 - **S.503**
   - S.503d = vị trí kết thúc, S.503f = vị trí bắt đầu cấm (B.30 b); cần phân loại a-f bằng hình.
 - **S.508**
   - Ngữ pháp OCR hiện chỉ đọc khoảng giờ; cần thêm ngày chẵn/lẻ, thứ trong tuần, '>N phút' (F.10).
 
-- **Ánh xạ lớp detector → mã đang là nháp** (đoán theo tên lớp), cần xem ảnh mẫu của lớp: P.103a, P.103c, P.104, P.106a, P.107, P.107a, P.117, P.123b, P.124a, P.124b, P.124c, P.124d, P.124e, P.128, P.131b, P.131c, P.137, P.139, R.420, R.421.
+- **Ánh xạ lớp detector → mã đang là nháp** (đoán theo tên lớp), cần xem ảnh mẫu của lớp: P.103a, P.104, P.106a, P.107, P.117, P.123b, P.124a, P.124b, P.124c, P.124d, P.124e, P.128, P.131b, P.131c, P.137, P.139.
 
 ## 12. Giới hạn hiện tại
 

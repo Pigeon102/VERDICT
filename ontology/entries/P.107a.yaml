@@ -30,6 +30,9 @@ source:
     có biển báo hết cấm. / B.7a a) Để báo đường cấm ô tô chở khách đi qua trừ các xe ưu tiên theo quy định, đặt
     biển số P.107a "Cấm xe ô tô khách". Biển này không cấm xe buýt.
 verified: false
-class_mapping: draft
 review_notes:
-- Tên lớp 'No bus' nhưng B.7a ghi rõ P.107a KHÔNG cấm xe buýt; A kiểm ảnh mẫu của lớp.
+- 'ĐÃ KIỂM (Claude, 27/09): lớp 44 ''No bus'' (classid.csv: ''Cấm xe buýt'') = P.107a. Hình B.7a vẽ đúng biểu tượng
+  xe buýt gạch chéo; ảnh mẫu dataset là biển này kèm biển phụ ''CẤM XE Ô TÔ > 16 CHỖ'' (đúng cách dùng ở B.7a b).
+  Tên lớp theo hình vẽ; về luật P.107a cấm ô tô khách, KHÔNG cấm xe buýt.'
+- 'Ý nghĩa cho pipeline: biển phụ số chỗ ngồi thu hẹp vehicle_scope; xe ghi hình (ô tô con) thường không thuộc phạm
+  vi cấm.'

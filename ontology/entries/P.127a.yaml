@@ -10,6 +10,7 @@ extent:
   kind: segment
   start: sign_position
   ends_at:
+  - intersection
   - R.421
   - DP.135
 family: night_speed_limit
@@ -24,14 +25,17 @@ observability:
 source:
   doc: QCVN 41:2024/BGTVT
   clauses:
+  - '26.8'
   - B.27a a
   pages:
+  - 23
   - 91
   quote: B.27a a) ... Biển chỉ có hiệu lực trong thời gian ghi trên biển và trong phạm vi từ vị trí đặt biển đến
     vị trí biển số R.421 "Hết khu đông dân cư". Biển được đặt sau vị trí biển số R.420 "Bắt đầu khu đông dân cư".
 verified: false
 review_notes:
 - Không có lớp detector (checkpoint không có biển tốc độ ban đêm).
-- 'MÂU THUẪN: Điều 26.8 cho P.127(a,b,c) hết hiệu lực ở nơi đường giao nhau tiếp giáp, còn B.27a ghi phạm vi tới
-  R.421. Bản nháp theo B.27a (cụ thể hơn); A quyết định có thêm ''intersection'' không.'
+- 'ĐÃ KIỂM (Claude, 27/09): Điều 26.8 gọi đích danh P.127(a,b,c) hết ở nút giao tiếp giáp; B.27a nói biển ''chỉ
+  có hiệu lực ... trong phạm vi ... đến R.421'' — đó là giới hạn trên. Đọc chung không mâu thuẫn: hết ở điểm SỚM
+  NHẤT trong {nút giao, R.421, DP.135}. Đã thêm ''intersection''. A review.'
 - Trong phạm vi P.127a, gặp P.127 thì theo P.127 (B.27a b) → quy tắc ưu tiên cho priority.lp.

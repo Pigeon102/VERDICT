@@ -8,7 +8,7 @@
 
 needs_code:
   "No Two or Three-wheeled Vehicles": {group_guess: prohibition, candidates: [P.111b, P.111c, P.104], note: "không trùng tên biển nào ở Điều 22.1"}
-  "No Moto Turn Left": {group_guess: prohibition, candidates: [], note: "Điều 22.1 không có biển 'cấm xe máy rẽ trái'; có thể là P.104 + S.503/biểu tượng ghép"}
+  "No Moto Turn Left": {group_guess: prohibition, candidates: [], note: "Điều 22.1 không có biển 'cấm xe máy rẽ'. classid.csv ghi tiếng Việt 'Cấm xe máy rẻ phải' (ngược tên tiếng Anh); ảnh mẫu mờ: xe máy + mũi tên rẽ. Có thể là biển của QCVN cũ; A xem ảnh rõ hơn"}
   "Turn Right Only": {group_guess: mandatory, candidates: [R.302a, R.302b, R.307], note: "biển hiệu lệnh hướng đi; A tra Phụ lục D"}
   "Turn Left": {group_guess: mandatory, candidates: [], note: "Phụ lục D (hướng đi phải theo)"}
   "Turn Right": {group_guess: mandatory, candidates: [], note: "Phụ lục D (hướng đi phải theo)"}

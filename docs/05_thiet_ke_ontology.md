@@ -98,7 +98,7 @@ Trong kiến trúc M1, MLLM chọn **sự kiện kết thúc cụ thể** (`term
 1. **Chốt phạm vi**: khoảng 30–50 mã, phủ hết 82 lớp detector, toàn bộ biển cấm P và hết cấm DP, R.420/R.421, biển phụ S.501–S.509. Không làm cả QCVN.
 2. **Trích xuất**: LLM soạn nháp từng mục từ văn bản; Người A kiểm từng mục với điều khoản gốc và ghi trích dẫn; Người B kiểm chéo riêng phần luật bắt đầu/kết thúc. *Trạng thái 27/09: 37 mục nháp có trích dẫn; chờ Người A đối chiếu (danh sách câu hỏi trong [báo cáo ontology](ontology_report.md#11-câu-hỏi-mở-cho-người-a)).*
 3. **Viết rule ASP theo họ biển**, không theo từng mã.
-4. **Test tình huống** như unit test, tối thiểu 40 test (ví dụ: biển cấm ở s=100, nút giao ở s=250 → zone [100, 250]). Hai loại: `asp/tests/cases/` (rule, tự khai fact) và `asp/tests/legal/` (chạy cùng ontology thật, mỗi file ghi điều khoản căn cứ). Hiện có 9 + 7.
+4. **Test tình huống** như unit test, tối thiểu 40 test (ví dụ: biển cấm ở s=100, nút giao ở s=250 → zone [100, 250]). Hai loại: `asp/tests/cases/` (rule, tự khai fact) và `asp/tests/legal/` (chạy cùng ontology thật, mỗi file ghi điều khoản căn cứ). Hiện có 9 + 8.
 5. **Kiểm tra tự động trong CI**: lớp detector nào cũng có ánh xạ; sự kiện nào cũng có `observable`; tổ hợp biển phụ hợp lệ.
 6. **Gắn phiên bản**: v0.1 (tuần 2, class map), v0.5 (tuần 4, schema + ASP), **v1.0 (tuần 8) đóng băng** trước khi gán gold zone.
 

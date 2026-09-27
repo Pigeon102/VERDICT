@@ -43,7 +43,7 @@ Văn bản gốc QCVN 41:2024 đã có ([docs/refs/](refs/README.md), tải PDF 
 3. Kiểm: `python -m pytest -q tests/test_ontology.py tests/test_asp_zone.py`. Sửa `ends_at` trái luật thì test ở `asp/tests/legal/` hỏng.
 4. Chạy lại báo cáo, commit cả entry lẫn `docs/ontology_report.md`; xong v0.1 thì `git tag onto-v0.1 && git push --tags`.
 
-Những quyết định cần A trước tiên (chi tiết trong báo cáo): mâu thuẫn mã P.103b/P.103c giữa Điều 22.1 và Phụ lục B.3; P.127a hết ở R.421 (B.27a) hay cả ở nút giao (Điều 26.8); có giữ giả định `same_family_sign` cho P.127 không; lớp `No bus` có đúng là P.107a không (B.7a nói P.107a không cấm xe buýt); lớp `Residential area` / `sparsely populated area` có đúng là R.420 / R.421 không.
+Năm câu hỏi lớn nhất (P.103b/P.103c, điểm kết thúc của P.127a, `same_family_sign`, lớp `No bus`, R.420/R.421) đã được kiểm bằng hình vẽ trong văn bản và ảnh mẫu dataset; kết luận và bằng chứng ở [07_quyet_dinh_ontology.md](07_quyet_dinh_ontology.md), chờ review.
 
 **Xong khi:** mọi mục trong scope `verified: true`, 14 lớp `needs_code` đã có mã hoặc được chuyển sang ngoài phạm vi, `pytest` pass.
 
