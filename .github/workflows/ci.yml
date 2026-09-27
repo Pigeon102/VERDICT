@@ -1,0 +1,48 @@
+# CI for VERDICT: runs on every push to main and on every pull request.
+# What it checks and why: docs/reports/02_ci.md
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: tests (python ${{ matrix.python }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.9", "3.11"]      # 3.9 = team laptops, 3.11 = conda envs on the GPU server
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: pyproject.toml
+
+      - name: Install (dev extras include clingo; OpenCV so test_execute is not skipped)
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]" opencv-python-headless
+
+      - name: Unit + ASP tests
+        run: python -m pytest -q -rs
+
+      - name: Ontology compiles
+        run: python -m verdict.ontology.compiler --ontology ontology --out "$RUNNER_TEMP/onto"
+
+      - name: Code graph is up to date
+        run: python scripts/gen_codegraph.py --check
+
+      - name: Ontology report is up to date
+        run: python scripts/ontology_report.py --check

@@ -1,6 +1,6 @@
 # Báo cáo ontology QCVN 41:2024
 
-> Sinh tự động bởi `scripts/ontology_report.py` ngày 27/09/2026 từ `ontology/` (schema v0.3). Không sửa tay; sửa entry rồi chạy lại. Thiết kế và lý do: [05_thiet_ke_ontology.md](05_thiet_ke_ontology.md).
+> Sinh tự động bởi `scripts/ontology_report.py` từ `ontology/` (schema v0.3). Không sửa tay; sửa entry rồi chạy lại (`make ontology-report`); CI kiểm file này khớp với ontology. Thiết kế và lý do: [05_thiet_ke_ontology.md](05_thiet_ke_ontology.md).
 
 **Trạng thái đối chiếu:** 0/37 mục đã được Người A đối chiếu với văn bản gốc (`verified: true`). Mục chưa đối chiếu là **bản nháp có trích dẫn**, chưa dùng làm căn cứ cuối.
 

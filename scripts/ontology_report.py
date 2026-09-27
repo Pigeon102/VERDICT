@@ -10,7 +10,6 @@ installed the ASP scenarios are also executed and their pass/fail status is show
 from __future__ import annotations
 
 import argparse
-import datetime as dt
 import json
 import re
 import sys
@@ -94,8 +93,8 @@ def build_report(onto: Ontology, scope_manifest: Optional[Path]) -> str:
     out: List[str] = [
         "# Báo cáo ontology QCVN 41:2024",
         "",
-        f"> Sinh tự động bởi `scripts/ontology_report.py` ngày {dt.date.today().strftime('%d/%m/%Y')} từ "
-        f"`ontology/` (schema v{onto.schema.get('version')}). Không sửa tay; sửa entry rồi chạy lại. "
+        f"> Sinh tự động bởi `scripts/ontology_report.py` từ `ontology/` (schema v{onto.schema.get('version')}). "
+        "Không sửa tay; sửa entry rồi chạy lại (`make ontology-report`); CI kiểm file này khớp với ontology. "
         "Thiết kế và lý do: [05_thiet_ke_ontology.md](05_thiet_ke_ontology.md).",
         "",
         f"**Trạng thái đối chiếu:** {n_ver}/{len(ent)} mục đã được Người A đối chiếu với văn bản gốc (`verified: true`). "
@@ -248,12 +247,25 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--out", default=str(ROOT / "docs" / "ontology_report.md"))
     ap.add_argument("--scope-manifest", default=None)
+    ap.add_argument("--check", action="store_true", help="fail if --out differs from a fresh report (CI)")
     args = ap.parse_args()
+    try:
+        import clingo  # noqa: F401
+    except ImportError:
+        print("WARNING: clingo not installed; ASP scenarios are not run and the report will differ from CI's "
+              "(pip install -e '.[dev]')", file=sys.stderr)
     onto = load_ontology(ROOT / "ontology")
     text = build_report(onto, Path(args.scope_manifest) if args.scope_manifest else None)
-    with open(args.out, "w", encoding="utf-8", newline="\n") as f:
+    out = Path(args.out)
+    if args.check:
+        if not out.exists() or out.read_text(encoding="utf-8") != text:
+            print(f"stale: {out} -> run `make ontology-report` (with clingo installed) and commit it")
+            sys.exit(1)
+        print("ontology report up to date")
+        return
+    with open(out, "w", encoding="utf-8", newline="\n") as f:
         f.write(text)
-    print(f"-> {args.out}")
+    print(f"-> {out}")
 
 
 if __name__ == "__main__":
