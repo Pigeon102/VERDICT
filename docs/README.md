@@ -4,6 +4,8 @@ Thư mục này chứa toàn bộ tài liệu của VERDICT (Đồ án Tổng h�
 
 ## Đọc theo thứ tự nào
 
+**Người A đọc trước:** [08_ghi_chu_cho_nguoi_A.md](08_ghi_chu_cho_nguoi_A.md) — những gì đã đổi trong ontology từ commit `fcc0437` và việc cần làm tiếp.
+
 **Muốn bắt tay vào làm ngay**: đọc [06_viec_lam_ngay.md](06_viec_lam_ngay.md) (việc làm được với dữ liệu hiện có, lệnh chạy, output). **Người mới vào dự án** đọc theo thứ tự 1 → 4. **Người A** (dataset + ontology) đọc thêm 5, 6, 8. **Người B** (pipeline + model) đọc thêm 6, 7, 9, 10.
 
 | # | File | Nội dung |
@@ -21,6 +23,7 @@ Thư mục này chứa toàn bộ tài liệu của VERDICT (Đồ án Tổng h�
 | 11 | [06_viec_lam_ngay.md](06_viec_lam_ngay.md) | Việc làm được ngay (tuần 1–2) cho từng người: lệnh, output, điều kiện xong, kết quả chạy thử 27/09, xử lý sự cố |
 | 12 | [ontology_report.md](ontology_report.md) | Báo cáo ontology sinh tự động: điều khoản QCVN đã mã hoá, phạm vi hiệu lực, ma trận kết thúc, biển phụ, bảng khả năng kiểm chứng, phủ lớp detector, test ASP, câu hỏi mở |
 | 13 | [07_quyet_dinh_ontology.md](07_quyet_dinh_ontology.md) | 5 quyết định ontology đã tự kiểm bằng văn bản QCVN và ảnh dataset (P.103b/c, P.127a, same_family_sign, No bus, R.420/R.421), kèm bằng chứng, chờ review |
+| 14 | [08_ghi_chu_cho_nguoi_A.md](08_ghi_chu_cho_nguoi_A.md) | Ghi chú bàn giao cho Người A: schema v0.2, thay đổi trên từng mục ontology cũ, 23 mục mới, ảnh hưởng tới lọc RoadBuddy và tool gán nhãn, việc tiếp theo |
 
 Mỗi thư mục code (`configs/`, `ontology/`, `asp/`, `src/verdict/*/`, `experiments/*/`, `scripts/`, `data/`, `results/`, `tests/`) có `README.md` riêng mô tả nội dung, input/output và người phụ trách.
 

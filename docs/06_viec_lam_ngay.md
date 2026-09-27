@@ -32,6 +32,8 @@ python -m pytest -q                                        # phải toàn pass (
 
 ### A1. Ontology v0.1 (hạn cuối tuần 2): đối chiếu bản nháp với văn bản gốc
 
+> Đọc [08_ghi_chu_cho_nguoi_A.md](08_ghi_chu_cho_nguoi_A.md) trước: ontology đã được viết lại từ văn bản gốc sau commit `fcc0437`.
+
 Văn bản gốc QCVN 41:2024 đã có ([docs/refs/](refs/README.md), tải PDF bằng `make refs`). Toàn bộ 37 mục ontology đã được soạn nháp từ văn bản, mỗi mục có điều khoản, trang và câu trích; việc còn lại của Người A là **đối chiếu và quyết định**, không phải viết từ đầu.
 
 1. Sinh báo cáo và xem câu hỏi mở:
