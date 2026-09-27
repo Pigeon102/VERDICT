@@ -90,7 +90,7 @@ flowchart LR
 | I3 — Pre-label / candidate | B → A | Dự đoán của model (box, nhóm biển, sự kiện, zone candidate) theo format import được vào tool gán nhãn | Chỉ dùng cho train/dev; người sửa lại trước khi thành nhãn |
 | I4 — Gold test | A → B | Tập gold zone D9, đóng băng | B chỉ chạy qua `eval/` để lấy số, không xem nhãn, không tune trên gold |
 
-Khung làm việc chung: cả hai dùng repo `verdict-dath`, mỗi người làm trên nhánh riêng và merge qua PR người kia review. Họp 30 phút hai lần mỗi tuần: đầu tuần chốt việc, cuối tuần demo kết quả và gắn tag phiên bản.
+Khung làm việc chung: cả hai dùng repo `VERDICT`, mỗi người làm trên nhánh riêng và merge qua PR người kia review. Họp 30 phút hai lần mỗi tuần: đầu tuần chốt việc, cuối tuần demo kết quả và gắn tag phiên bản.
 
 ## A1 — Dataset (Người A)
 

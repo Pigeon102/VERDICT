@@ -24,7 +24,7 @@ Mục tiêu tuần 1 là một server chạy job dài không sợ mất kết qu
     - `verdict-train`: ultralytics, vietocr, Depth Anything 3, code temporal, clingo.
     - `verdict-mllm`: vLLM, transformers, peft. vLLM tự ghim phiên bản torch của nó, nên để chung môi trường sẽ lặp lại đúng lỗi lần trước.
     - Mỗi môi trường xuất `requirements.lock` và commit vào repo.
-2. **Cấu trúc code** trong repo `verdict-dath`: `pipeline/stages/` (mỗi stage một lệnh CLI), `pipeline/run.py`, `configs/`, `eval/`, `results/<exp>/<run>/`.
+2. **Cấu trúc code** trong repo `VERDICT`: `pipeline/stages/` (mỗi stage một lệnh CLI), `pipeline/run.py`, `configs/`, `eval/`, `results/<exp>/<run>/`.
 3. **Job tự resume**: `scripts/run_resumable.sh` chạy trong tmux; nếu thấy `last.pt` thì resume, process chết thì khởi động lại (tối đa N lần), mọi thứ ghi log. Checkpoint mỗi epoch.
 4. **Đồng bộ ra ngoài**: cron mỗi đêm dùng rclone đẩy `results/` và checkpoint best lên Google Drive (hoặc HF Hub private). Dữ liệu gốc cũng nằm trên Drive, server chỉ giữ bản làm việc.
 5. **Theo dõi thí nghiệm**: mỗi run ghi `config.yaml`, `commit.txt`, `metrics.json`; script tổng hợp sinh bảng từ các `metrics.json`. Metric detector dùng lại `scripts/compute_metrics.py` của E1.

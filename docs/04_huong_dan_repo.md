@@ -1,11 +1,11 @@
-# Hướng dẫn repo `verdict-dath`
+# Hướng dẫn repo `VERDICT`
 
-Repo GitHub (private): https://github.com/Pigeon102/verdict-dath. Checkpoint model không nằm trong git; tải ở Release [`checkpoints-v1`](https://github.com/Pigeon102/verdict-dath/releases/tag/checkpoints-v1).
+Repo GitHub (private): https://github.com/Pigeon102/VERDICT. Checkpoint model không nằm trong git; tải ở Release [`checkpoints-v1`](https://github.com/Pigeon102/VERDICT/releases/tag/checkpoints-v1).
 
 ## 1. Cấu trúc
 
 ```text
-verdict-dath/
+VERDICT/
 ├── README.md                     # Tóm tắt kết quả E1/E2, link checkpoint
 ├── proposal.md, proposal dath.md # Proposal đề tài và kế hoạch dữ liệu ban đầu
 ├── *.pdf                         # Proposal và slide báo cáo nhóm (13/09/2026)
@@ -59,7 +59,7 @@ python compute_metrics.py --gt instances_test.json --pred test_predictions.json 
 ## 3. Tải checkpoint
 
 ```bash
-gh release download checkpoints-v1 -R Pigeon102/verdict-dath
+gh release download checkpoints-v1 -R Pigeon102/VERDICT
 ```
 
 Detector dùng cho M1 là `e1_yolo26m_best.pt`. Danh sách đầy đủ: [02_nhat_ky_thi_nghiem.md](02_nhat_ky_thi_nghiem.md#checkpoint-đã-lưu).

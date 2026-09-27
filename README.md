@@ -46,7 +46,7 @@ chưa hoàn tất vì server hết hạn giữa chừng.
 ## Checkpoint
 
 Weight không nằm trong git. Checkpoint tốt nhất của mỗi model được đính kèm ở
-Release [`checkpoints-v1`](https://github.com/Pigeon102/verdict-dath/releases/tag/checkpoints-v1):
+Release [`checkpoints-v1`](https://github.com/Pigeon102/VERDICT/releases/tag/checkpoints-v1):
 
 | File | Model |
 |---|---|
@@ -57,7 +57,7 @@ Release [`checkpoints-v1`](https://github.com/Pigeon102/verdict-dath/releases/ta
 | `e2_yolo26m_imgsz640_best.pt` | E2 model gộp, imgsz=640 (đã train xong) |
 | `e2_yolo26m_imgsz960_epoch29_best.pt` | E2 model gộp, imgsz=960 (dừng ở epoch 29) |
 
-Muốn tải bằng CLI: `gh release download checkpoints-v1 -R Pigeon102/verdict-dath`.
+Muốn tải bằng CLI: `gh release download checkpoints-v1 -R Pigeon102/VERDICT`.
 
 ## Môi trường
 

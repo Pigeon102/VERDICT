@@ -150,7 +150,7 @@ footer { font-size: 0.82rem; color: var(--muted); border-top: 1px solid var(--ru
         <li>Mỗi môi trường xuất <code>requirements.lock</code> và commit vào repo.</li>
       </ul>
     </li>
-    <li><strong>Cấu trúc code</strong> trong repo <code>verdict-dath</code>: <code>pipeline/stages/</code> (mỗi stage một lệnh CLI), <code>pipeline/run.py</code>, <code>configs/</code>, <code>eval/</code>, <code>results/&lt;exp&gt;/&lt;run&gt;/</code>.</li>
+    <li><strong>Cấu trúc code</strong> trong repo <code>VERDICT</code>: <code>pipeline/stages/</code> (mỗi stage một lệnh CLI), <code>pipeline/run.py</code>, <code>configs/</code>, <code>eval/</code>, <code>results/&lt;exp&gt;/&lt;run&gt;/</code>.</li>
     <li><strong>Job tự resume</strong>: <code>scripts/run_resumable.sh</code> chạy trong tmux; thấy <code>last.pt</code> thì resume, process chết thì khởi động lại (tối đa N lần), ghi log. Checkpoint mỗi epoch.</li>
     <li><strong>Đồng bộ ra ngoài</strong>: cron mỗi đêm dùng rclone đẩy <code>results/</code> và checkpoint best lên Google Drive (hoặc HF Hub private). Dữ liệu gốc cũng nằm trên Drive.</li>
     <li><strong>Theo dõi thí nghiệm</strong>: mỗi run ghi <code>config.yaml</code>, <code>commit.txt</code>, <code>metrics.json</code>; metric detector dùng lại <code>scripts/compute_metrics.py</code> của E1.</li>

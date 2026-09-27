@@ -14,7 +14,7 @@ Ghi lại những gì nhóm đã chạy, kết quả, các quyết định đã 
 | 14–15/09 | Train lại E2 ở imgsz 960; server reset 11 lần, rồi mất kết nối và **hết hạn** | Hạ tầng |
 | 15/09 | **Kết luận E2: tách module đèn giao thông riêng** | Model gộp chỉ đạt recall đèn 0,31; bản 960 không kịp hội tụ |
 | 15/09 | Dừng tải CULane | Tải 45,7GB liên tục bị đứt do server |
-| 23/09 | Tạo repo GitHub private `verdict-dath`; checkpoint best đưa lên Release `checkpoints-v1` | Chia sẻ với nhóm; weight quá nặng cho git |
+| 23/09 | Tạo repo GitHub private `VERDICT`; checkpoint best đưa lên Release `checkpoints-v1` | Chia sẻ với nhóm; weight quá nặng cho git |
 | 25/09 | Cập nhật literature review: thêm PAMR, DriveLM, TOKEN, Semantic-Drive… | Xác định lại novelty |
 | 25/09 | Thiết kế biển phụ + OCR + đưa bằng chứng vào MLLM; zone tính bằng luật, không để MLLM tự sinh | MLLM hay trả lời thiếu căn cứ; zone phải kiểm chứng được |
 | 25/09 | Lập kế hoạch M1 12 tuần, chia việc 2 người | — |
@@ -81,7 +81,7 @@ Kiểm chứng: chỉ eval lại checkpoint 640 ở độ phân giải cao hơn,
 
 ## Checkpoint đã lưu
 
-Release [`checkpoints-v1`](https://github.com/Pigeon102/verdict-dath/releases/tag/checkpoints-v1):
+Release [`checkpoints-v1`](https://github.com/Pigeon102/VERDICT/releases/tag/checkpoints-v1):
 
 | File | Model |
 | --- | --- |
