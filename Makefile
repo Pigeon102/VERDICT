@@ -4,7 +4,7 @@
 PY ?= python
 export PYTHONPATH := src
 
-.PHONY: help install-dev test check onto-build codegraph clean-build coverage refs ontology-report data roadbuddy prelabel packets selftest smoke-synthetic
+.PHONY: help install-dev test check ci onto-build codegraph clean-build coverage refs ontology-report data roadbuddy prelabel packets selftest smoke-synthetic
 
 help:
 	@echo "install-dev  - install the package in editable mode with dev deps"
@@ -12,6 +12,7 @@ help:
 	@echo "onto-build   - compile ontology/entries/*.yaml into ontology/build/"
 	@echo "codegraph    - regenerate docs/codegraph.generated.md and docs/codegraph.json"
 	@echo "check        - tests + codegraph freshness (run before every commit)"
+	@echo "ci           - the same checks as .github/workflows/ci.yml (needs clingo + OpenCV)"
 	@echo "coverage     - detector classes not yet mapped to a QCVN code (Person A)"
 	@echo "refs         - download QCVN 41:2024 PDFs into docs/refs/ and extract the text"
 	@echo "ontology-report - regenerate docs/ontology_report.md from ontology/ and asp/tests/"
@@ -37,6 +38,13 @@ codegraph:
 
 check: test
 	$(PY) scripts/gen_codegraph.py --check
+
+# Same steps as .github/workflows/ci.yml, for when Actions cannot run (docs/reports/02_ci.md)
+ci:
+	$(PY) -m pytest -q -rs
+	$(PY) -m verdict.ontology.compiler --ontology ontology --out ontology/build
+	$(PY) scripts/gen_codegraph.py --check
+	$(PY) scripts/ontology_report.py --check
 
 clean-build:
 	rm -rf ontology/build/*.csv ontology/build/*.json ontology/build/*.lp

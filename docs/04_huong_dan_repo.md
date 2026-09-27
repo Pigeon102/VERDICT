@@ -98,7 +98,13 @@ Detector dùng cho M1 là `e1_yolo26m_best.pt`. Danh sách đầy đủ: [02_nha
 - **Server cũ (MIG H100, container NVIDIA NGC)**: torch `2.4.0a0+…nv24.07` cần `numpy<2` và `opencv-python-headless<5`; mọi lệnh `pip install` phải kèm `-c configs/torch_constraints.txt`. RF-DETR, D-FINE, RT-DETRv4 chạy qua `scripts/patched_run.py`.
 - Repo detector được vendor kèm bản vá; nguồn upstream, commit gốc và diff nằm trong `detectors/UPSTREAM.md` và `detectors/patches/`.
 
-## 5. Quy ước
+## 5. CI
+
+`.github/workflows/ci.yml` chạy mỗi khi push `main` hoặc mở PR, trên Python 3.9 và 3.11: unit test + ASP, biên dịch ontology, kiểm `docs/codegraph.*` và `docs/ontology_report.md` khớp code. Chạy cùng các bước đó trên máy: `make ci` (cần clingo + OpenCV: `pip install -e ".[dev]" opencv-python-headless`). Tình trạng hiện tại của Actions: [reports/02_ci.md](reports/02_ci.md).
+
+Sửa code thì sinh lại `make codegraph`; sửa ontology thì sinh lại `make ontology-report`, rồi commit cả file sinh ra.
+
+## 6. Quy ước
 
 - Mỗi người làm trên nhánh riêng, merge qua pull request có người kia review.
 - Không commit: dữ liệu, weight (`*.pt`, `*.pth`, `*.ckpt`), `kaggle.json`, file nén. Đã có trong `.gitignore`.
