@@ -271,7 +271,7 @@ We expect versions 4 and 5 to beat version 3. If they do not, that is a result w
 | RF-DETR-M | 0.839 | 0.972 | 0.760 | 140 ms |
 | RT-DETRv4-M | 0.800 | 0.917 | 0.753 | 135 ms |
 
-All three were trained and measured the same way on the 82-class Vietnamese sign set. When we trained one model on both signs and traffic lights, it found only 31% of the traffic lights (lights in BDD100K images are 8 to 10 pixels tall at 640), so traffic lights get their own module. The pipeline already runs on real video from the frames to the evidence packets. The repository has 190 automatic tests (Python, logic rules, JavaScript, and a browser test of the labeling tool).
+All three were trained and measured the same way on the 82-class Vietnamese sign set. When we trained one model on both signs and traffic lights, it found only 31% of the traffic lights (lights in BDD100K images are 8 to 10 pixels tall at 640), so traffic lights get their own module. The pipeline already runs on real video from the frames to the evidence packets. The repository has 195 automatic tests (Python, logic rules, JavaScript, and a browser test of the labeling tool).
 
 ### 3b. Can we freeze the architecture?
 
