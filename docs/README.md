@@ -4,7 +4,7 @@ Thư mục này chứa toàn bộ tài liệu của VERDICT (Đồ án Tổng h�
 
 ## Đọc theo thứ tự nào
 
-**Người mới vào dự án** đọc theo thứ tự 1 → 4. **Người A** (dataset + ontology) đọc thêm 5, 6, 8. **Người B** (pipeline + model) đọc thêm 6, 7, 9, 10.
+**Muốn bắt tay vào làm ngay**: đọc [06_viec_lam_ngay.md](06_viec_lam_ngay.md) (việc làm được với dữ liệu hiện có, lệnh chạy, output). **Người mới vào dự án** đọc theo thứ tự 1 → 4. **Người A** (dataset + ontology) đọc thêm 5, 6, 8. **Người B** (pipeline + model) đọc thêm 6, 7, 9, 10.
 
 | # | File | Nội dung |
 | --- | --- | --- |
@@ -18,6 +18,7 @@ Thư mục này chứa toàn bộ tài liệu của VERDICT (Đồ án Tổng h�
 | 8 | [03_du_lieu.md](03_du_lieu.md) | Nguồn dữ liệu công khai, license, dữ liệu tự tạo, quy tắc, hướng dẫn quay own dashcam |
 | 9 | [04_huong_dan_repo.md](04_huong_dan_repo.md) | Cấu trúc repo, script có sẵn, tải checkpoint, môi trường, quy ước |
 | 10 | [CODEGRAPH.md](CODEGRAPH.md) · [generated](codegraph.generated.md) | Bản đồ code: kiến trúc → module, các tầng, sửa việc X ở đâu, chỗ A/B chạm nhau; đồ thị import + luồng dữ liệu sinh tự động |
+| 11 | [06_viec_lam_ngay.md](06_viec_lam_ngay.md) | Việc làm được ngay (tuần 1–2) cho từng người: lệnh, output, điều kiện xong, kết quả chạy thử 27/09, xử lý sự cố |
 
 Mỗi thư mục code (`configs/`, `ontology/`, `asp/`, `src/verdict/*/`, `experiments/*/`, `scripts/`, `data/`, `results/`, `tests/`) có `README.md` riêng mô tả nội dung, input/output và người phụ trách.
 

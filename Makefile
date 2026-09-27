@@ -4,7 +4,7 @@
 PY ?= python
 export PYTHONPATH := src
 
-.PHONY: help install-dev test check onto-build codegraph clean-build
+.PHONY: help install-dev test check onto-build codegraph clean-build coverage data roadbuddy prelabel packets selftest smoke-synthetic
 
 help:
 	@echo "install-dev  - install the package in editable mode with dev deps"
@@ -12,6 +12,14 @@ help:
 	@echo "onto-build   - compile ontology/entries/*.yaml into ontology/build/"
 	@echo "codegraph    - regenerate docs/codegraph.generated.md and docs/codegraph.json"
 	@echo "check        - tests + codegraph freshness (run before every commit)"
+	@echo "coverage     - detector classes not yet mapped to a QCVN code (Person A)"
+	@echo "--- GPU server (see docs/06_viec_lam_ngay.md) ---"
+	@echo "selftest     - week-1 server check (GPU, torch, tests, checkpoint, resume)"
+	@echo "data         - download public datasets into data/00_raw/"
+	@echo "roadbuddy    - RoadBuddy -> clip folders (RB_VIDEOS=/path: original videos rbv_*, else HF frames rb_*)"
+	@echo "prelabel     - detector + supplement candidates on RoadBuddy -> results/prelabel/roadbuddy_v1"
+	@echo "packets      - pipeline up to evidence packets on RoadBuddy (input of the MLLM smoke test)"
+	@echo "smoke-synthetic - MLLM smoke test on built-in scenes (needs a running vLLM server, MODEL=...)"
 
 install-dev:
 	$(PY) -m pip install -e ".[dev]"
@@ -30,3 +38,31 @@ check: test
 
 clean-build:
 	rm -rf ontology/build/*.csv ontology/build/*.json ontology/build/*.lp
+
+coverage:
+	$(PY) scripts/ontology_class_coverage.py
+
+selftest:
+	bash scripts/server_selftest.sh
+
+data:
+	$(PY) scripts/download_public_data.py
+
+# RoadBuddy -> clip folders. RB_VIDEOS=/path/to/roadbuddy uses the original videos (rbv_*),
+# otherwise the HF frames downloaded by `make data` (rb_*).
+RB_VIDEOS ?=
+roadbuddy:
+	$(PY) scripts/prepare_roadbuddy.py $(if $(RB_VIDEOS),--videos-root $(RB_VIDEOS),)
+
+# Which clip folders under data/01_videos the GPU targets run on.
+CLIPS ?= rb*_train_*
+SMOKE_CFG = configs/experiments/smoke_roadbuddy.yaml
+prelabel:
+	$(PY) -m verdict.pipeline.run --clips-dir data/01_videos --glob "$(CLIPS)" --preset prelabel --experiment $(SMOKE_CFG) --prelabel-dir results/prelabel/roadbuddy_v1
+
+packets:
+	$(PY) -m verdict.pipeline.run --clips-dir data/01_videos --glob "$(CLIPS)" --preset packets --experiment $(SMOKE_CFG)
+
+MODEL ?= Qwen/Qwen2.5-VL-3B-Instruct
+smoke-synthetic:
+	$(PY) experiments/x3_mllm/smoke.py --model $(MODEL) --synthetic

@@ -28,13 +28,25 @@ def deep_merge(base: Dict[str, Any], override: Dict[str, Any]) -> Dict[str, Any]
     return out
 
 
+# Versioned with the code: always inside the repo, whatever VERDICT_ROOT says.
+IN_REPO = ("ontology", "ontology_build", "asp")
+
+
 def project_paths(paths_yaml: Optional[PathLike] = None) -> Dict[str, Path]:
-    """Absolute paths from configs/paths.yaml; VERDICT_ROOT overrides `root`."""
+    """Absolute paths from configs/paths.yaml.
+
+    VERDICT_ROOT overrides `root`, which moves data/results/checkpoints/cache (e.g. to a big disk);
+    ontology/ and asp/ stay in the repo.
+    """
     cfg = load_yaml(paths_yaml or REPO_ROOT / "configs" / "paths.yaml")
     root = Path(os.environ.get("VERDICT_ROOT", cfg.get("root", ".")))
     if not root.is_absolute():
         root = (REPO_ROOT / root).resolve()
-    return {k: (root / v if k != "root" else root) for k, v in cfg.items() if isinstance(v, str)}
+    out = {"root": root}
+    for k, v in cfg.items():
+        if k != "root" and isinstance(v, str):
+            out[k] = (REPO_ROOT if k in IN_REPO else root) / v
+    return out
 
 
 def pipeline_config(experiment_yaml: Optional[PathLike] = None) -> Dict[str, Any]:

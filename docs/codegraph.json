@@ -47,7 +47,9 @@
     "video_end",
     "merge"
    ],
-   "imported_by": []
+   "imported_by": [
+    "verdict.pipeline.execute"
+   ]
   },
   "verdict.events.features": {
    "path": "src/verdict/events/features.py",
@@ -72,7 +74,8 @@
     "from_scores"
    ],
    "imported_by": [
-    "experiments.x5_events"
+    "experiments.x5_events",
+    "verdict.pipeline.execute"
    ]
   },
   "verdict.geometry.ego_s": {
@@ -91,7 +94,8 @@
     "experiments.x4_ego_s",
     "verdict.events.collect",
     "verdict.events.intersection",
-    "verdict.geometry.sign_position"
+    "verdict.geometry.sign_position",
+    "verdict.pipeline.execute"
    ]
   },
   "verdict.geometry.sign_position": {
@@ -116,10 +120,12 @@
    "imports": [],
    "defines": [
     "to_openai",
+    "schema_fields",
     "chat"
    ],
    "imported_by": [
-    "experiments.x3_mllm"
+    "experiments.x3_mllm",
+    "verdict.pipeline.execute"
    ]
   },
   "verdict.mllm.confidence": {
@@ -134,7 +140,9 @@
     "field_agreement",
     "per_field"
    ],
-   "imported_by": []
+   "imported_by": [
+    "verdict.pipeline.execute"
+   ]
   },
   "verdict.mllm.parse": {
    "path": "src/verdict/mllm/parse.py",
@@ -148,7 +156,8 @@
     "parse_ir"
    ],
    "imported_by": [
-    "experiments.x3_mllm"
+    "experiments.x3_mllm",
+    "verdict.pipeline.execute"
    ]
   },
   "verdict.mllm.prompts": {
@@ -163,7 +172,8 @@
     "messages"
    ],
    "imported_by": [
-    "experiments.x3_mllm"
+    "experiments.x3_mllm",
+    "verdict.pipeline.execute"
    ]
   },
   "verdict.ontology.compiler": {
@@ -180,7 +190,9 @@
     "build",
     "main"
    ],
-   "imported_by": []
+   "imported_by": [
+    "verdict.pipeline.execute"
+   ]
   },
   "verdict.ontology.loader": {
    "path": "src/verdict/ontology/loader.py",
@@ -197,6 +209,7 @@
     "verdict.ontology.compiler",
     "verdict.ontology.query",
     "verdict.packet.builder",
+    "verdict.pipeline.execute",
     "verdict.validator.validate"
    ]
   },
@@ -227,35 +240,62 @@
     "build"
    ],
    "imported_by": [
-    "experiments.x3_mllm"
+    "experiments.x3_mllm",
+    "verdict.pipeline.execute"
    ]
   },
   "verdict.perception.crop_select": {
    "path": "src/verdict/perception/crop_select.py",
    "kind": "module",
    "summary": "Pick the best crops of a track for OCR and for the evidence packet.",
-   "imports": [],
+   "imports": [
+    "verdict.perception.frames"
+   ],
    "defines": [
     "to_gray",
     "laplacian_var",
     "crop_score",
-    "select_top_k"
+    "select_top_k",
+    "collect_crops"
    ],
    "imported_by": [
-    "verdict.perception.ocr"
+    "verdict.perception.ocr",
+    "verdict.pipeline.execute"
    ]
   },
   "verdict.perception.detect_track": {
    "path": "src/verdict/perception/detect_track.py",
    "kind": "module",
-   "summary": "Detector + tracker: video -> tracks.jsonl (+ crops/).",
+   "summary": "Detector + tracker: clip frames -> tracks.jsonl.",
    "imports": [
+    "verdict.perception.frames",
     "verdict.schemas.io"
    ],
    "defines": [
+    "aggregate",
+    "relink",
     "run"
    ],
    "imported_by": []
+  },
+  "verdict.perception.frames": {
+   "path": "src/verdict/perception/frames.py",
+   "kind": "module",
+   "summary": "Read the frames of a clip, whatever its source.",
+   "imports": [],
+   "defines": [
+    "resolve_source",
+    "frame_files",
+    "fps_of",
+    "iter_frames",
+    "num_frames",
+    "crop"
+   ],
+   "imported_by": [
+    "verdict.perception.crop_select",
+    "verdict.perception.detect_track",
+    "verdict.pipeline.execute"
+   ]
   },
   "verdict.perception.grouping": {
    "path": "src/verdict/perception/grouping.py",
@@ -270,7 +310,9 @@
     "pair_ratio",
     "group_signs"
    ],
-   "imported_by": []
+   "imported_by": [
+    "verdict.pipeline.execute"
+   ]
   },
   "verdict.perception.ocr": {
    "path": "src/verdict/perception/ocr.py",
@@ -289,7 +331,8 @@
     "read_supplement"
    ],
    "imported_by": [
-    "experiments.x2_ocr"
+    "experiments.x2_ocr",
+    "verdict.pipeline.execute"
    ]
   },
   "verdict.perception.ocr_grammar": {
@@ -307,17 +350,112 @@
     "verdict.perception.ocr"
    ]
   },
+  "verdict.perception.prelabel": {
+   "path": "src/verdict/perception/prelabel.py",
+   "kind": "module",
+   "summary": "Export pre-labels for Person A (interface I3) in YOLO format.",
+   "imports": [
+    "verdict.schemas.io"
+   ],
+   "defines": [
+    "yolo_line",
+    "pick_frames",
+    "load_classes",
+    "export"
+   ],
+   "imported_by": [
+    "verdict.pipeline.execute"
+   ]
+  },
+  "verdict.perception.supp_candidates": {
+   "path": "src/verdict/perception/supp_candidates.py",
+   "kind": "module",
+   "summary": "Supplementary sign candidates for a detector that has no supplement class yet.",
+   "imports": [
+    "verdict.schemas.io"
+   ],
+   "defines": [
+    "region_below",
+    "panel_score",
+    "clip_box",
+    "propose",
+    "frames_needed"
+   ],
+   "imported_by": [
+    "verdict.pipeline.execute"
+   ]
+  },
+  "verdict.pipeline.execute": {
+   "path": "src/verdict/pipeline/execute.py",
+   "kind": "module",
+   "summary": "Execute pipeline stages on one clip. One function per stage in verdict.pipeline.stages.",
+   "imports": [
+    "verdict.events.collect",
+    "verdict.events.intersection",
+    "verdict.geometry.ego_s",
+    "verdict.mllm.client",
+    "verdict.mllm.confidence",
+    "verdict.mllm.parse",
+    "verdict.mllm.prompts",
+    "verdict.ontology.compiler",
+    "verdict.ontology.loader",
+    "verdict.packet.builder",
+    "verdict.perception.crop_select",
+    "verdict.perception.frames",
+    "verdict.perception.grouping",
+    "verdict.perception.ocr",
+    "verdict.perception.prelabel",
+    "verdict.perception.supp_candidates",
+    "verdict.reasoning.asp_runner",
+    "verdict.reasoning.facts",
+    "verdict.scene.graph",
+    "verdict.schemas.io",
+    "verdict.schemas.ir",
+    "verdict.schemas.packet",
+    "verdict.utils.config",
+    "verdict.utils.jsonl",
+    "verdict.validator.validate"
+   ],
+   "defines": [
+    "StageError",
+    "Context",
+    "detect_track",
+    "supp_candidates",
+    "crop_select",
+    "grouping",
+    "prelabel",
+    "ocr",
+    "ego_s",
+    "events",
+    "scene_graph",
+    "load_graph",
+    "packet",
+    "read_packets",
+    "mllm",
+    "validate",
+    "reason",
+    "dump_tracks_summary"
+   ],
+   "imported_by": [
+    "verdict.pipeline.run"
+   ]
+  },
   "verdict.pipeline.run": {
    "path": "src/verdict/pipeline/run.py",
    "kind": "module",
-   "summary": "Run the M1 pipeline stage by stage on one clip.",
+   "summary": "Run pipeline stages on one clip or on every clip of a folder.",
    "imports": [
+    "verdict.pipeline.execute",
     "verdict.pipeline.stages",
     "verdict.utils.cache",
     "verdict.utils.config"
    ],
    "defines": [
     "plan",
+    "resolve_input",
+    "stage_config",
+    "run_clip",
+    "list_clips",
     "main"
    ],
    "imported_by": []
@@ -346,7 +484,9 @@
     "interpret",
     "run"
    ],
-   "imported_by": []
+   "imported_by": [
+    "verdict.pipeline.execute"
+   ]
   },
   "verdict.reasoning.facts": {
    "path": "src/verdict/reasoning/facts.py",
@@ -361,7 +501,9 @@
     "q",
     "to_facts"
    ],
-   "imported_by": []
+   "imported_by": [
+    "verdict.pipeline.execute"
+   ]
   },
   "verdict.scene.graph": {
    "path": "src/verdict/scene/graph.py",
@@ -375,7 +517,9 @@
    "defines": [
     "build"
    ],
-   "imported_by": []
+   "imported_by": [
+    "verdict.pipeline.execute"
+   ]
   },
   "verdict.schemas.io": {
    "path": "src/verdict/schemas/io.py",
@@ -401,6 +545,9 @@
     "verdict.perception.detect_track",
     "verdict.perception.grouping",
     "verdict.perception.ocr",
+    "verdict.perception.prelabel",
+    "verdict.perception.supp_candidates",
+    "verdict.pipeline.execute",
     "verdict.scene.graph",
     "verdict.utils.jsonl"
    ]
@@ -418,6 +565,7 @@
     "experiments.x3_mllm",
     "verdict.mllm.confidence",
     "verdict.mllm.parse",
+    "verdict.pipeline.execute",
     "verdict.reasoning.facts",
     "verdict.validator.validate"
    ]
@@ -435,6 +583,7 @@
     "experiments.x3_mllm",
     "verdict.mllm.prompts",
     "verdict.packet.builder",
+    "verdict.pipeline.execute",
     "verdict.reasoning.facts",
     "verdict.scene.graph",
     "verdict.validator.validate"
@@ -474,6 +623,7 @@
     "experiments.x5_events",
     "experiments.x6_zone",
     "verdict.eval.detection",
+    "verdict.pipeline.execute",
     "verdict.pipeline.run",
     "verdict.utils.rundir"
    ]
@@ -495,7 +645,8 @@
    "imported_by": [
     "experiments.x2_ocr",
     "experiments.x3_mllm",
-    "experiments.x6_zone"
+    "experiments.x6_zone",
+    "verdict.pipeline.execute"
    ]
   },
   "verdict.utils.rundir": {
@@ -533,7 +684,8 @@
     "validate"
    ],
    "imported_by": [
-    "experiments.x3_mllm"
+    "experiments.x3_mllm",
+    "verdict.pipeline.execute"
    ]
   },
   "experiments.x1_detector": {
@@ -701,6 +853,14 @@
    "verdict.schemas.packet"
   ],
   [
+   "verdict.perception.crop_select",
+   "verdict.perception.frames"
+  ],
+  [
+   "verdict.perception.detect_track",
+   "verdict.perception.frames"
+  ],
+  [
    "verdict.perception.detect_track",
    "verdict.schemas.io"
   ],
@@ -719,6 +879,118 @@
   [
    "verdict.perception.ocr",
    "verdict.schemas.io"
+  ],
+  [
+   "verdict.perception.prelabel",
+   "verdict.schemas.io"
+  ],
+  [
+   "verdict.perception.supp_candidates",
+   "verdict.schemas.io"
+  ],
+  [
+   "verdict.pipeline.execute",
+   "verdict.events.collect"
+  ],
+  [
+   "verdict.pipeline.execute",
+   "verdict.events.intersection"
+  ],
+  [
+   "verdict.pipeline.execute",
+   "verdict.geometry.ego_s"
+  ],
+  [
+   "verdict.pipeline.execute",
+   "verdict.mllm.client"
+  ],
+  [
+   "verdict.pipeline.execute",
+   "verdict.mllm.confidence"
+  ],
+  [
+   "verdict.pipeline.execute",
+   "verdict.mllm.parse"
+  ],
+  [
+   "verdict.pipeline.execute",
+   "verdict.mllm.prompts"
+  ],
+  [
+   "verdict.pipeline.execute",
+   "verdict.ontology.compiler"
+  ],
+  [
+   "verdict.pipeline.execute",
+   "verdict.ontology.loader"
+  ],
+  [
+   "verdict.pipeline.execute",
+   "verdict.packet.builder"
+  ],
+  [
+   "verdict.pipeline.execute",
+   "verdict.perception.crop_select"
+  ],
+  [
+   "verdict.pipeline.execute",
+   "verdict.perception.frames"
+  ],
+  [
+   "verdict.pipeline.execute",
+   "verdict.perception.grouping"
+  ],
+  [
+   "verdict.pipeline.execute",
+   "verdict.perception.ocr"
+  ],
+  [
+   "verdict.pipeline.execute",
+   "verdict.perception.prelabel"
+  ],
+  [
+   "verdict.pipeline.execute",
+   "verdict.perception.supp_candidates"
+  ],
+  [
+   "verdict.pipeline.execute",
+   "verdict.reasoning.asp_runner"
+  ],
+  [
+   "verdict.pipeline.execute",
+   "verdict.reasoning.facts"
+  ],
+  [
+   "verdict.pipeline.execute",
+   "verdict.scene.graph"
+  ],
+  [
+   "verdict.pipeline.execute",
+   "verdict.schemas.io"
+  ],
+  [
+   "verdict.pipeline.execute",
+   "verdict.schemas.ir"
+  ],
+  [
+   "verdict.pipeline.execute",
+   "verdict.schemas.packet"
+  ],
+  [
+   "verdict.pipeline.execute",
+   "verdict.utils.config"
+  ],
+  [
+   "verdict.pipeline.execute",
+   "verdict.utils.jsonl"
+  ],
+  [
+   "verdict.pipeline.execute",
+   "verdict.validator.validate"
+  ],
+  [
+   "verdict.pipeline.run",
+   "verdict.pipeline.execute"
   ],
   [
    "verdict.pipeline.run",
@@ -900,43 +1172,65 @@
  "stages": [
   {
    "name": "detect_track",
-   "version": "0.1",
+   "version": "0.3",
    "module": "verdict.perception.detect_track",
    "inputs": [
-    "video.mp4",
+    "clip/",
     "checkpoints/e1_yolo26m_best.pt"
    ],
    "outputs": [
-    "tracks.jsonl"
+    "tracks.jsonl",
+    "source.json"
    ],
    "config": "detect_track",
    "owner": "B",
    "experiment": "X1",
-   "status": "stub"
+   "status": "ready-gpu",
+   "optional": false
   },
   {
-   "name": "crop_select",
-   "version": "0.1",
-   "module": "verdict.perception.crop_select",
+   "name": "supp_candidates",
+   "version": "0.2",
+   "module": "verdict.perception.supp_candidates",
    "inputs": [
-    "video.mp4",
+    "clip/",
     "tracks.jsonl"
    ],
    "outputs": [
+    "supp_candidates.jsonl"
+   ],
+   "config": "supp_candidates",
+   "owner": "B",
+   "experiment": "X2",
+   "status": "ready",
+   "optional": false
+  },
+  {
+   "name": "crop_select",
+   "version": "0.2",
+   "module": "verdict.perception.crop_select",
+   "inputs": [
+    "clip/",
+    "tracks.jsonl",
+    "supp_candidates.jsonl"
+   ],
+   "outputs": [
     "crops/",
-    "tracks.jsonl"
+    "crops.jsonl"
    ],
    "config": "crop_select",
    "owner": "B",
    "experiment": "X1",
-   "status": "ready"
+   "status": "ready",
+   "optional": false
   },
   {
    "name": "grouping",
    "version": "0.1",
    "module": "verdict.perception.grouping",
    "inputs": [
-    "tracks.jsonl"
+    "tracks.jsonl",
+    "supp_candidates.jsonl"
    ],
    "outputs": [
     "sign_groups.jsonl"
@@ -944,14 +1238,34 @@
    "config": "grouping",
    "owner": "B",
    "experiment": "X2",
-   "status": "ready"
+   "status": "ready",
+   "optional": false
+  },
+  {
+   "name": "prelabel",
+   "version": "0.1",
+   "module": "verdict.perception.prelabel",
+   "inputs": [
+    "clip/",
+    "tracks.jsonl",
+    "supp_candidates.jsonl"
+   ],
+   "outputs": [
+    "prelabel.json",
+    "results/prelabel/"
+   ],
+   "config": "prelabel",
+   "owner": "B",
+   "experiment": "I3",
+   "status": "ready",
+   "optional": true
   },
   {
    "name": "ocr",
    "version": "0.1",
    "module": "verdict.perception.ocr",
    "inputs": [
-    "crops/",
+    "crops.jsonl",
     "sign_groups.jsonl"
    ],
    "outputs": [
@@ -960,14 +1274,16 @@
    "config": "ocr",
    "owner": "B",
    "experiment": "X2",
-   "status": "stub"
+   "status": "ready-gpu",
+   "optional": true
   },
   {
    "name": "ego_s",
    "version": "0.1",
    "module": "verdict.geometry.ego_s",
    "inputs": [
-    "video.mp4"
+    "clip/",
+    "source.json"
    ],
    "outputs": [
     "ego_s.csv"
@@ -975,14 +1291,14 @@
    "config": "ego_s",
    "owner": "B",
    "experiment": "X4",
-   "status": "stub"
+   "status": "partial",
+   "optional": false
   },
   {
    "name": "events",
    "version": "0.1",
    "module": "verdict.events.collect",
    "inputs": [
-    "video.mp4",
     "tracks.jsonl",
     "ego_s.csv",
     "ontology/build/class_map.csv"
@@ -993,7 +1309,8 @@
    "config": "events",
    "owner": "B",
    "experiment": "X5",
-   "status": "stub"
+   "status": "partial",
+   "optional": false
   },
   {
    "name": "scene_graph",
@@ -1001,6 +1318,8 @@
    "module": "verdict.scene.graph",
    "inputs": [
     "tracks.jsonl",
+    "supp_candidates.jsonl",
+    "crops.jsonl",
     "sign_groups.jsonl",
     "ocr.jsonl",
     "events.jsonl",
@@ -1012,7 +1331,8 @@
    "config": "packet",
    "owner": "B",
    "experiment": "X3",
-   "status": "ready"
+   "status": "ready",
+   "optional": false
   },
   {
    "name": "packet",
@@ -1028,7 +1348,8 @@
    "config": "packet",
    "owner": "B",
    "experiment": "X3",
-   "status": "ready"
+   "status": "ready",
+   "optional": false
   },
   {
    "name": "mllm",
@@ -1044,7 +1365,8 @@
    "config": "mllm",
    "owner": "B",
    "experiment": "X3",
-   "status": "stub"
+   "status": "ready-gpu",
+   "optional": false
   },
   {
    "name": "validate",
@@ -1062,7 +1384,8 @@
    "config": "reasoning",
    "owner": "B",
    "experiment": "X3",
-   "status": "ready"
+   "status": "ready",
+   "optional": false
   },
   {
    "name": "reason",
@@ -1080,7 +1403,8 @@
    "config": "reasoning",
    "owner": "A+B",
    "experiment": "X6",
-   "status": "ready"
+   "status": "ready",
+   "optional": false
   }
  ]
 }

@@ -23,7 +23,7 @@ dữ liệu, hướng dẫn repo): bắt đầu từ [docs/README.md](docs/READM
 | `proposal.md`, `proposal dath.md`, `*.pdf`, `literature_review.md` | Proposal, báo cáo nhóm, related work |
 | `traffic-sign-dath-backup/` | Code, config, log, kết quả E1/E2 từ server GPU cũ (mỗi thư mục kết quả có README riêng) |
 
-Bắt đầu nhanh: `pip install -e ".[dev]"` rồi `make check` (xem [docs/04_huong_dan_repo.md](docs/04_huong_dan_repo.md)).
+Bắt đầu nhanh: `pip install -e ".[dev]"` rồi `make check` (xem [docs/04_huong_dan_repo.md](docs/04_huong_dan_repo.md)). Việc chạy được ngay với dữ liệu hiện có, từng lệnh cho từng người: [docs/06_viec_lam_ngay.md](docs/06_viec_lam_ngay.md).
 
 ## Kết quả
 

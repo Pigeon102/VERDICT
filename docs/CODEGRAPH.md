@@ -102,11 +102,12 @@ Bốn giao diện trong [kế hoạch M1](VERDICT_ke_hoach_M1.md) nằm ở các
 
 Ngoài ra `asp/zone.lp` do A viết rule, B gọi qua `reasoning/asp_runner.py`; `validator/validate.py` do B viết code nhưng luật kiểm lấy từ ontology của A.
 
-## 5. Trạng thái stage (M1, tuần 0)
+## 5. Trạng thái stage (27/09/2026)
 
 Cột `status` trong `pipeline/stages.py` (hiển thị trong đồ thị luồng dữ liệu của bản sinh tự động):
 
-- **ready**: logic tất định xong và có test (`crop_select`, `grouping`, `scene_graph`, `packet`, `validate`, `reason`).
-- **stub**: có khung và giao diện, phần cần model/GPU chưa chạy thật (`detect_track`, `ocr`, `ego_s`, `events`, `mllm`).
+- **ready**: chạy được và có unit test (`supp_candidates`, `crop_select`, `grouping`, `prelabel`, `scene_graph`, `packet`, `validate`, `reason`).
+- **ready-gpu**: chạy được nhưng cần GPU, model hoặc server; kiểm bằng chạy thật (`detect_track` đã chạy với checkpoint E1 trên 4 clip RoadBuddy; `ocr` cần VietOCR; `mllm` cần vLLM).
+- **partial**: chỉ có baseline (`ego_s` hằng tốc; `events` có biển kết thúc + `video_end`, chưa có model giao lộ).
 
-Cập nhật `status` khi một stage chạy thật được trên clip, rồi `make codegraph`.
+Cập nhật `status` khi một stage chạy thật được trên clip, rồi `make codegraph`. Việc có thể làm ngay với các stage này: [06_viec_lam_ngay.md](06_viec_lam_ngay.md).

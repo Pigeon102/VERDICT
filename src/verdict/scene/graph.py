@@ -42,6 +42,8 @@ def build(tracks: List[Track], groups: List[SignGroup], ocr: List[OcrResult], ev
 
     for sid, sign in g.of_kind("sign").items():
         for eid, ev in g.of_kind("event").items():
-            if sign["s"] is not None and ev["s"] is not None and ev["s"] > sign["s"]:
+            # video_end always follows the sign, even when the sign is visible until the last frame
+            after = ev["type"] == "video_end" or (sign["s"] is not None and ev["s"] is not None and ev["s"] > sign["s"])
+            if after:
                 g.add_edge(sid, "before", eid)
     return g

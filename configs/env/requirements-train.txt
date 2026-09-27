@@ -2,6 +2,8 @@
 # Install torch first from pytorch.org (CUDA build matching the driver), then:
 -r requirements-dev.txt
 ultralytics
+lap                 # ByteTrack association (ultralytics installs it at run time otherwise)
+huggingface_hub     # scripts/download_public_data.py
 vietocr
 opencv-python-headless
 # Depth Anything 3 and DPVO are installed from their repos (see experiments/x4_ego_s/README.md)

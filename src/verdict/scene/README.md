@@ -11,7 +11,7 @@
 | Cạnh | Nghĩa |
 | --- | --- |
 | `S --has_subsign--> SUB` | Biển phụ gắn dưới biển chính (từ `perception.grouping`) |
-| `S --before--> E` | Sự kiện nằm sau biển trên trục s |
+| `S --before--> E` | Sự kiện nằm sau biển trên trục s (`video_end` luôn tính là sau, để MLLM luôn có lựa chọn "zone mở") |
 
 Id node là id bằng chứng: Regulatory IR trích dẫn chúng trong `evidence` và `termination.event`, validator kiểm chúng có trong gói. Với **I4-oracle**, graph được dựng từ nhãn đúng D8 theo cùng định dạng, nên `packet.builder` không cần biết nguồn.
 

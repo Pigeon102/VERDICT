@@ -4,3 +4,4 @@
 vllm
 transformers
 peft
+huggingface_hub

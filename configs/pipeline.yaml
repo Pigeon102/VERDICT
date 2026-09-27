@@ -6,10 +6,22 @@ detect_track:
   imgsz: 640
   conf: 0.25
   tracker: bytetrack.yaml
-  frame_stride: 1
+  frame_stride: 1           # own dashcam 30 fps: 2-3 is enough for signs
+  device: null              # null = auto (cuda:0 if available)
+  fps: null                 # null = read from the video (frame folders: ego_s.fps)
+  relink_max_gap: 2         # join same-class tracks split by the tracker (frames, x frame_stride)
+  relink_max_dist: 0.25     # ... if the box centre jumped less than this fraction of the frame width
+
+supp_candidates:            # region below each main sign, while the detector has no S.5xx class (until X1b)
+  enabled: true
+  height_ratio: 0.7         # candidate height = ratio x main sign height
+  min_score: 0.15           # panel_score: bright low-saturation panel with dark strokes
 
 crop_select:
   top_k: 3                  # crops kept per track, ranked by area x conf x sharpness
+
+prelabel:                   # YOLO export for Person A (interface I3); train/dev clips only
+  max_frames_per_clip: 50
 
 grouping:                   # main <-> supplementary sign pairing rule
   min_horizontal_overlap: 0.5
@@ -20,6 +32,7 @@ ocr:
   engine: vietocr
   vietocr_config: vgg_transformer
   vote_over_top_k: 3
+  device: cuda:0
   text_supplements: [S.501, S.502, S.508, S.509]
 
 ego_s:
@@ -43,6 +56,8 @@ mllm:
   temperature: 0.0
   confidence_samples: 5
   confidence_temperature: 0.7
+  sample_confidence: false  # true: N extra samples per packet for the agreement confidence (slower)
+  schema_mode: response_format   # response_format | guided_json (old vLLM) | none
 
 reasoning:
   event_conf_min: 0.7       # events above this confidence can invalidate a later end choice

@@ -19,5 +19,8 @@ Unit test chạy trên laptop, không cần GPU, không cần dữ liệu thật
 | `test_pipeline.py` | Mọi stage import được, input của stage đều có stage trước sinh ra, khối config tồn tại |
 | `test_layering.py` | Không import ngược tầng; subpackage nào cũng có README |
 | `test_codegraph.py` | `docs/codegraph.*` khớp code (nếu hỏng: `make codegraph`) |
+| `test_perception_io.py` | Điểm "giống biển phụ", ứng viên biển phụ, nối track frame thưa, helper pre-label, tìm nguồn clip |
+| `test_execute.py` | Chạy thật executor trên clip tổng hợp 7 frame: ứng viên biển phụ → crop → nhóm → pre-label → gói I4 → cache → validator → ASP; **skip nếu chưa có OpenCV** |
+| `test_mllm_server.py` | Client MLLM và `smoke.py --synthetic` với server OpenAI giả lập (không cần GPU) |
 
 Code cần GPU hoặc model (detector, VietOCR, vLLM) không có unit test; nó được kiểm bằng chạy thật trong `experiments/`.

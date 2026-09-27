@@ -1,0 +1,13 @@
+# Smoke run of the pipeline on RoadBuddy: original videos (rbv_*, 30 fps) or HF frames (rb_*, 7 per clip).
+# Only for checking that stages run end to end and for MLLM selection;
+# RoadBuddy is never a test set of VERDICT (CC-BY-NC, clips too short for a full zone).
+experiment: smoke_roadbuddy
+ego_s:
+  method: constant_speed    # no VO on 7 sparse frames; s is only a placeholder here
+  fps: 0.6                  # frame folders only (~7 frames over ~12 s); videos use their own fps
+  speed_mps: 8.0
+packet:
+  variant: I4
+detect_track:
+  imgsz: 1920               # RoadBuddy frames are 2592x1944: at 640 most signs vanish (3 vs 11 boxes on a 16-frame check)
+  frame_stride: 3           # original 30 fps videos -> 10 fps (ignored for frame folders)

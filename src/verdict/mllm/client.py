@@ -33,11 +33,30 @@ def to_openai(messages: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
     return out
 
 
+def schema_fields(json_schema: Dict[str, Any], mode: str) -> Dict[str, Any]:
+    """Request fields that constrain decoding to `json_schema`.
+
+    response_format  OpenAI-standard structured output (vLLM >= 0.6, recommended)
+    guided_json      older vLLM extension
+    none             no constraint (the prompt still asks for JSON)
+    """
+    if mode == "response_format":
+        return {"response_format": {"type": "json_schema",
+                                    "json_schema": {"name": "RegulatoryIR", "schema": json_schema}}}
+    if mode == "guided_json":
+        return {"guided_json": json_schema}
+    if mode == "none":
+        return {}
+    raise ValueError(f"unknown schema_mode {mode!r}")
+
+
 def chat(messages: List[Dict[str, Any]], endpoint: str, model: str, temperature: float = 0.0,
-         json_schema: Optional[Dict[str, Any]] = None, n: int = 1, timeout: float = 120.0) -> List[str]:
-    body: Dict[str, Any] = {"model": model, "messages": to_openai(messages), "temperature": temperature, "n": n}
+         json_schema: Optional[Dict[str, Any]] = None, n: int = 1, timeout: float = 300.0,
+         schema_mode: str = "response_format", max_tokens: int = 1024) -> List[str]:
+    body: Dict[str, Any] = {"model": model, "messages": to_openai(messages), "temperature": temperature,
+                            "n": n, "max_tokens": max_tokens}
     if json_schema is not None:
-        body["guided_json"] = json_schema          # vLLM extension
+        body.update(schema_fields(json_schema, schema_mode))
     req = urllib.request.Request(endpoint.rstrip("/") + "/chat/completions",
                                  data=json.dumps(body).encode("utf-8"),
                                  headers={"Content-Type": "application/json"})

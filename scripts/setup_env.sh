@@ -2,7 +2,8 @@
 # Create the environments used by VERDICT.
 #
 #   scripts/setup_env.sh dev     laptop, no GPU: tests + ontology build + clingo
-#   scripts/setup_env.sh train   GPU server: conda env verdict-train (detector, OCR, depth, temporal)
+#   scripts/setup_env.sh train   GPU server: conda env verdict-train (detector, OCR, depth, temporal);
+#                                set TORCH_INDEX to pick the CUDA build of torch
 #   scripts/setup_env.sh mllm    GPU server: conda env verdict-mllm (vLLM pins its own torch)
 #
 # After a server install, freeze versions:  pip freeze > configs/env/requirements-<env>.lock
@@ -23,6 +24,12 @@ case "$target" in
     ;;
   train|mllm)
     conda create -y -n "verdict-$target" python=3.11
+    # train: install torch first from the CUDA index matching the driver, e.g.
+    #   TORCH_INDEX=https://download.pytorch.org/whl/cu124 scripts/setup_env.sh train
+    # (mllm: vLLM brings its own torch, leave TORCH_INDEX unset)
+    if [ "$target" = train ] && [ -n "${TORCH_INDEX:-}" ]; then
+      conda run -n "verdict-$target" pip install torch torchvision --index-url "$TORCH_INDEX"
+    fi
     conda run -n "verdict-$target" pip install -r "configs/env/requirements-$target.txt"
     conda run -n "verdict-$target" pip install -e .
     echo "activate with: conda activate verdict-$target"

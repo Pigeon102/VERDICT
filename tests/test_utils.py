@@ -50,3 +50,10 @@ def test_start_run_writes_config_and_commit(tmp_path):
     assert run == tmp_path / "x9_demo" / "r1"
     assert (run / "config.yaml").read_text(encoding="utf-8").strip() == "a: 1"
     assert (run / "commit.txt").read_text(encoding="utf-8").strip()
+
+
+def test_verdict_root_keeps_ontology_in_repo(monkeypatch, tmp_path, repo_root):
+    monkeypatch.setenv("VERDICT_ROOT", str(tmp_path))
+    p = project_paths()
+    assert p["ontology"] == repo_root / "ontology" and p["asp"] == repo_root / "asp"
+    assert p["checkpoints"] == tmp_path / "checkpoints"

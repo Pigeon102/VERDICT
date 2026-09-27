@@ -1,6 +1,8 @@
 # Paths used by all code. Relative paths are resolved against `root`.
 # `root` can be overridden with the VERDICT_ROOT environment variable,
 # so each machine sets its own location without editing this file.
+# ontology, ontology_build and asp are versioned with the code and always resolve
+# inside the repo; VERDICT_ROOT only moves data, results, checkpoints and cache.
 root: .
 
 data: data                  # see data/README.md for the layer layout

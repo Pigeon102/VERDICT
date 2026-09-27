@@ -25,11 +25,12 @@ class ZoneResult:
         return not self.abstain and self.zone is not None
 
 
-def solve(programs: Iterable[PathLike], facts: Iterable[str]) -> List[str]:
-    """Symbols (as strings) of the first model."""
+def solve(programs: Iterable[PathLike], facts: Iterable[str], consts: Optional[Dict[str, int]] = None) -> List[str]:
+    """Symbols (as strings) of the first model. `consts` override #const values (e.g. conf_min)."""
     import clingo
 
-    ctl = clingo.Control(["--warn=none"])
+    args = ["--warn=none"] + [f"--const={k}={v}" for k, v in (consts or {}).items()]
+    ctl = clingo.Control(args)
     for p in programs:
         ctl.load(str(p))
     ctl.add("base", [], "\n".join(facts))
@@ -64,5 +65,6 @@ def interpret(symbols: Iterable[str], s_scale: int = 10) -> Dict[str, ZoneResult
     return res
 
 
-def run(facts: List[str], zone_lp: PathLike, ontology_facts: PathLike, s_scale: int = 10) -> Dict[str, ZoneResult]:
-    return interpret(solve([zone_lp, ontology_facts], facts), s_scale)
+def run(facts: List[str], zone_lp: PathLike, ontology_facts: PathLike, s_scale: int = 10,
+        consts: Optional[Dict[str, int]] = None) -> Dict[str, ZoneResult]:
+    return interpret(solve([zone_lp, ontology_facts], facts, consts), s_scale)

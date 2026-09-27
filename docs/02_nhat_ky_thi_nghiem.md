@@ -23,6 +23,9 @@ Ghi lại những gì nhóm đã chạy, kết quả, các quyết định đã 
 | 26/09 | **Chốt kiến trúc M1**: E0 (không encoder học được), Regulatory IR, ontology validator, ASP | 300 episode / 120 gold không đủ để train encoder; 12 tuần, 2 người |
 | 26/09 | D6 đổi từ "gán frame thấy rõ biển nhất" sang "gán sự kiện kết thúc zone" | Frame rõ nhất đã chọn tự động được từ track; thứ còn thiếu nhãn là sự kiện kết thúc |
 | 26/09 | Chuyển sang server RTX 3090 (24GB); lập roadmap cho Người B | — |
+| 27/09 | Dựng skeleton repo (package `verdict`, ontology, ASP, experiments, codegraph) | Hai người làm song song trên cùng giao diện dữ liệu |
+| 27/09 | Chạy thử pipeline thật trên 4 clip RoadBuddy bản HF (16 frame, CPU, checkpoint E1): **frame 2592×1944 cần `imgsz` 1920** (3 box ở 640 → 11 box ở 1920, conf 0.25) | Biển bị thu quá nhỏ ở 640, cùng bài học với đèn ở E2 |
+| 27/09 | Thêm `relink` sau ByteTrack; ngưỡng sáng tương đối cho ứng viên biển phụ | Frame bản HF cách ~1,5 s nên tracker tách một biển thành nhiều track; biển phụ ban đêm chỉ xám (V ~150–190) |
 
 ## E1 — So sánh detector biển báo
 

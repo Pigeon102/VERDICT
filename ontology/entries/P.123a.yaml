@@ -3,7 +3,7 @@ code: P.123a
 group: prohibition
 name: "Cấm rẽ trái"
 norm: {deontic: forbidden, action: turn_left}
-detector_classes: []   # TODO(A): exact class name from the dataset classid.csv
+detector_classes: ["No Left Turn"]   # TODO(A): verify; E1 class id 17
 extent:
   start: sign_position
   ends_at: [intersection, DP.135, same_family_sign]   # TODO(A): verify against QCVN 41:2024

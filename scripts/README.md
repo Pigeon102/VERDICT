@@ -6,6 +6,11 @@ Script tiện ích cho repo và server. Không chứa logic thí nghiệm (logic
 | --- | --- | --- |
 | `gen_codegraph.py` | Sinh [docs/codegraph.generated.md](../docs/codegraph.generated.md) + `docs/codegraph.json`: đồ thị luồng dữ liệu (từ `pipeline/stages.py`), phụ thuộc subpackage và module (đọc import bằng `ast`), bảng module, thí nghiệm → module. `--check` báo lỗi nếu file đã commit bị cũ | Laptop (`make codegraph`) |
 | `setup_env.sh` | Tạo môi trường `dev` (venv + test), `train` hoặc `mllm` (conda), tải checkpoint E1 từ Release | Laptop / server |
+| `server_selftest.sh` | Kiểm server tuần 1: GPU, torch+CUDA+numpy, unit test, checkpoint, suy luận detector, train bị kill rồi resume, sync. In bảng PASS/FAIL (`logs/selftest_summary.txt`) | Server GPU (`make selftest`) |
+| `download_public_data.py` | Tải HF 82 lớp (D1), RoadBuddy train + public test vào `data/00_raw/`, giải nén, sinh `data.yaml` và `manifest.json` | Server (`make data`) |
+| `prepare_roadbuddy.py` | RoadBuddy → thư mục clip: video gốc (`--videos-root`, tuỳ chọn `--scope-manifest`) thành `data/01_videos/rbv_<split>_<video>/video.mp4`, hoặc frame bản HF thành `rb_<split>_<clip>/frames/`; kèm `meta.json` (không chép câu hỏi) và file index | Server (`make roadbuddy [RB_VIDEOS=...]`) |
+| `mllm_smoke.sh` | Lần lượt `vllm serve` từng model, chạy `experiments/x3_mllm/smoke.py`, tắt server, rồi so sánh các model | Server, env `verdict-mllm` |
+| `ontology_class_coverage.py` | Liệt kê lớp detector nào chưa được ánh xạ sang mã QCVN, entry nào chưa có lớp detector, entry nào chưa kiểm | Laptop (`make coverage`, Người A) |
 | `run_resumable.sh` | Chạy job dài trong tmux, ghi log `logs/<name>.log`, tự chạy lại khi lỗi (tối đa `RETRIES` lần) | Server GPU |
 | `sync_results.sh` | Sao `results/` và `checkpoints/` sang rclone remote hoặc rsync target (chỉ copy, không xoá); nên đặt cron mỗi giờ khi train | Server GPU |
 | `scope_filter_roadbuddy.py` | Chạy `checkpoints/e1_yolo26m_best.pt` @ 4fps trên RoadBuddy (train/ + public_test/, tải riêng), giữ lại clip có biển nằm trong scope ontology hiện tại (`ontology/build/class_map.csv`). Ghi `results/scope_filter_roadbuddy/` (video_path + detection, KHÔNG copy câu hỏi từ train.json/public_test.json vì RoadBuddy license CC-BY-NC-4.0 cấm phát hành lại) | Laptop / server, cần GPU cho nhanh |
