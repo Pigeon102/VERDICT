@@ -57,7 +57,8 @@ def output_schema(onto: Ontology) -> Dict[str, Any]:
             "semantic": {
                 "type": "object",
                 "required": ["sign"],
-                "properties": {"sign": {"enum": onto.main_codes() + ["unknown"]}, "type": {"type": "string"}},
+                "properties": {"sign": {"enum": onto.main_codes() + ["unknown"]}, "type": {"type": "string"},
+                               "param": {"type": "object", "description": "sign parameters, e.g. {\"speed_kmh\": 50}"}},
             },
             "scope": {
                 "type": "object",

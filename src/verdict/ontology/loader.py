@@ -57,6 +57,18 @@ class Ontology:
         e = self.entries.get(code)
         return e.get("extent", {}).get("kind", "segment") if e else "segment"
 
+    def extent_rule(self, code: str) -> str:
+        """Vietnamese description of the sign's extent kind (schema.yaml extent_kinds.<kind>.description)."""
+        spec = self.schema.get("extent_kinds", {}).get(self.extent_kind(code)) or {}
+        return spec.get("description", "")
+
+    def event_description(self, event_type: str) -> str:
+        spec = self.schema.get("event_types", {}).get(event_type)
+        if spec is not None:
+            return (spec or {}).get("description", "")
+        e = self.entries.get(event_type)
+        return f"Biển {event_type} \"{e['name']}\"" if e else ""
+
     def terminates(self, code: str) -> List[str]:
         e = self.entries.get(code)
         return list(e.get("terminates", []) or []) if e else []

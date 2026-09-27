@@ -4,7 +4,8 @@
     I1   + crops of the main sign and its supplements        (images, no text)
     I2   + detector top-k codes + normalised OCR             (MapDR-level information)
     I3   + s_sign + timeline of candidate events on the s axis
-    I4   + QCVN subgraph, timeline filtered by ends_at, constrained output
+    I4   + QCVN subgraph (extent kind + rule, ends_at, supplements, event glossary),
+           timeline filtered by ends_at, constrained output
     I4-oracle  same as I4, but the graph is built from gold labels (D8)
 
 The builder does not know whether its graph came from models or gold labels;
@@ -15,7 +16,7 @@ from __future__ import annotations
 from typing import Any, Dict, List, Optional, Set
 
 from verdict.ontology.loader import Ontology
-from verdict.ontology.query import subgraph
+from verdict.ontology.query import event_glossary, subgraph
 from verdict.schemas.packet import VARIANTS, EvidencePacket, SceneObservationGraph
 
 LEVEL = {"I0": 0, "I1": 1, "I2": 2, "I3": 3, "I4": 4, "I4-oracle": 4}
@@ -26,6 +27,8 @@ def _sign_group(g: SceneObservationGraph, sid: str, typed: bool, top_k: int) -> 
     main: Dict[str, Any] = {"id": sid, "crops": sign.get("crops", [])}
     if typed:
         main["codes"] = [{"code": c, "p": round(p, 3)} for c, p in sign.get("codes", [])[:top_k]]
+        if sign.get("params"):
+            main["params"] = dict(sign["params"])       # e.g. {"speed_kmh": 50} read from the detector class
     supps = []
     for sub_id in g.neighbours(sid, "has_subsign"):
         sub = g.nodes[sub_id]
@@ -63,7 +66,8 @@ def build(g: SceneObservationGraph, sid: str, onto: Ontology, variant: str = "I4
         allowed: Optional[Set[str]] = None
         if lvl >= 4:
             allowed = {t for c in codes for t in onto.ends_at(c)} | {"video_end"}
-            p.ontology = subgraph(onto, codes)
+            signs = subgraph(onto, codes)
+            p.ontology = {"signs": signs, "event_types": event_glossary(onto, signs)}
             p.constrained_output = True
         p.timeline = _timeline(g, sid, allowed, max_events)
     return p

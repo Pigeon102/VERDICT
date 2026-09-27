@@ -19,6 +19,22 @@ SYSTEM = (
     "Chỉ trả về JSON."
 )
 
+# Added only when the packet carries the QCVN subgraph (variant I4 and I4-oracle). Keeping these rules out of
+# I0-I3 is what lets the X3 ablation measure the contribution of the ontology.
+ONTOLOGY_RULES = (
+    " Phần \"qcvn\" mô tả các biển ứng viên theo QCVN 41:2024: dùng nó để chọn semantic.sign và termination. "
+    "termination.event phải là sự kiện có type nằm trong qcvn.signs[<mã biển>].extent.ends_at, và là sự kiện hợp lệ "
+    "GẶP ĐẦU TIÊN sau biển (bỏ qua sự kiện có conf thấp). "
+    "Nếu extent.kind là \"road_entry\" (biển không có phạm vi, không có biển hết cấm) thì termination.event = \"open\". "
+    "Chỉ điền condition, scope.vehicle, scope.lane, start.offset_m khi có biển phụ tương ứng trong sign_group "
+    "(S.508 thời gian, S.505a loại xe, S.504 làn, S.502 khoảng cách); nếu không, để mặc định. "
+    "Nếu biển có tham số (ví dụ tốc độ trong sign_group.main.params) thì ghi vào semantic.param."
+)
+
+
+def system_prompt(p: EvidencePacket) -> str:
+    return SYSTEM + (ONTOLOGY_RULES if p.ontology else "")
+
 
 def _packet_text(p: EvidencePacket) -> Dict[str, Any]:
     body: Dict[str, Any] = {"candidate_id": p.candidate_id}
@@ -52,6 +68,6 @@ def image_paths(p: EvidencePacket) -> List[str]:
 def messages(p: EvidencePacket) -> List[Dict[str, Any]]:
     user_text = json.dumps(_packet_text(p), ensure_ascii=False, indent=1)
     return [
-        {"role": "system", "content": SYSTEM},
+        {"role": "system", "content": system_prompt(p)},
         {"role": "user", "content": user_text, "images": image_paths(p)},
     ]

@@ -1,6 +1,6 @@
 # Báo cáo ontology QCVN 41:2024
 
-> Sinh tự động bởi `scripts/ontology_report.py` ngày 27/09/2026 từ `ontology/` (schema v0.2). Không sửa tay; sửa entry rồi chạy lại. Thiết kế và lý do: [05_thiet_ke_ontology.md](05_thiet_ke_ontology.md).
+> Sinh tự động bởi `scripts/ontology_report.py` ngày 27/09/2026 từ `ontology/` (schema v0.3). Không sửa tay; sửa entry rồi chạy lại. Thiết kế và lý do: [05_thiet_ke_ontology.md](05_thiet_ke_ontology.md).
 
 **Trạng thái đối chiếu:** 0/37 mục đã được Người A đối chiếu với văn bản gốc (`verified: true`). Mục chưa đối chiếu là **bản nháp có trích dẫn**, chưa dùng làm căn cứ cuối.
 
@@ -77,14 +77,14 @@ Văn bản gốc: Thông tư 51/2024/TT-BGTVT kèm QCVN 41:2024/BGTVT ([docs/ref
 
 ## 3. Phạm vi hiệu lực theo loại (tầng 4)
 
-| Loại hiệu lực | Nghĩa | Biển |
+| Loại hiệu lực | Nghĩa (schema.yaml) | Biển |
 | --- | --- | --- |
-| area | Khu vực giữa biển bắt đầu và biển kết thúc | R.420 |
-| at_junction | Tại nút giao / chỗ mở dải phân cách nơi đặt biển | P.103c, P.123a, P.123b, P.124a, P.124b, P.124c, P.124d, P.124e, P.137, P.139 |
-| distance | Theo độ dài ghi trên S.501, hoặc tới DP.135 | P.128 |
-| marker | Biển kết thúc / mốc; tự nó không tạo zone | DP.133, DP.134, DP.135, R.421 |
-| road_entry | Cấm đi vào đường; không có phạm vi, không có biển hết cấm | P.101, P.102, P.103a, P.104, P.106a, P.107, P.107a, P.117 |
-| segment | Đoạn đường: tới nút giao tiếp giáp hoặc biển hết cấm | P.125, P.127, P.127a, P.130, P.131a, P.131b, P.131c |
+| area | Khu vực bắt đầu từ biển này, kết thúc ở biển kết thúc khu vực; nút giao không cắt khu vực (Phụ lục D.17, Điều 34.3) | R.420 |
+| at_junction | Hiệu lực tại nút giao (hoặc chỗ mở dải phân cách) ngay sau biển; hết khi qua nút giao đó (Điều 26.6, 26.7) | P.103c, P.123a, P.123b, P.124a, P.124b, P.124c, P.124d, P.124e, P.137, P.139 |
+| distance | Hiệu lực đến hết độ dài ghi trên biển phụ S.501 hoặc đến biển DP.135 (Điều 26.5) | P.128 |
+| marker | Biển kết thúc hoặc mốc; tự nó không tạo quy định có phạm vi | DP.133, DP.134, DP.135, R.421 |
+| road_entry | Cấm đi vào đoạn đường đặt biển; không có phạm vi và không có biển hết cấm (Điều 26.3) | P.101, P.102, P.103a, P.104, P.106a, P.107, P.107a, P.117 |
+| segment | Hiệu lực từ vị trí đặt biển đến nơi đường giao nhau tiếp giáp hoặc đến biển hết cấm (Điều 26.8) | P.125, P.127, P.127a, P.130, P.131a, P.131b, P.131c |
 
 ## 4. Danh mục biển chính
 

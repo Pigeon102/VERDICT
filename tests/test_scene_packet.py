@@ -26,7 +26,7 @@ def test_variants_add_blocks(graph, onto):
     assert not p3.ontology and not p3.constrained_output
 
     p4 = build(graph, "S1", onto, "I4")
-    assert "P.130" in p4.ontology and p4.constrained_output
+    assert "P.130" in p4.ontology["signs"] and p4.constrained_output
     assert {e["type"] for e in p4.timeline} <= set(onto.ends_at("P.130")) | {"video_end"}
 
 

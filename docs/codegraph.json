@@ -169,6 +169,7 @@
     "verdict.schemas.packet"
    ],
    "defines": [
+    "system_prompt",
     "image_paths",
     "messages"
    ],
@@ -217,12 +218,14 @@
   "verdict.ontology.query": {
    "path": "src/verdict/ontology/query.py",
    "kind": "module",
-   "summary": "Relevant QCVN subgraph for an evidence packet.",
+   "summary": "Relevant QCVN subgraph for an evidence packet (variant I4).",
    "imports": [
     "verdict.ontology.loader"
    ],
    "defines": [
-    "subgraph"
+    "sign_view",
+    "subgraph",
+    "event_glossary"
    ],
    "imported_by": [
     "verdict.packet.builder"
@@ -516,6 +519,7 @@
     "verdict.schemas.packet"
    ],
    "defines": [
+    "merge_codes",
     "build"
    ],
    "imported_by": [
@@ -1315,7 +1319,7 @@
   },
   {
    "name": "scene_graph",
-   "version": "0.1",
+   "version": "0.2",
    "module": "verdict.scene.graph",
    "inputs": [
     "tracks.jsonl",
@@ -1337,7 +1341,7 @@
   },
   {
    "name": "packet",
-   "version": "0.1",
+   "version": "0.2",
    "module": "verdict.packet.builder",
    "inputs": [
     "scene_graph.json",

@@ -216,8 +216,9 @@ def scene_graph(ctx: Context) -> None:
         t.best_crops = crops.get(t.track_id, [])
     ocr_rows = read_jsonl(ctx.f("ocr.jsonl"), OcrResult) if ctx.f("ocr.jsonl").exists() else []
     cmap = {**ctx.onto.class_map(), "supplement_candidate": "supplement_candidate"}
+    params = {c: ctx.onto.params_for_class(c) for c in ctx.onto.class_map() if ctx.onto.params_for_class(c)}
     g = build(tracks, read_jsonl(ctx.f("sign_groups.jsonl"), SignGroup), ocr_rows,
-              read_jsonl(ctx.f("events.jsonl"), Event), read_ego_csv(ctx.f("ego_s.csv")), cmap)
+              read_jsonl(ctx.f("events.jsonl"), Event), read_ego_csv(ctx.f("ego_s.csv")), cmap, params)
     ctx.f("scene_graph.json").write_text(json.dumps({"nodes": g.nodes, "edges": g.edges}, ensure_ascii=False,
                                                     indent=1), encoding="utf-8")
 

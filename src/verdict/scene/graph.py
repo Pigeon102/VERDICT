@@ -1,6 +1,6 @@
 """Build the Scene Observation Graph of one clip.
 
-Nodes:  S<track>  main sign     (codes top-k, s, crops)
+Nodes:  S<track>  main sign     (codes top-k merged per code, detector_class, params, s, crops)
         SUB<track> supplement   (code, OCR lines + parsed value)
         E<n>      event         (type, s, conf)
 Edges:  S --has_subsign--> SUB
@@ -10,15 +10,27 @@ Node ids are the evidence ids the Regulatory IR cites.
 """
 from __future__ import annotations
 
-from typing import Dict, List
+from typing import Any, Dict, List, Optional, Tuple
 
 from verdict.schemas.io import EgoState, Event, OcrResult, SignGroup, Track
 from verdict.schemas.packet import SceneObservationGraph
 from verdict.geometry.sign_position import sign_s
 
 
+def merge_codes(cls_topk: List[Tuple[str, float]], class_map: Dict[str, str]) -> List[Tuple[str, float]]:
+    """Detector top-k classes -> QCVN codes; classes that share a code (e.g. two speed-limit values,
+    both P.127) are merged by summing their scores, keeping the order of first appearance."""
+    out: Dict[str, float] = {}
+    for c, p in cls_topk:
+        code = class_map.get(c, c)
+        out[code] = out.get(code, 0.0) + p
+    return sorted(out.items(), key=lambda x: -x[1])
+
+
 def build(tracks: List[Track], groups: List[SignGroup], ocr: List[OcrResult], events: List[Event],
-          states: List[EgoState], class_map: Dict[str, str]) -> SceneObservationGraph:
+          states: List[EgoState], class_map: Dict[str, str],
+          class_params: Optional[Dict[str, Dict[str, Any]]] = None) -> SceneObservationGraph:
+    """class_params: detector class -> sign parameters (ontology params_by_class), e.g. speed_kmh."""
     g = SceneObservationGraph()
     by_id = {t.track_id: t for t in tracks}
     ocr_by_track = {o.track_id: o for o in ocr}
@@ -28,7 +40,8 @@ def build(tracks: List[Track], groups: List[SignGroup], ocr: List[OcrResult], ev
         s = sign_s(main, states).s if states else None
         sid = f"S{main.track_id}"
         g.add_node(sid, "sign", group_id=grp.group_id, s=s, crops=main.best_crops,
-                   codes=[(class_map.get(c, c), p) for c, p in main.cls_topk])
+                   codes=merge_codes(main.cls_topk, class_map), detector_class=main.top_class,
+                   params=dict((class_params or {}).get(main.top_class, {})))
         for tid in grp.supp_tracks:
             sub = by_id[tid]
             o = ocr_by_track.get(tid)

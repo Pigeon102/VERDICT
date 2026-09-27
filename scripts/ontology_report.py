@@ -26,12 +26,6 @@ from verdict.utils.config import load_yaml  # noqa: E402
 
 GROUP_VI = {"prohibition": "Cấm (P)", "end_prohibition": "Hết cấm (DP)", "mandatory": "Hiệu lệnh (R)",
             "warning": "Nguy hiểm (W)", "information": "Chỉ dẫn (I)", "supplement": "Biển phụ (S)"}
-KIND_VI = {"segment": "Đoạn đường: tới nút giao tiếp giáp hoặc biển hết cấm",
-           "distance": "Theo độ dài ghi trên S.501, hoặc tới DP.135",
-           "at_junction": "Tại nút giao / chỗ mở dải phân cách nơi đặt biển",
-           "road_entry": "Cấm đi vào đường; không có phạm vi, không có biển hết cấm",
-           "area": "Khu vực giữa biển bắt đầu và biển kết thúc",
-           "marker": "Biển kết thúc / mốc; tự nó không tạo zone"}
 OBS_VI = {"observable": "Quan sát được từ camera", "estimable_with_uncertainty": "Ước lượng được, có bất định",
           "not_observable": "Không kiểm chứng được từ camera (luôn abstain)"}
 E1_NAMES = ROOT / "traffic-sign-dath-backup" / "configs" / "vn_bbox_data.yaml"
@@ -142,8 +136,9 @@ def build_report(onto: Ontology, scope_manifest: Optional[Path]) -> str:
     kinds: Dict[str, List[str]] = defaultdict(list)
     for c in mains:
         kinds[onto.extent_kind(c)].append(c)
-    out += md_table(["Loại hiệu lực", "Nghĩa", "Biển"],
-                    [[k, KIND_VI.get(k, ""), ", ".join(v)] for k, v in sorted(kinds.items())])
+    desc = {k: (v or {}).get("description", "") for k, v in onto.schema.get("extent_kinds", {}).items()}
+    out += md_table(["Loại hiệu lực", "Nghĩa (schema.yaml)", "Biển"],
+                    [[k, desc.get(k, ""), ", ".join(v)] for k, v in sorted(kinds.items())])
 
     # main signs
     out += ["", "## 4. Danh mục biển chính", ""]
