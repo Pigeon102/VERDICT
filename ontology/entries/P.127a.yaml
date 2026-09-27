@@ -35,7 +35,7 @@ source:
 verified: false
 review_notes:
 - Không có lớp detector (checkpoint không có biển tốc độ ban đêm).
-- 'ĐÃ KIỂM (Claude, 27/09): Điều 26.8 gọi đích danh P.127(a,b,c) hết ở nút giao tiếp giáp; B.27a nói biển ''chỉ
-  có hiệu lực ... trong phạm vi ... đến R.421'' — đó là giới hạn trên. Đọc chung không mâu thuẫn: hết ở điểm SỚM
-  NHẤT trong {nút giao, R.421, DP.135}. Đã thêm ''intersection''. A review.'
+- 'ĐÃ KIỂM (27/09): Điều 26.8 gọi đích danh P.127(a,b,c) hết ở nút giao tiếp giáp; B.27a nói biển ''chỉ có hiệu
+  lực ... trong phạm vi ... đến R.421'' — đó là giới hạn trên. Đọc chung không mâu thuẫn: hết ở điểm SỚM NHẤT trong
+  {nút giao, R.421, DP.135}. Đã thêm ''intersection''. A review.'
 - Trong phạm vi P.127a, gặp P.127 thì theo P.127 (B.27a b) → quy tắc ưu tiên cho priority.lp.

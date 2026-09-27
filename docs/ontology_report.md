@@ -289,13 +289,13 @@ Lấy từ trường `review_notes` của từng entry. Trả lời xong thì s�
 - **P.103a**
   - Quan sát được vì biết loại xe của chính xe ghi hình (ô tô).
 - **P.103c**
-  - ĐÃ KIỂM (Claude, 27/09): P.103c = CẤM Ô TÔ RẼ TRÁI. Điều 22.1 (tr. 20) liệt kê 'P.103(b,c): Cấm xe ô tô rẽ trái; Cấm xe ô tô rẽ phải' theo thứ tự ngược, nhưng lời văn B.3 b và Hình B.3 (tr. 81) vẽ P.103b mũi tên rẽ PHẢI, P.103c mũi tên rẽ TRÁI → theo hình vẽ.
+  - ĐÃ KIỂM (27/09): P.103c = CẤM Ô TÔ RẼ TRÁI. Điều 22.1 (tr. 20) liệt kê 'P.103(b,c): Cấm xe ô tô rẽ trái; Cấm xe ô tô rẽ phải' theo thứ tự ngược, nhưng lời văn B.3 b và Hình B.3 (tr. 81) vẽ P.103b mũi tên rẽ PHẢI, P.103c mũi tên rẽ TRÁI → theo hình vẽ.
   - Lớp 74 'No left turn for cars' (classid.csv: 'Cấm ô tô rẻ trái'): 10/12 ảnh mẫu là mũi tên rẽ trái (P.103c); 1 cảnh (2 ảnh augment) là mũi tên rẽ phải (P.103b) bị gán nhầm vào lớp này → nhiễu nhãn; P.103b không có lớp riêng. Nhiều mẫu có biển phụ S.508 '6:00-22:00'.
   - P.103 nằm trong khoảng P.101-P.120 của Điều 26.3 (không phạm vi) nhưng là biển cấm rẽ nên để at_junction; A quyết định.
 - **P.106a**
   - Lớp 'No Trucks' có thể gồm cả P.106b (có số tấn); A kiểm ảnh mẫu.
 - **P.107a**
-  - ĐÃ KIỂM (Claude, 27/09): lớp 44 'No bus' (classid.csv: 'Cấm xe buýt') = P.107a. Hình B.7a vẽ đúng biểu tượng xe buýt gạch chéo; ảnh mẫu dataset là biển này kèm biển phụ 'CẤM XE Ô TÔ > 16 CHỖ' (đúng cách dùng ở B.7a b). Tên lớp theo hình vẽ; về luật P.107a cấm ô tô khách, KHÔNG cấm xe buýt.
+  - ĐÃ KIỂM (27/09): lớp 44 'No bus' (classid.csv: 'Cấm xe buýt') = P.107a. Hình B.7a vẽ đúng biểu tượng xe buýt gạch chéo; ảnh mẫu dataset là biển này kèm biển phụ 'CẤM XE Ô TÔ > 16 CHỖ' (đúng cách dùng ở B.7a b). Tên lớp theo hình vẽ; về luật P.107a cấm ô tô khách, KHÔNG cấm xe buýt.
   - Ý nghĩa cho pipeline: biển phụ số chỗ ngồi thu hẹp vehicle_scope; xe ghi hình (ô tô con) thường không thuộc phạm vi cấm.
 - **P.117**
   - Không kiểm chứng được từ camera: cần chiều cao xe → vi phạm luôn abstain (ví dụ cho bảng khả năng kiểm chứng).
@@ -306,11 +306,11 @@ Lấy từ trường `review_notes` của từng entry. Trả lời xong thì s�
   - Bỏ same_family_sign khỏi ends_at: Điều 26.8 không nêu; biển nhắc lại chỉ kéo dài lệnh cấm.
   - B.25 c viết 'P.133', 'P.135' (thiếu chữ D) — lỗi đánh máy trong văn bản, hiểu là DP.133, DP.135.
 - **P.127**
-  - ĐÃ KIỂM (Claude, 27/09): GIỮ same_family_sign. Điều 26.8 không liệt kê, nhưng B.27 e (tr. 89) yêu cầu 'đặt biển tốc độ tối đa trung gian' với đoạn chuyển tiếp tối thiểu 150-250 m khi hạ tốc độ — chỉ có nghĩa nếu biển P.127 mới thay giá trị cũ từ vị trí đặt biển. Là suy luận (inferred), không phải quy định trực tiếp. A review.
+  - ĐÃ KIỂM (27/09): GIỮ same_family_sign. Điều 26.8 không liệt kê, nhưng B.27 e (tr. 89) yêu cầu 'đặt biển tốc độ tối đa trung gian' với đoạn chuyển tiếp tối thiểu 150-250 m khi hạ tốc độ — chỉ có nghĩa nếu biển P.127 mới thay giá trị cũ từ vị trí đặt biển. Là suy luận (inferred), không phải quy định trực tiếp. A review.
   - S.509 'Lối vào/Lối ra' dùng với P.127 ở đoạn nhập/tách làn (B.27 i).
 - **P.127a**
   - Không có lớp detector (checkpoint không có biển tốc độ ban đêm).
-  - ĐÃ KIỂM (Claude, 27/09): Điều 26.8 gọi đích danh P.127(a,b,c) hết ở nút giao tiếp giáp; B.27a nói biển 'chỉ có hiệu lực ... trong phạm vi ... đến R.421' — đó là giới hạn trên. Đọc chung không mâu thuẫn: hết ở điểm SỚM NHẤT trong {nút giao, R.421, DP.135}. Đã thêm 'intersection'. A review.
+  - ĐÃ KIỂM (27/09): Điều 26.8 gọi đích danh P.127(a,b,c) hết ở nút giao tiếp giáp; B.27a nói biển 'chỉ có hiệu lực ... trong phạm vi ... đến R.421' — đó là giới hạn trên. Đọc chung không mâu thuẫn: hết ở điểm SỚM NHẤT trong {nút giao, R.421, DP.135}. Đã thêm 'intersection'. A review.
   - Trong phạm vi P.127a, gặp P.127 thì theo P.127 (B.27a b) → quy tắc ưu tiên cho priority.lp.
 - **P.128**
   - Không kiểm chứng được: video chỉ có hình, không có âm thanh.
@@ -326,11 +326,11 @@ Lấy từ trường `review_notes` của từng entry. Trả lời xong thì s�
 - **P.139**
   - Điều 26 không nêu P.136-P.139; at_junction suy từ B.39.
 - **R.420**
-  - ĐÃ KIỂM (Claude, 27/09): lớp 79 'Residential area' (classid.csv: 'Khu dân cư'); ảnh mẫu là biển nền xanh, hình thành phố trắng = Hình D.19 R.420.
+  - ĐÃ KIỂM (27/09): lớp 79 'Residential area' (classid.csv: 'Khu dân cư'); ảnh mẫu là biển nền xanh, hình thành phố trắng = Hình D.19 R.420.
   - Nút giao không kết thúc R.420 (Điều 34.3 loại R.420, R.421 khỏi quy tắc nhắc lại sau nút giao).
   - Trong R.420 gặp P.127 thì theo P.127 (D.17 d) → quy tắc ưu tiên.
 - **R.421**
-  - ĐÃ KIỂM (Claude, 27/09): lớp 80 'sparsely populated area' (classid.csv: 'Khu ít dân cư'); ảnh mẫu là hình thành phố có vạch đỏ chéo = Hình D.20 R.421 'Hết khu đông dân cư'.
+  - ĐÃ KIỂM (27/09): lớp 80 'sparsely populated area' (classid.csv: 'Khu ít dân cư'); ảnh mẫu là hình thành phố có vạch đỏ chéo = Hình D.20 R.421 'Hết khu đông dân cư'.
 - **S.503**
   - S.503d = vị trí kết thúc, S.503f = vị trí bắt đầu cấm (B.30 b); cần phân loại a-f bằng hình.
 - **S.508**
