@@ -344,22 +344,32 @@ def layer4(o) -> str:
     L.append(f'  k [label="{esc(KIND_TEXT[kind])}", fillcolor="{MINT}"];'.replace("\n", "\\n"))
     L.append(example_node(o, code))
     L.append('  k -> ex [label="kind of zone", dir=back];')
-    L.append(cluster("end", "The zone ends at the first of these the car reaches"))
+    L.append(cluster("end", "Ends the zone: the first of these the car reaches", GREEN))
+    right = [nid(e) for e in o.ends_at(code)]
     for e in o.ends_at(code):
         L.append("  " + endpoint_node(o, e))
     if "S.501" in o.supplements_allowed(code):
-        L.append(f'  length [label="end of the length\\non plate S.501", shape=ellipse, style="filled", fillcolor="{AMBER_BG}", color="{AMBER}"];')
+        L.append(f'  length [label="End of the length on plate S.501\\n(only if the plate is there)", shape=ellipse, style="filled", '
+                 f'fillcolor="{AMBER_BG}", color="{AMBER}"];')
+        right.append("length")
     L.append("  }")
+    # events that never end a zone (Art. 26.9) get their own panel in the same column, below the end points
+    ev = o.schema.get("event_types", {})
+    passes = [e for e, spec in ev.items() if (spec or {}).get("terminates") is False]
+    if passes:
+        L.append(cluster("pass", "Does NOT end the zone: the car passes, the ban continues", RED) + ' labelloc="b";')
+        for e in passes:
+            L.append(f'  no_{e} [label="{esc(EVENT_TEXT.get(e, e))} (Art. 26.9)", shape=ellipse, style="filled,dashed", '
+                     f'fillcolor="white", color="{RED}", fontcolor="{RED}"];')
+            right.append(f"no_{e}")
+        L.append("  }")
+    L.append("  { rank=same; " + "; ".join(right) + "; }")
     for e in o.ends_at(code):
         L.append(f'  ex -> {nid(e)} [color="{GREEN}"];')
     if "S.501" in o.supplements_allowed(code):
-        L.append(f'  ex -> length [color="{AMBER}", style=dashed, label="if S.501 is present"];')
-    ev = o.schema.get("event_types", {})
-    for e, spec in ev.items():
-        if (spec or {}).get("terminates") is False:
-            L.append(f'  no_{e} [label="{esc(EVENT_TEXT.get(e, e))}\\ndoes NOT end it (Art. 26.9)", style="rounded,dashed", '
-                     f'color="{RED}", fontcolor="{RED}"];')
-            L.append(f'  ex -> no_{e} [color="{RED}", style=dashed, arrowhead=tee, label="zone continues"];')
+        L.append(f'  ex -> length [color="{AMBER}", style=dashed];')
+    for e in passes:
+        L.append(f'  ex -> no_{e}:w [color="{RED}", style=dashed];')
     L.append(f'  label="Example: {code}. The kind of zone decides which end points are valid; the logic rules take the first one."; '
              f'labelloc="b"; fontcolor="{GREY}";')
     L.append("}")
