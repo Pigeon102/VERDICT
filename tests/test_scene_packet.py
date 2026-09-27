@@ -7,7 +7,7 @@ def test_graph_nodes_and_edges(graph):
     assert set(graph.of_kind("sign")) == {"S1"}
     assert graph.neighbours("S1", "has_subsign") == ["SUB2"]
     assert graph.nodes["S1"]["s"] == 100.0
-    assert graph.nodes["S1"]["codes"][0] == ("P.123a", 0.9)
+    assert graph.nodes["S1"]["codes"][0] == ("P.130", 0.9)
     assert set(graph.neighbours("S1", "before")) == {"E1", "E2", "E3"}
 
 
@@ -26,8 +26,8 @@ def test_variants_add_blocks(graph, onto):
     assert not p3.ontology and not p3.constrained_output
 
     p4 = build(graph, "S1", onto, "I4")
-    assert "P.123a" in p4.ontology and p4.constrained_output
-    assert {e["type"] for e in p4.timeline} <= set(onto.ends_at("P.123a")) | {"video_end"}
+    assert "P.130" in p4.ontology and p4.constrained_output
+    assert {e["type"] for e in p4.timeline} <= set(onto.ends_at("P.130")) | {"video_end"}
 
 
 def test_max_events_and_bad_variant(graph, onto):

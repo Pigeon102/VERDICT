@@ -3,7 +3,8 @@
     ontology/build/class_map.csv                detector class -> QCVN code
     ontology/build/output_schema.json           Regulatory IR JSON schema (MLLM guided decoding)
     ontology/build/evidence_packet.schema.json  evidence packet JSON schema
-    ontology/build/facts.lp                     ASP facts: ends_at/2, supp_allowed/2, modifies/2, code_group/2
+    ontology/build/facts.lp                     ASP facts: ends_at/2, extent_kind/2, terminates/2, family/2,
+                                                supp_allowed/2, modifies/2, code_group/2
 
 Usage:
     python -m verdict.ontology.compiler --ontology ontology --out ontology/build
@@ -30,8 +31,13 @@ def asp_facts(onto: Ontology) -> str:
     for code, e in sorted(onto.entries.items()):
         lines.append(f"code_group({_q(code)},{e['group']}).")
         if e["kind"] == "main":
+            lines.append(f"extent_kind({_q(code)},{onto.extent_kind(code)}).")
             for t in onto.ends_at(code):
                 lines.append(f"ends_at({_q(code)},{_q(t)}).")
+            for t in onto.terminates(code):
+                lines.append(f"terminates({_q(code)},{_q(t)}).")
+            if onto.family(code):
+                lines.append(f"family({_q(code)},{_q(onto.family(code))}).")
             for s in onto.supplements_allowed(code):
                 lines.append(f"supp_allowed({_q(code)},{_q(s)}).")
         else:
@@ -66,7 +72,7 @@ def output_schema(onto: Ontology) -> Dict[str, Any]:
                 "type": "object",
                 "required": ["type", "event"],
                 "properties": {
-                    "type": {"enum": onto.event_types() + ["open", "unknown"]},
+                    "type": {"enum": onto.event_types(terminating_only=True) + ["open", "unknown"]},
                     "event": {"type": "string", "description": "event id from the packet timeline, 'open' or 'unknown'"},
                 },
             },

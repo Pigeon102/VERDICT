@@ -1,0 +1,17 @@
+kind: supplement
+code: S.509
+group: supplement
+name: Thuyết minh biển chính
+modifies: explanation
+value:
+  type: free_text
+read_by: ocr
+source:
+  doc: QCVN 41:2024/BGTVT
+  clauses:
+  - F.11
+  pages:
+  - 154
+  quote: F.11 b) Trong trường hợp cần thiết, có thể đặt thêm biển số S.509b "Cấm đỗ xe" bên dưới biển số P.130,
+    P.131 (a,b,c) để làm rõ thông tin.
+verified: false

@@ -7,14 +7,15 @@ Unit test chạy trên laptop, không cần GPU, không cần dữ liệu thật
 | `conftest.py` | Fixture: ontology thật (`ontology/`), một clip tổng hợp (biển P.123a ở s=100 m + biển phụ S.508, giao lộ 180 m, DP.135 250 m, video_end 400 m) và Scene Observation Graph của nó |
 | `test_schemas.py` | Dataclass, round-trip JSON, `termination.event` bắt buộc |
 | `test_utils.py` | Gộp config, `VERDICT_ROOT`, khoá cache, JSONL/CSV, `start_run` |
-| `test_ontology.py` | Nạp entry, build 4 artefact, subgraph, bắt lỗi entry sai |
+| `test_ontology.py` | Nạp entry, build 4 artefact, subgraph; bắt lỗi entry sai (kiểu hiệu lực, `ends_at` trái Điều 26.3/26.9, biển hết cấm không khớp hai chiều, `verified` thiếu trích dẫn); mọi lớp detector có mục hoặc lý do |
 | `test_perception.py` | Độ nét crop, ghép biển chính–phụ, tách dòng OCR, ngữ pháp biển phụ |
 | `test_geometry_events.py` | s(t) hằng tốc, s của biển, sự kiện từ track + cùng họ, chọn đỉnh giao lộ |
 | `test_scene_packet.py` | Node/cạnh của graph, nội dung từng biến thể I0–I4 |
 | `test_mllm.py` | Prompt không lộ đường dẫn, parse chịu code fence, độ tin cậy theo mẫu |
 | `test_validator.py` | Từng mã lỗi của validator |
 | `test_reasoning.py` | Sinh fact ASP, `open`/`video_end`/`unknown`, đọc kết quả clingo |
-| `test_asp_zone.py` | Mọi tình huống trong `asp/tests/cases/*.lp` + một test end-to-end packet → IR → ASP; **skip nếu chưa cài clingo** |
+| `test_asp_zone.py` | Tình huống `asp/tests/cases/` (rule `zone.lp` + `priority.lp`), `asp/tests/legal/` (cùng ontology thật) và một test end-to-end packet → IR → ASP; **skip nếu chưa cài clingo** |
+| `test_ontology_report.py` | Script báo cáo ontology chạy được và có đủ các mục |
 | `test_eval.py` | CER, event recall, rule F1, ZoneIoU, risk–coverage |
 | `test_pipeline.py` | Mọi stage import được, input của stage đều có stage trước sinh ra, khối config tồn tại |
 | `test_layering.py` | Không import ngược tầng; subpackage nào cũng có README |

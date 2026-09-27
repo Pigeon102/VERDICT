@@ -1,9 +1,23 @@
 kind: supplement
 code: S.508
 group: supplement
-name: "Thời gian"
+name: Biểu thị thời gian
 modifies: time_window
-value: {type: time_range, grammar: "HHh-HHh"}
+value:
+  type: time_range
+  grammar: HHh-HHh | ngày chẵn/lẻ | thứ | >N phút
 read_by: ocr
-source: TODO
+source:
+  doc: QCVN 41:2024/BGTVT
+  clauses:
+  - '23'
+  - F.10
+  pages:
+  - 22
+  - 154
+  quote: F.10 Biển số S.508 (a,b) được đặt dưới biển báo cấm hoặc biển hiệu lệnh nhằm quy định phạm vi thời gian
+    hiệu lực ... Thời gian hiệu lực có thể là khoảng thời gian trong ngày (từ giờ ... đến giờ ...) hoặc ngày chẵn,
+    lẻ hoặc thứ trong tuần hoặc một khoảng thời gian nhất định (ví dụ, ">5 phút", ...).
 verified: false
+review_notes:
+- Ngữ pháp OCR hiện chỉ đọc khoảng giờ; cần thêm ngày chẵn/lẻ, thứ trong tuần, '>N phút' (F.10).

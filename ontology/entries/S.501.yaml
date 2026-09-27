@@ -1,9 +1,19 @@
 kind: supplement
 code: S.501
 group: supplement
-name: "Phạm vi tác dụng của biển"
+name: Phạm vi tác dụng của biển
 modifies: extent_length_m
-value: {type: distance_m, grammar: "<n>m | <n>km"}
+value:
+  type: distance_m
+  grammar: <n>m | <n>km
 read_by: ocr
-source: TODO
+source:
+  doc: QCVN 41:2024/BGTVT
+  clauses:
+  - F.1
+  pages:
+  - 151
+  quote: F.1 a) Biển số S.501 "Phạm vi tác dụng của biển" để thông báo chiều dài đoạn đường nguy hiểm hoặc cấm hoặc
+    hiệu lệnh hoặc hạn chế bên dưới một số biển báo chính. Chiều dài ... ghi theo đơn vị mét (m) và lấy chẵn đến
+    hàng chục mét.
 verified: false

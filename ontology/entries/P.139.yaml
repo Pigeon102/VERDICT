@@ -1,0 +1,34 @@
+kind: main
+code: P.139
+group: prohibition
+name: Cấm đi thẳng, rẽ phải
+norm:
+  deontic: forbidden
+  action: go_straight_or_turn_right
+detector_classes:
+- No Straight and Right Turn
+extent:
+  kind: at_junction
+  start: sign_position
+  ends_at:
+  - intersection
+supplements_allowed:
+- S.502
+- S.503
+- S.505a
+- S.508
+observability:
+  action: estimable_with_uncertainty
+source:
+  doc: QCVN 41:2024/BGTVT
+  clauses:
+  - B.39
+  pages:
+  - 96
+  - 97
+  quote: B.39 Biểu thị đường qua nút giao cấm tất cả các loại xe (trừ xe ưu tiên theo qui định) đi thẳng, rẽ phải,
+    đặt biển số P.139 "Cấm đi thẳng, rẽ phải"; biển đặt ở vị trí ngay trước nút giao.
+verified: false
+class_mapping: draft
+review_notes:
+- Điều 26 không nêu P.136-P.139; at_junction suy từ B.39.

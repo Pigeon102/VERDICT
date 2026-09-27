@@ -19,6 +19,7 @@ Thư mục này chứa toàn bộ tài liệu của VERDICT (Đồ án Tổng h�
 | 9 | [04_huong_dan_repo.md](04_huong_dan_repo.md) | Cấu trúc repo, script có sẵn, tải checkpoint, môi trường, quy ước |
 | 10 | [CODEGRAPH.md](CODEGRAPH.md) · [generated](codegraph.generated.md) | Bản đồ code: kiến trúc → module, các tầng, sửa việc X ở đâu, chỗ A/B chạm nhau; đồ thị import + luồng dữ liệu sinh tự động |
 | 11 | [06_viec_lam_ngay.md](06_viec_lam_ngay.md) | Việc làm được ngay (tuần 1–2) cho từng người: lệnh, output, điều kiện xong, kết quả chạy thử 27/09, xử lý sự cố |
+| 12 | [ontology_report.md](ontology_report.md) | Báo cáo ontology sinh tự động: điều khoản QCVN đã mã hoá, phạm vi hiệu lực, ma trận kết thúc, biển phụ, bảng khả năng kiểm chứng, phủ lớp detector, test ASP, câu hỏi mở |
 
 Mỗi thư mục code (`configs/`, `ontology/`, `asp/`, `src/verdict/*/`, `experiments/*/`, `scripts/`, `data/`, `results/`, `tests/`) có `README.md` riêng mô tả nội dung, input/output và người phụ trách.
 
@@ -43,6 +44,7 @@ Thứ tự ưu tiên: **kiến trúc M1 đã chốt** > kế hoạch M1 > roadma
 
 ## Câu hỏi còn mở
 
+- [x] Văn bản gốc QCVN 41:2024: đã tải từ Cổng văn bản Chính phủ ([refs/](refs/README.md)).
 - [ ] Hạn nộp thật của môn (kế hoạch đang giả định tuần 12 kết thúc khoảng 21/12/2026).
 - [ ] Giảng viên hướng dẫn và yêu cầu định dạng báo cáo cuối kỳ.
 - [ ] Xác nhận phân vai: Nhân là Người A, Nhựt là Người B (suy ra từ slide 13/09).

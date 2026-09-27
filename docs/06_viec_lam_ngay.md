@@ -8,14 +8,14 @@ Cập nhật 27/09/2026, một ngày trước tuần 1. Tài liệu này trả l
 | --- | --- |
 | Checkpoint detector E1 (YOLO26-M, 82 lớp, mAP50:95 0,865) | Release [`checkpoints-v1`](https://github.com/Pigeon102/VERDICT/releases/tag/checkpoints-v1), file `e1_yolo26m_best.pt` |
 | Code pipeline M1 chạy được từ video/frame tới gói bằng chứng, rồi validator + ASP | `src/verdict/`, lệnh `verdict-run` |
-| Ontology nháp 14 entry (9 mã trong scope + 4 biển phụ + P.123a), compiler, rule zone + 6 tình huống test | `ontology/`, `asp/` |
+| Ontology 37 mục nháp có trích dẫn QCVN (31 biển chính, 6 biển phụ), compiler, `zone.lp` + `priority.lp`, 16 tình huống ASP; báo cáo ontology tự sinh | `ontology/`, `asp/`, [ontology_report.md](ontology_report.md) | `ontology/`, `asp/` |
 | Script tải dữ liệu, pre-label, smoke test MLLM, tự kiểm server | `scripts/`, `experiments/x3_mllm/` |
 | Kết quả lọc RoadBuddy theo scope ontology: 377/731 video có ít nhất một biển trong scope | `scripts/scope_filter_roadbuddy.py`, [02_nhat_ky_thi_nghiem.md](02_nhat_ky_thi_nghiem.md#lọc-roadbuddy-theo-scope-ontology-27092026) |
 
 | Còn thiếu | Ảnh hưởng |
 | --- | --- |
 | Dataset công khai trên server mới (mất theo server cũ) | Phải tải lại trước khi chạy gì trên GPU (mục 3, bước B2) |
-| Ánh xạ lớp detector → mã QCVN: **19/82** lớp; mọi entry còn `verified: false` | Lớp chưa ánh xạ vẫn ghi tên lớp detector trong gói bằng chứng; X1a chưa chạy được |
+| Ánh xạ lớp detector → mã QCVN: **39/82** lớp (20 ánh xạ còn là nháp); mọi mục còn `verified: false` | Lớp chưa ánh xạ vẫn ghi tên lớp detector trong gói bằng chứng; X1a chờ ontology v0.1 |
 | Detector chưa có lớp biển phụ | Tạm dùng **ứng viên biển phụ** (vùng dưới biển chính) cho tới X1b |
 | D2–D9 (nhãn tự gán), D7 (video tự quay) | X1b, X2, X4, X5, X3 đầy đủ, X6 chưa chạy được (mục 5) |
 
@@ -30,31 +30,22 @@ pip install -e ".[dev]"
 python -m pytest -q                                        # phải toàn pass (hoặc skip)
 ```
 
-### A1. Ontology v0.1 (hạn cuối tuần 2) — việc chặn nhiều thứ nhất
+### A1. Ontology v0.1 (hạn cuối tuần 2): đối chiếu bản nháp với văn bản gốc
 
-Class map chặn X1a, `output_schema.json` chặn smoke test MLLM, `ends_at` chặn ASP.
+Văn bản gốc QCVN 41:2024 đã có ([docs/refs/](refs/README.md), tải PDF bằng `make refs`). Toàn bộ 37 mục ontology đã được soạn nháp từ văn bản, mỗi mục có điều khoản, trang và câu trích; việc còn lại của Người A là **đối chiếu và quyết định**, không phải viết từ đầu.
 
-1. Xem lớp nào chưa có mã QCVN:
+1. Sinh báo cáo và xem câu hỏi mở:
    ```bash
-   python scripts/ontology_class_coverage.py --todo        # hoặc: make coverage
+   python scripts/ontology_report.py          # hoặc: make ontology-report → docs/ontology_report.md
    ```
-   Kết quả in ra bảng và ghi `ontology/build/class_coverage.md`. Hiện 19/82 lớp đã có mã (9 mã trong scope: P.127, DP.134, P.125, DP.133, DP.135, P.101, P.102, P.130, P.131a, cùng P.123a); P.101 và DP.133 chưa có lớp detector tương ứng.
-2. Với mỗi lớp detector, tạo hoặc sửa entry `ontology/entries/<mã>.yaml` (mẫu và giải thích field: [ontology/entries/README.md](../ontology/entries/README.md), thiết kế: [05_thiet_ke_ontology.md](05_thiet_ke_ontology.md)):
-   - `detector_classes`: đúng tên lớp như trong bảng (phân biệt hoa thường).
-   - `extent.ends_at`: zone kết thúc ở đâu theo QCVN 41:2024 (giao lộ, biển hết cấm nào, biển cùng họ).
-   - `supplements_allowed`: biển phụ nào đi kèm được.
-   - Sau khi đối chiếu văn bản: `source` = điều/mục trong QCVN, `verified: true`.
-   - Ưu tiên nhóm biển cấm (P) và hết cấm (DP) trước, vì đó là các biển có zone. Biển cảnh báo (W) chỉ cần `kind`, `group`, `name`, `norm: informative`.
-3. Build và kiểm:
-   ```bash
-   python -m verdict.ontology.compiler      # hoặc: make onto-build  → ontology/build/*
-   python -m pytest -q tests/test_ontology.py
-   ```
-   Compiler báo lỗi rõ ràng nếu entry sai schema (sai enum, thiếu field, tên file khác mã, biển phụ không tồn tại).
-4. Mỗi khi thêm một cách kết thúc zone mới, thêm một tình huống vào `asp/tests/cases/` (xem [asp/README.md](../asp/README.md)). Có clingo thì `python -m pytest -q tests/test_asp_zone.py`.
-5. Xong: `git tag onto-v0.1 && git push --tags`, báo Người B.
+   Mục 11 của [báo cáo](ontology_report.md) liệt kê các câu hỏi theo từng mã, mục 8 liệt kê 14 lớp detector còn cần tra mã (`ontology/unmapped.yaml`).
+2. Với từng mục: mở PDF đúng trang trong `source.pages`, so `source.quote`, kiểm `extent.kind` và `ends_at`, xem ảnh mẫu nếu có `class_mapping: draft`, trả lời `review_notes`, rồi đổi `verified: true` (quy trình chi tiết: [ontology/README.md](../ontology/README.md#quy-trình-đối-chiếu-một-mục-người-a)).
+3. Kiểm: `python -m pytest -q tests/test_ontology.py tests/test_asp_zone.py`. Sửa `ends_at` trái luật thì test ở `asp/tests/legal/` hỏng.
+4. Chạy lại báo cáo, commit cả entry lẫn `docs/ontology_report.md`; xong v0.1 thì `git tag onto-v0.1 && git push --tags`.
 
-**Xong khi:** mọi entry trong scope có `source` và `verified: true` (đối chiếu QCVN 41:2024 thật), ≥ 60/82 lớp có mã (lớp đèn giao thông và lớp không thuộc QCVN ghi rõ là không ánh xạ), mọi entry nhóm P/DP có `ends_at` và `verified: true`, `pytest` pass.
+Những quyết định cần A trước tiên (chi tiết trong báo cáo): mâu thuẫn mã P.103b/P.103c giữa Điều 22.1 và Phụ lục B.3; P.127a hết ở R.421 (B.27a) hay cả ở nút giao (Điều 26.8); có giữ giả định `same_family_sign` cho P.127 không; lớp `No bus` có đúng là P.107a không (B.7a nói P.107a không cấm xe buýt); lớp `Residential area` / `sparsely populated area` có đúng là R.420 / R.421 không.
+
+**Xong khi:** mọi mục trong scope `verified: true`, 14 lớp `needs_code` đã có mã hoặc được chuyển sang ngoài phạm vi, `pytest` pass.
 
 ### A2. Bắt đầu quay D7 (own dashcam)
 
@@ -239,6 +230,8 @@ Giới hạn hiện tại, cần nhớ khi đọc kết quả smoke:
 | Test + kiểm codegraph | `make check` (hoặc `python -m pytest -q`) | Cả hai |
 | Lớp detector chưa có mã | `make coverage` | A |
 | Build ontology | `make onto-build` | A |
+| Báo cáo ontology + câu hỏi mở | `make ontology-report` | A |
+| Tải văn bản QCVN 41:2024 | `make refs` | Cả hai |
 | Import nhãn zone từ Annotator | `python scripts/import_annotations.py <export.json…> --name <batch>` | A |
 | Tự kiểm server | `make selftest` | B |
 | Tải dữ liệu | `make data && make roadbuddy RB_VIDEOS=/path/to/roadbuddy` | B |

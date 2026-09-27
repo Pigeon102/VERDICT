@@ -1,0 +1,36 @@
+kind: main
+code: P.128
+group: prohibition
+name: Cấm sử dụng còi
+norm:
+  deontic: forbidden
+  action: use_horn
+detector_classes:
+- No Horns
+extent:
+  kind: distance
+  start: sign_position
+  ends_at:
+  - DP.135
+  ends_at_other:
+  - hết độ dài ghi trên biển phụ S.501
+supplements_allowed:
+- S.501
+- S.502
+- S.508
+observability:
+  action: not_observable
+source:
+  doc: QCVN 41:2024/BGTVT
+  clauses:
+  - '26.5'
+  - B.28 b
+  pages:
+  - 22
+  - 93
+  quote: 26.5 Biển số P.121 và biển số P.128 có hiệu lực đến hết khoảng cách cấm ghi trên biển phụ số S.501 hoặc
+    đến vị trí đặt biển số DP.135 "Hết tất cả các lệnh cấm".
+verified: false
+class_mapping: draft
+review_notes:
+- 'Không kiểm chứng được: video chỉ có hình, không có âm thanh.'

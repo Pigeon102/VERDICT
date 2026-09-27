@@ -1,9 +1,10 @@
 # Ontology schema: the fields and enums every entry in entries/ must follow.
 # Checked by verdict.ontology.loader when loading and by tests/test_ontology.py.
-version: "0.1"
+# Legal source: QCVN 41:2024/BGTVT (docs/refs/, text in docs/refs/QCVN_41_2024_BGTVT.txt).
+version: "0.2"
 
 # Tier 1 - sign catalogue
-groups:            # QCVN 41 sign groups
+groups:            # QCVN 41 sign groups (Điều 11)
   - prohibition    # P
   - end_prohibition  # DP
   - mandatory      # R
@@ -14,19 +15,60 @@ groups:            # QCVN 41 sign groups
 # Tier 2 - normative semantics
 deontic: [forbidden, obligatory, permitted, informative]
 
-# Tier 3 - what a supplementary sign can modify
-supplement_fields: [extent_length_m, start_offset_m, direction, lane_scope, vehicle_scope, time_window, turn_direction, explanation]
+# Tier 3 - what a supplementary sign can modify (Điều 41, Phụ lục F)
+supplement_fields: [extent_length_m, start_offset_m, direction, lane_scope, vehicle_scope, time_window,
+                    turn_direction, explanation, exception]
 value_types: [distance_m, time_range, vehicle_list, lane_list, direction, free_text, weight_t]
 read_by: [ocr, classifier]
 
-# Tier 5 - event vocabulary (types a zone can end at)
+# Tier 4 - how far a sign takes effect (Điều 26 for prohibition signs, Phụ lục B/D per sign).
+# extent.kind decides which end events make sense; the loader checks the combination.
+extent_kinds:
+  segment:      # from the sign to the next adjoining junction or an end sign (Điều 26.8)
+    ends_at_required: true
+  distance:     # length written on S.501, or until DP.135 (Điều 26.5: P.121, P.128)
+    ends_at_required: true
+  at_junction:  # applies at the junction / median opening at the sign (Điều 26.6, 26.7: P.123, P.124)
+    ends_at_required: true
+  road_entry:   # bans entering the road; no scope and no end sign (Điều 26.3: P.101 - P.120)
+    ends_at_required: false
+  area:         # zone between a start sign and its end sign (Phụ lục D.17-D.19: R.420 ... R.421)
+    ends_at_required: true
+  marker:       # end signs and zone boundary signs themselves; they do not create a zone
+    ends_at_required: false
+
+# Tier 5 - event vocabulary (types a zone can end at). End signs and zone signs are referenced
+# by their QCVN code (e.g. "DP.135", "R.421"); these are the generic, non-sign events.
 event_types:
-  intersection: {observable: true}
-  same_family_sign: {observable: true}
-  video_end: {observable: true}
-  # End signs and zone signs are referenced by their QCVN code, e.g. "DP.135", "R.421".
+  intersection:       # "nơi đường giao nhau tiếp giáp" (Điều 26.8)
+    observable: true
+    source: "QCVN 41:2024, Điều 26.8, 26.9 (tr. 23)"
+  minor_access:       # junction with an alley / driveway: does NOT end a prohibition (Điều 26.9)
+    observable: true
+    terminates: false
+    source: "QCVN 41:2024, Điều 26.9 (tr. 23)"
+  same_family_sign:   # a newer sign of the same family replaces the older one
+    observable: true
+    inferred: true    # not stated as an end rule in Điều 26; kept as a modelling assumption, see review_notes
+  designated_stop_area:   # "vị trí quy định đỗ xe, dừng xe" ends P.130/P.131 (Phụ lục B.30 b)
+    observable: partial
+    source: "QCVN 41:2024, Phụ lục B.30 b (tr. 93)"
+  video_end:
+    observable: true
+
+# Observability of the regulated action from a dashcam (research table in the ontology report)
+observability_levels: [observable, estimable_with_uncertainty, not_observable]
 
 # Required fields per entry kind
 required:
   main: [code, group, name, norm, extent, supplements_allowed, source, verified]
   supplement: [code, group, name, modifies, value, read_by, source, verified]
+
+# Optional fields (checked when present)
+#   detector_classes: [..]            detector class names (E1 checkpoint, 82 classes)
+#   params_by_class: {class: {..}}    e.g. {"Speed limit 50hm/h": {speed_kmh: 50}}
+#   family: <name>                    signs of one family replace each other (same_family_sign)
+#   terminates: [codes]               for DP / end signs: the signs whose effect they end
+#   extent.ends_at_other: [text]      end conditions the pipeline cannot observe yet
+#   source: {doc, clauses, pages, quote}   citation; `verified: true` only after Person A checked it
+#   review_notes: [text]              open questions for Person A; listed in the ontology report

@@ -52,7 +52,7 @@ STAGES: List[Stage] = [
           ("crops.jsonl", "sign_groups.jsonl"), ("ocr.jsonl",), "ocr", "B", "X2", "ready-gpu", optional=True),
     Stage("ego_s", "0.1", "verdict.geometry.ego_s",
           ("clip/", "source.json"), ("ego_s.csv",), "ego_s", "B", "X4", "partial"),
-    Stage("events", "0.1", "verdict.events.collect",
+    Stage("events", "0.2", "verdict.events.collect",
           ("tracks.jsonl", "ego_s.csv", "ontology/build/class_map.csv"), ("events.jsonl",),
           "events", "B", "X5", "partial"),
     Stage("scene_graph", "0.1", "verdict.scene.graph",

@@ -45,7 +45,8 @@
    "defines": [
     "from_tracks",
     "video_end",
-    "merge"
+    "merge",
+    "classify_junctions"
    ],
    "imported_by": [
     "verdict.pipeline.execute"
@@ -1296,7 +1297,7 @@
   },
   {
    "name": "events",
-   "version": "0.1",
+   "version": "0.2",
    "module": "verdict.events.collect",
    "inputs": [
     "tracks.jsonl",

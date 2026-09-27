@@ -1,13 +1,42 @@
 kind: main
 code: P.125
 group: prohibition
-name: "Cấm vượt"
-norm: {deontic: forbidden, action: overtake}
-detector_classes: ["No Overtaking"]   # xac nhan tu checkpoint e1_yolo26m_best.pt
+name: Cấm vượt
+norm:
+  deontic: forbidden
+  action: overtake
+detector_classes:
+- No Overtaking
 extent:
+  kind: segment
   start: sign_position
-  ends_at: [intersection, DP.133, DP.135, same_family_sign]
-supplements_allowed: [S.501, S.502, S.508]
-observability: {action: estimable_with_uncertainty}   # can theo doi quy dao nhieu frame lien tiep
-source: TODO
+  ends_at:
+  - intersection
+  - DP.133
+  - DP.135
+supplements_allowed:
+- S.501
+- S.502
+- S.503
+- S.505a
+- S.508
+observability:
+  action: estimable_with_uncertainty
+source:
+  doc: QCVN 41:2024/BGTVT
+  clauses:
+  - '26.8'
+  - B.25 c
+  pages:
+  - 23
+  - 88
+  quote: Biển số P.125, P.126, P.127(a,b,c), P.130, P.131(a,b,c) có hiệu lực đến nơi đường giao nhau tiếp giáp hoặc
+    đến vị trí đặt biển hết cấm (các biển số DP.133, DP.134, DP.135, DP.127d). Các biển số P.130 và P.131(a,b,c)
+    còn căn cứ vào các biển phụ. / B.25 c) Biển hết hiệu lực cấm khi có biển số P.133 "Hết cấm vượt" hoặc đến vị
+    trí đặt biển số P.135 "Hết tất cả các lệnh cấm" nếu đồng thời có nhiều biển cấm khác hết tác dụng.
 verified: false
+notes:
+- detector_classes xác nhận từ checkpoint e1_yolo26m_best.pt (thành viên A, commit fcc0437).
+review_notes:
+- 'Bỏ same_family_sign khỏi ends_at: Điều 26.8 không nêu; biển nhắc lại chỉ kéo dài lệnh cấm.'
+- B.25 c viết 'P.133', 'P.135' (thiếu chữ D) — lỗi đánh máy trong văn bản, hiểu là DP.133, DP.135.

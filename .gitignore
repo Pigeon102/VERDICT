@@ -58,3 +58,6 @@ __pycache__/
 /checkpoints/
 /logs/
 /.cache/
+
+# Legal reference PDFs (download with `make refs`; the extracted text is tracked)
+/docs/refs/*.pdf

@@ -1,0 +1,33 @@
+kind: main
+code: P.104
+group: prohibition
+name: Cấm xe máy
+norm:
+  deontic: forbidden
+  action: enter_road_by_motorbike
+detector_classes:
+- No Moto
+extent:
+  kind: road_entry
+  start: sign_position
+  ends_at: []
+supplements_allowed:
+- S.502
+- S.503
+- S.505a
+- S.508
+observability:
+  action: observable
+source:
+  doc: QCVN 41:2024/BGTVT
+  clauses:
+  - '26.3'
+  - B.4
+  pages:
+  - 22
+  - 81
+  quote: Các biển báo cấm từ biển số P.101 đến biển số P.120 không cần quy định phạm vi có hiệu lực của biển, không
+    có biển báo hết cấm. / B.4 Để báo đường cấm các loại xe máy, trừ các xe được ưu tiên theo quy định, đặt biển
+    số P.104 "Cấm xe máy".
+verified: false
+class_mapping: draft

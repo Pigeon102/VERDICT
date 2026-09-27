@@ -1,0 +1,33 @@
+kind: main
+code: P.137
+group: prohibition
+name: Cấm rẽ trái, rẽ phải
+norm:
+  deontic: forbidden
+  action: turn_left_or_right
+detector_classes:
+- No Left or Right Turn
+extent:
+  kind: at_junction
+  start: sign_position
+  ends_at:
+  - intersection
+supplements_allowed:
+- S.502
+- S.503
+- S.505a
+- S.508
+observability:
+  action: estimable_with_uncertainty
+source:
+  doc: QCVN 41:2024/BGTVT
+  clauses:
+  - B.37
+  pages:
+  - 96
+  quote: B.37 Các ngả đường phía trước cấm tất cả các loại xe (trừ xe ưu tiên theo qui định) rẽ trái hay rẽ phải,
+    đặt biển số P.137 "Cấm rẽ trái, rẽ phải". Biển được đặt ở vị trí ngay trước nút giao ...
+verified: false
+class_mapping: draft
+review_notes:
+- Điều 26 không nêu P.136-P.139; at_junction suy từ 'đặt ở vị trí ngay trước nút giao' (B.37).

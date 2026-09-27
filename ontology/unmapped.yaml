@@ -1,0 +1,56 @@
+# Detector classes (E1 checkpoint, 82 classes) with no ontology entry yet, and why.
+# Owner: Person A. When a class gets an entry, delete it from here.
+# status:
+#   out_of_scope_m1  sign has no zone (warning / guidance); M1 only needs signs with an extent
+#   needs_code       should be in scope, but the QCVN code is not certain from the class name
+#   not_a_sign       not a QCVN 41 sign (traffic lights: Điều 6-10, handled by a separate module)
+# group_guess comes from the class name only; A confirms with example images of the class.
+
+needs_code:
+  "No Two or Three-wheeled Vehicles": {group_guess: prohibition, candidates: [P.111b, P.111c, P.104], note: "không trùng tên biển nào ở Điều 22.1"}
+  "No Moto Turn Left": {group_guess: prohibition, candidates: [], note: "Điều 22.1 không có biển 'cấm xe máy rẽ trái'; có thể là P.104 + S.503/biểu tượng ghép"}
+  "Turn Right Only": {group_guess: mandatory, candidates: [R.302a, R.302b, R.307], note: "biển hiệu lệnh hướng đi; A tra Phụ lục D"}
+  "Turn Left": {group_guess: mandatory, candidates: [], note: "Phụ lục D (hướng đi phải theo)"}
+  "Turn Right": {group_guess: mandatory, candidates: [], note: "Phụ lục D (hướng đi phải theo)"}
+  "Keep left": {group_guess: mandatory, candidates: [R.302b], note: "Phụ lục D"}
+  "One way street": {group_guess: information, candidates: [I.407a], note: "B.2 b nhắc I.407a cho chiều thuận của đường một chiều"}
+  "Roundabout": {group_guess: mandatory, candidates: [R.303], note: "Phụ lục D"}
+  "Stop": {group_guess: mandatory, candidates: [R.122], note: "F.8 b nhắc R.122 (dừng lại)"}
+  "Lane Allocation": {group_guess: mandatory, candidates: [R.411, R.412, R.415], note: "biển làn đường; có zone theo Điều 34.2"}
+  "Pedestrian Lane": {group_guess: mandatory, candidates: [], note: "Phụ lục D"}
+  "U-Turn Area": {group_guess: information, candidates: [], note: "Phụ lục E"}
+  "Dual carriageway": {group_guess: information, candidates: [], note: "Phụ lục E"}
+  "Low Clearance": {group_guess: warning, candidates: [W.239b], note: "B.17 d nhắc W.239b đi kèm P.117"}
+
+out_of_scope_m1:
+  - Danger
+  - Slown Down
+  - Double curve first to right
+  - Obstacle on the Road
+  - Traffic light ahead
+  - Sharp Left Turn
+  - Sharp Right Turn
+  - Intersection with a Minor Road
+  - Intersection with Equal Roads
+  - Intersection with a Priority Road
+  - Narrow Road Left Side
+  - Narrow Road Right Side
+  - Narrow road both sides
+  - Speed Bump
+  - Level Crossing with Barriers
+  - Children Crossing
+  - Pedestrian Crossing
+  - Road Work Ahead
+  - Accident area
+  - Steep ascent
+  - Narrow bridge
+  - Uneven road
+  - Slippery Road
+  - Road with Surveillance Camera
+  - Parking
+  - Bus Stop
+  - Hospital
+
+not_a_sign:
+  - Green Light
+  - Red Light

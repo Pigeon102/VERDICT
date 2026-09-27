@@ -1,13 +1,38 @@
 kind: main
 code: P.131a
 group: prohibition
-name: "Cấm đỗ xe"
-norm: {deontic: forbidden, action: park}
-detector_classes: ["No Parking"]   # xac nhan tu checkpoint e1_yolo26m_best.pt
+name: Cấm đỗ xe
+norm:
+  deontic: forbidden
+  action: park
+detector_classes:
+- No Parking
 extent:
+  kind: segment
   start: sign_position
-  ends_at: [intersection, DP.135, same_family_sign]
-supplements_allowed: [S.501, S.502, S.508]
-observability: {action: estimable_with_uncertainty}   # phan biet "dung" (tam thoi) vs "do" (lau) can nguong thoi gian
-source: TODO
+  ends_at:
+  - intersection
+  - DP.135
+  - designated_stop_area
+supplements_allowed:
+- S.501
+- S.502
+- S.503
+- S.505a
+- S.508
+- S.509
+observability:
+  action: estimable_with_uncertainty
+source:
+  doc: QCVN 41:2024/BGTVT
+  clauses:
+  - '26.8'
+  - B.31
+  pages:
+  - 23
+  - 94
+  quote: B.31 a) Biển số P.131a có hiệu lực cấm các loại xe cơ giới đỗ ở phía đường có đặt biển. b) Hiệu lực cấm
+    và thời gian cấm đỗ xe áp dụng theo quy định tại điểm b, c mục B.30 đối với biển số P.130.
 verified: false
+notes:
+- detector_classes xác nhận từ checkpoint e1_yolo26m_best.pt (thành viên A, commit fcc0437).

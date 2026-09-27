@@ -1,13 +1,38 @@
 kind: main
 code: DP.135
 group: end_prohibition
-name: "Hết tất cả các lệnh cấm"
-norm: {deontic: informative, action: end_prohibitions}
-detector_classes: ["End of all prohibition"]   # xac nhan tu checkpoint e1_yolo26m_best.pt -- ten class dung
+name: Hết tất cả các lệnh cấm
+norm:
+  deontic: informative
+  action: end_prohibitions
+detector_classes:
+- End of all prohibition
 extent:
+  kind: marker
   start: sign_position
   ends_at: []
+terminates:
+- P.121
+- P.125
+- P.126
+- P.127
+- P.127a
+- P.128
+- P.130
+- P.131a
+- P.131b
+- P.131c
 supplements_allowed: []
-observability: {action: observable}
-source: TODO
+observability:
+  action: observable
+source:
+  doc: QCVN 41:2024/BGTVT
+  clauses:
+  - B.35 b
+  pages:
+  - 95
+  quote: B.35 b) Biển có giá trị báo cho người tham gia giao thông biết hiệu lực của biển số P.121 và nhiều biển
+    cấm khác từ biển số P.125 đến biển số P.131 (a,b,c) được đặt trước đó cùng hết tác dụng.
 verified: false
+notes:
+- detector_classes xác nhận từ checkpoint e1_yolo26m_best.pt (thành viên A, commit fcc0437).

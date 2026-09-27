@@ -1,0 +1,22 @@
+kind: supplement
+code: S.503
+group: supplement
+name: Hướng tác dụng của biển
+modifies: direction
+value:
+  type: direction
+read_by: classifier
+source:
+  doc: QCVN 41:2024/BGTVT
+  clauses:
+  - '26.2'
+  - F.3
+  pages:
+  - 22
+  - 151
+  quote: F.3 a) Các biển số S.503 (a,b,c) đặt bên dưới các biển báo cấm, biển hiệu lệnh để chỉ hướng tác dụng của
+    biển là hướng vuông góc với chiều đi. c) Các biển số S.503 (d,e,f) đặt bên dưới biển số P.124 ..., P.130 ...,
+    P.131 (a,b,c) ... để chỉ hướng tác dụng của biển là hướng song song với chiều đi.
+verified: false
+review_notes:
+- S.503d = vị trí kết thúc, S.503f = vị trí bắt đầu cấm (B.30 b); cần phân loại a-f bằng hình.

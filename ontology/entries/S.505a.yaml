@@ -1,9 +1,17 @@
 kind: supplement
 code: S.505a
 group: supplement
-name: "Loại xe"
+name: Loại xe
 modifies: vehicle_scope
-value: {type: vehicle_list}
-read_by: classifier   # pictogram, not OCR
-source: TODO
+value:
+  type: vehicle_list
+read_by: classifier
+source:
+  doc: QCVN 41:2024/BGTVT
+  clauses:
+  - F.5
+  pages:
+  - 152
+  quote: F.5 Biển số S.505a được đặt bên dưới các biển báo cấm và biển hiệu lệnh hay biển chỉ dẫn để chỉ loại xe
+    chịu hiệu lực của biển báo cấm, biển hiệu lệnh hay biển chỉ dẫn.
 verified: false

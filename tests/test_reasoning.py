@@ -7,7 +7,7 @@ from verdict.schemas.ir import RegulatoryIR
 
 
 def _ir(event):
-    return RegulatoryIR.from_dict({"regulation_id": "S1", "semantic": {"sign": "P.123a"},
+    return RegulatoryIR.from_dict({"regulation_id": "S1", "semantic": {"sign": "P.130"},
                                    "termination": {"type": "x", "event": event}, "evidence": []})
 
 

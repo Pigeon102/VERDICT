@@ -1,13 +1,37 @@
 kind: main
 code: P.123a
 group: prohibition
-name: "Cấm rẽ trái"
-norm: {deontic: forbidden, action: turn_left}
-detector_classes: ["No Left Turn"]   # TODO(A): verify; E1 class id 17
+name: Cấm rẽ trái
+norm:
+  deontic: forbidden
+  action: turn_left
+detector_classes:
+- No Left Turn
 extent:
+  kind: at_junction
   start: sign_position
-  ends_at: [intersection, DP.135, same_family_sign]   # TODO(A): verify against QCVN 41:2024
-supplements_allowed: [S.502, S.505a, S.508]
-observability: {action: observable}
-source: TODO
+  ends_at:
+  - intersection
+supplements_allowed:
+- S.502
+- S.503
+- S.505a
+- S.508
+observability:
+  action: observable
+source:
+  doc: QCVN 41:2024/BGTVT
+  clauses:
+  - '26.6'
+  - B.23
+  pages:
+  - 23
+  - 87
+  quote: Biển số P.123 (a,b) và biển số P.129 có hiệu lực tại khu vực đặt biển. / B.23 a) Để báo cấm rẽ trái hoặc
+    rẽ phải (theo hướng mũi tên chỉ) ở những vị trí đường giao nhau, đặt biển số P.123a "Cấm rẽ trái" ... Biển không
+    có giá trị cấm quay đầu xe.
 verified: false
+review_notes:
+- Trước đây ends_at = [intersection, DP.135, same_family_sign]; theo Điều 26.6 biển có hiệu lực tại khu vực đặt
+  biển (nút giao), DP.135 không áp cho P.123 (B.35 b chỉ nêu P.121, P.125-P.131). A xác nhận.
+- Observability để 'observable' như A đã đặt; thực tế cần quỹ đạo rẽ nhiều frame (estimable?).

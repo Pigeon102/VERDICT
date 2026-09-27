@@ -1,9 +1,20 @@
 kind: supplement
 code: S.502
 group: supplement
-name: "Khoảng cách đến đối tượng báo hiệu"
+name: Khoảng cách đến đối tượng báo hiệu
 modifies: start_offset_m
-value: {type: distance_m, grammar: "<n>m"}
+value:
+  type: distance_m
+  grammar: <n>m
 read_by: ocr
-source: TODO
+source:
+  doc: QCVN 41:2024/BGTVT
+  clauses:
+  - '26.1'
+  - F.2
+  pages:
+  - 22
+  - 151
+  quote: 26.1 ... Nếu vì lý do nào đó, biển đặt cách xa vị trí định cấm thì phải đặt biển phụ số S.502 để chỉ rõ
+    khoảng cách từ sau biển cấm đến vị trí biển bắt đầu có hiệu lực.
 verified: false

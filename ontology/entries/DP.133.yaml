@@ -1,13 +1,29 @@
 kind: main
 code: DP.133
 group: end_prohibition
-name: "Hết cấm vượt"
-norm: {deontic: informative, action: end_prohibition}
-detector_classes: []   # KHONG co class rieng trong checkpoint 82 lop hien tai (chi co "End of all prohibition" va "End of 50km/h speed limit")
+name: Hết cấm vượt
+norm:
+  deontic: informative
+  action: end_prohibition
+detector_classes: []
 extent:
+  kind: marker
   start: sign_position
   ends_at: []
+terminates:
+- P.125
+- P.126
 supplements_allowed: []
-observability: {action: observable}
-source: TODO
+observability:
+  action: observable
+source:
+  doc: QCVN 41:2024/BGTVT
+  clauses:
+  - B.33
+  pages:
+  - 95
+  quote: B.33 ... Biển có tác dụng báo cho người tham gia giao thông biết hiệu lực của các biển số P.125 và biển
+    số P.126 hết tác dụng.
 verified: false
+review_notes:
+- Checkpoint E1 không có lớp riêng cho DP.133 (A đã ghi).

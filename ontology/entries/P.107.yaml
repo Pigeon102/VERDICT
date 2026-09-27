@@ -1,0 +1,33 @@
+kind: main
+code: P.107
+group: prohibition
+name: Cấm xe ô tô khách và xe ô tô tải
+norm:
+  deontic: forbidden
+  action: enter_road_by_bus_or_truck
+detector_classes:
+- No Trucks and Bus
+extent:
+  kind: road_entry
+  start: sign_position
+  ends_at: []
+supplements_allowed:
+- S.502
+- S.503
+- S.505a
+- S.508
+observability:
+  action: observable
+source:
+  doc: QCVN 41:2024/BGTVT
+  clauses:
+  - '26.3'
+  - B.7
+  pages:
+  - 22
+  - 82
+  quote: Các biển báo cấm từ biển số P.101 đến biển số P.120 không cần quy định phạm vi có hiệu lực của biển, không
+    có biển báo hết cấm. / B.7 Để báo đường cấm xe ô tô chở khách và các loại xe ô tô tải ... đặt biển số P.107
+    "Cấm xe ô tô khách và xe ô tô tải".
+verified: false
+class_mapping: draft

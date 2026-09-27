@@ -4,7 +4,7 @@
 PY ?= python
 export PYTHONPATH := src
 
-.PHONY: help install-dev test check onto-build codegraph clean-build coverage data roadbuddy prelabel packets selftest smoke-synthetic
+.PHONY: help install-dev test check onto-build codegraph clean-build coverage refs ontology-report data roadbuddy prelabel packets selftest smoke-synthetic
 
 help:
 	@echo "install-dev  - install the package in editable mode with dev deps"
@@ -13,6 +13,8 @@ help:
 	@echo "codegraph    - regenerate docs/codegraph.generated.md and docs/codegraph.json"
 	@echo "check        - tests + codegraph freshness (run before every commit)"
 	@echo "coverage     - detector classes not yet mapped to a QCVN code (Person A)"
+	@echo "refs         - download QCVN 41:2024 PDFs into docs/refs/ and extract the text"
+	@echo "ontology-report - regenerate docs/ontology_report.md from ontology/ and asp/tests/"
 	@echo "--- GPU server (see docs/06_viec_lam_ngay.md) ---"
 	@echo "selftest     - week-1 server check (GPU, torch, tests, checkpoint, resume)"
 	@echo "data         - download public datasets into data/00_raw/"
@@ -66,3 +68,12 @@ packets:
 MODEL ?= Qwen/Qwen2.5-VL-3B-Instruct
 smoke-synthetic:
 	$(PY) experiments/x3_mllm/smoke.py --model $(MODEL) --synthetic
+
+REFS_URL = https://datafiles.chinhphu.vn/cpp/files/vbpq/2024/11
+refs:
+	curl -fL -o docs/refs/51-bgtvt.pdf $(REFS_URL)/51-bgtvt.pdf
+	curl -fL -o docs/refs/51-bgtvt-kem.pdf $(REFS_URL)/51-bgtvt-kem.pdf
+	$(PY) scripts/extract_refs.py
+
+ontology-report:
+	$(PY) scripts/ontology_report.py

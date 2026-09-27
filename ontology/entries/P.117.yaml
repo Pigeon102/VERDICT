@@ -1,0 +1,35 @@
+kind: main
+code: P.117
+group: prohibition
+name: Hạn chế chiều cao
+norm:
+  deontic: forbidden
+  action: exceed_height
+detector_classes:
+- Height Limit
+extent:
+  kind: road_entry
+  start: sign_position
+  ends_at: []
+supplements_allowed:
+- S.502
+- S.503
+- S.505a
+- S.508
+observability:
+  action: not_observable
+source:
+  doc: QCVN 41:2024/BGTVT
+  clauses:
+  - '26.3'
+  - B.17 b
+  pages:
+  - 22
+  - 85
+  quote: Các biển báo cấm từ biển số P.101 đến biển số P.120 không cần quy định phạm vi có hiệu lực của biển, không
+    có biển báo hết cấm. / B.17 b) Biển số P.117 có hiệu lực cấm các xe (cơ giới và thô sơ) có chiều cao vượt quá
+    trị số ghi trên biển đi qua, kể cả các xe được ưu tiên theo quy định.
+verified: false
+class_mapping: draft
+review_notes:
+- 'Không kiểm chứng được từ camera: cần chiều cao xe → vi phạm luôn abstain (ví dụ cho bảng khả năng kiểm chứng).'

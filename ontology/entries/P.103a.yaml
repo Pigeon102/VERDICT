@@ -1,0 +1,35 @@
+kind: main
+code: P.103a
+group: prohibition
+name: Cấm xe ô tô
+norm:
+  deontic: forbidden
+  action: enter_road_by_car
+detector_classes:
+- No Cars
+extent:
+  kind: road_entry
+  start: sign_position
+  ends_at: []
+supplements_allowed:
+- S.502
+- S.503
+- S.505a
+- S.508
+observability:
+  action: observable
+source:
+  doc: QCVN 41:2024/BGTVT
+  clauses:
+  - '26.3'
+  - B.3 a
+  pages:
+  - 22
+  - 80
+  quote: Các biển báo cấm từ biển số P.101 đến biển số P.120 không cần quy định phạm vi có hiệu lực của biển, không
+    có biển báo hết cấm. / B.3 a) Để báo đường cấm các loại xe cơ giới kể cả xe máy 3 bánh có thùng đi qua, trừ
+    xe máy 2 bánh, xe gắn máy và các xe được ưu tiên theo quy định, đặt biển số P.103a "Cấm xe ô tô".
+verified: false
+class_mapping: draft
+review_notes:
+- Quan sát được vì biết loại xe của chính xe ghi hình (ô tô).

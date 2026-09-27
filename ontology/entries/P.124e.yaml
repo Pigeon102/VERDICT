@@ -1,0 +1,35 @@
+kind: main
+code: P.124e
+group: prohibition
+name: Cấm ô tô rẽ trái và quay đầu xe
+norm:
+  deontic: forbidden
+  action: car_turn_left_or_u_turn
+detector_classes:
+- No U-Turn and Left Turn for Cars
+extent:
+  kind: at_junction
+  start: sign_position
+  ends_at:
+  - intersection
+  ends_at_other:
+  - chỗ mở dải phân cách (Điều 26.7)
+supplements_allowed:
+- S.502
+- S.503
+- S.505a
+- S.508
+observability:
+  action: estimable_with_uncertainty
+source:
+  doc: QCVN 41:2024/BGTVT
+  clauses:
+  - '26.7'
+  - B.24 e
+  pages:
+  - 23
+  - 87
+  quote: Biển số P.124 (a,b,c,d, e, f) có hiệu lực ở vị trí nơi đường giao nhau, chỗ mở dải phân cách nhưng không
+    cho phép quay đầu xe hoặc căn cứ vào biển phụ số S.503.
+verified: false
+class_mapping: draft

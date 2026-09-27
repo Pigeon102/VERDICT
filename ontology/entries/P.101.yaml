@@ -1,13 +1,35 @@
 kind: main
 code: P.101
 group: prohibition
-name: "Đường cấm"
-norm: {deontic: forbidden, action: enter_road}
-detector_classes: []   # KHONG co class khop trong checkpoint e1_yolo26m_best.pt (82 lop) -- xem ontology/build/README hoac results/scope_filter
+name: Đường cấm
+norm:
+  deontic: forbidden
+  action: enter_road
+detector_classes: []
 extent:
+  kind: road_entry
   start: sign_position
-  ends_at: [intersection, DP.135, same_family_sign]
-supplements_allowed: [S.501, S.502, S.508]
-observability: {action: observable}   # xe co mat tren duong cam la vi pham, thay truc tiep tu hinh
-source: TODO
+  ends_at: []
+supplements_allowed:
+- S.502
+- S.503
+- S.505a
+- S.508
+observability:
+  action: observable
+source:
+  doc: QCVN 41:2024/BGTVT
+  clauses:
+  - '26.3'
+  - B.1
+  pages:
+  - 22
+  - 80
+  quote: Các biển báo cấm từ biển số P.101 đến biển số P.120 không cần quy định phạm vi có hiệu lực của biển, không
+    có biển báo hết cấm. / B.1 a) Để báo đường cấm các loại phương tiện đi lại cả hai hướng, trừ các xe được ưu
+    tiên theo quy định, đặt biển số P.101 "Đường cấm".
 verified: false
+review_notes:
+- Checkpoint E1 không có lớp riêng cho P.101 (A đã ghi).
+- Trước đây ends_at = [intersection, DP.135, same_family_sign]; Điều 26.3 nói P.101–P.120 không có phạm vi và không
+  có biển hết cấm, nên đổi sang extent.kind road_entry. A xác nhận.

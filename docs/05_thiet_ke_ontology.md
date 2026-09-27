@@ -14,25 +14,33 @@ Ontology là **"hợp đồng" chung** giữa mọi thành phần của VERDICT:
 
 Ontology còn cho một kết quả nghiên cứu riêng: **bảng khả năng kiểm chứng**, cho biết quy định nào kiểm chứng được từ camera hành trình và quy định nào không. Ví dụ biển cấm xe trên 10 tấn cần biết tải trọng xe, mà camera không thấy được, nên vi phạm loại này luôn phải abstain.
 
-## 2. Cơ sở pháp lý cần mã hoá (phải đối chiếu văn bản gốc)
+## 2. Cơ sở pháp lý (đã có văn bản gốc)
 
-Theo các trang tổng hợp QCVN 41:2024 mà nhóm đã tra ([luatvietnam](https://luatvietnam.vn/giao-thong/quy-chuan-qcvn-412024-bgtvt-bao-hieu-duong-bo-376856-d3.html), [thuvienphapluat](https://thuvienphapluat.vn/chinh-sach-phap-luat-moi/vn/ho-tro-phap-luat/tu-van-phap-luat/79671/quy-chuan-bao-hieu-duong-bo-moi-nhat-qcvn-41-2024-bgtvt)):
+Văn bản gốc: **Thông tư 51/2024/TT-BGTVT** kèm **QCVN 41:2024/BGTVT**, tải từ Cổng văn bản Chính phủ, lưu và mô tả ở [docs/refs/](refs/README.md). Các điều khoản quyết định cấu trúc ontology:
 
-- Biển cấm có hiệu lực từ vị trí đặt biển đến nơi đường giao nhau tiếp giáp, hoặc đến biển hết cấm (DP.133, DP.134, DP.135, DP.127d).
-- Nếu biển đặt xa điểm bắt đầu cấm thì phải có biển phụ S.502 ghi khoảng cách.
-- Một số biển tốc độ (P.127a) có hiệu lực tới biển R.421 "Hết khu đông dân cư".
-- Hết biển thì quay về giới hạn mặc định theo loại đường. Đây là cấu trúc "mặc định + ngoại lệ" mà ASP xử lý tốt.
+| Điều khoản | Nội dung | Tầng |
+| --- | --- | --- |
+| Điều 4 (tr. 7) | Thứ tự hiệu lực: người điều khiển giao thông > đèn > biển > vạch > cọc tiêu… ; biển tạm thời thắng biển cố định | 6 |
+| Điều 15 (tr. 17) | Biển cấm và hiệu lệnh áp dụng trên tất cả làn hoặc một số làn theo biển | 3 |
+| Điều 23 (tr. 22) | Cấm theo thời gian dùng biển phụ S.508 | 3 |
+| **Điều 26 (tr. 22–23)** | Vị trí đặt và **phạm vi hiệu lực** của biển cấm: 26.1 hiệu lực từ vị trí đặt biển, S.502 cho khoảng cách; 26.3 P.101–P.120 không có phạm vi, không có biển hết cấm; 26.5 P.121, P.128 tới hết S.501 hoặc DP.135; 26.6 P.123 tại khu vực đặt biển; 26.7 P.124 tại nút giao / chỗ mở dải phân cách; **26.8 P.125–P.127, P.130, P.131 tới nút giao tiếp giáp hoặc biển hết cấm**; **26.9 giao với ngõ, hẻm, lối vào cơ quan không kết thúc lệnh cấm** | 4, 5 |
+| Điều 34 (tr. 28) | Hiệu lực biển hiệu lệnh; R.420/R.421 không bị nút giao cắt | 4 |
+| Điều 41, Phụ lục F (tr. 32, 151–157) | Danh mục và ý nghĩa biển phụ S.501–S.510 | 3 |
+| Phụ lục B (tr. 80–97) | Ý nghĩa từng biển cấm; B.33–B.35: DP.133 hết P.125/P.126, DP.134 hết P.127, DP.135 hết P.121 và P.125–P.131 | 1, 2, 4 |
+| Phụ lục D.17–D.18 (tr. 127) | R.420 / R.421 khu đông dân cư; P.127a hiệu lực tới R.421 (B.27a) | 4, 6 |
 
-Các điểm trên lấy từ trang tổng hợp, không phải văn bản gốc. **Mọi mục ontology phải trích đúng điều khoản trong văn bản QCVN 41:2024** trước khi merge.
+Những gì phần trước (lấy từ trang tổng hợp) nói về hiệu lực biển cấm là đúng với Điều 26.8, nhưng **chưa đủ**: không phải biển cấm nào cũng hết ở nút giao. Ontology mô tả sự khác nhau này bằng trường `extent.kind` (mục 3).
+
+Mọi mục ontology ghi `source` gồm điều khoản, trang và câu trích. Mục chỉ đổi `verified: true` sau khi Người A đối chiếu với PDF.
 
 ## 3. Cấu trúc 6 tầng
 
 1. **Danh mục biển**: mã QCVN, nhóm (P/R/W/I/S/DP), tham số (tốc độ, tải trọng…), ánh xạ tới lớp detector.
 2. **Ngữ nghĩa quy phạm**: cấm / bắt buộc / cho phép; hành vi bị điều chỉnh; đối tượng áp dụng.
 3. **Biển phụ**: mỗi loại S.5xx sửa trường nào (độ dài zone, độ lệch điểm bắt đầu, loại xe, khung giờ, làn, hướng), kiểu giá trị, đi được với biển chính nào.
-4. **Phạm vi hiệu lực**: luật bắt đầu, danh sách sự kiện kết thúc (`ends_at`) của từng họ biển, biển nào ghi đè biển nào.
-5. **Từ vựng sự kiện**: nút giao, biển hết cấm, R.420/R.421, video kết thúc; mỗi sự kiện có trường `observable` (camera có quan sát được không).
-6. **Ưu tiên và ngoại lệ**: biển phụ đè biển chính; quy định cụ thể đè quy định chung; biển mới đè biển cũ; thứ bậc người điều khiển giao thông > đèn > biển > vạch; giới hạn mặc định khi không có biển.
+4. **Phạm vi hiệu lực**: kiểu hiệu lực `extent.kind` theo Điều 26 (`segment`, `distance`, `at_junction`, `road_entry`, `area`, `marker`), luật bắt đầu, danh sách sự kiện kết thúc (`ends_at`), và với biển hết cấm thì danh sách biển bị chấm dứt (`terminates`).
+5. **Từ vựng sự kiện**: nút giao, `minor_access` (ngõ, hẻm: không kết thúc, Điều 26.9), vị trí quy định dừng đỗ, biển hết cấm, R.420/R.421, video kết thúc; mỗi sự kiện có trường `observable`.
+6. **Ưu tiên và ngoại lệ** (`asp/priority.lp`): thứ bậc Điều 4.1; biển tạm thời thắng biển cố định (Điều 4.2); trong phạm vi P.127a hoặc R.420, gặp P.127 thì theo P.127 (B.27a b, D.17 d). Chưa có: biển phụ đè trường của biển chính, giới hạn mặc định khi hết biển.
 
 Mỗi mục có trường `source` ghi điều khoản trích dẫn.
 
@@ -88,9 +96,9 @@ Trong kiến trúc M1, MLLM chọn **sự kiện kết thúc cụ thể** (`term
 ## 5. Quy trình xây dựng
 
 1. **Chốt phạm vi**: khoảng 30–50 mã, phủ hết 82 lớp detector, toàn bộ biển cấm P và hết cấm DP, R.420/R.421, biển phụ S.501–S.509. Không làm cả QCVN.
-2. **Trích xuất**: LLM soạn nháp từng mục từ văn bản; Người A kiểm từng mục với điều khoản gốc và ghi trích dẫn; Người B kiểm chéo riêng phần luật bắt đầu/kết thúc.
+2. **Trích xuất**: LLM soạn nháp từng mục từ văn bản; Người A kiểm từng mục với điều khoản gốc và ghi trích dẫn; Người B kiểm chéo riêng phần luật bắt đầu/kết thúc. *Trạng thái 27/09: 37 mục nháp có trích dẫn; chờ Người A đối chiếu (danh sách câu hỏi trong [báo cáo ontology](ontology_report.md#11-câu-hỏi-mở-cho-người-a)).*
 3. **Viết rule ASP theo họ biển**, không theo từng mã.
-4. **Test tình huống** như unit test, tối thiểu 40 test (ví dụ: biển cấm ở s=100, nút giao ở s=250 → zone [100, 250]).
+4. **Test tình huống** như unit test, tối thiểu 40 test (ví dụ: biển cấm ở s=100, nút giao ở s=250 → zone [100, 250]). Hai loại: `asp/tests/cases/` (rule, tự khai fact) và `asp/tests/legal/` (chạy cùng ontology thật, mỗi file ghi điều khoản căn cứ). Hiện có 9 + 7.
 5. **Kiểm tra tự động trong CI**: lớp detector nào cũng có ánh xạ; sự kiện nào cũng có `observable`; tổ hợp biển phụ hợp lệ.
 6. **Gắn phiên bản**: v0.1 (tuần 2, class map), v0.5 (tuần 4, schema + ASP), **v1.0 (tuần 8) đóng băng** trước khi gán gold zone.
 

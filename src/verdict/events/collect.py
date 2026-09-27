@@ -58,3 +58,16 @@ def merge(*groups: List[Event]) -> List[Event]:
         e.attrs = {**e.attrs, "source_id": e.event_id}
         e.event_id = f"E{i}"
     return allev
+
+
+# Junction kinds that do not end a prohibition (QCVN 41:2024, Điều 26.9): alleys, driveways,
+# entrances of agencies / plots with a single shared access.
+MINOR_JUNCTION_KINDS = ("alley", "driveway", "minor_access")
+
+
+def classify_junctions(events: List[Event]) -> List[Event]:
+    """Re-type intersections of a minor kind as `minor_access` (never a valid zone end)."""
+    for e in events:
+        if e.type == "intersection" and e.attrs.get("intersection_kind") in MINOR_JUNCTION_KINDS:
+            e.type = "minor_access"
+    return events

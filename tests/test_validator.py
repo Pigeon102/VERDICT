@@ -4,7 +4,7 @@ from verdict.validator.validate import validate
 
 
 def _ir(**over):
-    d = {"regulation_id": "S1", "semantic": {"sign": "P.123a"},
+    d = {"regulation_id": "S1", "semantic": {"sign": "P.130"},
          "termination": {"type": "intersection", "event": "E1"}, "evidence": ["S1", "SUB2", "E1"]}
     d.update(over)
     return RegulatoryIR.from_dict(d)

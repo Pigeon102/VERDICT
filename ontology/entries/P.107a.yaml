@@ -1,0 +1,35 @@
+kind: main
+code: P.107a
+group: prohibition
+name: Cấm xe ô tô khách
+norm:
+  deontic: forbidden
+  action: enter_road_by_coach
+detector_classes:
+- No bus
+extent:
+  kind: road_entry
+  start: sign_position
+  ends_at: []
+supplements_allowed:
+- S.502
+- S.503
+- S.505a
+- S.508
+observability:
+  action: observable
+source:
+  doc: QCVN 41:2024/BGTVT
+  clauses:
+  - '26.3'
+  - B.7a
+  pages:
+  - 22
+  - 82
+  quote: Các biển báo cấm từ biển số P.101 đến biển số P.120 không cần quy định phạm vi có hiệu lực của biển, không
+    có biển báo hết cấm. / B.7a a) Để báo đường cấm ô tô chở khách đi qua trừ các xe ưu tiên theo quy định, đặt
+    biển số P.107a "Cấm xe ô tô khách". Biển này không cấm xe buýt.
+verified: false
+class_mapping: draft
+review_notes:
+- Tên lớp 'No bus' nhưng B.7a ghi rõ P.107a KHÔNG cấm xe buýt; A kiểm ảnh mẫu của lớp.

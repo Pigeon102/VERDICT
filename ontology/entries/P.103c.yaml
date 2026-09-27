@@ -1,0 +1,38 @@
+kind: main
+code: P.103c
+group: prohibition
+name: Cấm xe ô tô rẽ trái
+norm:
+  deontic: forbidden
+  action: car_turn_left
+detector_classes:
+- No left turn for cars
+extent:
+  kind: at_junction
+  start: sign_position
+  ends_at:
+  - intersection
+supplements_allowed:
+- S.502
+- S.503
+- S.505a
+- S.508
+observability:
+  action: estimable_with_uncertainty
+source:
+  doc: QCVN 41:2024/BGTVT
+  clauses:
+  - B.3 b
+  - '22.1'
+  pages:
+  - 81
+  - 20
+  quote: B.3 b) ... đặt biển số P.103b "Cấm xe ô tô rẽ phải" hay biển số P.103c "Cấm xe ô tô rẽ trái".
+verified: false
+class_mapping: draft
+review_notes:
+- 'MÂU THUẪN trong văn bản: Điều 22.1 (tr. 20) ghi ''P.103(b,c): Cấm xe ô tô rẽ trái; Cấm xe ô tô rẽ phải'' (b =
+  trái), còn Phụ lục B.3 (tr. 80-81) ghi P.103b = rẽ phải, P.103c = rẽ trái. Bản nháp theo B.3; A kiểm bằng Hình
+  B.3.'
+- P.103 nằm trong khoảng P.101-P.120 của Điều 26.3 (không phạm vi) nhưng là biển cấm rẽ nên để at_junction; A quyết
+  định.

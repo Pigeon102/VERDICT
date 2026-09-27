@@ -1,13 +1,42 @@
 kind: main
 code: P.130
 group: prohibition
-name: "Cấm dừng và đỗ xe"
-norm: {deontic: forbidden, action: stop_or_park}
-detector_classes: ["No Stopping & No Parking"]   # xac nhan tu checkpoint e1_yolo26m_best.pt
+name: Cấm dừng xe và đỗ xe
+norm:
+  deontic: forbidden
+  action: stop_or_park
+detector_classes:
+- No Stopping & No Parking
 extent:
+  kind: segment
   start: sign_position
-  ends_at: [intersection, DP.135, same_family_sign]
-supplements_allowed: [S.501, S.502, S.508]
-observability: {action: observable}   # xe dung yen trong zone thay truc tiep tu hinh
-source: TODO
+  ends_at:
+  - intersection
+  - DP.135
+  - designated_stop_area
+supplements_allowed:
+- S.501
+- S.502
+- S.503
+- S.505a
+- S.508
+- S.509
+observability:
+  action: observable
+source:
+  doc: QCVN 41:2024/BGTVT
+  clauses:
+  - '26.8'
+  - B.30 b
+  pages:
+  - 23
+  - 93
+  quote: B.30 b) Hiệu lực cấm của biển bắt đầu từ vị trí đặt biển đến nơi đường giao nhau hoặc đến vị trí quy định
+    đỗ xe, dừng xe (hoặc đến vị trí đặt biển số DP.135 "Hết tất cả các lệnh cấm" nếu đồng thời có nhiều biển cấm
+    khác hết tác dụng).
 verified: false
+notes:
+- detector_classes xác nhận từ checkpoint e1_yolo26m_best.pt (thành viên A, commit fcc0437).
+review_notes:
+- Biển phụ S.503d/f chỉ vị trí kết thúc/bắt đầu (B.30 b); S.508 khi cấm theo giờ (B.30 c).
+- Chỗ mở dải phân cách cho quay đầu trong phạm vi biển → phải đặt biển nhắc lại (B.30 d).

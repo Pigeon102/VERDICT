@@ -286,7 +286,7 @@ flowchart LR
 | --- | --- | --- | --- | --- | --- |
 | `verdict.eval.detection` | [detection.py](../src/verdict/eval/detection.py) | Detection metrics (X1) via the shared E1 script. | `compute` | `utils.config` | — |
 | `verdict.eval.metrics` | [metrics.py](../src/verdict/eval/metrics.py) | Metrics for X2-X6 (detection metrics for X1 live in verdict.eval.detection). | `edit_distance`, `cer`, `event_recall`, `rule_key`, `rule_prf`, `zone_iou`, `risk_coverage`, `aurc` | — | `experiments.x2_ocr`, `experiments.x3_mllm`, `experiments.x5_events`, `experiments.x6_zone` |
-| `verdict.events.collect` | [collect.py](../src/verdict/events/collect.py) | Collect candidate termination events on the s axis (X5) -> events.jsonl. | `from_tracks`, `video_end`, `merge` | `geometry.ego_s`, `schemas.io` | `pipeline.execute` |
+| `verdict.events.collect` | [collect.py](../src/verdict/events/collect.py) | Collect candidate termination events on the s axis (X5) -> events.jsonl. | `from_tracks`, `video_end`, `merge`, `classify_junctions` | `geometry.ego_s`, `schemas.io` | `pipeline.execute` |
 | `verdict.events.features` | [features.py](../src/verdict/events/features.py) | Per-frame features for the intersection detector. | `extract` | — | — |
 | `verdict.events.intersection` | [intersection.py](../src/verdict/events/intersection.py) | Intersection event detector (X5). | `peaks`, `from_scores` | `geometry.ego_s`, `schemas.io` | `experiments.x5_events`, `pipeline.execute` |
 | `verdict.geometry.ego_s` | [ego_s.py](../src/verdict/geometry/ego_s.py) | Ego longitudinal position s(t) with uncertainty sigma(t), from RGB only (X4). | `constant_speed`, `estimate`, `s_at` | `schemas.io` | `experiments.x4_ego_s`, `events.collect`, `events.intersection`, `geometry.sign_position`, `pipeline.execute` |
@@ -344,7 +344,7 @@ flowchart LR
 | `prelabel` v0.1 | `verdict.perception.prelabel` | `clip/`, `tracks.jsonl`, `supp_candidates.jsonl` | `prelabel.json`, `results/prelabel/` | `prelabel` | B | I3 | ready |
 | `ocr` v0.1 | `verdict.perception.ocr` | `crops.jsonl`, `sign_groups.jsonl` | `ocr.jsonl` | `ocr` | B | X2 | ready-gpu |
 | `ego_s` v0.1 | `verdict.geometry.ego_s` | `clip/`, `source.json` | `ego_s.csv` | `ego_s` | B | X4 | partial |
-| `events` v0.1 | `verdict.events.collect` | `tracks.jsonl`, `ego_s.csv`, `ontology/build/class_map.csv` | `events.jsonl` | `events` | B | X5 | partial |
+| `events` v0.2 | `verdict.events.collect` | `tracks.jsonl`, `ego_s.csv`, `ontology/build/class_map.csv` | `events.jsonl` | `events` | B | X5 | partial |
 | `scene_graph` v0.1 | `verdict.scene.graph` | `tracks.jsonl`, `supp_candidates.jsonl`, `crops.jsonl`, `sign_groups.jsonl`, `ocr.jsonl`, `events.jsonl`, `ego_s.csv` | `scene_graph.json` | `packet` | B | X3 | ready |
 | `packet` v0.1 | `verdict.packet.builder` | `scene_graph.json`, `ontology/build/` | `packets/<variant>.jsonl` | `packet` | B | X3 | ready |
 | `mllm` v0.1 | `verdict.mllm.client` | `packets/<variant>.jsonl`, `ontology/build/output_schema.json` | `ir_raw.jsonl` | `mllm` | B | X3 | ready-gpu |

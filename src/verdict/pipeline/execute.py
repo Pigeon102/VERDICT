@@ -185,7 +185,7 @@ def ego_s(ctx: Context) -> None:
 
 
 def events(ctx: Context) -> None:
-    from verdict.events.collect import from_tracks, merge, video_end
+    from verdict.events.collect import classify_junctions, from_tracks, merge, video_end
     from verdict.events.intersection import from_scores
 
     _need(ctx, "tracks.jsonl", "ego_s.csv")
@@ -195,7 +195,8 @@ def events(ctx: Context) -> None:
     scores = ctx.f("intersection_scores.json")     # written by the X5 model when available
     if scores.exists():
         sc = json.loads(scores.read_text(encoding="utf-8"))
-        groups.append(from_scores(sc["scores"], sc["frame_step"], states, ctx.cfg["events"]["intersection_threshold"]))
+        groups.append(classify_junctions(from_scores(sc["scores"], sc["frame_step"], states,
+                                                     ctx.cfg["events"]["intersection_threshold"])))
     groups.append([video_end(states)])
     write_jsonl(ctx.f("events.jsonl"), merge(*groups))
 

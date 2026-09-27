@@ -1,13 +1,32 @@
 kind: main
 code: DP.134
 group: end_prohibition
-name: "Hết hạn chế tốc độ tối đa"
-norm: {deontic: informative, action: end_prohibition}
-detector_classes: ["End of 50km/h speed limit"]   # checkpoint chi co class rieng cho moc 50km/h -- cac moc khac phai dua vao DP.135 / intersection / same_family_sign
+name: Hết tốc độ tối đa cho phép
+norm:
+  deontic: informative
+  action: end_prohibition
+detector_classes:
+- End of 50km/h speed limit
 extent:
+  kind: marker
   start: sign_position
   ends_at: []
+terminates:
+- P.127
 supplements_allowed: []
-observability: {action: observable}
-source: TODO
+observability:
+  action: observable
+source:
+  doc: QCVN 41:2024/BGTVT
+  clauses:
+  - B.34 b
+  pages:
+  - 95
+  quote: B.34 b) Biển có giá trị báo cho người tham gia giao thông biết hiệu lực của biển số P.127 hết tác dụng.
+    Kể từ biển này, các xe được phép chạy với tốc độ tối đa đã quy định trong Luật Đường bộ ...
 verified: false
+notes:
+- detector_classes xác nhận từ checkpoint e1_yolo26m_best.pt (thành viên A, commit fcc0437).
+review_notes:
+- Checkpoint chỉ có lớp cho mốc 50 km/h.
+- Sau DP.134 áp dụng tốc độ mặc định theo Luật → cần fact giới hạn mặc định (tầng 6).
