@@ -41,7 +41,8 @@ def test_split_lines_two_rows():
 
 
 def test_grammar():
-    assert parse("S.508", ["6h-22h"]) == {"status": "ok", "from": "06:00", "to": "22:00"}
+    assert parse("S.508", ["6h-22h"]) == {"status": "ok", "from": "06:00", "to": "22:00",
+                                          "ranges": [{"from": "06:00", "to": "22:00"}]}
     assert parse("S.508", ["6:30 - 8:00", "16h30-18h"])["ranges"][1] == {"from": "16:30", "to": "18:00"}
     assert parse("S.502", ["150 m"]) == {"status": "ok", "distance_m": 150.0}
     assert parse("S.501", ["1,5 km"]) == {"status": "ok", "distance_m": 1500.0}

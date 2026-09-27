@@ -69,7 +69,8 @@ def _supplement_codes(packet: EvidencePacket, onto: Ontology) -> Optional[Set[st
 
 
 def _has_time_condition(cond: Dict[str, Any]) -> bool:
-    return any(k in cond for k in ("time", "from", "to", "time_window", "weekdays", "days"))
+    return any(k in cond for k in ("time", "from", "to", "time_window", "ranges", "weekdays", "days",
+                                   "day_parity", "min_duration_min"))
 
 
 def validate(ir: RegulatoryIR, packet: EvidencePacket, onto: Ontology) -> ValidationResult:

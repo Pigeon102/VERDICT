@@ -345,7 +345,12 @@
    "summary": "Parse OCR text of a supplementary sign into a typed value.",
    "imports": [],
    "defines": [
+    "fold",
     "parse_time_ranges",
+    "parse_weekdays",
+    "parse_day_parity",
+    "parse_min_duration",
+    "parse_s508",
     "parse_distance",
     "parse"
    ],

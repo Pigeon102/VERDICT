@@ -20,4 +20,5 @@ source:
     lẻ hoặc thứ trong tuần hoặc một khoảng thời gian nhất định (ví dụ, ">5 phút", ...).
 verified: false
 review_notes:
-- Ngữ pháp OCR hiện chỉ đọc khoảng giờ; cần thêm ngày chẵn/lẻ, thứ trong tuần, '>N phút' (F.10).
+- 'Ngữ pháp OCR đọc đủ 4 dạng của F.10: khung giờ (kể cả qua đêm), thứ trong tuần (ISO 1 = Thứ 2), ngày chẵn/lẻ,
+  thời gian tối thiểu ''> N phút'' (docs/reports/04_ngu_phap_s508.md). A kiểm với ảnh thật.'

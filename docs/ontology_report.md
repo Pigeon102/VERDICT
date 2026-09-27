@@ -365,7 +365,7 @@ Lấy từ trường `review_notes` của từng entry. Trả lời xong thì s�
 - **S.503**
   - S.503d = vị trí kết thúc, S.503f = vị trí bắt đầu cấm (B.30 b); cần phân loại a-f bằng hình.
 - **S.508**
-  - Ngữ pháp OCR hiện chỉ đọc khoảng giờ; cần thêm ngày chẵn/lẻ, thứ trong tuần, '>N phút' (F.10).
+  - Ngữ pháp OCR đọc đủ 4 dạng của F.10: khung giờ (kể cả qua đêm), thứ trong tuần (ISO 1 = Thứ 2), ngày chẵn/lẻ, thời gian tối thiểu '> N phút' (docs/reports/04_ngu_phap_s508.md). A kiểm với ảnh thật.
 
 - **Ánh xạ lớp detector → mã đang là nháp** (đoán theo tên lớp), cần xem ảnh mẫu của lớp: P.103a, P.104, P.106a, P.107, P.117, P.123b, P.124a, P.124b, P.124c, P.124d, P.124e, P.128, P.131b, P.131c, P.137, P.139.
 
