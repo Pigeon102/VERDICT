@@ -307,46 +307,61 @@ def layer2(o) -> str:
 
 
 # ---------------------------------------------------------------- layer 3: supplementary plates
+# Layers 3 and 4 show one sign as a worked example (all signs at once is too dense); every sign follows the
+# same pattern, and the ontology browser (tools/ontology_browser) shows the rest.
+EXAMPLE = "P.130"
+
+
+def example_node(o, code: str) -> str:
+    return (f'  ex [label=<<b>{esc(code)}</b><br/>{esc(EN_NAME.get(code, code))}>, fillcolor="{MINT}", '
+            f'color="{GREEN}", penwidth=2];')
+
+
 def layer3(o) -> str:
-    L = header("layer3_plates", extra=", ranksep=1.4, nodesep=0.2")
-    groups = [(g, k, v) for g, k, v in profiles(o) if k[2]]
-    L.append(cluster("main", "Main signs that accept plates"))
-    for g, k, codes in groups:
-        L.append(f"    {g} [label={group_label(codes)}];")
-    L.append("  }")
-    for s in sorted(o.supplement_codes(), key=natural):
+    code = EXAMPLE
+    L = header("layer3_plates", extra=", ranksep=0.9, nodesep=0.18")
+    L.append(example_node(o, code))
+    for s in o.supplements_allowed(code):
         e = o.entries[s]
-        L.append(f'  {nid(s)} [label=<<b>{esc(s)}</b><br/>sets: {esc(FIELD_TEXT.get(e["modifies"], e["modifies"]))}<br/>'
+        f = f"f_{e['modifies']}"
+        L.append(f'  {nid(s)} [label=<<b>{esc(s)}</b> {esc(EN_NAME.get(s, s))}<br/>'
                  f'<font color="{GREY}" point-size="13">read by {esc(READ_BY.get(e["read_by"], e["read_by"]))}</font>>, '
                  f'fillcolor="{AMBER_BG}", color="{AMBER}"];')
-    for g, k, codes in groups:
-        for s in k[2]:
-            L.append(f'  {g} -> {nid(s)} [color="{AMBER}", arrowhead=none];')
+        L.append(f'  {f} [label="sets: {esc(FIELD_TEXT.get(e["modifies"], e["modifies"]))}", style="rounded", color="{AMBER}"];')
+        L.append(f'  ex -> {nid(s)} [color="{AMBER}", label="accepts"];')
+        L.append(f'  {nid(s)} -> {f} [color="{AMBER}"];')
+    L.append(f'  label="Example: {code}. Every sign lists the plates it accepts; the form check rejects any other plate."; '
+             f'labelloc="b"; fontcolor="{GREY}";')
     L.append("}")
     return "\n".join(L) + "\n"
 
 
 # ---------------------------------------------------------------- layer 4: extent
 def layer4(o) -> str:
-    L = header("layer4_extent", extra=", ranksep=0.9, nodesep=0.2")
-    groups = profiles(o)
-    ends = []
-    for kind, members in zone_kinds_with_groups(o, groups):
-        L.append(f'  k_{kind} [label="{esc(KIND_TEXT[kind])}", fillcolor="{MINT}"];'.replace("\n", "\\n"))
-        for g, k, codes in members:
-            L.append(f"  {g} [label={group_label(codes)}];")
-            L.append(f"  k_{kind} -> {g};")
-            ends += [e for e in k[1] if e not in ends]
-    L.append(cluster("end", "Ends at the first of these the car reaches"))
-    for e in [e for e in ends if e not in o.entries] + [e for e in ends if e in o.entries]:
+    code = EXAMPLE
+    kind = o.extent_kind(code)
+    L = header("layer4_extent", extra=", ranksep=1.0, nodesep=0.25")
+    L.append(f'  k [label="{esc(KIND_TEXT[kind])}", fillcolor="{MINT}"];'.replace("\n", "\\n"))
+    L.append(example_node(o, code))
+    L.append('  k -> ex [label="kind of zone", dir=back];')
+    L.append(cluster("end", "The zone ends at the first of these the car reaches"))
+    for e in o.ends_at(code):
         L.append("  " + endpoint_node(o, e))
-    L.append(f'  length [label="end of the length\\non plate S.501", shape=ellipse, style="filled", fillcolor="{AMBER_BG}", color="{AMBER}"];')
+    if "S.501" in o.supplements_allowed(code):
+        L.append(f'  length [label="end of the length\\non plate S.501", shape=ellipse, style="filled", fillcolor="{AMBER_BG}", color="{AMBER}"];')
     L.append("  }")
-    for g, k, codes in groups:
-        for e in k[1]:
-            L.append(f'  {g} -> {nid(e)} [color="{GREEN}"];')
-        if "S.501" in k[2]:
-            L.append(f'  {g} -> length [color="{AMBER}", style=dashed];')
+    for e in o.ends_at(code):
+        L.append(f'  ex -> {nid(e)} [color="{GREEN}"];')
+    if "S.501" in o.supplements_allowed(code):
+        L.append(f'  ex -> length [color="{AMBER}", style=dashed, label="if S.501 is present"];')
+    ev = o.schema.get("event_types", {})
+    for e, spec in ev.items():
+        if (spec or {}).get("terminates") is False:
+            L.append(f'  no_{e} [label="{esc(EVENT_TEXT.get(e, e))}\\ndoes NOT end it (Art. 26.9)", style="rounded,dashed", '
+                     f'color="{RED}", fontcolor="{RED}"];')
+            L.append(f'  ex -> no_{e} [color="{RED}", style=dashed, arrowhead=tee, label="zone continues"];')
+    L.append(f'  label="Example: {code}. The kind of zone decides which end points are valid; the logic rules take the first one."; '
+             f'labelloc="b"; fontcolor="{GREY}";')
     L.append("}")
     return "\n".join(L) + "\n"
 

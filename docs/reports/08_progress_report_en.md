@@ -195,11 +195,11 @@ A junction with an alley, a small lane or the entrance of a building does **not*
 
 ![Layer 2](../assets/ontology_graph/layer2_meaning.png)
 
-*Layer 3: supplementary plates.* Which plates each group of signs accepts, what each plate changes, and whether we read it with the text reader (OCR) or with a shape classifier. S.501 sets the zone length, S.508 the hours when the sign applies.
+*Layer 3: supplementary plates.* Shown for one sign, P.130 (No stopping or parking): the six plates it accepts, what each one sets, and whether we read it with the text reader (OCR) or with a shape classifier. S.501 sets the zone length, S.508 the hours when the sign applies. Every sign has the same structure with its own list of plates; the form check rejects a plate the sign does not accept. The ontology browser shows the plates of every sign.
 
 ![Layer 3](../assets/ontology_graph/layer3_plates.png)
 
-*Layer 4: how far each sign applies.* The kind of zone, and the end points that are valid for it. The zone ends at the first valid end point the car reaches. Signs that accept S.501 can also end when the length on that plate runs out.
+*Layer 4: how far each sign applies.* Again for P.130. It is a segment sign, so its zone ends at the first of these that the car reaches: a junction, a DP.135 sign, a designated stopping area, or the end of the length on plate S.501 if there is one. An alley or driveway does not end it (Article 26.9). Other signs have other kinds of zone and end points (see the table above and the ontology browser).
 
 ![Layer 4](../assets/ontology_graph/layer4_extent.png)
 
