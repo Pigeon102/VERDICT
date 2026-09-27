@@ -1,0 +1,16 @@
+# Verdict Zone Annotator `regulation.type` -> QCVN 41:2024 code (ontology/entries/<code>.yaml).
+# Used by scripts/import_annotations.py. Owner: Person A.
+#
+# Only codes that exist in the ontology are filled in; null = not mapped yet, the importer
+# reports the record as `unmapped_type`. If the annotator typed a QCVN code in the
+# `Value` field (e.g. "P.131a"), that code wins over this table.
+speed_limit: P.127        # value = the limit, e.g. "50"
+no_parking: P.131a
+no_stopping: P.130        # "Cấm dừng và đỗ xe"
+no_entry: P.102           # "Cấm đi ngược chiều" (detector class "No Entry")
+no_overtaking: P.125
+lane_restriction: null    # TODO(A): R.4xx lane signs are not in the ontology yet
+weight_limit: null        # TODO(A): add the weight-limit entry, then map it here
+height_limit: null        # TODO(A): add the height-limit entry, then map it here
+traffic_light: null       # not a QCVN 41 sign; out of M1 scope
+custom: null              # put the QCVN code in the Value field instead

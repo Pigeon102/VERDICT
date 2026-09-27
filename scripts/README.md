@@ -10,6 +10,7 @@ Script tiện ích cho repo và server. Không chứa logic thí nghiệm (logic
 | `download_public_data.py` | Tải HF 82 lớp (D1), RoadBuddy train + public test vào `data/00_raw/`, giải nén, sinh `data.yaml` và `manifest.json` | Server (`make data`) |
 | `prepare_roadbuddy.py` | RoadBuddy → thư mục clip: video gốc (`--videos-root`, tuỳ chọn `--scope-manifest`) thành `data/01_videos/rbv_<split>_<video>/video.mp4`, hoặc frame bản HF thành `rb_<split>_<clip>/frames/`; kèm `meta.json` (không chép câu hỏi) và file index | Server (`make roadbuddy [RB_VIDEOS=...]`) |
 | `mllm_smoke.sh` | Lần lượt `vllm serve` từng model, chạy `experiments/x3_mllm/smoke.py`, tắt server, rồi so sánh các model | Server, env `verdict-mllm` |
+| `import_annotations.py` | Đọc `verdict_dataset.json` của Verdict Zone Annotator → `data/05_silver_zone/annotations/<batch>/`: `zones.jsonl` chuẩn hoá (mã QCVN, clip id, frame), `facts.lp` hợp lệ với clingo, `report.md` lỗi từng bản ghi, và `gold.jsonl` cho X6 (`--x6-gold`, s từ `ego_s.csv`) | Laptop (Người A) |
 | `ontology_class_coverage.py` | Liệt kê lớp detector nào chưa được ánh xạ sang mã QCVN, entry nào chưa có lớp detector, entry nào chưa kiểm | Laptop (`make coverage`, Người A) |
 | `run_resumable.sh` | Chạy job dài trong tmux, ghi log `logs/<name>.log`, tự chạy lại khi lỗi (tối đa `RETRIES` lần) | Server GPU |
 | `sync_results.sh` | Sao `results/` và `checkpoints/` sang rclone remote hoặc rsync target (chỉ copy, không xoá); nên đặt cron mỗi giờ khi train | Server GPU |

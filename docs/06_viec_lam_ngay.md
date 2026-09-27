@@ -70,6 +70,31 @@ Người B giao thư mục `results/prelabel/roadbuddy_v1/` dạng YOLO: `images
 - Xuất lại dạng YOLO vào `data/03_detection_seed/d2_supp/` kèm `manifest.json` (theo [data/manifest.template.json](../data/manifest.template.json)).
 - RoadBuddy là CC-BY-NC: chỉ dùng train/dev, không phát hành lại.
 
+### A4. Gán zone bằng Verdict Zone Annotator, rồi import vào pipeline
+
+Tool [Verdict Zone Annotator](https://claude.ai/artifact/7YygN2vfL7Pwb4UVQ1QjKW) (mở video, đánh dấu t_start / t_end trên player, loại quy định, làn, phương tiện, polyline làn) là công cụ gán D8/D9. Luồng dữ liệu:
+
+```text
+video RoadBuddy / D7 ─► Annotator ─► verdict_dataset.json ─► scripts/import_annotations.py ─► data/05_silver_zone/annotations/<batch>/
+                                     (nút "Export dataset.json")                              zones.jsonl, facts.lp, report.md, gold.jsonl
+```
+
+```bash
+python scripts/import_annotations.py ~/Downloads/verdict_dataset*.json --name d8_batch01
+python scripts/import_annotations.py ~/Downloads/verdict_dataset*.json --name d8_batch01 --x6-gold   # khi clip đã có ego_s.csv
+```
+
+- Dùng **Export dataset.json**, không dùng Export facts.lp: file `.lp` của tool có 5/6 loại dòng không hợp lệ với clingo (số thực `12.5`, thời gian `00:03.2`, tập `{ALL}`, `fps=30`). Importer sinh `facts.lp` hợp lệ (`gold_regulation/2`, `gold_zone_frames/3`, `gold_zone_open/2`, `gold_lane/2`, `gold_vehicle/2`, `gold_end_reason/2`).
+- Zone lấy theo **frame** (`temporal.frame_start/frame_end`, fps nhập trong tool; RoadBuddy là 30). s tính bằng mét do người gán đoán chỉ giữ làm gợi ý; `--x6-gold` quy frame ra s bằng chính `ego_s.csv` của pipeline, để gold và dự đoán dùng cùng một bộ ước lượng s.
+- `video_id` trong tool phải là tên file video (ví dụ `abc123.mp4`) hoặc clip id (`rbv_train_abc123`); importer tìm clip trong `data/01_videos/` qua `meta.json`.
+- Loại quy định của tool (`no_parking`, `speed_limit`…) đổi sang mã QCVN qua [configs/annotation_type_map.yaml](../configs/annotation_type_map.yaml) (A giữ). Gõ thẳng mã vào ô Value (ví dụ `P.131a`) thì mã đó được ưu tiên.
+- `report.md` liệt kê từng bản ghi và lỗi (`unmapped_type`, `clip_not_found`, `no_start`, `no_end`, `frame_order`, `end_reason_not_allowed`) hoặc cảnh báo (`missing_end_reason`, `meters_are_hint`). Sửa trong tool, export lại, import lại.
+
+**Hai chỗ tool còn thiếu so với yêu cầu của D9** (người làm tool bổ sung; importer đã đọc sẵn các field này nếu có):
+
+1. **Lý do kết thúc zone** (`end_reason`, chọn từ `ends_at` của mã biển: `intersection`, `DP.135`, `same_family_sign`…). [03_du_lieu.md](03_du_lieu.md) quy định gold D9 gán theo frame bắt đầu/kết thúc **và lý do kết thúc**; hiện importer chỉ cảnh báo `missing_end_reason`.
+2. **Mã QCVN** thay cho danh sách loại cố định: danh sách `regType` nên sinh từ ontology (`ontology/build/class_map.csv` hoặc `main_codes`), để không phải ánh xạ tay.
+
 ## 3. Người B: server RTX 3090
 
 Các bước dưới đây theo thứ tự; mỗi bước có lệnh, output và điều kiện xong.
@@ -189,7 +214,7 @@ Giới hạn hiện tại, cần nhớ khi đọc kết quả smoke:
 | X4 toạ độ s | D7 + khoảng cách mốc đo trên bản đồ; phương pháp `vo_depth` chưa viết | Tuần 4–5 |
 | X5 giao lộ | D6 (A); phần trích đặc trưng frame chưa viết | Tuần 5–7 |
 | X3 đầy đủ I0–I4 + oracle | D8 episode (A) | Tuần 7 |
-| X6 zone trên gold | D9 đóng băng (A) | Tuần 9–10 |
+| X6 zone trên gold | D9 đóng băng (A), gán bằng Annotator + `import_annotations.py`; `experiments/x6_zone/run.py` còn phải ghép dự đoán với gold theo clip + mã biển + frame (hiện ghép theo id) | Tuần 9–10 |
 
 ## 6. Xử lý sự cố
 
@@ -214,6 +239,7 @@ Giới hạn hiện tại, cần nhớ khi đọc kết quả smoke:
 | Test + kiểm codegraph | `make check` (hoặc `python -m pytest -q`) | Cả hai |
 | Lớp detector chưa có mã | `make coverage` | A |
 | Build ontology | `make onto-build` | A |
+| Import nhãn zone từ Annotator | `python scripts/import_annotations.py <export.json…> --name <batch>` | A |
 | Tự kiểm server | `make selftest` | B |
 | Tải dữ liệu | `make data && make roadbuddy RB_VIDEOS=/path/to/roadbuddy` | B |
 | Pre-label cho A | `make prelabel` | B |

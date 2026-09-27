@@ -8,6 +8,7 @@ Mọi cấu hình của pipeline và thí nghiệm. **Không ghi cứng đườn
 | `pipeline.yaml` | Tham số mặc định từng stage của pipeline M1 | B |
 | `experiments/x1_detector.yaml` … `x6_zone.yaml` | Config khởi đầu từng thí nghiệm, khớp với [roadmap Người B](../docs/VERDICT_roadmap_nguoi_B.md) | B |
 | `experiments/smoke_roadbuddy.yaml` | Chạy thử pipeline trên RoadBuddy: `imgsz 1920` (frame 2592×1944), `ego_s` hằng tốc, fps 0.6 | B |
+| `annotation_type_map.yaml` | Loại quy định của Verdict Zone Annotator (`no_parking`, `speed_limit`…) → mã QCVN, dùng bởi `scripts/import_annotations.py` | A |
 | `env/requirements-train.txt` | Môi trường `verdict-train` (ultralytics, VietOCR, depth, temporal, clingo) | B |
 | `env/requirements-mllm.txt` | Môi trường `verdict-mllm` (vLLM, transformers, peft); tách riêng vì vLLM ghim phiên bản torch | B |
 | `env/requirements-dev.txt` | Chạy test và build ontology trên laptop, không cần GPU | Cả hai |

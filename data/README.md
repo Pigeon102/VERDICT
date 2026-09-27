@@ -14,6 +14,7 @@ Số thứ tự tăng theo mức độ đã qua xử lý và kiểm tra của co
 | `03_detection_seed/` | Dataset detector dạng YOLO: `d1_main/`, `d1_d2_main_supp/` (mỗi cái có `data.yaml`) | D1, D2 | A (B pre-label) |
 | `04_geometry/map_segments.json` | Khoảng cách giữa các mốc đo trên bản đồ, để chấm X4 | — | A |
 | `05_silver_zone/d8_episodes/{train,dev}/<episode>/` | Episode quy định: `scene_graph.json` + `gold.json` (sửa từ pre-label) | D8 | A |
+| `05_silver_zone/annotations/<batch>/` | Nhãn zone từ Verdict Zone Annotator sau khi qua `scripts/import_annotations.py`: `zones.jsonl`, `facts.lp`, `report.md`, `gold.jsonl` | D8, D9 | A |
 | `06_gold_zone/d3_ocr/` | Crop biển phụ + phiên âm đúng (`labels.jsonl`) | D3 | A |
 | `07_test/` | Tập test đóng băng: `d9_gold_zone/gold.jsonl`, `x1_dashcam_200/` | D9 | A, **chỉ đọc qua `verdict.eval`** |
 

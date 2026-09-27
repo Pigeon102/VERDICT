@@ -22,4 +22,6 @@
 python experiments/x6_zone/run.py --predictions results/x3_mllm/<run>/zones.jsonl --system VERDICT
 ```
 
+Gold sinh từ Verdict Zone Annotator: `python scripts/import_annotations.py <export.json…> --name d9 --x6-gold`, rồi chép `gold.jsonl` vào `data/07_test/d9_gold_zone/`. TODO trước tuần 9: `run.py` đang ghép dự đoán với gold theo id; cần ghép theo clip + mã biển + frame bắt đầu gần nhất.
+
 Chạy D9 **một lần** cho mỗi hệ, sau khi đã đóng băng mọi tham số trên D8 dev.
