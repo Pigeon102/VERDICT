@@ -4,7 +4,7 @@
 PY ?= python
 export PYTHONPATH := src
 
-.PHONY: help install-dev test check ci asp-mutation annotator onto-build codegraph clean-build coverage refs ontology-report data roadbuddy prelabel packets selftest smoke-synthetic
+.PHONY: help install-dev test check ci asp-mutation annotator onto-build codegraph clean-build coverage refs ontology-report ontology-graph data roadbuddy prelabel packets selftest smoke-synthetic
 
 help:
 	@echo "install-dev  - install the package in editable mode with dev deps"
@@ -46,6 +46,7 @@ ci:
 	$(PY) scripts/gen_codegraph.py --check
 	$(PY) scripts/ontology_report.py --check
 	$(PY) scripts/build_annotator.py --check
+	$(PY) scripts/ontology_graph.py --check
 
 clean-build:
 	rm -rf ontology/build/*.csv ontology/build/*.json ontology/build/*.lp
@@ -92,3 +93,7 @@ refs:
 
 ontology-report:
 	$(PY) scripts/ontology_report.py
+
+# Needs Graphviz (dot) for the .svg/.png; without it only the .dot sources are written
+ontology-graph:
+	$(PY) scripts/ontology_graph.py

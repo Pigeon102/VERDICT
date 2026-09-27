@@ -1,0 +1,31 @@
+digraph layer5_events {
+  graph [rankdir=LR, bgcolor="white", fontname="Segoe UI", fontsize=16, nodesep=0.3, ranksep=0.6, newrank=true, pad=0.25, ranksep=0.8];
+  node [fontname="Segoe UI", fontsize=15, shape=box, style="rounded,filled", fillcolor="white", color="#0B6E4F", penwidth=1.5, margin="0.14,0.08"];
+  edge [fontname="Segoe UI", fontsize=13, color="#5E6D79", arrowsize=0.8, penwidth=1.3];
+  subgraph cluster_generic { label="Road events the system looks for"; style="rounded,filled"; fillcolor="#F1F4F2"; color="#F1F4F2"; fontcolor="#13212E"; labeljust="c";
+  n_intersection [label=<<b>Junction</b><br/>ends the zone of P.103c, P.123a, P.123b,<br/>P.124a-e, P.125, P.127, P.127a, P.130,<br/>P.131a-c, P.137, P.139<br/><font color="#5E6D79" point-size="13">visible on camera: yes</font>>, style="rounded,filled", color="#0B6E4F", fillcolor="#E3F2EC"];
+  n_minor_access [label=<<b>Alley or driveway</b><br/>does NOT end a zone (Art. 26.9)<br/><font color="#5E6D79" point-size="13">visible on camera: yes</font>>, style="rounded,filled,dashed", color="#B3261E", fillcolor="white"];
+  n_same_family_sign [label=<<b>New sign of the same family</b><br/>ends the zone of P.127<br/><font color="#5E6D79" point-size="13">modelling assumption, to be reviewed</font>>, style="rounded,filled", color="#0B6E4F", fillcolor="#E3F2EC"];
+  n_designated_stop_area [label=<<b>Designated stopping area</b><br/>ends the zone of P.130, P.131a-c<br/><font color="#5E6D79" point-size="13">visible on camera: partial</font>>, style="rounded,filled", color="#0B6E4F", fillcolor="#E3F2EC"];
+  n_video_end [label=<<b>End of video</b><br/>the zone is still open when the video stops<br/><font color="#5E6D79" point-size="13">visible on camera: yes</font>>, style="rounded,filled", color="#0B6E4F", fillcolor="#E3F2EC"];
+  { rank=same; n_intersection n_minor_access n_same_family_sign n_designated_stop_area n_video_end; }
+  }
+  n_same_family_sign -> n_DP_133 [style=invis];
+  n_same_family_sign -> n_DP_134 [style=invis];
+  n_same_family_sign -> n_DP_135 [style=invis];
+  n_same_family_sign -> n_R_421 [style=invis];
+  subgraph cluster_enders { label="End signs and the signs they end"; style="rounded,filled"; fillcolor="#F1F4F2"; color="#F1F4F2"; fontcolor="#13212E"; labeljust="c";
+    n_DP_133 [label=<<b>DP.133</b><br/>End of no overtaking>, fillcolor="#13212E", fontcolor="white", color="#13212E"];
+  t_n_DP_133 [label=<<table border="0" cellborder="0" cellspacing="0" cellpadding="3"><tr><td align="left"><b>P.125</b></td><td align="left"><font color="#13212E">No overtaking</font></td></tr><tr><td align="left"><b>P.126</b></td><td align="left"><font color="#13212E">No overtaking by trucks (no entry yet)</font></td></tr></table>>];
+  n_DP_133 -> t_n_DP_133 [label="ends", color="#13212E"];
+    n_DP_134 [label=<<b>DP.134</b><br/>End of speed limit>, fillcolor="#13212E", fontcolor="white", color="#13212E"];
+  t_n_DP_134 [label=<<table border="0" cellborder="0" cellspacing="0" cellpadding="3"><tr><td align="left"><b>P.127</b></td><td align="left"><font color="#13212E">Speed limit</font></td></tr></table>>];
+  n_DP_134 -> t_n_DP_134 [label="ends", color="#13212E"];
+    n_DP_135 [label=<<b>DP.135</b><br/>End of all prohibitions>, fillcolor="#13212E", fontcolor="white", color="#13212E"];
+  t_n_DP_135 [label=<<table border="0" cellborder="0" cellspacing="0" cellpadding="3"><tr><td align="left"><b>P.121</b></td><td align="left"><font color="#13212E">Minimum distance between vehicles (no entry yet)</font></td><td align="left"><b>P.128</b></td><td align="left"><font color="#13212E">No horn</font></td></tr><tr><td align="left"><b>P.125</b></td><td align="left"><font color="#13212E">No overtaking</font></td><td align="left"><b>P.130</b></td><td align="left"><font color="#13212E">No stopping or parking</font></td></tr><tr><td align="left"><b>P.126</b></td><td align="left"><font color="#13212E">No overtaking by trucks (no entry yet)</font></td><td align="left"><b>P.131a</b></td><td align="left"><font color="#13212E">No parking</font></td></tr><tr><td align="left"><b>P.127</b></td><td align="left"><font color="#13212E">Speed limit</font></td><td align="left"><b>P.131b</b></td><td align="left"><font color="#13212E">No parking on odd days</font></td></tr><tr><td align="left"><b>P.127a</b></td><td align="left"><font color="#13212E">Night speed limit</font></td><td align="left"><b>P.131c</b></td><td align="left"><font color="#13212E">No parking on even days</font></td></tr></table>>];
+  n_DP_135 -> t_n_DP_135 [label="ends", color="#13212E"];
+    n_R_421 [label=<<b>R.421</b><br/>Urban area ends>, fillcolor="#13212E", fontcolor="white", color="#13212E"];
+  t_n_R_421 [label=<<table border="0" cellborder="0" cellspacing="0" cellpadding="3"><tr><td align="left"><b>R.420</b></td><td align="left"><font color="#13212E">Urban area begins</font></td></tr><tr><td align="left"><b>P.127a</b></td><td align="left"><font color="#13212E">Night speed limit</font></td></tr></table>>];
+  n_R_421 -> t_n_R_421 [label="ends", color="#13212E"];
+  }
+}

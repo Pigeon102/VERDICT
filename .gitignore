@@ -61,3 +61,6 @@ __pycache__/
 
 # Legal reference PDFs (download with `make refs`; the extracted text is tracked)
 /docs/refs/*.pdf
+
+# Slide decks are edited on Google Drive; local copies are not versioned
+docs/slides/*.pptx

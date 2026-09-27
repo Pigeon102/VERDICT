@@ -11,3 +11,4 @@ Mỗi việc làm xong có một báo cáo riêng để review: mục tiêu, l�
 | 5 | [05_x6_ghep_gold.md](05_x6_ghep_gold.md) | Ghép dự đoán với gold trong X6 |
 | 6 | [06_tool_gan_nhan.md](06_tool_gan_nhan.md) | Tool gán nhãn sinh từ ontology |
 | 7 | [07_bao_cao_tuan1.md](07_bao_cao_tuan1.md) | Báo cáo tiến độ trước tuần 1: dataset, ontology, kiến trúc, future work |
+| 8 | [08_progress_report_en.md](08_progress_report_en.md) | Progress report 28/09 in English (replaces 07 for the meeting): YouTube dashcam data, ontology graphs, architecture review |

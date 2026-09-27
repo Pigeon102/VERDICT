@@ -1,0 +1,29 @@
+digraph layer6_priority {
+  graph [rankdir=LR, bgcolor="white", fontname="Segoe UI", fontsize=16, nodesep=0.3, ranksep=0.6, newrank=true, pad=0.25, ranksep=0.45];
+  node [fontname="Segoe UI", fontsize=15, shape=box, style="rounded,filled", fillcolor="white", color="#0B6E4F", penwidth=1.5, margin="0.14,0.08"];
+  edge [fontname="Segoe UI", fontsize=13, color="#5E6D79", arrowsize=0.8, penwidth=1.3];
+  subgraph cluster_auth { label="Art. 4.1: when signals disagree, the higher one wins"; style="rounded,filled"; fillcolor="#F1F4F2"; color="#F1F4F2"; fontcolor="#13212E"; labeljust="c";
+  a_officer [label="Traffic officer"];
+  a_traffic_light [label="Traffic light"];
+  a_sign [label="Road sign"];
+  a_marking [label="Road marking"];
+  a_roadside_device [label="Roadside device"];
+  a_sound_device [label="Sound device"];
+  a_officer -> a_traffic_light [label="beats", color="#B3261E"];
+  a_traffic_light -> a_sign [label="beats", color="#B3261E"];
+  a_sign -> a_marking [label="beats", color="#B3261E"];
+  a_marking -> a_roadside_device [label="beats", color="#B3261E"];
+  a_roadside_device -> a_sound_device [label="beats", color="#B3261E"];
+  }
+  subgraph cluster_tmp { label="Art. 4.2: two signals of the same kind"; style="rounded,filled"; fillcolor="#F1F4F2"; color="#F1F4F2"; fontcolor="#13212E"; labeljust="c";
+  tmp [label="Temporary signal"]; fixed [label="Fixed signal"];
+  tmp -> fixed [label="beats", color="#B3261E"];
+  }
+  subgraph cluster_signs { label="Between two signs whose zones overlap"; style="rounded,filled"; fillcolor="#F1F4F2"; color="#F1F4F2"; fontcolor="#13212E"; labeljust="c";
+  s_n_P_127 [label=<<b>P.127</b><br/>Speed limit>];
+  s_n_P_127a [label=<<b>P.127a</b><br/>Night speed limit>];
+  s_n_R_420 [label=<<b>R.420</b><br/>Urban area begins>];
+  s_n_P_127 -> s_n_P_127a [label="beats (App. B.27a b)", color="#B3261E"];
+  s_n_P_127 -> s_n_R_420 [label="beats on speed only;\nR.420 keeps its other rules\n(App. D.17 d)", color="#B3261E", style=dashed];
+  }
+}
