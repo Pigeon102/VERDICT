@@ -102,9 +102,32 @@ Release [`checkpoints-v1`](https://github.com/Pigeon102/VERDICT/releases/tag/che
 | Tải CULane 45,7GB dạng một file zip, đứt ở 57–90% nhiều lần | Tải theo từng file có kiểm tra, hoặc tải trên máy ổn định rồi chép lên |
 | Weight quá nặng cho git (tổng ~5GB) | Git chỉ chứa code và kết quả; checkpoint best để ở GitHub Release |
 
+## Lọc RoadBuddy theo scope ontology (27/09/2026)
+
+**Câu hỏi**: trong RoadBuddy (train + public_test), clip nào thực sự có biển nằm trong scope ontology hiện tại (9 mã: P.127, DP.134, P.125, DP.133, DP.135, P.101, P.102, P.130, P.131a — xem [05_thiet_ke_ontology.md](05_thiet_ke_ontology.md))? Mục đích: ưu tiên clip nào để xem/gán nhãn D6/D8 trước, đỡ phải lướt cả 731 clip bằng mắt.
+
+**Cách làm** (`scripts/scope_filter_roadbuddy.py`): chạy `e1_yolo26m_best.pt` @ 4fps trên toàn bộ 731 clip (549 train + 182 public_test, ~5–10s/clip, 30fps gốc), giữ detection có `conf ≥ 0.35` và lớp khớp `ontology/build/class_map.csv`. Không train gì thêm — dùng thẳng checkpoint E1.
+
+**Kết quả**: 377/731 clip (285 train, 92 public_test) có ít nhất 1 biển trong scope. 803/1490 câu hỏi train và 211/405 câu hỏi public_test tham chiếu tới clip đó.
+
+| Mã | Số clip match |
+| --- | --- |
+| P.130 (Cấm dừng & đỗ) | 245 |
+| P.127 (Tốc độ tối đa) | 152 |
+| P.131a (Cấm đỗ) | 118 |
+| P.102 (Cấm ngược chiều) | 75 |
+| DP.134 (Hết HCTĐ, chỉ nhận diện mốc 50km/h) | 5 |
+| DP.135, P.125 | 0 — không xuất hiện clip nào; cần xem tay vài clip để phân biệt "model miss" với "domain này thật sự hiếm gặp cấm-vượt/hết-cấm-toàn-bộ" |
+| P.101, DP.133 | không chạy được — checkpoint 82 lớp hiện tại không có class riêng cho 2 mã này |
+
+**Tác dụng phụ có ích**: chạy thật lộ ra `detector_classes` của P.127/DP.135 trong `ontology/entries/` trước đó là placeholder/thiếu — đã sửa lại theo đúng 82 tên lớp thật của checkpoint, và thêm 7 mục còn thiếu trong scope (P.101, P.102, P.125, DP.133, DP.134, P.130, P.131a). `source`/`verified` vẫn để `TODO`/`false` — đối chiếu QCVN 41:2024 thật vẫn chưa làm.
+
+**Output**: `results/scope_filter_roadbuddy/` (gitignored — `scope_video_manifest.json` 1 dòng/clip, `scope_detections.json` chi tiết frame/bbox/conf). Không commit tập QA đã lọc (câu hỏi/đáp án copy từ train.json/public_test.json) vì RoadBuddy là CC-BY-NC-4.0, cấm phát hành lại — xem [03_du_lieu.md](03_du_lieu.md).
+
 ## Công cụ đã dựng
 
 | Công cụ | Trạng thái |
 | --- | --- |
 | Tool gán nhãn RoadBuddy: https://claude.ai/code/artifact/1c3f4a29-ff27-4059-8933-759eed186b7c | 150 contact sheet RoadBuddy, chưa có nhãn. Sẽ dựng lại cho own dashcam để gán D6 (sự kiện kết thúc) |
+| Verdict Zone Annotator: https://claude.ai/artifact/7YygN2vfL7Pwb4UVQ1QjKW | Đánh regulatory zone (s_start/s_end), temporal localization (mốc thời gian active trong video, mark trực tiếp trên player), lane boundary (polyline điểm, không phải bbox), liên kết QA train.json/public_test.json theo tên file + support_frames. Auto-save draft vào localStorage, export JSON/ASP facts. Chưa dùng để gán nhãn thật |
 | UFLDv2 (lane) | Code và custom CUDA op đã build được trên server cũ; phải build lại trên server mới. Dataset CULane chưa tải xong |

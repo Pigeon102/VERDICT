@@ -31,7 +31,8 @@ Tài liệu ở thư mục gốc repo: [proposal.md](../proposal.md) (proposal �
 | Roadmap Người B (doc) | https://claude.ai/code/artifact/80c6f9db-4f0d-49d4-b6b1-f1e22f1ca40d |
 | Roadmap Người B (trang HTML) | https://claude.ai/artifact/2D3nJ1PFJ1unpG2FCyGtna |
 | Báo cáo E1 | https://claude.ai/code/artifact/61e431c7-b29b-4802-8110-19f6f9544160 |
-| Tool gán nhãn (RoadBuddy) | https://claude.ai/code/artifact/1c3f4a29-ff27-4059-8933-759eed186b7c |
+| Tool gán nhãn (RoadBuddy, contact sheet) | https://claude.ai/code/artifact/1c3f4a29-ff27-4059-8933-759eed186b7c |
+| Verdict Zone Annotator (video player, zone/temporal/lane) | https://claude.ai/artifact/7YygN2vfL7Pwb4UVQ1QjKW |
 
 Các link trên đang ở chế độ private; muốn thành viên khác mở được thì chủ sở hữu phải share từ menu Share.
 

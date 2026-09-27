@@ -3,7 +3,11 @@ code: P.127
 group: prohibition
 name: "Tốc độ tối đa cho phép"
 norm: {deontic: forbidden, action: exceed_speed, param: {speed_kmh: int}}
-detector_classes: ["Speed limit 50hm/h", "Speed limit 70hm/h", "Speed limit 80hm/h"]   # TODO(A): complete from classid.csv
+detector_classes: [   # xac nhan tu checkpoint e1_yolo26m_best.pt (82 lop); "hm/h" la typo nguyen van trong data goc cho 40/50/60/70/80
+  "Speed limit 10km/h", "Speed limit 20km/h", "Speed limit 30km/h",
+  "Speed limit 40hm/h", "Speed limit 50hm/h", "Speed limit 60hm/h", "Speed limit 70hm/h", "Speed limit 80hm/h",
+  "Speed limit 90km/h", "Speed limit 100km/h", "Speed limit 110km/h", "Speed limit 120km/h"
+]
 extent:
   start: sign_position
   ends_at: [intersection, DP.134, DP.135, same_family_sign]   # TODO(A): verify; P.127a variant ends at R.421

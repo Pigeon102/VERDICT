@@ -8,6 +8,7 @@ Script tiện ích cho repo và server. Không chứa logic thí nghiệm (logic
 | `setup_env.sh` | Tạo môi trường `dev` (venv + test), `train` hoặc `mllm` (conda), tải checkpoint E1 từ Release | Laptop / server |
 | `run_resumable.sh` | Chạy job dài trong tmux, ghi log `logs/<name>.log`, tự chạy lại khi lỗi (tối đa `RETRIES` lần) | Server GPU |
 | `sync_results.sh` | Sao `results/` và `checkpoints/` sang rclone remote hoặc rsync target (chỉ copy, không xoá); nên đặt cron mỗi giờ khi train | Server GPU |
+| `scope_filter_roadbuddy.py` | Chạy `checkpoints/e1_yolo26m_best.pt` @ 4fps trên RoadBuddy (train/ + public_test/, tải riêng), giữ lại clip có biển nằm trong scope ontology hiện tại (`ontology/build/class_map.csv`). Ghi `results/scope_filter_roadbuddy/` (video_path + detection, KHÔNG copy câu hỏi từ train.json/public_test.json vì RoadBuddy license CC-BY-NC-4.0 cấm phát hành lại) | Laptop / server, cần GPU cho nhanh |
 
 Script của server cũ (tải dataset, đổi YOLO↔COCO, metric E1, vẽ so sánh…) vẫn ở `traffic-sign-dath-backup/scripts/` và được mô tả trong [docs/04_huong_dan_repo.md](../docs/04_huong_dan_repo.md#2-script-có-sẵn). Script nào còn dùng cho M1 thì chuyển dần sang đây và bỏ đường dẫn ghi cứng.
 

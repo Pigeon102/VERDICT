@@ -3,7 +3,7 @@ code: DP.135
 group: end_prohibition
 name: "Hết tất cả các lệnh cấm"
 norm: {deontic: informative, action: end_prohibitions}
-detector_classes: ["End of all prohibition"]   # TODO(A): check class name
+detector_classes: ["End of all prohibition"]   # xac nhan tu checkpoint e1_yolo26m_best.pt -- ten class dung
 extent:
   start: sign_position
   ends_at: []

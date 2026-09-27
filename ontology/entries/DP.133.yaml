@@ -1,0 +1,13 @@
+kind: main
+code: DP.133
+group: end_prohibition
+name: "Hết cấm vượt"
+norm: {deontic: informative, action: end_prohibition}
+detector_classes: []   # KHONG co class rieng trong checkpoint 82 lop hien tai (chi co "End of all prohibition" va "End of 50km/h speed limit")
+extent:
+  start: sign_position
+  ends_at: []
+supplements_allowed: []
+observability: {action: observable}
+source: TODO
+verified: false

@@ -1,0 +1,13 @@
+kind: main
+code: P.130
+group: prohibition
+name: "Cấm dừng và đỗ xe"
+norm: {deontic: forbidden, action: stop_or_park}
+detector_classes: ["No Stopping & No Parking"]   # xac nhan tu checkpoint e1_yolo26m_best.pt
+extent:
+  start: sign_position
+  ends_at: [intersection, DP.135, same_family_sign]
+supplements_allowed: [S.501, S.502, S.508]
+observability: {action: observable}   # xe dung yen trong zone thay truc tiep tu hinh
+source: TODO
+verified: false

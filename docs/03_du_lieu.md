@@ -69,6 +69,7 @@ Tải từ Kaggle cần file `kaggle.json`. File này **không được commit**
 | Dữ liệu | Trạng thái |
 | --- | --- |
 | HF 82 lớp, BDD100K, RoadBuddy | Đã từng tải trên server cũ, đã mất theo server; cần tải lại |
+| RoadBuddy lọc theo scope ontology | 377/731 clip có biển trong scope (9 mã hiện có); xem [02_nhat_ky_thi_nghiem.md](02_nhat_ky_thi_nghiem.md#lọc-roadbuddy-theo-scope-ontology-27092026). Dùng để ưu tiên clip xem/gán trước, chưa phải nhãn |
 | CULane | Chưa tải xong lần nào |
 | Contact sheet RoadBuddy | 150 ảnh, trong `traffic-sign-dath-backup/temporal/annotation_contactsheets/` |
 | Own dashcam, D2, D3, D6, D8, D9 | Chưa có |

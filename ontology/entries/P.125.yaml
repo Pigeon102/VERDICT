@@ -1,0 +1,13 @@
+kind: main
+code: P.125
+group: prohibition
+name: "Cấm vượt"
+norm: {deontic: forbidden, action: overtake}
+detector_classes: ["No Overtaking"]   # xac nhan tu checkpoint e1_yolo26m_best.pt
+extent:
+  start: sign_position
+  ends_at: [intersection, DP.133, DP.135, same_family_sign]
+supplements_allowed: [S.501, S.502, S.508]
+observability: {action: estimable_with_uncertainty}   # can theo doi quy dao nhieu frame lien tiep
+source: TODO
+verified: false

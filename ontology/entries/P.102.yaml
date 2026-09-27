@@ -1,0 +1,13 @@
+kind: main
+code: P.102
+group: prohibition
+name: "Cấm đi ngược chiều"
+norm: {deontic: forbidden, action: enter_wrong_direction}
+detector_classes: ["No Entry"]   # xac nhan tu checkpoint e1_yolo26m_best.pt: day la bien cam nguoc chieu, KHONG phai P.101
+extent:
+  start: sign_position
+  ends_at: [intersection, DP.135, same_family_sign]
+supplements_allowed: []
+observability: {action: estimable_with_uncertainty}   # can biet chieu duong quy dinh (lane/map), khong chi tu 1 frame
+source: TODO
+verified: false

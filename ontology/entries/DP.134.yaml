@@ -1,0 +1,13 @@
+kind: main
+code: DP.134
+group: end_prohibition
+name: "Hết hạn chế tốc độ tối đa"
+norm: {deontic: informative, action: end_prohibition}
+detector_classes: ["End of 50km/h speed limit"]   # checkpoint chi co class rieng cho moc 50km/h -- cac moc khac phai dua vao DP.135 / intersection / same_family_sign
+extent:
+  start: sign_position
+  ends_at: []
+supplements_allowed: []
+observability: {action: observable}
+source: TODO
+verified: false
