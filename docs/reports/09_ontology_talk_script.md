@@ -1,148 +1,148 @@
-# Talk script: Part 2, the ontology (slides 10 to 23)
+# Script thuyết trình: Phần 2, ontology (slide 10 đến 23)
 
-A speaking script for the ontology part of the progress report. The lines to say are in English, to match the slides. Stage notes in *italics* are in Vietnamese: what to point at, and what to skip if time is short. Slide numbers follow `docs/slides/VERDICT_progress_2026-09-28_v3.pptx`.
+Lời nói để trình bày phần ontology trong buổi báo cáo tiến độ. Phần trong khung trích dẫn là lời nói. Ghi chú *in nghiêng* là chỉ dẫn: chỉ vào đâu, câu nào cần nói chậm, thiếu giờ thì bỏ gì. Số slide theo file `docs/slides/VERDICT_progress_2026-09-28_v3.pptx`; tiêu đề slide giữ nguyên tiếng Anh như trên slide.
 
-Target length: about 9 minutes. The "[short]" marks show what to keep if you only have 4 minutes.
+Thời lượng: khoảng 9 phút. Các slide có dấu **[rút gọn]** là phần giữ lại khi chỉ có khoảng 4 phút.
 
 ---
 
-## Slide 10. 2a. Ontology: What It Is For (about 1 min) [short]
+## Slide 10. 2a. Ontology: What It Is For (khoảng 1 phút) [rút gọn]
 
-> Part 2 is the ontology. By ontology we mean the traffic sign regulation, QCVN 41 of 2024, written in a form that programs can use. It says which signs exist, what each one means, what the supplementary plates change, where each sign stops applying, and which sign wins when two apply at once.
+> Phần thứ hai là ontology. Ontology ở đây là quy chuẩn biển báo QCVN 41:2024, được viết lại dưới dạng mà chương trình đọc được. Nó cho biết có những biển nào, mỗi biển có nghĩa gì, biển phụ thay đổi điều gì, mỗi biển hết hiệu lực ở đâu, và khi hai biển cùng áp dụng thì biển nào được ưu tiên.
 >
-> We need it for three reasons.
+> Nhóm cần ontology vì ba lý do.
 >
-> First, it keeps the language model inside the law. The model may only answer with the sign codes, plates and end reasons that the ontology lists for that sign. An answer in that closed vocabulary can be checked. Free text cannot.
+> Thứ nhất, nó giữ cho mô hình ngôn ngữ trả lời trong khuôn khổ của luật. Mô hình chỉ được trả lời bằng những mã biển, biển phụ và lý do kết thúc mà ontology cho phép với biển đó. Câu trả lời nằm trong một tập đóng như vậy thì kiểm tra được; câu trả lời tự do thì không.
 >
-> Second, it is the single source for every part of the system: the detector's class names, the model's answer form, the form check, the logic rules, and the labeling tool all come from the same files.
+> Thứ hai, đây là nguồn chung cho mọi phần của hệ thống: tên lớp của detector, mẫu câu trả lời của mô hình, bước kiểm tra, các luật logic và công cụ gán nhãn đều được sinh ra từ cùng một bộ file.
 >
-> Third, it gives a result on its own: a table of what a dashcam can check at all. Of the 27 signs that have a zone or a ban, 9 can be observed directly, 16 can be estimated with some uncertainty, and 2 can never be checked from video: the height limit and the no-horn sign. For those two the system always abstains.
+> Thứ ba, bản thân ontology cũng cho ra một kết quả: bảng cho biết camera hành trình kiểm chứng được những quy định nào. Trong 27 biển có vùng hiệu lực hoặc có lệnh cấm, 9 biển quan sát được trực tiếp, 16 biển ước lượng được nhưng có sai số, và 2 biển không bao giờ kiểm chứng được từ video: biển hạn chế chiều cao và biển cấm còi. Với hai biển này, hệ thống luôn từ chối kết luận.
 
 *Nhấn mạnh ý thứ nhất: đây là lý do chính cần ontology.*
 
-## Slide 11. 2b. Where the Knowledge Comes From (about 45 s)
+## Slide 11. 2b. Where the Knowledge Comes From (khoảng 45 giây)
 
-> All of it comes from the original legal text: Circular 51 of 2024 with QCVN 41, 403 pages, downloaded from the government portal. We use six parts of it. Article 26 is the most important: it says where prohibition signs apply and where they end. Article 4 gives the priority between signals, and Appendices B, D and F give the meaning of each sign and plate.
+> Toàn bộ kiến thức lấy từ văn bản gốc: Thông tư 51/2024 kèm QCVN 41, dài 403 trang, tải từ Cổng thông tin Chính phủ. Nhóm dùng sáu phần của văn bản. Quan trọng nhất là Điều 26: điều này quy định biển cấm có hiệu lực từ đâu tới đâu. Điều 4 quy định thứ tự ưu tiên giữa các loại báo hiệu; các Phụ lục B, D và F cho biết ý nghĩa của từng biển và từng biển phụ.
 >
-> We also use the class list of the public detector dataset, to map each class to a QCVN code.
+> Nhóm cũng dùng danh sách lớp của bộ dữ liệu detector công khai, để ánh xạ mỗi lớp sang một mã QCVN.
 >
-> When the text contradicts itself we go by the drawings in the regulation. For example, Article 22.1 lists P.103b and P.103c in the opposite order to Figure B.3. The drawing shows that P.103c is "no left turn for cars", and that is what we use.
+> Khi lời văn mâu thuẫn, nhóm theo hình vẽ trong quy chuẩn. Ví dụ, Điều 22.1 liệt kê P.103b và P.103c theo thứ tự ngược với Hình B.3. Hình vẽ cho thấy P.103c là "cấm ô tô rẽ trái", và nhóm dùng theo hình vẽ.
 
 *Nếu thiếu giờ: chỉ nói câu đầu và ví dụ P.103c.*
 
-## Slide 12. 2c. How It Is Built (about 45 s) [short]
+## Slide 12. 2c. How It Is Built (khoảng 45 giây) [rút gọn]
 
-> We build it one sign at a time. We read the article, and write one YAML file per sign with a quote from the regulation.
+> Nhóm xây ontology theo từng biển một: đọc điều khoản, rồi viết cho mỗi biển một file YAML, kèm câu trích từ quy chuẩn.
 >
-> *(chỉ vào khung YAML)* This is the entry for P.130, "no stopping or parking". It says the sign forbids stopping or parking, its zone is a segment, and the zone ends at a junction, at the DP.135 sign, or at a designated stopping area. It lists the six plates it accepts, and the source: Article 26.8 and Appendix B.30 b, pages 23 and 93, with the quote.
+> *(chỉ vào khung YAML)* Đây là mục của biển P.130, "cấm dừng xe và đỗ xe". Mục này ghi rằng biển cấm dừng và đỗ xe, vùng hiệu lực thuộc kiểu "segment", và vùng hiệu lực kết thúc ở nút giao, ở biển DP.135, hoặc ở vị trí quy định cho dừng đỗ xe. Mục cũng liệt kê sáu biển phụ mà P.130 nhận, và nguồn: Điều 26.8 và Phụ lục B.30 b, trang 23 và 93, kèm câu trích.
 >
-> A loader program rejects combinations the regulation does not allow. For example, a no-entry sign with an end point is rejected, because Article 26.3 says those signs have no zone.
+> Một chương trình đọc file sẽ từ chối những tổ hợp mà quy chuẩn không cho phép. Ví dụ, biển cấm đi vào mà lại có điểm kết thúc thì bị từ chối, vì Điều 26.3 nói loại biển này không có vùng hiệu lực.
 >
-> The last field says `verified: false`. Every entry still has to be reviewed by the member who owns the ontology. I come back to that at the end.
+> Dòng cuối ghi `verified: false`: mục này vẫn phải được thành viên phụ trách ontology duyệt lại. Tôi sẽ quay lại điểm này ở cuối phần.
 
-## Slide 13. The Whole Ontology as One Graph (about 1 min) [short]
+## Slide 13. The Whole Ontology as One Graph (khoảng 1 phút) [rút gọn]
 
-> This graph is drawn automatically from the YAML files, so it always matches the data. Signs that share every relation are grouped in one box.
+> Đồ thị này được vẽ tự động từ các file YAML, nên luôn khớp với dữ liệu. Những biển có quan hệ giống hệt nhau được gộp vào một ô.
 >
-> The five panels at the top and bottom are the five kinds of zone. The middle row lists every place where a zone can end: the dark boxes are end signs, the green ones are road events. A green arrow means "the zone of this sign can end here". The red dashed arrows are priority rules.
+> Năm khung ở trên và ở dưới là năm kiểu vùng hiệu lực. Hàng ở giữa là tất cả những chỗ mà một vùng hiệu lực có thể kết thúc: ô màu tối là biển kết thúc, ô màu xanh là sự kiện trên đường. Mũi tên xanh có nghĩa là "vùng hiệu lực của biển này có thể kết thúc ở đây". Mũi tên đỏ nét đứt là luật ưu tiên.
 >
-> So for example *(chỉ vào P.127)* the speed limit can end at a junction, at DP.134 or DP.135, or when a new speed limit sign appears.
+> Ví dụ *(chỉ vào P.127)*, biển giới hạn tốc độ có thể hết hiệu lực ở nút giao, ở biển DP.134 hoặc DP.135, hoặc khi gặp một biển giới hạn tốc độ mới.
 
-## Slides 14 and 15. The Ontology Browser (about 1 min)
+## Slide 14 và 15. The Ontology Browser (khoảng 1 phút)
 
-> For daily use we also generate a browser, in the style of the Gene Ontology browsers. It has 143 terms and 481 relations in eight aspects.
+> Để dùng hằng ngày, nhóm sinh thêm một trình duyệt ontology, làm theo kiểu các trình duyệt Gene Ontology. Trình duyệt có 143 khái niệm và 481 quan hệ, chia thành tám nhóm.
 >
-> *(slide 14)* On the left you search or browse a tree. In the middle, the selected term's parents are above and its children below. The other relations are lanes on the right: where the zone ends, which plates it accepts, which sign ends it, and which clauses of the regulation it comes from. On the right are the details, with the quote from the law and the open review notes.
+> *(slide 14)* Bên trái là ô tìm kiếm và cây duyệt. Ở giữa, khái niệm đang chọn có các khái niệm cha ở trên và các khái niệm con ở dưới. Các quan hệ khác xếp thành từng làn bên phải: vùng hiệu lực kết thúc ở đâu, biển nhận những biển phụ nào, biển nào làm nó hết hiệu lực, và nó được trích từ điều khoản nào. Bên phải là thông tin chi tiết, có câu trích từ luật và các ghi chú còn chờ duyệt.
 >
-> *(slide 15)* The second tab shows the whole ontology as one map, one colour per aspect.
+> *(slide 15)* Tab thứ hai vẽ toàn bộ ontology thành một bản đồ, mỗi nhóm một màu.
 
-*Nếu có máy chiếu và mạng: mở link trình duyệt, gõ "P.130" để demo trực tiếp thay cho 2 slide này. Nếu thiếu giờ: bỏ slide 15.*
+*Nếu có máy chiếu và mạng: mở link trình duyệt, gõ "P.130" để demo trực tiếp thay cho hai slide này. Nếu thiếu giờ: bỏ slide 15.*
 
-## Slide 16. Not Every Prohibition Ends at a Junction (about 1 min) [short]
+## Slide 16. Not Every Prohibition Ends at a Junction (khoảng 1 phút) [rút gọn]
 
-> This is the main thing we learned from reading the regulation. Our first draft assumed that every prohibition ends at the next junction. Article 26 says otherwise. There are six kinds of zone:
+> Đây là điều quan trọng nhất nhóm rút ra khi đọc quy chuẩn. Bản nháp đầu tiên của nhóm cho rằng mọi biển cấm đều hết hiệu lực ở nút giao kế tiếp. Điều 26 nói khác. Có sáu kiểu vùng hiệu lực:
 >
-> - segment signs, like the speed limit or no parking, end at the next junction or at an end sign;
-> - turn and U-turn bans apply only at the junction right after the sign;
-> - no-entry signs have no zone at all: they ban entering the road;
-> - distance signs, like no horn, apply for the length written on plate S.501;
-> - the urban area sign R.420 lasts until R.421, and junctions do not end it;
-> - and end signs create no zone; they end other signs' zones.
+> - biển kiểu "segment", như giới hạn tốc độ hay cấm đỗ xe, hết hiệu lực ở nút giao kế tiếp hoặc ở biển hết cấm;
+> - biển cấm rẽ và cấm quay đầu chỉ áp dụng tại nút giao ngay sau biển;
+> - biển cấm đi vào không có vùng hiệu lực: nó chỉ cấm đi vào đoạn đường đó;
+> - biển kiểu "distance", như cấm còi, áp dụng trong đoạn dài ghi trên biển phụ S.501;
+> - biển khu đông dân cư R.420 có hiệu lực tới biển R.421, và nút giao không làm nó kết thúc;
+> - còn biển hết cấm thì không tạo vùng hiệu lực; nó kết thúc vùng hiệu lực của các biển khác.
 >
-> One more detail: an alley, a small lane or a building entrance does not end a prohibition. Article 26.9 says the sign must be repeated after a real junction, except at alleys and entrances. So past an alley the ban still applies. We model the alley as its own event, and the junction finder has to tell the two apart.
+> Thêm một chi tiết: ngõ, ngách, hẻm hay lối vào cơ quan không làm lệnh cấm kết thúc. Điều 26.9 yêu cầu phải đặt lại biển cấm sau một nút giao thật, nhưng không yêu cầu điều đó sau ngõ hẻm hay lối vào. Như vậy đi qua ngõ hẻm thì lệnh cấm vẫn còn hiệu lực. Nhóm mô hình hoá ngõ hẻm thành một sự kiện riêng, và bộ tìm nút giao phải phân biệt được hai loại này.
 
 *Đây là slide quan trọng nhất của phần ontology, nói chậm.*
 
-## Slides 17 to 22. Layer by Layer (about 2.5 min)
+## Slide 17 đến 22. Layer by Layer (khoảng 2 phút 30 giây)
 
-> The ontology has six layers. I go through them quickly.
+> Ontology có sáu tầng. Tôi đi nhanh qua từng tầng.
 
-**Slide 17, layer 1, the sign catalogue.**
+**Slide 17, tầng 1: danh mục biển.**
 
-> Which signs exist, and which detector classes map to them. 39 of the 82 classes have a QCVN code. Each of the other 43 has a recorded reason: 14 still need a code lookup, 27 are outside this milestone, and 2 are traffic lights, not signs. The 12 speed-limit classes all map to P.127 and also give its value, from 10 to 120 kilometres per hour.
+> Tầng này cho biết có những biển nào, và lớp nào của detector ứng với biển nào. 39 trên 82 lớp đã có mã QCVN. 43 lớp còn lại đều có ghi lý do: 14 lớp còn phải tra mã, 27 lớp nằm ngoài phạm vi mốc này, và 2 lớp là đèn giao thông chứ không phải biển báo. 12 lớp biển giới hạn tốc độ đều ứng với P.127, và mỗi lớp cho biết luôn giá trị tốc độ, từ 10 đến 120 km/h.
 
-**Slide 18, layer 2, what each sign means.**
+**Slide 18, tầng 2: ý nghĩa của từng biển.**
 
-> Each main sign has a norm, forbidden, obligatory or informative, and the action it is about. 26 signs forbid something, 4 only inform, like the end signs, and 1 is obligatory: the urban area sign.
+> Mỗi biển chính có một quy phạm (cấm, bắt buộc hoặc thông tin) và hành vi mà nó nói tới. 26 biển cấm một hành vi, 4 biển chỉ mang tính thông tin, như các biển hết cấm, và 1 biển là bắt buộc: biển khu đông dân cư.
 
-**Slide 19, layer 3, supplementary plates, shown for P.130.**
+**Slide 19, tầng 3: biển phụ, lấy P.130 làm ví dụ.**
 
-> Using P.130 as the example: it accepts six plates, and each plate sets one part of the regulation. S.501 sets the length of the zone, S.508 the hours when it applies. Plates with text are read by OCR, and the direction and vehicle-type plates need a shape classifier. If the model says a sign has a plate it does not accept, the form check rejects the answer.
+> Lấy P.130 làm ví dụ: biển này nhận sáu biển phụ, mỗi biển phụ quy định một phần của lệnh cấm. S.501 quy định độ dài vùng hiệu lực, S.508 quy định khung giờ áp dụng. Biển phụ có chữ thì đọc bằng OCR; biển phụ chỉ hướng và biển phụ loại xe thì cần một bộ phân loại hình. Nếu mô hình trả lời rằng một biển có biển phụ mà biển đó không nhận, bước kiểm tra sẽ loại câu trả lời.
 
-**Slide 20, layer 4, how far a sign applies, again for P.130.**
+**Slide 20, tầng 4: vùng hiệu lực kéo dài tới đâu, vẫn với P.130.**
 
-> P.130 is a segment sign. Its zone ends at the first of these the car reaches: a junction, DP.135, a designated stopping area, or the end of the S.501 length if that plate is there. The red panel is the alley: the car passes it and the ban continues.
+> P.130 là biển kiểu "segment". Vùng hiệu lực kết thúc ở điểm đầu tiên mà xe gặp trong các điểm sau: nút giao, biển DP.135, vị trí quy định cho dừng đỗ xe, hoặc hết đoạn dài ghi trên S.501 nếu có biển phụ này. Khung màu đỏ là ngõ hẻm: xe đi qua ngõ hẻm thì lệnh cấm vẫn tiếp tục.
 
-**Slide 21, layer 5, events.**
+**Slide 21, tầng 5: các sự kiện.**
 
-> On the left are the road events the system looks for. On the right, which end sign ends which signs: DP.135 ends ten prohibitions, DP.134 ends the speed limit, R.421 ends the urban area and the night speed limit.
+> Bên trái là các sự kiện trên đường mà hệ thống tìm. Bên phải là biển hết cấm nào kết thúc những biển nào: DP.135 kết thúc mười biển cấm, DP.134 kết thúc biển giới hạn tốc độ, R.421 kết thúc khu đông dân cư và biển tốc độ ban đêm.
 >
-> One event is marked as an assumption: "new sign of the same family", meaning a new speed limit replaces the old one. Article 26 does not list it as an end rule. We read it from Appendix B.27, and it is marked for review.
+> Có một sự kiện được đánh dấu là giả định: "gặp biển mới cùng loại", tức là biển giới hạn tốc độ mới thay cho biển cũ. Điều 26 không ghi điều này là một cách kết thúc. Nhóm suy ra từ Phụ lục B.27, và đã đánh dấu để duyệt lại.
 
-**Slide 22, layer 6, priority.**
+**Slide 22, tầng 6: thứ tự ưu tiên.**
 
-> Article 4 says which signal wins: a traffic officer over a traffic light, a light over a sign, a sign over a road marking. A temporary signal beats a fixed one of the same kind. Between signs: inside a night speed zone, a normal speed limit sign wins; inside an urban area, a speed limit sign wins on speed only, and the other urban-area rules still apply.
+> Điều 4 quy định loại báo hiệu nào được ưu tiên: người điều khiển giao thông trên đèn tín hiệu, đèn tín hiệu trên biển báo, biển báo trên vạch kẻ đường. Báo hiệu tạm thời được ưu tiên hơn báo hiệu cố định cùng loại. Giữa các biển với nhau: trong đoạn có biển tốc độ ban đêm thì biển giới hạn tốc độ thường được ưu tiên; trong khu đông dân cư thì biển giới hạn tốc độ được ưu tiên về tốc độ, còn các quy định khác của khu đông dân cư vẫn áp dụng.
 
-*Nếu thiếu giờ: gộp slide 17 đến 22 thành một câu: "The ontology has six layers: the catalogue, the meaning, the plates, how far each sign applies, the events, and priority. Slides 19 and 20 show one sign, P.130, as an example." rồi sang slide 23.*
+*Nếu thiếu giờ: gộp slide 17 đến 22 thành một câu: "Ontology có sáu tầng: danh mục biển, ý nghĩa, biển phụ, vùng hiệu lực, sự kiện và thứ tự ưu tiên. Slide 19 và 20 lấy biển P.130 làm ví dụ." rồi chuyển sang slide 23.*
 
-## Slide 23. Checks and Status (about 1 min) [short]
+## Slide 23. Checks and Status (khoảng 1 phút) [rút gọn]
 
-> We check the ontology automatically. The loader rejects what the regulation does not allow. We wrote 48 test cases for the logic rules, 29 of them straight from articles of the regulation, and they run with the real ontology. We also broke each of the 12 logic rules on purpose, one at a time, and every broken rule was caught by a test.
+> Ontology được kiểm tra tự động. Chương trình đọc file từ chối những gì quy chuẩn không cho phép. Nhóm viết 48 tình huống kiểm thử cho các luật logic, trong đó 29 tình huống lấy thẳng từ các điều khoản của quy chuẩn và chạy với ontology thật. Nhóm cũng cố tình làm hỏng từng luật trong 12 luật logic, mỗi lần một luật, và lần nào cũng có ít nhất một kiểm thử phát hiện ra.
 >
-> The status: 37 entries with article, page and quote, covering 39 of the 82 detector classes. The main open item is the last row: 0 of 37 entries have been reviewed by the ontology owner yet. That review is the first task of weeks 1 and 2, and after it we tag version 0.1.
+> Về hiện trạng: ontology có 37 mục, mỗi mục đều có điều khoản, số trang và câu trích, phủ 39 trên 82 lớp của detector. Việc lớn nhất còn lại là dòng cuối: chưa có mục nào trong 37 mục được người phụ trách ontology duyệt. Đây là việc đầu tiên của tuần 1 và tuần 2; duyệt xong nhóm gắn phiên bản 0.1.
 
 *Nói thẳng con số 0/37, đừng giấu: đây là bản nháp có trích dẫn, chưa phải bản đã duyệt.*
 
-> That is the ontology. Next is the architecture.
+> Đó là phần ontology. Tiếp theo là phần kiến trúc.
 
 ---
 
-## Questions you may get, and short answers
+## Câu hỏi có thể gặp và câu trả lời ngắn
 
-**"Last time you said ASP. Is this an ASP ontology or a QCVN ontology?"**
+**"Lần trước nhóm nói là ASP. Vậy đây là ontology ASP hay ontology QCVN?"**
 
-> Both, in two layers. The ontology is the knowledge from QCVN 41, stored as YAML. A compiler turns it into ASP facts, for example `ends_at("P.130", "intersection")`. The rules that compute zones are general and name no sign: "the zone ends at the first valid end point". Only the priority rules name signs, because Appendix B.27a and D.17 name them. The solver runs the rules on the facts. We keep the ontology in YAML because ASP is only one of its users; the detector mapping, the model's answer form and the labeling tool are generated from it too.
+> Cả hai, nhưng là hai tầng khác nhau. Ontology là kiến thức lấy từ QCVN 41, lưu dưới dạng YAML. Một bộ dịch chuyển ontology thành các fact ASP, ví dụ `ends_at("P.130", "intersection")`. Luật tính vùng hiệu lực là luật chung, không nhắc tới biển cụ thể nào: "vùng hiệu lực kết thúc ở điểm kết thúc hợp lệ đầu tiên". Chỉ các luật ưu tiên mới nhắc tên biển, vì Phụ lục B.27a và D.17 nêu đích danh các biển đó. Bộ giải ASP chạy các luật trên các fact này. Nhóm giữ ontology ở dạng YAML vì ASP chỉ là một trong những nơi dùng nó; bảng ánh xạ của detector, mẫu câu trả lời của mô hình và công cụ gán nhãn cũng được sinh ra từ đó.
 
-**"What exactly does Article 26.9 say?"**
+**"Điều 26.9 nói chính xác điều gì?"**
 
-> If the stretch where a ban applies passes a junction, the sign must be repeated after the junction, except at alleys, small lanes, entrances of agencies, or a shared entrance to a plot of land. Since the sign need not be repeated after an alley, the ban continues past it. That last step is our reading of the article; the text does not say it in those words, so it is in the review list.
+> Nếu đoạn đường có lệnh cấm đi qua nút giao thì phải đặt lại biển cấm sau nút giao, trừ khi đó là chỗ giao với ngõ, ngách, hẻm, lối ra vào cơ quan, đơn vị, hoặc lối đi chung vào một khu đất. Vì sau ngõ hẻm không cần đặt lại biển, nhóm hiểu là lệnh cấm vẫn tiếp tục khi đi qua đó. Bước suy luận cuối này là cách hiểu của nhóm, văn bản không viết thành câu như vậy, nên nó nằm trong danh sách cần duyệt.
 
-**"Why only prohibition signs?"**
+**"Vì sao chỉ làm biển cấm?"**
 
-> They are the signs whose zone the regulation defines precisely, in Article 26. Warning and information signs have no zone in that sense. Mandatory and information signs are future work.
+> Vì đây là nhóm biển mà quy chuẩn quy định rõ vùng hiệu lực, ở Điều 26. Biển nguy hiểm và biển chỉ dẫn không có vùng hiệu lực theo nghĩa đó. Biển hiệu lệnh và biển chỉ dẫn nằm trong phần việc sau này.
 
-**"How do you know the entries are right?"**
+**"Làm sao biết các mục trong ontology là đúng?"**
 
-> Every entry quotes the article and page. The loader and 48 test cases check that the entries are consistent with each other and with Article 26. What is still missing is a person checking each entry against the regulation; that is planned for weeks 1 and 2.
+> Mỗi mục đều trích điều khoản và số trang. Chương trình đọc file cùng 48 tình huống kiểm thử kiểm tra rằng các mục nhất quán với nhau và với Điều 26. Việc còn thiếu là một người đối chiếu từng mục với văn bản gốc; việc này làm trong tuần 1 và tuần 2.
 
-**"What if the detector gives the wrong sign code?"**
+**"Nếu detector nhận sai mã biển thì sao?"**
 
-> The model sees the detector's top three guesses, not only the first. If its final answer breaks the rules for the chosen sign, the form check or the logic rules reject it and the system abstains. Whether the evidence packet should keep the events that are valid for all guesses is one of our open decisions (slide 29).
+> Mô hình được xem ba dự đoán đứng đầu của detector, không chỉ dự đoán đầu tiên. Nếu câu trả lời cuối cùng vi phạm luật của biển đã chọn, bước kiểm tra hoặc các luật logic sẽ loại nó và hệ thống từ chối kết luận. Còn việc gói bằng chứng có nên giữ những sự kiện hợp lệ với mọi dự đoán hay không là một trong các quyết định nhóm chưa chốt (slide 29).
 
-**"Why do P.121 and P.126 appear with 'no entry yet'?"**
+**"Vì sao P.121 và P.126 hiện là 'no entry yet'?"**
 
-> The end signs DP.133 and DP.135 name them in the regulation, but they are not in our detector dataset, so we have not written entries for them yet. They are kept as placeholders so the "ends" relation is complete.
+> Hai biển này được nhắc tên trong quy chuẩn, ở phần nói về biển DP.133 và DP.135, nhưng không có trong bộ dữ liệu detector, nên nhóm chưa viết mục cho chúng. Chúng được giữ làm chỗ trống để quan hệ "biển nào kết thúc biển nào" đầy đủ.
 
-**"Is 'new sign of the same family' in the law?"**
+**"'Gặp biển mới cùng loại' có trong luật không?"**
 
-> Not as an end rule in Article 26. Appendix B.27 asks for intermediate speed limit signs when the limit drops, which only makes sense if a new sign replaces the old value. We mark it as a modelling assumption for review.
+> Không có trong Điều 26 như một cách kết thúc. Phụ lục B.27 yêu cầu đặt biển tốc độ trung gian khi hạ tốc độ, và điều đó chỉ có nghĩa nếu biển mới thay giá trị của biển cũ. Nhóm đánh dấu đây là giả định mô hình hoá, cần duyệt lại.
