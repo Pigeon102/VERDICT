@@ -1,76 +1,155 @@
 <title>VERDICT Zone Labeler</title>
 <style>
 :root {
-  --bg: #f4f6f8; --panel: #ffffff; --ink: #17202a; --muted: #5a6776; --line: #d6dde5;
-  --accent: #0b6e4f; --accent-ink: #ffffff; --accent-soft: #e3f2ec; --warn: #9a5b00; --warn-soft: #fff3dc;
-  --err: #b3261e; --err-soft: #fde8e6; --chip: #eef2f6; --focus: #1f6feb;
+  --bg: #f4f6f4; --panel: #ffffff; --panel-2: #eef1ec; --ink: #171a16; --muted: #656b60; --faint: #9a9f93;
+  --line: #dde1d8; --line-strong: #c7cdbe;
+  --accent: #0f6e63; --accent-strong: #0a4f47; --accent-ink: #ffffff; --accent-soft: #e2f2ef;
+  --warn: #8f5a12; --warn-soft: #faf0dc; --err: #a3312a; --err-soft: #fbe8e5; --ok: #1f7a43; --ok-soft: #e5f3ea;
+  --chip: #eef0ea; --focus: #0f6e63;
   --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  --radius: 10px; --radius-sm: 7px;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --bg: #0f1419; --panel: #172028; --ink: #e6edf3; --muted: #9aa7b4; --line: #2b3742;
-    --accent: #3fb68b; --accent-ink: #06130e; --accent-soft: #15332a; --warn: #e0a84b; --warn-soft: #33270f;
-    --err: #f2877f; --err-soft: #3a1917; --chip: #202b35; --focus: #58a6ff;
+    --bg: #11140f; --panel: #191d15; --panel-2: #1f2419; --ink: #eceee7; --muted: #9ba393; --faint: #6e7565;
+    --line: #313727; --line-strong: #434b35;
+    --accent: #7fc9ab; --accent-strong: #5fae8e; --accent-ink: #0a160f; --accent-soft: #17302a;
+    --warn: #e3b566; --warn-soft: #2c2413; --err: #e8938c; --err-soft: #2e1917; --ok: #7fc98f; --ok-soft: #16261a;
+    --chip: #202619; --focus: #7fc9ab;
   }
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #0f1419; --panel: #172028; --ink: #e6edf3; --muted: #9aa7b4; --line: #2b3742;
-  --accent: #3fb68b; --accent-ink: #06130e; --accent-soft: #15332a; --warn: #e0a84b; --warn-soft: #33270f;
-  --err: #f2877f; --err-soft: #3a1917; --chip: #202b35; --focus: #58a6ff;
+  --bg: #11140f; --panel: #191d15; --panel-2: #1f2419; --ink: #eceee7; --muted: #9ba393; --faint: #6e7565;
+  --line: #313727; --line-strong: #434b35;
+  --accent: #7fc9ab; --accent-strong: #5fae8e; --accent-ink: #0a160f; --accent-soft: #17302a;
+  --warn: #e3b566; --warn-soft: #2c2413; --err: #e8938c; --err-soft: #2e1917; --ok: #7fc98f; --ok-soft: #16261a;
+  --chip: #202619; --focus: #7fc9ab;
 }
+
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.45 var(--sans); }
-.wrap { max-width: 1280px; margin: 0 auto; padding-inline: 16px; padding-block: 16px 40px; }
-header.top { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: baseline; justify-content: space-between; margin-bottom: 12px; }
-h1 { font-size: 18px; margin: 0; letter-spacing: .01em; text-wrap: balance; }
-.sub { color: var(--muted); font-size: 12.5px; }
-.grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.5 var(--sans); }
+.wrap { max-width: 1280px; margin: 0 auto; padding-inline: 16px; padding-block: 16px 48px; display: grid; gap: 14px; }
+
+header.top { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: baseline; justify-content: space-between; }
+h1 { font-size: 17px; margin: 0; letter-spacing: -0.01em; text-wrap: balance; }
+.sub { color: var(--muted); font-size: 12px; }
+.statusbar {
+  display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 999px;
+  padding: 6px 14px; font-size: 12px; color: var(--muted); font-family: var(--mono);
+}
+.statusbar b { color: var(--ink); font-weight: 600; }
+.statusbar .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--faint); display: inline-block; }
+.statusbar .dot.ok { background: var(--ok); }
+.statusbar .sep { color: var(--line-strong); }
+.shortcuts {
+  display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 11.5px; color: var(--faint);
+  border-top: 1px solid var(--line); padding-top: 8px;
+}
+
+.grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 14px; align-items: start; }
 @media (max-width: 900px) { .grid { grid-template-columns: minmax(0, 1fr); } }
-.card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px; }
-.card h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0 0 10px; }
-video { width: 100%; max-width: 100%; background: #000; border-radius: 8px; aspect-ratio: 16 / 9; }
+
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; box-shadow: 0 1px 2px rgba(20,24,16,0.04); }
+.card h2 { font-size: 11.5px; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); margin: 0 0 10px; font-weight: 600; }
+
+.step { display: grid; gap: 8px; padding: 12px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--panel-2); }
+.step + .step { margin-top: 10px; }
+.step .step-head { display: flex; align-items: center; gap: 8px; }
+.step .step-num {
+  display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px;
+  border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-size: 10.5px; font-weight: 700; flex: none;
+}
+.step .step-title { font-size: 12.5px; font-weight: 600; color: var(--ink); }
+.step .step-title .opt { font-weight: 400; color: var(--faint); text-transform: none; letter-spacing: 0; }
+
+video { width: 100%; max-width: 100%; background: #000; border-radius: 8px; aspect-ratio: 16 / 9; display: block; }
+
+.transport {
+  display: flex; align-items: center; gap: 4px; flex-wrap: wrap; background: var(--panel-2);
+  border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 6px 8px;
+}
+.transport .spacer { flex: 1 1 auto; min-width: 8px; }
+.transport .frame { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 12.5px; color: var(--muted); white-space: nowrap; }
+.transport .frame b { color: var(--ink); }
+
 .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .row + .row { margin-top: 8px; }
 .stack { display: grid; gap: 10px; }
 label.f { display: grid; gap: 4px; font-size: 12.5px; color: var(--muted); }
 input[type=text], input[type=number], select, textarea {
-  font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 6px;
-  padding: 6px 8px; min-width: 0; width: 100%;
+  font: inherit; color: var(--ink); background: var(--panel); border: 1px solid var(--line-strong); border-radius: var(--radius-sm);
+  padding: 7px 9px; min-width: 0; width: 100%; transition: border-color .12s;
 }
-textarea { resize: vertical; min-height: 48px; }
+textarea { resize: vertical; min-height: 46px; }
+input:hover, select:hover { border-color: var(--muted); }
 input:focus-visible, select:focus-visible, button:focus-visible, textarea:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+
 button {
-  font: inherit; border: 1px solid var(--line); background: var(--chip); color: var(--ink);
-  border-radius: 6px; padding: 6px 10px; cursor: pointer;
+  font: inherit; font-weight: 600; border: 1px solid var(--line-strong); background: var(--panel); color: var(--ink);
+  border-radius: var(--radius-sm); padding: 7px 12px; cursor: pointer; transition: background .12s, border-color .12s, transform .05s;
 }
-button.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
-button:disabled { opacity: .5; cursor: not-allowed; }
-.frame { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 13px; }
-.pill { display: inline-block; font-family: var(--mono); font-size: 12px; padding: 1px 7px; border-radius: 999px; background: var(--chip); }
-.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin: -4px 0 12px; }
-.tabs button { border: 0; background: transparent; border-bottom: 2px solid transparent; border-radius: 0; padding: 8px 10px; color: var(--muted); }
-.tabs button[aria-selected=true] { color: var(--ink); border-bottom-color: var(--accent); font-weight: 600; }
-.info { background: var(--accent-soft); border-radius: 8px; padding: 8px 10px; font-size: 12.5px; }
+button:hover { background: var(--panel-2); }
+button:active { transform: translateY(1px); }
+button.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+button.primary:hover { background: var(--accent-strong); border-color: var(--accent-strong); }
+button.ghost { background: transparent; border-color: transparent; font-weight: 500; }
+button.ghost:hover { background: var(--panel-2); border-color: var(--line); }
+button.danger { color: var(--err); }
+button.danger:hover { background: var(--err-soft); }
+button.icon { font-family: var(--mono); font-weight: 600; padding: 7px 10px; }
+button:disabled { opacity: .45; cursor: not-allowed; transform: none; }
+
+.frame-tag {
+  display: inline-flex; align-items: center; gap: 5px; font-family: var(--mono); font-size: 12px;
+  background: var(--chip); border-radius: 999px; padding: 3px 10px; color: var(--muted);
+}
+.frame-tag b { color: var(--ink); font-variant-numeric: tabular-nums; }
+.frame-tag.set { background: var(--accent-soft); color: var(--accent-strong); }
+.frame-tag.set b { color: var(--accent-strong); }
+
+.pill { display: inline-block; font-family: var(--mono); font-size: 11.5px; padding: 1px 8px; border-radius: 999px; background: var(--chip); color: var(--muted); }
+
+.tabs { display: flex; gap: 2px; background: var(--panel-2); border-radius: 999px; padding: 3px; margin-bottom: 12px; }
+.tabs button { flex: 1; border: 0; background: transparent; border-radius: 999px; padding: 7px 10px; color: var(--muted); font-size: 12.5px; }
+.tabs button:hover { background: transparent; color: var(--ink); }
+.tabs button[aria-selected=true] { color: var(--accent-ink); background: var(--accent); font-weight: 600; }
+
+.info { background: var(--accent-soft); color: var(--accent-strong); border-radius: var(--radius-sm); padding: 8px 10px; font-size: 12.5px; }
 .info b { font-family: var(--mono); }
 .msg { font-size: 12.5px; min-height: 1.2em; }
-.msg.err { color: var(--err); } .msg.ok { color: var(--accent); }
-ul.errs { margin: 0; padding: 8px 10px 8px 26px; background: var(--err-soft); color: var(--err); border-radius: 8px; font-size: 12.5px; }
+.msg.err { color: var(--err); } .msg.ok { color: var(--ok); }
+ul.errs { margin: 0; padding: 8px 10px 8px 26px; background: var(--err-soft); color: var(--err); border-radius: var(--radius-sm); font-size: 12.5px; }
+
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.chips label { display: inline-flex; gap: 4px; align-items: center; background: var(--chip); border-radius: 999px; padding: 3px 9px; font-size: 12.5px; cursor: pointer; }
-.supp { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 8px; align-items: center; }
+.chips label {
+  display: inline-flex; gap: 5px; align-items: center; background: var(--panel); border: 1px solid var(--line-strong);
+  border-radius: 999px; padding: 4px 10px; font-size: 12.5px; cursor: pointer; font-family: var(--mono); transition: background .12s, border-color .12s;
+}
+.chips label:has(input:checked) { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.chips input { accent-color: var(--accent); margin: 0; }
+
+.supp { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 7px 8px; align-items: center; }
 .supp .name { font-size: 12.5px; }
+
 .list { display: grid; gap: 8px; }
-.item { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; display: grid; gap: 4px; }
+.item { border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: var(--radius-sm); padding: 9px 11px; display: grid; gap: 5px; background: var(--panel); transition: border-color .12s; }
+.item:hover { border-color: var(--line-strong); border-left-color: var(--accent); }
+.item.ev-item { border-left-color: var(--warn); }
 .item .head { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; flex-wrap: wrap; }
-.item .meta { color: var(--muted); font-size: 12.5px; }
-.item .acts { display: flex; gap: 6px; }
-.empty { color: var(--muted); font-size: 12.5px; text-align: center; padding: 16px 8px; }
-.kbd { font-family: var(--mono); font-size: 11.5px; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; padding: 0 4px; }
-.help { color: var(--muted); font-size: 12px; }
-pre.out { max-height: 240px; overflow: auto; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px; font: 12px/1.4 var(--mono); }
+.item .head b { font-size: 13px; }
+.item .meta { color: var(--muted); font-size: 12px; font-family: var(--mono); }
+.item .acts { display: flex; gap: 4px; }
+.item .acts button { padding: 4px 9px; font-size: 11.5px; }
+.empty { color: var(--faint); font-size: 12.5px; text-align: center; padding: 20px 8px; font-family: var(--mono); }
+
+.kbd { font-family: var(--mono); font-size: 11px; border: 1px solid var(--line-strong); border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; background: var(--panel); }
+.help { color: var(--faint); font-size: 11.5px; line-height: 1.5; }
+details.io-preview summary { cursor: pointer; font-size: 12px; color: var(--muted); font-family: var(--mono); }
+pre.out { max-height: 240px; overflow: auto; background: var(--panel-2); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 8px; font: 12px/1.4 var(--mono); margin-top: 6px; }
 [hidden] { display: none !important; }
 </style>
 
@@ -80,7 +159,13 @@ pre.out { max-height: 240px; overflow: auto; background: var(--bg); border: 1px 
       <h1>VERDICT Zone Labeler</h1>
       <div class="sub">Gán nhãn quy định (D8/D9) và sự kiện kết thúc (D6) theo ontology QCVN 41:2024 <span class="pill" id="onto-ver"></span></div>
     </div>
-    <div class="sub">Phím: <span class="kbd">←</span>/<span class="kbd">→</span> 1 frame · <span class="kbd">Shift</span> ±10 · <span class="kbd">Space</span> chạy/dừng · <span class="kbd">S</span> bắt đầu · <span class="kbd">E</span> kết thúc</div>
+    <div class="statusbar">
+      <span><span class="dot" id="save-dot"></span> <span id="save-text">chưa có nháp</span></span>
+      <span class="sep">·</span>
+      <span><b id="stat-reg">0</b> quy định</span>
+      <span class="sep">·</span>
+      <span><b id="stat-ev">0</b> sự kiện</span>
+    </div>
   </header>
 
   <div class="grid">
@@ -88,19 +173,27 @@ pre.out { max-height: 240px; overflow: auto; background: var(--bg); border: 1px 
       <h2>Video</h2>
       <div class="stack">
         <div class="row">
-          <input type="file" id="video-file" accept="video/*" aria-label="Chọn video">
-          <label class="f" style="width:110px">fps <input type="number" id="fps" value="30" min="1" max="240" step="1"></label>
+          <input type="file" id="video-file" accept="video/*" aria-label="Chọn video" style="flex: 1 1 220px;">
+          <label class="f" style="width:96px">fps <input type="number" id="fps" value="30" min="1" max="240" step="1"></label>
         </div>
         <video id="video" controls playsinline></video>
-        <div class="row">
-          <button id="back10" title="Lùi 10 frame">−10</button>
-          <button id="back1" title="Lùi 1 frame">−1</button>
-          <button id="play">Chạy / dừng</button>
-          <button id="fwd1" title="Tiến 1 frame">+1</button>
-          <button id="fwd10" title="Tiến 10 frame">+10</button>
-          <span class="frame">frame <b id="cur-frame">0</b> / <span id="num-frames">?</span> · <span id="cur-time">0.00</span> s</span>
+        <div class="transport">
+          <button class="icon" id="back10" title="Lùi 10 frame">⏮ 10</button>
+          <button class="icon" id="back1" title="Lùi 1 frame">◀ 1</button>
+          <button class="icon" id="play" title="Chạy / dừng (Space)" style="min-width:64px;">▶/❚❚</button>
+          <button class="icon" id="fwd1" title="Tiến 1 frame">1 ▶</button>
+          <button class="icon" id="fwd10" title="Tiến 10 frame">10 ⏭</button>
+          <span class="spacer"></span>
+          <span class="frame">frame <b id="cur-frame">0</b> / <span id="num-frames">?</span> · <b id="cur-time">0.00</b>s</span>
         </div>
         <div class="help" id="video-name">Chưa chọn video. Tên file video phải trùng tên trong <code>data/01_videos/&lt;clip&gt;/meta.json</code> (hoặc là clip id) để import khớp clip.</div>
+        <div class="shortcuts">
+          <span><span class="kbd">←</span>/<span class="kbd">→</span> 1 frame</span>
+          <span><span class="kbd">Shift</span>+mũi tên ±10</span>
+          <span><span class="kbd">Space</span> chạy/dừng</span>
+          <span><span class="kbd">S</span> đánh dấu bắt đầu</span>
+          <span><span class="kbd">E</span> đánh dấu kết thúc</span>
+        </div>
       </div>
     </section>
 
@@ -112,42 +205,53 @@ pre.out { max-height: 240px; overflow: auto; background: var(--bg); border: 1px 
       </div>
 
       <div data-panel="reg" class="stack">
-        <label class="f">Biển (mã QCVN)
+        <div class="step">
+          <div class="step-head"><span class="step-num">1</span><span class="step-title">Chọn biển</span></div>
           <select id="sign"></select>
-        </label>
-        <div class="info" id="sign-info" hidden></div>
-        <div class="row">
-          <button id="mark-sign" title="Frame thấy biển rõ nhất">Frame thấy biển</button>
-          <span class="frame">biển: <b id="sign-frame">—</b></span>
+          <div class="info" id="sign-info" hidden></div>
         </div>
-        <div class="row">
-          <button id="mark-start">Bắt đầu = frame hiện tại <span class="kbd">S</span></button>
-          <span class="frame">bắt đầu: <b id="start-frame">—</b></span>
-          <label class="chips"><label><input type="checkbox" id="start-before"> đã có hiệu lực từ trước clip</label></label>
+
+        <div class="step">
+          <div class="step-head"><span class="step-num">2</span><span class="step-title">Đánh dấu thời điểm <span class="opt">— tua video tới đúng frame rồi bấm</span></span></div>
+          <div class="row">
+            <button id="mark-sign" title="Frame thấy biển rõ nhất">Frame thấy biển rõ nhất</button>
+            <span class="frame-tag" id="sign-frame-tag">biển <b id="sign-frame">—</b></span>
+          </div>
+          <div class="row">
+            <button id="mark-start">Bắt đầu = hiện tại <span class="kbd">S</span></button>
+            <span class="frame-tag" id="start-frame-tag">bắt đầu <b id="start-frame">—</b></span>
+            <label class="chips"><label><input type="checkbox" id="start-before"> đã hiệu lực từ trước clip</label></label>
+          </div>
+          <div class="row" id="end-row">
+            <button id="mark-end">Kết thúc = hiện tại <span class="kbd">E</span></button>
+            <span class="frame-tag" id="end-frame-tag">kết thúc <b id="end-frame">—</b></span>
+            <label class="chips"><label><input type="checkbox" id="end-open"> còn hiệu lực tới hết clip</label></label>
+          </div>
+          <label class="f" id="reason-wrap">Lý do kết thúc <span class="help">(chỉ gồm điểm kết thúc hợp lệ của biển này)</span>
+            <select id="end-reason"></select>
+          </label>
         </div>
-        <div class="row" id="end-row">
-          <button id="mark-end">Kết thúc = frame hiện tại <span class="kbd">E</span></button>
-          <span class="frame">kết thúc: <b id="end-frame">—</b></span>
-          <label class="chips"><label><input type="checkbox" id="end-open"> còn hiệu lực tới hết clip</label></label>
-        </div>
-        <label class="f" id="reason-wrap">Lý do kết thúc (chỉ gồm các điểm kết thúc hợp lệ của biển)
-          <select id="end-reason"></select>
-        </label>
-        <div id="supp-wrap" class="stack" hidden>
-          <div class="help">Biển phụ đi kèm (chỉ gồm biển phụ biển này nhận). Tích và chép chữ trên biển.</div>
+
+        <div id="supp-wrap" class="step" hidden>
+          <div class="step-head"><span class="step-num">3</span><span class="step-title">Biển phụ <span class="opt">— chỉ hiện biển phụ biển chính nhận</span></span></div>
           <div class="supp" id="supp-list"></div>
         </div>
-        <div class="row">
-          <div class="stack" style="flex:1 1 180px"><div class="help">Làn áp dụng</div><div class="chips" id="lanes"></div></div>
-          <div class="stack" style="flex:1 1 220px"><div class="help">Phương tiện</div><div class="chips" id="vehicles"></div></div>
+
+        <div class="step">
+          <div class="step-head"><span class="step-num">4</span><span class="step-title">Phạm vi <span class="opt">— làn &amp; phương tiện bị ảnh hưởng</span></span></div>
+          <div class="row">
+            <div class="stack" style="flex:1 1 180px"><div class="help">Làn áp dụng</div><div class="chips" id="lanes"></div></div>
+            <div class="stack" style="flex:1 1 220px"><div class="help">Phương tiện</div><div class="chips" id="vehicles"></div></div>
+          </div>
+          <label class="f">Ghi chú <textarea id="reg-note" placeholder="Tuỳ chọn"></textarea></label>
         </div>
-        <label class="f">Ghi chú <textarea id="reg-note" placeholder="Tuỳ chọn"></textarea></label>
+
         <ul class="errs" id="reg-errs" hidden></ul>
         <div class="row">
-          <button class="primary" id="add-reg">Thêm quy định</button>
-          <button id="reset-reg">Xoá form</button>
-          <span class="msg" id="reg-msg"></span>
+          <button class="primary" id="add-reg" style="flex: 1 1 auto;">Thêm quy định</button>
+          <button class="ghost" id="reset-reg">Xoá form</button>
         </div>
+        <div class="msg" id="reg-msg"></div>
         <div class="list" id="reg-list"></div>
       </div>
 
@@ -157,22 +261,25 @@ pre.out { max-height: 240px; overflow: auto; background: var(--bg); border: 1px 
         <div class="info" id="ev-info"></div>
         <label class="f">Ghi chú <input type="text" id="ev-note" placeholder="Tuỳ chọn, ví dụ 'ngã tư có đèn'"></label>
         <div class="row">
-          <button class="primary" id="add-ev">Thêm sự kiện tại frame hiện tại</button>
-          <span class="msg" id="ev-msg"></span>
+          <button class="primary" id="add-ev" style="flex: 1 1 auto;">Thêm sự kiện tại frame hiện tại</button>
         </div>
+        <div class="msg" id="ev-msg"></div>
         <div class="list" id="ev-list"></div>
       </div>
 
       <div data-panel="io" class="stack" hidden>
         <label class="f">Người gán <input type="text" id="annotator" placeholder="Tên hoặc mã người gán"></label>
         <div class="row">
-          <button class="primary" id="export">Tải file JSON</button>
-          <button id="copy">Chép JSON</button>
-          <label class="f" style="flex:1 1 200px">Nhập lại file đã xuất <input type="file" id="import" accept="application/json,.json"></label>
+          <button class="primary" id="export" style="flex: 1 1 auto;">Tải file JSON</button>
+          <button class="ghost" id="copy">Chép JSON</button>
         </div>
+        <label class="f">Nhập lại file đã xuất <input type="file" id="import" accept="application/json,.json"></label>
         <div class="msg" id="io-msg"></div>
         <div class="help">Import vào pipeline: <code>python scripts/import_annotations.py &lt;file.json&gt; --name &lt;batch&gt;</code> (thêm <code>--x6-gold</code> để sinh gold cho X6). Bản nháp tự lưu trong trình duyệt này theo tên video.</div>
-        <pre class="out" id="preview"></pre>
+        <details class="io-preview">
+          <summary>Xem trước JSON</summary>
+          <pre class="out" id="preview"></pre>
+        </details>
       </div>
     </section>
   </div>
@@ -312,10 +419,19 @@ pre.out { max-height: 240px; overflow: auto; background: var(--bg); border: 1px 
 
   $("onto-ver").textContent = "ontology v" + onto.version;
 
+  function updateStatusbar() {
+    $("stat-reg").textContent = st.regulations.length;
+    $("stat-ev").textContent = st.events.length;
+  }
+
   // ---------- storage (per-viewer draft; never required) ----------
   function key() { return "verdict-labeler:" + (st.videoFile || "_"); }
   function save() {
-    try { localStorage.setItem(key(), JSON.stringify(C.buildExport(onto, st))); } catch (e) { /* storage blocked */ }
+    try {
+      localStorage.setItem(key(), JSON.stringify(C.buildExport(onto, st)));
+      $("save-dot").className = "dot ok"; $("save-text").textContent = "đã lưu nháp " + new Date().toLocaleTimeString();
+    } catch (e) { $("save-text").textContent = "không lưu được nháp (storage bị chặn)"; }
+    updateStatusbar();
     renderPreview();
   }
   function restore() {
@@ -342,7 +458,7 @@ pre.out { max-height: 240px; overflow: auto; background: var(--bg); border: 1px 
     if (!f) return;
     video.src = URL.createObjectURL(f);
     st.videoFile = f.name;
-    $("video-name").textContent = "Video: " + f.name;
+    $("video-name").innerHTML = "Video: <b>" + f.name + "</b>";
     st.regulations = []; st.events = [];
     var had = restore();
     renderAll();
@@ -356,6 +472,8 @@ pre.out { max-height: 240px; overflow: auto; background: var(--bg); border: 1px 
   });
   video.addEventListener("timeupdate", tick);
   video.addEventListener("seeked", tick);
+  video.addEventListener("play", function () { $("play").textContent = "❚❚"; });
+  video.addEventListener("pause", function () { $("play").textContent = "▶/❚❚"; });
   $("fps").addEventListener("change", function () {
     st.fps = fps();
     if (video.duration) { st.numFrames = C.frameAt(video.duration, fps()); $("num-frames").textContent = st.numFrames; }
@@ -448,13 +566,22 @@ pre.out { max-height: 240px; overflow: auto; background: var(--bg); border: 1px 
     var open = $("end-open").checked;
     $("mark-end").disabled = open; $("end-reason").disabled = open;
     $("reason-wrap").style.opacity = open ? .5 : 1;
+    $("end-frame-tag").classList.toggle("set", open || $("end-frame").textContent !== "—");
   }
-  function markSign() { form.sign_frame = curFrame(); $("sign-frame").textContent = form.sign_frame; }
-  function markStart() { form.frame_start = curFrame(); $("start-before").checked = false; $("start-frame").textContent = form.frame_start; }
-  function markEnd() { if ($("end-open").checked) return; form.frame_end = curFrame(); $("end-frame").textContent = form.frame_end; }
+  function markSign() { form.sign_frame = curFrame(); $("sign-frame").textContent = form.sign_frame; $("sign-frame-tag").classList.add("set"); }
+  function markStart() {
+    form.frame_start = curFrame(); $("start-before").checked = false; $("start-frame").textContent = form.frame_start;
+    $("start-frame-tag").classList.add("set");
+  }
+  function markEnd() {
+    if ($("end-open").checked) return;
+    form.frame_end = curFrame(); $("end-frame").textContent = form.frame_end; $("end-frame-tag").classList.add("set");
+  }
   $("sign").addEventListener("change", onSign);
   $("end-open").addEventListener("change", function () { autoOpen = false; syncEnd(); });
-  $("start-before").addEventListener("change", function () { if ($("start-before").checked) { form.frame_start = 0; $("start-frame").textContent = "0 (trước clip)"; } });
+  $("start-before").addEventListener("change", function () {
+    if ($("start-before").checked) { form.frame_start = 0; $("start-frame").textContent = "0 (trước clip)"; $("start-frame-tag").classList.add("set"); }
+  });
   $("mark-sign").addEventListener("click", markSign);
   $("mark-start").addEventListener("click", markStart);
   $("mark-end").addEventListener("click", markEnd);
@@ -479,6 +606,7 @@ pre.out { max-height: 240px; overflow: auto; background: var(--bg); border: 1px 
     autoOpen = false; $("end-open").checked = false;
     $("sign").value = ""; onSign();
     ["sign-frame", "start-frame", "end-frame"].forEach(function (id) { $(id).textContent = "—"; });
+    ["sign-frame-tag", "start-frame-tag", "end-frame-tag"].forEach(function (id) { $(id).classList.remove("set"); });
     $("start-before").checked = false; $("end-open").checked = false; $("end-open").disabled = false; syncEnd();
     $("reg-note").value = ""; chips($("lanes"), LANES, ["ALL"], "lane"); chips($("vehicles"), VEHICLES, ["all"], "veh");
     $("reg-errs").hidden = true; $("add-reg").textContent = "Thêm quy định";
@@ -505,13 +633,16 @@ pre.out { max-height: 240px; overflow: auto; background: var(--bg); border: 1px 
     $("start-before").checked = !!r.start_before_clip; $("start-frame").textContent = r.start_before_clip ? "0 (trước clip)" : r.frame_start;
     $("end-open").checked = !!r.end_open; syncEnd(); $("end-frame").textContent = r.end_open ? "—" : r.frame_end;
     $("end-reason").value = r.end_reason || "";
+    ["sign-frame-tag", "start-frame-tag", "end-frame-tag"].forEach(function (id) { $(id).classList.add("set"); });
     (r.supplements || []).forEach(function (x) { var cb = $("supp-" + x.code); if (cb) { cb.checked = true; $("supp-text-" + x.code).value = x.text; } });
     chips($("lanes"), LANES, r.lane_scope || ["ALL"], "lane"); chips($("vehicles"), VEHICLES, r.vehicle_scope || ["all"], "veh");
     $("reg-note").value = r.note || ""; $("add-reg").textContent = "Lưu " + r.id;
+    document.querySelector('.tabs button[data-tab="reg"]').click();
+    document.getElementById("sign").scrollIntoView({ behavior: "smooth", block: "center" });
   }
   function renderRegs() {
     var list = $("reg-list"); list.innerHTML = "";
-    if (!st.regulations.length) { list.innerHTML = '<div class="empty">Chưa có quy định nào.</div>'; return; }
+    if (!st.regulations.length) { list.innerHTML = '<div class="empty">Chưa có quy định nào.</div>'; updateStatusbar(); return; }
     st.regulations.forEach(function (r) {
       var s = C.signByCode(onto, r.sign) || { name: "?" };
       var d = document.createElement("div"); d.className = "item";
@@ -519,17 +650,18 @@ pre.out { max-height: 240px; overflow: auto; background: var(--bg); border: 1px 
       var t = document.createElement("div"); t.innerHTML = "<b></b> <span class='pill'></span>";
       t.querySelector("b").textContent = r.id + " · " + r.sign; t.querySelector(".pill").textContent = s.name;
       var acts = document.createElement("div"); acts.className = "acts";
-      var goto = document.createElement("button"); goto.textContent = "Tới bắt đầu"; goto.onclick = function () { seekFrame(r.frame_start || 0); };
-      var ed = document.createElement("button"); ed.textContent = "Sửa"; ed.onclick = function () { editReg(r); };
-      var del = document.createElement("button"); del.textContent = "Xoá"; del.onclick = function () { st.regulations = st.regulations.filter(function (x) { return x !== r; }); renderRegs(); save(); };
+      var goto = document.createElement("button"); goto.className = "ghost"; goto.textContent = "Tới"; goto.title = "Tới frame bắt đầu"; goto.onclick = function () { seekFrame(r.frame_start || 0); };
+      var ed = document.createElement("button"); ed.className = "ghost"; ed.textContent = "Sửa"; ed.onclick = function () { editReg(r); };
+      var del = document.createElement("button"); del.className = "ghost danger"; del.textContent = "Xoá"; del.onclick = function () { st.regulations = st.regulations.filter(function (x) { return x !== r; }); renderRegs(); save(); };
       acts.appendChild(goto); acts.appendChild(ed); acts.appendChild(del);
       head.appendChild(t); head.appendChild(acts);
-      var meta = document.createElement("div"); meta.className = "meta frame";
+      var meta = document.createElement("div"); meta.className = "meta";
       meta.textContent = "frame " + (r.start_before_clip ? "trước clip" : r.frame_start) + " → " +
         (r.end_open ? "hết clip" : (r.frame_end + " (" + r.end_reason + ")")) +
         ((r.supplements || []).length ? " · " + r.supplements.map(function (x) { return x.code + " " + x.text; }).join("; ") : "");
       d.appendChild(head); d.appendChild(meta); list.appendChild(d);
     });
+    updateStatusbar();
   }
 
   // ---------- events ----------
@@ -552,16 +684,17 @@ pre.out { max-height: 240px; overflow: auto; background: var(--bg); border: 1px 
   });
   function renderEvents() {
     var list = $("ev-list"); list.innerHTML = "";
-    if (!st.events.length) { list.innerHTML = '<div class="empty">Chưa có sự kiện nào.</div>'; return; }
+    if (!st.events.length) { list.innerHTML = '<div class="empty">Chưa có sự kiện nào.</div>'; updateStatusbar(); return; }
     st.events.forEach(function (e) {
-      var d = document.createElement("div"); d.className = "item";
+      var d = document.createElement("div"); d.className = "item ev-item";
       var head = document.createElement("div"); head.className = "head";
-      var t = document.createElement("div"); t.className = "frame"; t.textContent = e.id + " · frame " + e.frame + " · " + e.type + (e.note ? " · " + e.note : "");
+      var t = document.createElement("div"); t.className = "meta"; t.textContent = e.id + " · frame " + e.frame + " · " + e.type + (e.note ? " · " + e.note : "");
       var acts = document.createElement("div"); acts.className = "acts";
-      var goto = document.createElement("button"); goto.textContent = "Tới"; goto.onclick = function () { seekFrame(e.frame); };
-      var del = document.createElement("button"); del.textContent = "Xoá"; del.onclick = function () { st.events = st.events.filter(function (x) { return x !== e; }); renderEvents(); save(); };
+      var goto = document.createElement("button"); goto.className = "ghost"; goto.textContent = "Tới"; goto.onclick = function () { seekFrame(e.frame); };
+      var del = document.createElement("button"); del.className = "ghost danger"; del.textContent = "Xoá"; del.onclick = function () { st.events = st.events.filter(function (x) { return x !== e; }); renderEvents(); save(); };
       acts.appendChild(goto); acts.appendChild(del); head.appendChild(t); head.appendChild(acts); d.appendChild(head); list.appendChild(d);
     });
+    updateStatusbar();
   }
 
   // ---------- export / import ----------
@@ -609,7 +742,7 @@ pre.out { max-height: 240px; overflow: auto; background: var(--bg); border: 1px 
     }).catch(function (e) { $("io-msg").className = "msg err"; $("io-msg").textContent = "Không đọc được file: " + e.message; });
   });
 
-  function renderAll() { renderRegs(); renderEvents(); renderPreview(); }
+  function renderAll() { renderRegs(); renderEvents(); renderPreview(); updateStatusbar(); }
   fillSigns(); fillEvents(); resetForm(); renderAll();
 })();
 </script>
