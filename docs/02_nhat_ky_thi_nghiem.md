@@ -151,7 +151,23 @@ Scope ontology đã mở rộng rất nhiều kể từ lần lọc 27/09 (xem [
 
 Vẫn **0 clip** cho DP.135, P.125, DP.133 và các mã nhóm "quay đầu/rẽ" còn lại — chưa phân biệt được model miss hay domain thật sự hiếm.
 
-**Dataset đã dựng**: `data/01_videos/` — 440 thư mục clip (`rbv_train_<video>/video.mp4` ×330, `rbv_test_<video>/video.mp4` ×110, copy chứ không symlink vì Windows), mỗi thư mục kèm `meta.json` (clip_id, split, matched_codes, scope_best_conf — không chứa câu hỏi/đáp án). Index đầy đủ ở `data/01_videos/roadbuddy_videos_{train,test}_index.csv`. Toàn bộ 7,6 GB, nằm ngoài git (`/data/*` bị ignore) — đây chính là tập để mở trong [`tools/annotator/verdict_annotator.html`](../tools/annotator/README.md) và bắt đầu gán D8/D9.
+**Sửa cùng ngày — class map dùng sai phạm vi.** 39 lớp detector trong `ontology/build/class_map.csv` phủ **toàn bộ** ontology (37 mục), kể cả Nhóm C (`extent.kind: at_junction`: P.123a/b, P.124a-e, P.137, P.139 — biển "điểm", đã quyết định *out of scope, cần model khác* ở slide 1b) và các biển cấm-đi-vào-đường mới thêm (P.103a, P.104, P.106a, P.107, P.117). Lọc bằng class map đầy đủ này vô tình kéo scope annotate từ 9 mã lên 17 mã. Đã lọc lại **đúng 9 mã đã thống nhất** (Nhóm A + B: P.127, DP.134, P.125, DP.133, DP.135, P.101, P.102, P.130, P.131a) từ chính kết quả detection đã có (không chạy lại detector) và dựng lại `data/01_videos/`.
+
+**Kết quả cuối (9 mã)**: **377/731 clip** (285 train, 92 public_test) — đúng bằng số của lần lọc 27/09, vì detector và ngưỡng conf không đổi, chỉ tập mã tính là "trong scope" được thu hẹp lại đúng.
+
+| Mã | Số clip match |
+| --- | --- |
+| P.130 (Cấm dừng & đỗ) | 245 |
+| P.127 (Tốc độ tối đa) | 152 |
+| P.131a (Cấm đỗ) | 118 |
+| P.102 (Cấm ngược chiều) | 75 |
+| DP.134 (Hết HCTĐ, chỉ mốc 50km/h) | 5 |
+| DP.135, P.125, DP.133 | 0 — vẫn chưa rõ model miss hay domain thật sự hiếm |
+| P.101 | không chạy được — checkpoint không có lớp riêng |
+
+Muốn mở rộng lại lên 17 mã (bỏ quyết định "Nhóm C out of scope") thì chạy lại `prepare_roadbuddy.py` với `ontology/build/class_map.csv` đầy đủ — không cần chạy lại detector, chỉ cần lọc lại từ `results/scope_filter_roadbuddy/` trước khi nó bị ghi đè.
+
+**Dataset đã dựng**: `data/01_videos/` — 377 thư mục clip (`rbv_train_<video>/video.mp4` ×285, `rbv_test_<video>/video.mp4` ×92, copy chứ không symlink vì Windows), mỗi thư mục kèm `meta.json` (clip_id, split, matched_codes, scope_best_conf — không chứa câu hỏi/đáp án). Index đầy đủ ở `data/01_videos/roadbuddy_videos_{train,test}_index.csv`. Toàn bộ 6,5 GB, nằm ngoài git (`/data/*` bị ignore) — đây chính là tập để mở trong [`tools/annotator/verdict_annotator.html`](../tools/annotator/README.md) và bắt đầu gán D8/D9.
 
 ## Công cụ đã dựng
 
