@@ -492,12 +492,17 @@ Có lỗi thì quy định đó ra `abstain: validator:<mã lỗi>` và không �
 - validator 6 bước;
 - metric.
 
+**Đã chốt từ nhóm (25/10, Nhân, `docs/02_nhat_ky_thi_nghiem.md`):** phạm vi M1 là **9 mã nhóm A + B**: P.127, DP.134, P.125, DP.133, DP.135, P.101, P.102, P.130, P.131a. Nhóm C (`at_junction`: P.123, P.124, P.137, P.139, P.103c) ra ngoài M1. Ontology vẫn giữ các mục này, nhưng không gán nhãn và không chấm điểm. Vì vậy hàng `at_junction` trong bảng Term(k) ở mục 5.5 không dùng trong M1.
+
 **Còn mở:**
-1. Phạm vi biển nhóm "chỉ áp tại nút giao" (P.123, P.124...): đề xuất giữ trong M1.
-2. Ngưỡng θ, θ_low.
-3. Danh sách VLM cuối cùng, sau khi đối chiếu model card.
-4. Claim chính: H1 + H2 (đề xuất), hay chỉ claim nền.
-5. Làn đường: chỉ làn của xe mình, hay thêm điều kiện tập làn (đề xuất: để M2).
+1. **P.101, P.102 trong phạm vi 9 mã.** Slide tuần 2 xếp chúng vào nhóm B, "hết ở nút giao kế tiếp". Ontology và Điều 26.3 nói đây là biển cấm đi vào: không có vùng hiệu lực, chỉ có ràng buộc tại điểm đi vào. Cần chốt một trong hai rồi sửa chỗ kia:
+   - giữ chúng trong phạm vi nhưng chấm như ràng buộc tại một điểm;
+   - hoặc chuyển chúng ra ngoài phạm vi vùng hiệu lực.
+2. **Gán D8/D9 trên RoadBuddy.** Clip dài 5–15 s, nên phần lớn vùng hiệu lực sẽ là `right_censored`. Như vậy chấm được biển, biển phụ và việc "chưa kết thúc", nhưng gần như không chấm được điểm kết thúc. Đề xuất: dùng RoadBuddy để gán D8 và tập lọc; gold D9 cho điểm kết thúc lấy từ đoạn YouTube dài.
+3. Ngưỡng θ, θ_low.
+4. Danh sách VLM cuối cùng, sau khi đối chiếu model card.
+5. Claim chính: H1 + H2 (đề xuất), hay chỉ claim nền.
+6. Làn đường: chỉ làn của xe mình, hay thêm điều kiện tập làn (đề xuất: để M2).
 
 ---
 
