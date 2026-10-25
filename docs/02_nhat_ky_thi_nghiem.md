@@ -127,6 +127,32 @@ Release [`checkpoints-v1`](https://github.com/Pigeon102/VERDICT/releases/tag/che
 
 **Output**: `results/scope_filter_roadbuddy/` (gitignored — `scope_video_manifest.json` 1 dòng/clip, `scope_detections.json` chi tiết frame/bbox/conf). Không commit tập QA đã lọc (câu hỏi/đáp án copy từ train.json/public_test.json) vì RoadBuddy là CC-BY-NC-4.0, cấm phát hành lại — xem [03_du_lieu.md](03_du_lieu.md).
 
+## Tổng hợp dataset để bắt đầu gán nhãn (25/10/2026)
+
+Scope ontology đã mở rộng rất nhiều kể từ lần lọc 27/09 (xem [08_ghi_chu_cho_nguoi_A.md](08_ghi_chu_cho_nguoi_A.md)): từ 9 mã / 19 lớp detector lên **37 mục ontology, 39/82 lớp detector có mã**. Chạy lại toàn bộ quy trình với class map mới để có dataset đúng scope hiện tại cho việc gán nhãn.
+
+1. `make onto-build` — build lại `ontology/build/class_map.csv` (39 lớp, trước đó 19).
+2. `python scripts/scope_filter_roadbuddy.py --data-root <RoadBuddy> --fps 4` — chạy lại `e1_yolo26m_best.pt` trên 731 clip với class map mới.
+3. `python scripts/prepare_roadbuddy.py --videos-root <RoadBuddy> --scope-manifest results/scope_filter_roadbuddy/scope_video_manifest.json --copy` — vật chất hoá các clip trong scope vào `data/01_videos/`.
+
+**Kết quả lọc mới**: **440/731 clip** có ít nhất 1 biển trong scope (330 train, 110 public_test) — tăng từ 377 vì class map rộng hơn (9→17 mã có hit thật).
+
+| Mã | Số clip match | Mã | Số clip match |
+| --- | --- | --- | --- |
+| P.130 (Cấm dừng & đỗ) | 245 | P.103a (Cấm ô tô) | 44 |
+| P.127 (Tốc độ tối đa) | 152 | P.124a (Cấm quay đầu) | 40 |
+| P.131a (Cấm đỗ) | 118 | P.117 (Hạn chế chiều cao) | 35 |
+| P.106a (Cấm xe tải) | 80 | P.107 (Cấm ô tô khách & tải) | 26 |
+| P.102 (Cấm ngược chiều) | 75 | P.124d (Cấm quay đầu+rẽ phải) | 15 |
+| P.123a (Cấm rẽ trái) | 63 | P.123b (Cấm rẽ phải) | 9 |
+| DP.134 (Hết HCTĐ, chỉ mốc 50km/h) | 5 | P.104 (Cấm mô tô) | 3 |
+| P.137 (Cấm rẽ trái và phải) | 2 | P.103c (Cấm ô tô rẽ trái) | 1 |
+| P.124c (Cấm quay đầu+rẽ trái) | 1 | | |
+
+Vẫn **0 clip** cho DP.135, P.125, DP.133 và các mã nhóm "quay đầu/rẽ" còn lại — chưa phân biệt được model miss hay domain thật sự hiếm.
+
+**Dataset đã dựng**: `data/01_videos/` — 440 thư mục clip (`rbv_train_<video>/video.mp4` ×330, `rbv_test_<video>/video.mp4` ×110, copy chứ không symlink vì Windows), mỗi thư mục kèm `meta.json` (clip_id, split, matched_codes, scope_best_conf — không chứa câu hỏi/đáp án). Index đầy đủ ở `data/01_videos/roadbuddy_videos_{train,test}_index.csv`. Toàn bộ 7,6 GB, nằm ngoài git (`/data/*` bị ignore) — đây chính là tập để mở trong [`tools/annotator/verdict_annotator.html`](../tools/annotator/README.md) và bắt đầu gán D8/D9.
+
 ## Công cụ đã dựng
 
 | Công cụ | Trạng thái |
