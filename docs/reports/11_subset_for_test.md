@@ -140,7 +140,44 @@ Claude kiểm lại 7 chỗ khó bằng ảnh phóng to:
 
 **Hệ quả cho bài toán:** sau khi sửa, gần như không còn vùng hiệu lực nào kết thúc trong clip (chỉ 1/42). Clip RoadBuddy quá ngắn: nhiều clip hết trước khi xe qua biển. RoadBuddy dùng được để chấm nhận dạng biển, mốc bắt đầu và tốc độ; muốn chấm điểm kết thúc thì phải dùng video dài.
 
-## 8. Lệnh
+## 8. Telemetry từ dải chữ trên video (bước 1)
+
+`scripts/read_telemetry.py`: RapidOCR (bản ONNX của PP-OCR, CPU) đọc 12% dưới cùng của frame, 2 lần mỗi giây; tách giờ, tốc độ, GPS; lọc giá trị vô lý; tính `s_speed` = tích phân tốc độ theo thời gian video. GPS in trên hình chỉ dùng làm đáp án. Kết quả: `results/telemetry/subset_for_test/report.md`.
+
+- **Sai số quãng đường so với GPS: trung vị 8%, sai lệch trung bình +4%** (17 clip có quãng đường GPS ≥ 20 m, so trong cùng khoảng thời gian có GPS). Clip lệch nhiều nhất là 6f92f25e (+57%), chỉ đọc được 6/18 điểm GPS.
+- Tỉ lệ đọc được thay đổi nhiều theo clip. 3 clip gần như không đọc được (1bb43332, 54aebd1b, 56ea57b3): dải chữ bị làm mờ hoặc quá nhỏ. Chữ O hay bị đọc thành số 0 và ngược lại; script đã sửa trong ngữ cảnh số.
+- Việc còn lại: tìm vị trí dải chữ bằng phương sai từng pixel thay vì cắt cố định, và thử PP-OCRv6 / VLM nhỏ theo đặc tả.
+
+## 9. VLM trên gói bằng chứng (Qwen3.5-4B, Kaggle T4)
+
+Notebook `verdict-vlm-run`: vLLM với `Qwen/Qwen3.5-4B` (fp16, tắt thinking, giới hạn 16k token) chạy được trên T4. Pipeline tới ASP chạy trên 24 clip; chấm bằng `scripts/eval_subset_zones.py` so với bản nhãn v2. Một ứng viên là một track của detector; kết quả gộp theo (clip, mã biển).
+
+| Cấu hình | Ứng viên | Tìm đúng biển (xe đã qua biển) | Tìm đúng biển (chưa qua) | Quyết định kết thúc đúng | Kết thúc nhầm | Biển thừa |
+| --- | --- | --- | --- | --- | --- | --- |
+| I4 (gói đầy đủ + luật ontology) | 110 | 22/30 (73%) | 8/11 | 21/22 (95%) | 0 | 32 |
+| I4, bỏ track không có mã ontology | 82 | 22/30 (73%) | 8/11 | 21/22 (95%) | 0 | 18 |
+
+Phát hiện:
+1. **VLM chép số tốc độ từ phần chữ của gói, không đọc ảnh.** Ở cả 6 clip VLM trả về P.127, số `speed_kmh` trùng hoàn toàn với số detector đưa vào gói (`sign_group.main.params`): 40 ở cả 6 clip, riêng 2c55aef7 có thêm 60 đúng như gói. Ảnh cắt trong cùng gói cho thấy 60 hoặc 80 (theo bản nhãn v2). Đây là bằng chứng thật đầu tiên cho **giả thuyết 2 (chữ lấn át ảnh)**. Cấu hình I1 (chỉ ảnh cắt, không chữ) đang chạy để kiểm VLM có tự đọc được số không.
+2. **Track không phải biển quy định vẫn được tạo gói, và VLM bịa mã cho nó.** Với đèn xanh hay biển "Turn Right Only", VLM ghi R.420 hoặc P.101. Validator chỉ cảnh báo (`sign_not_in_candidates`), nên mã bịa lọt vào ASP. Đã sửa: bước packet bỏ các track không có mã ontology nào trong top-k (`packet.skip_unmapped`, mặc định bật). Mô phỏng trên kết quả cũ: recall giữ nguyên, biển thừa giảm từ 32 xuống 18, hết các lần validator phải chặn. 18 biển thừa còn lại là biển có trong ontology nhưng ngoài phạm vi 9 mã của nhãn (P.106a, P.123a, P.117...), không hẳn là lỗi.
+3. **ASP bắt được 6 lần VLM chọn "còn mở" trong khi có điểm kết thúc hợp lệ** (`open_but_valid_end_observed`). Điểm kết thúc lấy từ biển phát hiện được trên timeline. Cần xem 6 ca này bằng mắt để biết ASP hay VLM đúng.
+4. Gần như mọi vùng đều để mở, khớp với nhãn (mục 7), nên chỉ số "quyết định kết thúc đúng" ở đây chủ yếu đo việc VLM không bịa ra điểm kết thúc. Muốn đo điểm kết thúc thật cần video dài.
+5. Lượt I0 đầu tiên lỗi vì 8 frame nguyên cỡ 2560×1440 vượt 16k token. Đã sửa: frame I0 thu về tối đa 1280 px (`packet.i0_max_width`).
+
+### 9.1 VLM một mình so với pipeline (cùng Qwen3.5-4B, notebook v2)
+
+| Cấu hình | Đầu vào | Câu trả lời dùng được (đúng schema) | Có nhắc mã QCVN nào | Biển đã gán nhãn được nhắc tới |
+| --- | --- | --- | --- | --- |
+| I0 | 8 frame thô, không schema, không ontology | 0/110 | 0/110 | 0/41 |
+| I1 | ảnh cắt biển, không chữ, không schema | 0/110 | 0/110 | 0/41 |
+| I4 | gói đầy đủ + luật ontology + schema | 110/110 | 110/110 | 30/41 |
+
+- **VLM một mình không cho ra câu trả lời dùng được.** Không có schema và ontology, Qwen3.5-4B tự đặt cấu trúc JSON riêng, không dùng mã QCVN, và bịa nội dung luật. Ví dụ, ở clip có P.130 và P.102 nó viết về "biển cấm rẽ trái"; ở I1 nó tạo một "điều khoản 4.2.1" lặp chữ liên tục. Có 4 câu trả lời I0 và 1 câu I1 bị lặp chữ.
+- Bảng này so "mô hình một mình không ràng buộc" với "pipeline". Ma trận đầy đủ trong đặc tả còn một ô **I0 có schema**, chưa chạy. Cần chạy ô này để tách phần đóng góp của schema khỏi phần của gói bằng chứng.
+- **Đọc số tốc độ:** ở 68586eba, khi chỉ có ảnh cắt (I1), mô hình đọc đúng "60 km/h" (nhãn: 60). Cùng clip đó ở I4, nó chép số 40 từ phần chữ của detector. Đây là bằng chứng thứ hai cho giả thuyết 2, nhưng mới là 1 ca: ở các ứng viên P.127 khác trong I1, mô hình không nhắc tới số nào. Điều khoản mô hình trích ("Điều 10, Khoản 1") là bịa.
+- Hệ quả cho thiết kế: phải giữ schema và ontology. Số tốc độ nên lấy từ bước đọc ảnh cắt (OCR hoặc VLM chỉ xem ảnh), không đưa số đoán từ tên lớp detector vào gói, hoặc nếu đưa thì phải kèm độ tin cậy thấp.
+
+## 10. Lệnh
 
 ```bash
 # nhập nhãn (máy nào cũng chạy được)

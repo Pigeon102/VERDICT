@@ -49,6 +49,8 @@ packet:
   max_events: 5
   detector_top_k: 3
   i0_num_frames: 8
+  i0_max_width: 1280        # I0 frames are downscaled to this width (8 x 2560 px frames overflow a 16k context)
+  skip_unmapped: true       # no packet for tracks whose top-k has no ontology regulation code (lights, arrows...)
 
 mllm:
   endpoint: http://localhost:8000/v1

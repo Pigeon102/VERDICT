@@ -228,7 +228,9 @@ def load_graph(path: Path) -> SceneObservationGraph:
     return SceneObservationGraph(nodes=d["nodes"], edges=[tuple(e) for e in d["edges"]])
 
 
-def _i0_frames(ctx: Context, n: int) -> List[str]:
+def _i0_frames(ctx: Context, n: int, max_width: int = 0) -> List[str]:
+    """n frames spread over the clip for I0; video frames are downscaled to max_width (0 = keep), since
+    8 full 2560x1440 frames exceed a 16k-token context."""
     from verdict.perception.frames import frame_files, iter_frames, num_frames
 
     src = ctx.source
@@ -245,6 +247,9 @@ def _i0_frames(ctx: Context, n: int) -> List[str]:
     paths = []
     for i, img in iter_frames(src, wanted=wanted):
         p = out_dir / f"{i:06d}.jpg"
+        if max_width and img.shape[1] > max_width:
+            img = cv2.resize(img, (max_width, round(img.shape[0] * max_width / img.shape[1])),
+                             interpolation=cv2.INTER_AREA)
         cv2.imwrite(str(p), img)
         paths.append(str(p.resolve()))
     return paths
@@ -256,9 +261,15 @@ def packet(ctx: Context) -> None:
     _need(ctx, "scene_graph.json")
     c = ctx.cfg["packet"]
     g = load_graph(ctx.f("scene_graph.json"))
-    frames = _i0_frames(ctx, c["i0_num_frames"]) if c["variant"] == "I0" else None
+    frames = _i0_frames(ctx, c["i0_num_frames"], c.get("i0_max_width", 0)) if c["variant"] == "I0" else None
+    signs = sorted(g.of_kind("sign"))
+    if c.get("skip_unmapped", True):
+        # a track whose top-k holds no regulation code of the ontology (traffic light, mandatory arrow...) gets no
+        # packet: otherwise the MLLM invents a code for it and the non-blocking sign_not_in_candidates lets it through
+        main = set(ctx.onto.main_codes())
+        signs = [sid for sid in signs if any(code in main for code, _ in g.nodes[sid].get("codes", []))]
     packets = [build(g, sid, ctx.onto, c["variant"], frames=frames, max_events=c["max_events"],
-                     detector_top_k=c["detector_top_k"]) for sid in sorted(g.of_kind("sign"))]
+                     detector_top_k=c["detector_top_k"]) for sid in signs]
     write_jsonl(ctx.f(f"packets/{c['variant']}.jsonl"), packets)
 
 
