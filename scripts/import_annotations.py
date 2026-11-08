@@ -159,9 +159,9 @@ def normalise_v2(reg: Dict[str, Any], doc: Dict[str, Any], src: str, onto, idx: 
         issues.append((ERROR, "code_not_in_ontology", f"{code!r} is not a main sign in ontology/entries/"))
     elif onto.extent_kind(code) == "marker":
         issues.append((ERROR, "sign_is_marker", f"{code} is an end sign / marker, not a regulation"))
-    clip = resolve_clip({"video_id": video.get("file")}, idx)
+    clip = resolve_clip({"video_id": video.get("file"), "source_clip": Path(src).stem}, idx)
     if clip is None:
-        issues.append((ERROR, "clip_not_found", f"video file {video.get('file')!r} matches no folder in data/01_videos"))
+        issues.append((ERROR, "clip_not_found", f"video file {video.get('file')!r} matches no clip folder"))
     f0, f1 = reg.get("frame_start"), reg.get("frame_end")
     start_open, end_open = bool(reg.get("start_before_clip")), bool(reg.get("end_open"))
     if start_open:
@@ -275,6 +275,9 @@ def main() -> None:
     ap.add_argument("--type-map", default=str(ROOT / "configs" / "annotation_type_map.yaml"))
     ap.add_argument("--out-root", default=None, help="default: data/05_silver_zone/annotations")
     ap.add_argument("--work-root", default=None, help="default: results/work (for --x6-gold)")
+    ap.add_argument("--clips-root", default=None,
+                    help="folder of <clip_id>/video.mp4 dirs (default: data/01_videos); v2 files also match "
+                         "a clip dir named like the export file, e.g. data/subset_for_test/videos")
     ap.add_argument("--x6-gold", action="store_true", help="also write gold.jsonl with s from ego_s.csv")
     ap.add_argument("--end-event-tol-s", type=float, default=0.5,
                     help="v2 files: the end_reason event must be marked within this many seconds of frame_end")
@@ -285,7 +288,7 @@ def main() -> None:
     main_codes = onto.main_codes()
     ends_at = {c: onto.ends_at(c) for c in main_codes}
     type_map = load_yaml(args.type_map)
-    idx = clip_index(paths["data"] / "01_videos")
+    idx = clip_index(Path(args.clips_root) if args.clips_root else paths["data"] / "01_videos")
     out = Path(args.out_root or paths["data"] / "05_silver_zone" / "annotations") / args.name
     out.mkdir(parents=True, exist_ok=True)
 
@@ -296,7 +299,7 @@ def main() -> None:
             video = data.get("video") or {}
             fps = float(video.get("fps") or 30)
             evs = data.get("events") or []
-            clip = resolve_clip({"video_id": video.get("file")}, idx)
+            clip = resolve_clip({"video_id": video.get("file"), "source_clip": Path(f).stem}, idx)
             events += [{"clip_id": clip, "event_id": f"{Path(f).stem}:{e.get('id')}", "type": e.get("type"),
                         "frame": e.get("frame"), "note": e.get("note") or None} for e in evs]
             for reg in data.get("regulations") or []:
