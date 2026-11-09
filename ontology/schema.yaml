@@ -19,6 +19,7 @@ deontic: [forbidden, obligatory, permitted, informative]
 supplement_fields: [extent_length_m, start_offset_m, direction, lane_scope, vehicle_scope, time_window,
                     turn_direction, explanation, exception]
 value_types: [distance_m, time_range, vehicle_list, lane_list, direction, free_text, weight_t]
+vehicle_types: [all, car, coach, bus, truck, motorbike, bicycle]   # values of vehicle_list / reserved_for
 read_by: [ocr, classifier]
 
 # Tier 4 - how far a sign takes effect (Điều 26 for prohibition signs, Phụ lục B/D per sign).
@@ -83,3 +84,7 @@ required:
 #   extent.ends_at_other: [text]      end conditions the pipeline cannot observe yet
 #   source: {doc, clauses, pages, quote}   citation; `verified: true` only after Person A checked it
 #   review_notes: [text]              open questions for Person A; listed in the ontology report
+#   panels: {per: lane, order: left_to_right, fields: [..]}
+#                                     combined signs read panel by panel (P.127b/c, R.411, R.415a): each panel becomes
+#                                     its own regulation with lane_scope = [panel index, from the left]
+#   reserved_for: [vehicle_types]     R.412a-h: the vehicles allowed in the reserved lane; others may not enter it

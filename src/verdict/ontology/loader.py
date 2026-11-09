@@ -117,6 +117,10 @@ def _check_entry(entry: Dict[str, Any], schema: Dict[str, Any], path: Path) -> N
         for k, v in (entry.get("observability") or {}).items():
             if levels and v not in levels:
                 raise OntologyError(f"{path.name}: observability.{k}={v!r} not in {levels}")
+        vt = schema.get("vehicle_types")
+        bad = [v for v in entry.get("reserved_for") or [] if vt and v not in vt]
+        if bad:
+            raise OntologyError(f"{path.name}: reserved_for values {bad} not in vehicle_types {vt}")
         classes = set(entry.get("detector_classes") or [])
         extra = set(entry.get("params_by_class") or {}) - classes
         if extra:

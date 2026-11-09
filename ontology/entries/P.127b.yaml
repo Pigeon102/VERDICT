@@ -1,0 +1,49 @@
+kind: main
+code: P.127b
+group: prohibition
+name: Biển ghép tốc độ tối đa cho phép trên từng làn đường
+norm:
+  deontic: forbidden
+  action: exceed_speed
+  param:
+    speed_kmh: int
+    lane: int
+panels:
+  per: lane
+  order: left_to_right
+  fields:
+  - speed_kmh
+extent:
+  kind: segment
+  start: sign_position
+  ends_at:
+  - intersection
+  - DP.127
+  - DP.135
+  - same_family_sign
+family: speed_limit
+supplements_allowed:
+- S.501
+- S.502
+- S.508
+- S.509
+observability:
+  action: estimable_with_uncertainty
+source:
+  doc: QCVN 41:2024/BGTVT
+  clauses:
+  - '26.8'
+  - B.27b
+  pages:
+  - 23
+  - 91
+  quote: B.27b a) Khi quy định tốc độ tối đa cho phép trên từng làn đường, nếu chỉ sử dụng biển đặt bên đường hoặc trên cột
+    cần vươn hay giá long môn, sử dụng biển số P.127b. Xe chạy trên làn nào phải tuân thủ tốc độ tối đa cho phép trên làn
+    đường đó. / 26.8 Biển số P.125, P.126, P.127(a,b,c), P.130, P.131(a,b,c) có hiệu lực đến nơi đường giao nhau tiếp giáp
+    hoặc đến vị trí đặt biển hết cấm
+verified: false
+notes:
+- 'Mỗi ô trên biển ghép (từ trái sang phải) là một quy định riêng với lane_scope = [làn i]; ví dụ subset clip 2c55aef7 (60
+  / 50 / 50). Chưa có lớp detector riêng: detector gốc thấy như biển P.127 lẻ.'
+review_notes:
+- 'Điều 26.8 ghi biển hết là DP.127d, còn B.27d minh hoạ DP.127a/b/c: dùng một mã DP.127.'

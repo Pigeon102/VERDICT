@@ -1,0 +1,46 @@
+kind: main
+code: R.412e
+group: mandatory
+name: Làn đường dành cho xe buýt
+norm:
+  deontic: forbidden
+  action: enter_reserved_lane
+  param:
+    lane: int
+reserved_for:
+- bus
+extent:
+  kind: segment
+  start: sign_position
+  ends_at:
+  - intersection
+  - R.412m
+supplements_allowed:
+- S.504
+observability:
+  action: estimable_with_uncertainty
+source:
+  doc: QCVN 41:2024/BGTVT
+  clauses:
+  - D.14
+  - '34.2'
+  - '34.3'
+  pages:
+  - 123
+  - 124
+  - 28
+  quote: D.14 a) Để báo hiệu cho người tham gia giao thông biết có làn đường dành riêng cho từng loại xe hoặc nhóm xe riêng
+    biệt, đặt biển số R.412 (a,b,c,d,e,f,g,h). Biển được đặt phía trên làn xe, ở đầu đường theo chiều xe chạy. ... Các loại
+    xe khác không được đi vào làn đường có đặt biển này (trừ các xe được quyền ưu tiên theo quy định). / 34.2. Các biển hiệu
+    lệnh có hiệu lực kể từ vị trí đặt biển. ... Các biển R.301(a,b,c,d,e,f,g,h), R.302(a,b,c), R.411, R.412(a,b,c,d,e,f,g,h)
+    và biển R.415 không cấm xe rẽ phải, rẽ trái để ra, vào cổng nhà hoặc ngõ, ngách, hẻm hoặc lối ra vào cơ quan, đơn vị trên
+    đoạn đường có hiệu lực của biển. 34.3. Nếu đoạn đường phải thi hành biển hiệu lệnh đi qua các nút giao (...), biển hiệu
+    lệnh phải được nhắc lại
+verified: false
+notes:
+- 'Quy định: xe không thuộc reserved_for không được đi vào làn nằm dưới biển (lane_scope).'
+- 'R.412e: vạch phân làn nét đứt thì xe khác được đi vào nhưng phải nhường xe buýt; nét liền thì không được đi vào (D.14 a,
+  tr. 124).'
+review_notes:
+- 'Biển hiệu lệnh: hiệu lực từ vị trí đặt biển (Điều 34.2) và phải nhắc lại sau nút giao (Điều 34.3), nên mô hình hoá bằng
+  extent segment kết thúc ở nút giao; Điều 26 (biển cấm) không áp dụng trực tiếp.'

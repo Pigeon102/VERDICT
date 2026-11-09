@@ -1,0 +1,25 @@
+kind: main
+code: R.415b
+group: mandatory
+name: Kết thúc làn đường theo phương tiện
+norm:
+  deontic: informative
+  action: end_lane_by_vehicle
+extent:
+  kind: marker
+  start: sign_position
+  ends_at: []
+terminates:
+- R.415a
+supplements_allowed: []
+observability:
+  action: observable
+source:
+  doc: QCVN 41:2024/BGTVT
+  clauses:
+  - D.16
+  pages:
+  - 126
+  quote: D.16 Để chỉ dẫn hết đoạn đường lưu thông trên từng làn đường theo quy định, đặt biển số R.415b “Kết thúc làn đường
+    theo phương tiện”.
+verified: false

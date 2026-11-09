@@ -1,0 +1,28 @@
+kind: main
+code: R.412o
+group: mandatory
+name: Kết thúc làn đường dành cho xe máy và xe đạp
+norm:
+  deontic: informative
+  action: end_reserved_lane
+extent:
+  kind: marker
+  start: sign_position
+  ends_at: []
+terminates:
+- R.412g
+supplements_allowed: []
+observability:
+  action: observable
+source:
+  doc: QCVN 41:2024/BGTVT
+  clauses:
+  - D.15
+  pages:
+  - 125
+  quote: 'D.15 Biển số R.412 (i,j,k,l,m,n,o,p) "Kết thúc làn đường dành riêng cho từng loại xe hoặc nhóm xe": khi kết thúc
+    làn đường dành cho xe máy và xe đạp đi lại, đặt biển kết thúc tương ứng.'
+verified: false
+review_notes:
+- 'Văn bản D.15 ghi mã R.413i-p, còn danh mục (dòng 971-980) và chú thích Hình D.16 ghi R.412i-p. Theo danh mục và hình vẽ:
+  dùng R.412i-p.'

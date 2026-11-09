@@ -1,0 +1,32 @@
+kind: main
+code: DP.127
+group: end_prohibition
+name: Hết tốc độ tối đa cho phép theo biển ghép
+norm:
+  deontic: informative
+  action: end_prohibition
+extent:
+  kind: marker
+  start: sign_position
+  ends_at: []
+terminates:
+- P.127b
+- P.127c
+supplements_allowed: []
+observability:
+  action: observable
+source:
+  doc: QCVN 41:2024/BGTVT
+  clauses:
+  - B.27d
+  - '26.8'
+  pages:
+  - 92
+  - 93
+  - 23
+  quote: B.27d a) Đến hết đoạn đường tốc độ tối đa cho phép theo biển ghép số P.127b, P.127c, đặt biển số DP.127 “Biển hết
+    tốc độ tối đa cho phép theo biển ghép” tương ứng với các phương án tổ chức giao thông. Trường hợp "Hết tất cả các lệnh
+    cấm" đặt biển số DP.135.
+verified: false
+review_notes:
+- Hình B.27d có ba dạng DP.127a/b/c; Điều 26.8 ghi DP.127d. Gộp thành một mã DP.127.

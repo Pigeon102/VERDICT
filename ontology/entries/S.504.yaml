@@ -1,0 +1,18 @@
+kind: supplement
+code: S.504
+group: supplement
+name: Làn đường
+modifies: lane_scope
+value:
+  type: lane_list
+read_by: classifier
+source:
+  doc: QCVN 41:2024/BGTVT
+  clauses:
+  - F.4
+  pages:
+  - 152
+  quote: F.4 Biển số S.504 được đặt bên trên làn đường và dưới các biển báo cấm và biển hiệu lệnh hay bên dưới đèn tín hiệu
+    để chỉ làn đường chịu hiệu lực của biển báo hay đèn tín hiệu (khi kết hợp trên cùng một mặt biển, chỉ cần vẽ mũi tên chỉ
+    làn đường).
+verified: false

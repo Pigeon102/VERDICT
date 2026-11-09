@@ -141,12 +141,17 @@
     "ids",
     "Trajectory",
     "visual_odometry",
+    "smooth_trajectory",
     "pixels_to_world",
+    "ground_plane_depth",
     "along_track",
     "carriageway",
     "yellow_marking_lat",
     "oncoming_boundary",
     "direction_boundary",
+    "lane_lines",
+    "lanes_from_lines",
+    "lane_index",
     "vehicle_ground"
    ],
    "imported_by": []

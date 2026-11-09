@@ -1,0 +1,42 @@
+kind: main
+code: R.415a
+group: mandatory
+name: Biển gộp làn đường theo phương tiện
+norm:
+  deontic: obligatory
+  action: use_lane_by_vehicle
+  param:
+    lane: int
+    vehicle: vehicle_type
+panels:
+  per: lane
+  order: left_to_right
+  fields:
+  - vehicle_scope
+extent:
+  kind: segment
+  start: sign_position
+  ends_at:
+  - intersection
+  - R.415b
+supplements_allowed: []
+observability:
+  action: estimable_with_uncertainty
+source:
+  doc: QCVN 41:2024/BGTVT
+  clauses:
+  - D.16
+  - '34.2'
+  - '34.3'
+  pages:
+  - 126
+  - 127
+  - 28
+  quote: D.16 a) Để báo hiệu cho người tham gia giao thông biết số lượng làn đường và loại xe được phép lưu thông trên từng
+    làn đường theo quy định, đặt biển số R.415a ... Biển không áp dụng với các xe chuyển làn để ra vào hoặc dừng, đỗ bên đường.
+    ... d) Biển này chỉ áp dụng với những đoạn đường có 2 đến 4 làn đường cơ giới cho mỗi hướng lưu thông.
+verified: false
+review_notes:
+- 'Biển hiệu lệnh: hiệu lực từ vị trí đặt biển (Điều 34.2) và phải nhắc lại sau nút giao (Điều 34.3), nên mô hình hoá bằng
+  extent segment kết thúc ở nút giao; Điều 26 (biển cấm) không áp dụng trực tiếp.'
+- Danh mục chỉ ghi R.415; văn bản D.16 tách R.415a (gộp làn) và R.415b (kết thúc).

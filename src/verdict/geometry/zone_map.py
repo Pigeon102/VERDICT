@@ -52,6 +52,7 @@ class Trajectory:
     C: np.ndarray             # [N,3] camera centre in world (metres)
     s: np.ndarray             # [N] arc length along the camera path (metres)
     inliers: np.ndarray       # [N] essential-matrix inliers of the step into this frame (0 for the first / fallback)
+    ref: Optional[np.ndarray] = None   # [N,2] smoothed ground path (x, z) used as the s / lateral axis, if set
 
 
 def visual_odometry(gray: List[np.ndarray], static_masks: List[np.ndarray], K: np.ndarray, step_m: Sequence[float],
@@ -94,6 +95,24 @@ def visual_odometry(gray: List[np.ndarray], static_masks: List[np.ndarray], K: n
     return Trajectory(np.asarray(frames), np.array(R_wc), C, s, np.array(inl))
 
 
+def smooth_trajectory(traj: Trajectory, window: int = 15) -> Trajectory:
+    """Moving-average the camera path on the ground (x, z) and recompute s, so that the lateral axis used for lane lines
+    and zone edges does not wiggle with the rotation noise of the odometry. Rotations are kept (the camera still looks
+    where it looked); only the reference line is smoothed."""
+    n = len(traj.C)
+    if n < 5:
+        return traj
+    w = max(3, min(window, n if n % 2 else n - 1))
+    pad = w // 2
+    ref = np.zeros((n, 2))
+    for i, j in enumerate((0, 2)):
+        x = np.pad(traj.C[:, j], pad, mode="edge")
+        ref[:, i] = np.convolve(x, np.ones(w) / w, mode="valid")[:n]
+    s = np.concatenate([[0.0], np.cumsum(np.linalg.norm(np.diff(ref, axis=0), axis=1))])
+    s *= (traj.s[-1] / s[-1]) if s[-1] > 0 else 1.0           # keep the metric length from the overlay speed
+    return Trajectory(traj.frames, traj.R, traj.C, s, traj.inliers, ref)
+
+
 def pixels_to_world(depth: np.ndarray, K: np.ndarray, R: np.ndarray, C: np.ndarray) -> np.ndarray:
     """[H,W] depth (z, metres) -> [H,W,3] world points."""
     h, w = depth.shape
@@ -103,9 +122,51 @@ def pixels_to_world(depth: np.ndarray, K: np.ndarray, R: np.ndarray, C: np.ndarr
     return Xc @ R.T + C
 
 
+def ground_plane_depth(depth: np.ndarray, K: np.ndarray, road: np.ndarray, iters: int = 200, tol: float = 0.08,
+                       max_z: float = 35.0, seed: int = 0) -> Optional[np.ndarray]:
+    """Depth of every pixel on a plane fitted (RANSAC) to the road points closer than max_z, by intersecting the pixel
+    rays with it; pixels whose ray does not hit the plane in front of the camera get 0. Removes the per-pixel noise of
+    the monocular depth on the road, so lane lines and zone edges come out straight. None when no plane fits."""
+    h, w = depth.shape
+    u, v = np.meshgrid(np.arange(w) + 0.5, np.arange(h) + 0.5)
+    rays = np.stack([(u - K[0, 2]) / K[0, 0], (v - K[1, 2]) / K[1, 1], np.ones_like(u)], -1)
+    m = road & (depth > 0) & (depth < max_z)
+    if m.sum() < 60:
+        return None
+    X = rays[m] * depth[m][:, None]
+    rng = np.random.default_rng(seed)
+    best, best_n = None, 0
+    for _ in range(iters):
+        a, b, c = X[rng.choice(len(X), 3, replace=False)]
+        nrm = np.cross(b - a, c - a)
+        nn = np.linalg.norm(nrm)
+        if nn < 1e-6:
+            continue
+        nrm /= nn
+        if abs(nrm[1]) < 0.8:                     # the road plane is roughly horizontal (camera y points down)
+            continue
+        d = -nrm @ a
+        inl = np.abs(X @ nrm + d) < tol * np.maximum(1.0, X[:, 2] / 10)
+        if inl.sum() > best_n:
+            best, best_n = (nrm, d), int(inl.sum())
+    if best is None or best_n < 0.3 * len(X):
+        return None
+    nrm, d = best
+    inl = np.abs(X @ nrm + d) < tol * np.maximum(1.0, X[:, 2] / 10)
+    A = np.c_[X[inl][:, 0], X[inl][:, 2], np.ones(inl.sum())]          # refine: y = a x + b z + c on the inliers
+    coef, *_ = np.linalg.lstsq(A, X[inl][:, 1], rcond=None)
+    nrm = np.array([coef[0], -1.0, coef[1]])
+    dd = coef[2]
+    denom = rays @ nrm
+    with np.errstate(divide="ignore", invalid="ignore"):
+        t = -dd / denom                                             # ray point t * r satisfies n . x + c = 0
+    t = np.where(np.isfinite(t) & (t > 0) & (t < 200), t, 0.0)
+    return t.astype(np.float32)
+
+
 def along_track(points_xz: np.ndarray, traj: Trajectory) -> Tuple[np.ndarray, np.ndarray]:
     """(s, lateral) of world points (…,2 in x,z) against the camera path; beyond the ends, extended along the end heading."""
-    P = traj.C[:, [0, 2]]
+    P = traj.ref if traj.ref is not None else traj.C[:, [0, 2]]
     shp = points_xz.shape[:-1]
     q = points_xz.reshape(-1, 2)
     best_d = np.full(len(q), np.inf)
@@ -213,7 +274,8 @@ def oncoming_boundary(tracks: Dict[int, List], traj: "Trajectory", fps: float, s
         if near.any():
             lats.append(float(np.median(lat[near])))
     left = [l for l in lats if -15 < l < -1.0]
-    return max(left) + LANE_W / 2 if left else None
+    # never inside our own lane: the boundary stays at least half a lane left of the ego path
+    return min(max(left) + LANE_W / 2, -LANE_W / 2) if left else None
 
 
 def direction_boundary(one_way: bool, oncoming: Optional[float], yellow: Optional[float]) -> Tuple[Optional[float], str]:
@@ -227,6 +289,50 @@ def direction_boundary(one_way: bool, oncoming: Optional[float], yellow: Optiona
     if yellow is not None:
         return yellow, "yellow centre line"
     return None, "median / one direction"
+
+
+def lane_lines(pts_s: np.ndarray, pts_lat: np.ndarray, s_now: float, behind: float = 5.0, ahead: float = 30.0,
+               lat_range: float = 15.0, bin_m: float = 0.25, min_sep: float = 2.2, min_frac: float = 0.04) -> List[float]:
+    """Lateral offsets of the lane lines around s_now: lane-marking points of all frames (world (s, lateral)) within
+    [s_now - behind, s_now + ahead] are histogrammed across the road; dashed lines pile up along s into peaks."""
+    m = (pts_s >= s_now - behind) & (pts_s <= s_now + ahead) & (np.abs(pts_lat) <= lat_range)
+    if m.sum() < 30:
+        return []
+    bins = np.arange(-lat_range, lat_range + bin_m, bin_m)
+    h, _ = np.histogram(pts_lat[m], bins)
+    h = np.convolve(h, np.array([1, 2, 3, 2, 1]) / 9.0, mode="same")
+    centres = (bins[:-1] + bins[1:]) / 2
+    floor = max(3.0, min_frac * h.sum() / 4)
+    peaks = [i for i in range(1, len(h) - 1) if h[i] >= h[i - 1] and h[i] > h[i + 1] and h[i] >= floor]
+    out: List[float] = []
+    for i in sorted(peaks, key=lambda i: -h[i]):           # strongest first, then enforce a lane-width separation
+        if all(abs(centres[i] - c) >= min_sep for c in out):
+            out.append(float(centres[i]))
+    return sorted(out)
+
+
+def lanes_from_lines(lines: List[float], left_edge: Optional[float], right_edge: Optional[float],
+                     min_w: float = 2.4, max_w: float = 4.6) -> List[Tuple[float, float]]:
+    """Lanes (left, right lateral) between consecutive lane lines and the carriageway edges; gaps wider than one lane
+    with no visible line are split evenly, gaps narrower than min_w are dropped."""
+    bounds = sorted(set(([left_edge] if left_edge is not None else []) + lines + ([right_edge] if right_edge is not None else [])))
+    lanes: List[Tuple[float, float]] = []
+    for a, b in zip(bounds, bounds[1:]):
+        w = b - a
+        if w < min_w:
+            continue
+        k = max(1, int(round(w / LANE_W))) if w > max_w else 1
+        for j in range(k):
+            lanes.append((a + j * w / k, a + (j + 1) * w / k))
+    return lanes
+
+
+def lane_index(lanes: List[Tuple[float, float]], lat: float) -> Optional[int]:
+    """1-based index (from the left) of the lane containing a lateral offset, or None."""
+    for i, (a, b) in enumerate(lanes, 1):
+        if a <= lat < b:
+            return i
+    return None
 
 
 def vehicle_ground(box: Sequence[float], depth: np.ndarray, K: np.ndarray, R: np.ndarray, C: np.ndarray,

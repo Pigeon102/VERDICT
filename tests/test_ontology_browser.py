@@ -101,7 +101,7 @@ def test_core_logic_in_node(tmp_path):
     assert out["search"][0] == "P.130"
     assert out["vi"] == "P.130"                       # Vietnamese name without diacritics
     assert out["cls"] == "P.127"                      # detector class name
-    assert out["kids"] == 28                          # 26 prohibition entries + P.121, P.126 named by end signs
+    assert out["kids"] == 30                          # 28 prohibition entries + P.121, P.126 named by end signs
     assert out["path"] == ["root", "law", "law-art26", "law-26.8"]
 
 

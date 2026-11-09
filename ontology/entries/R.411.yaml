@@ -1,0 +1,43 @@
+kind: main
+code: R.411
+group: mandatory
+name: Hướng đi trên mỗi làn đường phải theo
+norm:
+  deontic: obligatory
+  action: follow_lane_direction
+  param:
+    lane: int
+    direction: direction
+panels:
+  per: lane
+  order: left_to_right
+  fields:
+  - direction
+extent:
+  kind: segment
+  start: sign_position
+  ends_at:
+  - intersection
+supplements_allowed:
+- S.504
+observability:
+  action: estimable_with_uncertainty
+source:
+  doc: QCVN 41:2024/BGTVT
+  clauses:
+  - D.13
+  - '34.2'
+  - '34.3'
+  pages:
+  - 123
+  - 28
+  quote: 'D.13 a) ... đặt biển số R.411 ... Biển sử dụng phối hợp với vạch kẻ đường (loại vạch 9.3: vạch mũi tên chỉ hướng
+    trên mặt đường). ... Biển có tác dụng bắt buộc người tham gia giao thông phải đi đúng làn đường đã được chỉ dẫn hướng
+    phù hợp với hành trình của xe. / 34.2. Các biển hiệu lệnh có hiệu lực kể từ vị trí đặt biển. ... Các biển R.301(a,b,c,d,e,f,g,h),
+    R.302(a,b,c), R.411, R.412(a,b,c,d,e,f,g,h) và biển R.415 không cấm xe rẽ phải, rẽ trái để ra, vào cổng nhà hoặc ngõ,
+    ngách, hẻm hoặc lối ra vào cơ quan, đơn vị trên đoạn đường có hiệu lực của biển. 34.3. Nếu đoạn đường phải thi hành biển
+    hiệu lệnh đi qua các nút giao (...), biển hiệu lệnh phải được nhắc lại'
+verified: false
+review_notes:
+- 'Biển hiệu lệnh: hiệu lực từ vị trí đặt biển (Điều 34.2) và phải nhắc lại sau nút giao (Điều 34.3), nên mô hình hoá bằng
+  extent segment kết thúc ở nút giao; Điều 26 (biển cấm) không áp dụng trực tiếp.'

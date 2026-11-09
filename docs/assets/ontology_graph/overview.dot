@@ -6,16 +6,27 @@ digraph overview {
     g3 [label=<<b>P.125</b> No overtaking<br/><font color="#9A5B00" point-size="13">plates: 501, 502, 503, 505a, 508</font>>];
     g4 [label=<<b>P.127</b> Speed limit<br/><font color="#9A5B00" point-size="13">plates: 501, 502, 503, 505a, 508, 509</font>>];
     g5 [label=<<b>P.127a</b> Night speed limit<br/><font color="#9A5B00" point-size="13">plates: 501, 502, 503, 505a, 508</font>>];
-    g7 [label=<<b>Stopping and parking bans</b> (4)<br/><font color="#5E6D79">P.130, P.131a-c</font><br/><font color="#9A5B00" point-size="13">plates: 501, 502, 503, 505a, 508, 509</font>>];
+    g6 [label=<<b>P.127b</b> Speed limit per lane<br/><b>P.127c</b> Speed limit per vehicle and lane<br/><font color="#9A5B00" point-size="13">plates: 501, 502, 508, 509</font>>];
+    g8 [label=<<b>Stopping and parking bans</b> (4)<br/><font color="#5E6D79">P.130, P.131a-c</font><br/><font color="#9A5B00" point-size="13">plates: 501, 502, 503, 505a, 508, 509</font>>];
+    g9 [label=<<b>R.411</b> Lane directions<br/><font color="#9A5B00" point-size="13">plates: 504</font>>];
+    g10 [label=<<b>R.412a</b> Coach lane<br/><font color="#9A5B00" point-size="13">plates: 504</font>>];
+    g11 [label=<<b>R.412b</b> Car lane<br/><font color="#9A5B00" point-size="13">plates: 504</font>>];
+    g12 [label=<<b>R.412c</b> Truck lane<br/><font color="#9A5B00" point-size="13">plates: 504</font>>];
+    g13 [label=<<b>R.412d</b> Motorcycle lane<br/><font color="#9A5B00" point-size="13">plates: 504</font>>];
+    g14 [label=<<b>R.412e</b> Bus lane<br/><font color="#9A5B00" point-size="13">plates: 504</font>>];
+    g15 [label=<<b>R.412f</b> Motor vehicle lane<br/><font color="#9A5B00" point-size="13">plates: 504</font>>];
+    g16 [label=<<b>R.412g</b> Motorcycle and bicycle lane<br/><font color="#9A5B00" point-size="13">plates: 504</font>>];
+    g17 [label=<<b>R.412h</b> Bicycle lane<br/><font color="#9A5B00" point-size="13">plates: 504</font>>];
+    g18 [label=<<b>R.415a</b> Lanes by vehicle type>];
   }
   subgraph cluster_distance { label="Distance\nthe length on plate S.501, or until DP.135 (Art. 26.5)"; style="rounded,filled"; fillcolor="#F1F4F2"; color="#F1F4F2"; fontcolor="#0B6E4F"; labeljust="c";
-    g6 [label=<<b>P.128</b> No horn<br/><font color="#9A5B00" point-size="13">plates: 501, 502, 508</font>>];
+    g7 [label=<<b>P.128</b> No horn<br/><font color="#9A5B00" point-size="13">plates: 501, 502, 508</font>>];
   }
   subgraph cluster_at_junction { label="At junction\nonly at the junction right after the sign (Art. 26.6-26.7)"; style="rounded,filled"; fillcolor="#F1F4F2"; color="#F1F4F2"; fontcolor="#0B6E4F"; labeljust="c";
     g2 [label=<<b>Turn and U-turn bans</b> (10)<br/><font color="#5E6D79">P.103c, P.123a, P.123b, P.124a-e,</font><br/><font color="#5E6D79">P.137, P.139</font><br/><font color="#9A5B00" point-size="13">plates: 502, 503, 505a, 508</font>>];
   }
   subgraph cluster_area { label="Area\nfrom the start sign to its end sign (App. D.17)"; style="rounded,filled"; fillcolor="#F1F4F2"; color="#F1F4F2"; fontcolor="#0B6E4F"; labeljust="c";
-    g8 [label=<<b>R.420</b> Urban area begins>];
+    g19 [label=<<b>R.420</b> Urban area begins>];
   }
   subgraph cluster_road_entry { label="Road entry\nbans entering the road: no zone, no end sign (Art. 26.3)"; style="rounded,filled"; fillcolor="#F1F4F2"; color="#F1F4F2"; fontcolor="#0B6E4F"; labeljust="c";
     g1 [label=<<b>Entry bans</b> (8)<br/><font color="#5E6D79">P.101, P.102, P.103a, P.104,</font><br/><font color="#5E6D79">P.106a, P.107, P.107a, P.117</font><br/><font color="#9A5B00" point-size="13">plates: 502, 503, 505a, 508</font>>];
@@ -24,9 +35,19 @@ digraph overview {
     n_intersection [label="Junction", shape=ellipse, style="filled", fillcolor="#E3F2EC"];
     n_same_family_sign [label="New sign of the same family", shape=ellipse, style="filled", fillcolor="#E3F2EC"];
     n_designated_stop_area [label="Designated stopping area", shape=ellipse, style="filled", fillcolor="#E3F2EC"];
+    n_DP_127 [label=<<b>DP.127</b><br/>End of lane speed limits>, fillcolor="#13212E", fontcolor="white", color="#13212E"];
     n_DP_133 [label=<<b>DP.133</b><br/>End of no overtaking>, fillcolor="#13212E", fontcolor="white", color="#13212E"];
     n_DP_134 [label=<<b>DP.134</b><br/>End of speed limit>, fillcolor="#13212E", fontcolor="white", color="#13212E"];
     n_DP_135 [label=<<b>DP.135</b><br/>End of all prohibitions>, fillcolor="#13212E", fontcolor="white", color="#13212E"];
+    n_R_412i [label=<<b>R.412i</b><br/>End of coach lane>, fillcolor="#13212E", fontcolor="white", color="#13212E"];
+    n_R_412j [label=<<b>R.412j</b><br/>End of car lane>, fillcolor="#13212E", fontcolor="white", color="#13212E"];
+    n_R_412k [label=<<b>R.412k</b><br/>End of truck lane>, fillcolor="#13212E", fontcolor="white", color="#13212E"];
+    n_R_412l [label=<<b>R.412l</b><br/>End of motorcycle lane>, fillcolor="#13212E", fontcolor="white", color="#13212E"];
+    n_R_412m [label=<<b>R.412m</b><br/>End of bus lane>, fillcolor="#13212E", fontcolor="white", color="#13212E"];
+    n_R_412n [label=<<b>R.412n</b><br/>End of motor vehicle lane>, fillcolor="#13212E", fontcolor="white", color="#13212E"];
+    n_R_412o [label=<<b>R.412o</b><br/>End of motorcycle and bicycle lane>, fillcolor="#13212E", fontcolor="white", color="#13212E"];
+    n_R_412p [label=<<b>R.412p</b><br/>End of bicycle lane>, fillcolor="#13212E", fontcolor="white", color="#13212E"];
+    n_R_415b [label=<<b>R.415b</b><br/>End of lanes by vehicle type>, fillcolor="#13212E", fontcolor="white", color="#13212E"];
     n_R_421 [label=<<b>R.421</b><br/>Urban area ends>, fillcolor="#13212E", fontcolor="white", color="#13212E"];
   }
   n_intersection -> g1 [style=invis];
@@ -41,12 +62,35 @@ digraph overview {
   g5 -> n_intersection [color="#0B6E4F"];
   g5 -> n_R_421 [color="#0B6E4F"];
   g5 -> n_DP_135 [color="#0B6E4F"];
-  n_DP_135 -> g6 [color="#0B6E4F", dir=back];
-  g7 -> n_intersection [color="#0B6E4F"];
-  g7 -> n_DP_135 [color="#0B6E4F"];
-  g7 -> n_designated_stop_area [color="#0B6E4F"];
-  n_R_421 -> g8 [color="#0B6E4F", dir=back];
+  g6 -> n_intersection [color="#0B6E4F"];
+  g6 -> n_DP_127 [color="#0B6E4F"];
+  g6 -> n_DP_135 [color="#0B6E4F"];
+  g6 -> n_same_family_sign [color="#0B6E4F"];
+  n_DP_135 -> g7 [color="#0B6E4F", dir=back];
+  g8 -> n_intersection [color="#0B6E4F"];
+  g8 -> n_DP_135 [color="#0B6E4F"];
+  g8 -> n_designated_stop_area [color="#0B6E4F"];
+  g9 -> n_intersection [color="#0B6E4F"];
+  g10 -> n_intersection [color="#0B6E4F"];
+  g10 -> n_R_412i [color="#0B6E4F"];
+  g11 -> n_intersection [color="#0B6E4F"];
+  g11 -> n_R_412j [color="#0B6E4F"];
+  g12 -> n_intersection [color="#0B6E4F"];
+  g12 -> n_R_412k [color="#0B6E4F"];
+  g13 -> n_intersection [color="#0B6E4F"];
+  g13 -> n_R_412l [color="#0B6E4F"];
+  g14 -> n_intersection [color="#0B6E4F"];
+  g14 -> n_R_412m [color="#0B6E4F"];
+  g15 -> n_intersection [color="#0B6E4F"];
+  g15 -> n_R_412n [color="#0B6E4F"];
+  g16 -> n_intersection [color="#0B6E4F"];
+  g16 -> n_R_412o [color="#0B6E4F"];
+  g17 -> n_intersection [color="#0B6E4F"];
+  g17 -> n_R_412p [color="#0B6E4F"];
+  g18 -> n_intersection [color="#0B6E4F"];
+  g18 -> n_R_415b [color="#0B6E4F"];
+  n_R_421 -> g19 [color="#0B6E4F", dir=back];
   g4 -> g5 [color="#B3261E", penwidth=2, style=dashed, constraint=false];
-  g4 -> g8 [color="#B3261E", penwidth=2, style=dashed, constraint=false];
+  g4 -> g19 [color="#B3261E", penwidth=2, style=dashed, constraint=false];
   label="Green arrow: the zone can end there.   Red dashed arrow: priority (P.127 overrides P.127a; P.127 overrides R.420 on speed only).   Plates: the supplementary plates each sign accepts."; labelloc="b"; fontcolor="#5E6D79";
 }

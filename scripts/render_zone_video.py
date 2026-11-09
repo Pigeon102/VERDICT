@@ -256,6 +256,7 @@ class GeoClip:
         s_at = [s_tel[min(int(fr), len(s_tel) - 1)] for fr in self.frames]
         steps = [0.0] + [max(0.05, s_at[i] - s_at[i - 1]) for i in range(1, len(s_at))]
         self.traj = zm.visual_odometry(gray, masks, K640, steps, self.frames)
+        self.traj = zm.smooth_trajectory(self.traj, window=max(5, int(round(1.5 * fps / max(1, int(self.frames[1] - self.frames[0]) if len(self.frames) > 1 else 1)))))
         self.Km = Km
         self.cache: Dict[int, Dict] = {}
         self.fps = fps
@@ -264,19 +265,56 @@ class GeoClip:
         # from oncoming traffic behind a median
         self.cw0 = [zm.carriageway(self.sem[k], self.road, self.sep, self.occ, self.ego) & (self.depth[k] > 0)
                     for k in range(len(self.frames))]
+        # road geometry from a fitted ground plane instead of the noisy per-pixel depth (falls back to the depth)
+        self.gdepth = []
+        for k in range(len(self.frames)):
+            g = zm.ground_plane_depth(self.depth[k], self.K[k], np.isin(self.sem[k], self.road) & ~np.isin(self.sem[k], self.ego))
+            self.gdepth.append(g if g is not None else self.depth[k])
         self.vworld: Dict[int, List] = {}
         for fr, tid, cls, *box in self.veh.tolist():
             k = int(np.argmin(np.abs(self.frames - fr)))
-            p = zm.vehicle_ground(box, self.depth[k], self.K[k], self.traj.R[k], self.traj.C[k], self.frame_wh)
+            p = zm.vehicle_ground(box, self.gdepth[k], self.K[k], self.traj.R[k], self.traj.C[k], self.frame_wh)
             if p is not None:
                 self.vworld.setdefault(int(tid), []).append((int(fr), p, box, int(cls), self.on_mask(self.cw0[k], box)))
+
+    def lane_points(self) -> Tuple[np.ndarray, np.ndarray]:
+        """(s, lateral) of every lane-marking pixel of every processed frame (closer than 40 m), for lane_lines."""
+        if getattr(self, "_lane_pts", None) is None:
+            S, L = [], []
+            for k in range(len(self.frames)):
+                d = self.gdepth[k]
+                m = np.isin(self.sem[k], self.mark) & self.cw0[k] & (d > 0) & (d < 40)
+                if not m.any():
+                    continue
+                P = self.zm.pixels_to_world(d, self.K[k], self.traj.R[k], self.traj.C[k])[m]
+                s, lat = self.zm.along_track(P[:, [0, 2]], self.traj)
+                S.append(s)
+                L.append(lat)
+            self._lane_pts = (np.concatenate(S), np.concatenate(L)) if S else (np.zeros(0), np.zeros(0))
+        return self._lane_pts
+
+    def lanes_at(self, f: int) -> Dict:
+        """Lane lines and lanes of our carriageway around frame f, and the ego lane (1-based from the left)."""
+        k = int(np.argmin(np.abs(self.frames - f)))
+        m = self.maps(k)
+        s_now = self.s_of_frame(f)
+        ps, pl = self.lane_points()
+        lines = self.zm.lane_lines(ps, pl, s_now)
+        win = m["surface"] & (m["s"] >= s_now) & (m["s"] <= s_now + 30)
+        left = right = None
+        if win.sum() > 50:
+            left, right = float(np.percentile(m["lat"][win], 2)), float(np.percentile(m["lat"][win], 98))
+            lines = [l for l in lines if left + 0.5 < l < right - 0.5]
+        lanes = self.zm.lanes_from_lines(lines, left, right)
+        return {"lines": lines, "lanes": lanes, "ego": self.zm.lane_index(lanes, 0.0)}
 
     def maps(self, k: int) -> Dict:
         if k not in self.cache:
             zm = self.zm
-            P = zm.pixels_to_world(self.depth[k], self.K[k], self.traj.R[k], self.traj.C[k])
+            d = np.where(np.isin(self.sem[k], self.road) | np.isin(self.sem[k], self.occ), self.gdepth[k], self.depth[k])
+            P = zm.pixels_to_world(d, self.K[k], self.traj.R[k], self.traj.C[k])
             s, lat = zm.along_track(P[..., [0, 2]], self.traj)
-            valid = self.depth[k] > 0
+            valid = d > 0
             cw = self.cw0[k] & valid
             surface = cw & np.isin(self.sem[k], self.road)     # what gets painted: road, not the vehicles on it
             # left boundary of our direction: one-way > oncoming traffic on this surface > yellow centre line > no cut
@@ -319,7 +357,8 @@ class GeoClip:
             k = int(np.argmin(np.abs(self.frames - fr)))
             on_cw = self.on_mask(self.maps(k)["cw"], box)
             inside = [code for s0, s1, code in zones if s0 <= s < s1] if on_cw else []
-            out.append({"box": box, "p": p, "s": s, "inside": inside, "stopped": stopped, "speed": speed})
+            out.append({"box": box, "p": p, "s": s, "lat": float(lat[0]), "inside": inside, "stopped": stopped,
+                        "speed": speed})
         return out
 
 
@@ -382,7 +421,24 @@ def draw_geo(canvas: Image.Image, geo: "GeoClip", f: int, regs: List[Dict], H: i
             dr.text((W_OUT // 2 + 140, y_txt), f"{code} no-entry point in ~{s0 - s_ego:.0f} m", font=f_mid,
                     fill=(255, 200, 60), stroke_width=2, stroke_fill=(0, 0, 0))
             y_txt -= 24
+    ln = geo.lanes_at(f)
+    # lane lines on the road ahead, the ego lane slightly brighter, lane numbers above the bonnet
+    lrgba = np.zeros((h, w, 4), np.uint8)
+    ahead = m["surface"] & (m["s"] >= s_ego) & (m["s"] <= s_ego + 45)
+    if ln["ego"] is not None:
+        a, b = ln["lanes"][ln["ego"] - 1]
+        lrgba[ahead & (m["lat"] >= a) & (m["lat"] < b)] = (255, 255, 255, 35)
+    for l in ln["lines"]:
+        lrgba[ahead & (np.abs(m["lat"] - l) < 0.18)] = (90, 220, 255, 230)
+    lov = Image.fromarray(lrgba, "RGBA").resize((W_OUT, H), Image.Resampling.NEAREST)
+    canvas.paste(lov, (0, 0), lov)
+    dr = ImageDraw.Draw(canvas, "RGBA")
+    if ln["lanes"]:
+        txt = f"{len(ln['lanes'])} lanes on our side" + (f", ego in lane {ln['ego']} (from left)" if ln["ego"] else "")
+        dr.text((20, H - 150), txt, font=f_mid, fill=(90, 220, 255), stroke_width=2, stroke_fill=(0, 0, 0))
     vs = geo.vehicles_at(f, zones)
+    for v in vs:
+        v["lane"] = geo.zm.lane_index(ln["lanes"], v["lat"]) if ln["lanes"] else None
     for v in vs:
         sx, sy = W_OUT / geo.frame_wh[0], H / geo.frame_wh[1]
         x1, y1, x2, y2 = v["box"][0] * sx, v["box"][1] * sy, v["box"][2] * sx, v["box"][3] * sy
@@ -390,7 +446,7 @@ def draw_geo(canvas: Image.Image, geo: "GeoClip", f: int, regs: List[Dict], H: i
         col = (235, 50, 50) if bad else (245, 160, 40) if v["inside"] else (170, 170, 170)
         dr.rectangle([x1, y1, x2, y2], outline=col, width=3 if v["inside"] else 1)
         if v["inside"]:
-            tag = ("STOPPED in " if v["stopped"] else "in ") + ",".join(v["inside"])
+            tag = ("STOPPED in " if v["stopped"] else "in ") + ",".join(v["inside"]) +                   (f" | lane {v['lane']}" if v.get("lane") else "")
             dr.text((x1, y2 + 2), tag, font=f_small, fill=col, stroke_width=2, stroke_fill=(0, 0, 0))
     # top-down inset: ego at the bottom centre, heading up, 3 px per metre
     S, sc = 240, 3.0
@@ -424,6 +480,18 @@ def draw_geo(canvas: Image.Image, geo: "GeoClip", f: int, regs: List[Dict], H: i
     ex, ey = x0 + S / 2, y0 + S - 25
     dr.polygon([(ex, ey - 9), (ex - 6, ey + 6), (ex + 6, ey + 6)], fill=(255, 255, 255))
     dr.text((x0 + 6, y0 + 4), "top view (approx.)", font=f_small, fill=(220, 220, 220))
+    for l in ln["lines"]:                                   # lane lines along the path, offset sideways
+        pts = []
+        for c, s_c, R_c in zip(geo.traj.C, geo.traj.s, geo.traj.R):
+            if s_ego - 10 <= s_c <= s_ego + 60:
+                fw = (R_c @ np.array([0, 0, 1.0]))[[0, 2]]
+                fw /= np.linalg.norm(fw) + 1e-9
+                rt = np.array([fw[1], -fw[0]])
+                q = c.copy()
+                q[[0, 2]] = c[[0, 2]] + rt * l
+                pts.append(to_px(q))
+        if len(pts) >= 2:
+            dr.line(pts, fill=(90, 220, 255), width=1)
     dr.text((x0 + 6, y0 + S - 20), f"our side: {m['cue']}", font=f_small, fill=(220, 220, 220))
 
 

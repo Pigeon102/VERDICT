@@ -40,7 +40,14 @@ EN_NAME = {
     "P.139": "No straight or right turn", "R.420": "Urban area begins", "R.421": "Urban area ends",
     "P.121": "Minimum distance between vehicles", "P.126": "No overtaking by trucks",
     "S.501": "zone length", "S.502": "distance ahead", "S.503": "direction", "S.505a": "vehicle type",
-    "S.508": "time", "S.509": "explanation",
+    "S.508": "time", "S.509": "explanation", "S.504": "lane",
+    "P.127b": "Speed limit per lane", "P.127c": "Speed limit per vehicle and lane", "DP.127": "End of lane speed limits",
+    "R.411": "Lane directions", "R.412a": "Coach lane", "R.412b": "Car lane", "R.412c": "Truck lane",
+    "R.412d": "Motorcycle lane", "R.412e": "Bus lane", "R.412f": "Motor vehicle lane",
+    "R.412g": "Motorcycle and bicycle lane", "R.412h": "Bicycle lane", "R.412i": "End of coach lane",
+    "R.412j": "End of car lane", "R.412k": "End of truck lane", "R.412l": "End of motorcycle lane",
+    "R.412m": "End of bus lane", "R.412n": "End of motor vehicle lane", "R.412o": "End of motorcycle and bicycle lane",
+    "R.412p": "End of bicycle lane", "R.415a": "Lanes by vehicle type", "R.415b": "End of lanes by vehicle type",
 }
 # Short name for a group of signs that share every relation; keyed by the group's first code.
 GROUP_GLOSS = {"DP.133": "End signs", "P.101": "Entry bans", "P.103c": "Turn and U-turn bans", "P.130": "Stopping and parking bans"}

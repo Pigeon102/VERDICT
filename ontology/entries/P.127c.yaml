@@ -1,0 +1,47 @@
+kind: main
+code: P.127c
+group: prohibition
+name: Biển ghép tốc độ tối đa cho phép theo phương tiện, trên từng làn đường
+norm:
+  deontic: forbidden
+  action: exceed_speed
+  param:
+    speed_kmh: int
+    lane: int
+    vehicle: vehicle_type
+panels:
+  per: lane
+  order: left_to_right
+  fields:
+  - speed_kmh
+  - vehicle_scope
+extent:
+  kind: segment
+  start: sign_position
+  ends_at:
+  - intersection
+  - DP.127
+  - DP.135
+  - same_family_sign
+family: speed_limit
+supplements_allowed:
+- S.501
+- S.502
+- S.508
+- S.509
+observability:
+  action: estimable_with_uncertainty
+source:
+  doc: QCVN 41:2024/BGTVT
+  clauses:
+  - '26.8'
+  - B.27c
+  pages:
+  - 23
+  - 91
+  - 92
+  quote: B.27c a) Khi quy định tốc độ tối đa cho phép theo phương tiện trên từng làn đường, sử dụng biển số P.127c. Các loại
+    phương tiện phải đi đúng làn đường và tuân thủ tốc độ tối đa cho phép trên làn đường đó.
+verified: false
+notes:
+- 'Mỗi ô: tốc độ + hình loại xe + làn; ví dụ subset clip 7129cec7 và 688c7015 (80 / 60 kèm hình loại xe).'
