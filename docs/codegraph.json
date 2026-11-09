@@ -132,6 +132,25 @@
     "verdict.scene.graph"
    ]
   },
+  "verdict.geometry.zone_map": {
+   "path": "src/verdict/geometry/zone_map.py",
+   "kind": "module",
+   "summary": "Place regulatory zones on the road surface and test whether vehicles are inside them (zone mapping, M2 groundwork).",
+   "imports": [],
+   "defines": [
+    "ids",
+    "Trajectory",
+    "visual_odometry",
+    "pixels_to_world",
+    "along_track",
+    "carriageway",
+    "yellow_marking_lat",
+    "oncoming_boundary",
+    "direction_boundary",
+    "vehicle_ground"
+   ],
+   "imported_by": []
+  },
   "verdict.mllm.client": {
    "path": "src/verdict/mllm/client.py",
    "kind": "module",

@@ -155,6 +155,49 @@ def ground_band(dr, vp, d0: float, d1: float, W: int, H: int, col, cam_h: float 
     return ya, yb
 
 
+def load_roadmap(d: Optional[Path], clip: str) -> Optional[Dict]:
+    """Per-frame maps from the Kaggle verdict-road-maps notebook: road, lane marking, ego vehicle masks and metric depth."""
+    if not d or not (d / f"{clip}.npz").exists():
+        return None
+    z = np.load(d / f"{clip}.npz")
+    return {"frames": z["frames"], "road": z["road"], "marking": z["marking"], "ego": z["ego"],
+            "depth": z["depth_q"].astype(np.float32) * 0.25}
+
+
+def ego_lane(road: np.ndarray, marking: np.ndarray, ego: np.ndarray, depth: np.ndarray, half_w_m: float = 1.75,
+             focal_frac: float = 0.42) -> np.ndarray:
+    """Ego-lane mask on the small map: walk up from the bonnet; on each row the lane spans from the nearest lane marking
+    left of the lane centre to the nearest one right of it, else +-half_w_m from the centre using the metric depth;
+    the centre follows the previous row so the lane can curve."""
+    h, w = road.shape
+    drive = road & ~ego
+    lane = np.zeros_like(road)
+    cx = w / 2
+    f_px = focal_frac * w
+    rows = [y for y in range(h - 1, -1, -1) if drive[y].any()]
+    for y in rows:
+        z = float(np.median(depth[y][drive[y]])) if drive[y].any() else 0
+        if z <= 0 or z > 70:
+            continue
+        half_px = half_w_m * f_px / z
+        if half_px < 1:
+            break
+        xs = np.flatnonzero(marking[y])
+        lm = xs[(xs < cx - 0.3 * half_px) & (xs > cx - 1.8 * half_px)]
+        rm = xs[(xs > cx + 0.3 * half_px) & (xs < cx + 1.8 * half_px)]
+        x0 = lm.max() if lm.size else cx - half_px
+        x1 = rm.min() if rm.size else cx + half_px
+        if lm.size and not rm.size:
+            x1 = x0 + 2 * half_px
+        if rm.size and not lm.size:
+            x0 = x1 - 2 * half_px
+        a, b = int(max(0, round(x0))), int(min(w, round(x1)))
+        lane[y, a:b] = drive[y, a:b]
+        if lane[y].any():
+            cx = 0.7 * cx + 0.3 * (a + b) / 2
+    return lane
+
+
 def box_at(t: Dict, f: int, tol: int):
     fr = t["frames"]
     if not fr or f < fr[0] - tol or f > fr[-1] + tol:
@@ -171,8 +214,221 @@ def collapse(regs: List[Dict]) -> List[Dict]:
     return list(out.values())
 
 
+class GeoClip:
+    """Zone geometry for one clip from the verdict-geo-maps notebook (see verdict.geometry.zone_map)."""
+
+    def __init__(self, npz: Path, labels: Dict[int, str], video: Path, s_tel: List[float], fps: float,
+                 one_way: bool = False):
+        from verdict.geometry import zone_map as zm
+
+        z = np.load(npz)
+        self.zm = zm
+        self.frames, self.sem, self.depth, self.K, self.veh = z["frames"], z["sem"], z["depth"].astype(np.float32), z["K"], z["veh"]
+        self.road, self.sep = zm.ids(labels, zm.ROAD), zm.ids(labels, zm.SEPARATOR)
+        self.occ, self.ego = zm.ids(labels, zm.OCCLUDER), zm.ids(labels, zm.EGO)
+        self.mark = zm.ids(labels, zm.MARKING)
+        self.one_way = one_way
+        self.rgb_small: List[np.ndarray] = []
+        static = zm.ids(labels, zm.STATIC)
+        cap = cv2.VideoCapture(str(video))
+        self.frame_wh = None
+        gray, masks = [], []
+        want = set(int(f) for f in self.frames)
+        f = 0
+        while True:
+            ok, img = cap.read()
+            if not ok:
+                break
+            if f in want:
+                img = cv2.resize(img, (1280, int(img.shape[0] * 1280 / img.shape[1])))
+                self.frame_wh = (img.shape[1], img.shape[0])
+                gray.append(cv2.cvtColor(cv2.resize(img, (640, 360)), cv2.COLOR_BGR2GRAY))
+                hh, ww = self.sem[0].shape
+                self.rgb_small.append(cv2.cvtColor(cv2.resize(img, (ww, hh), interpolation=cv2.INTER_AREA), cv2.COLOR_BGR2RGB))
+                k = len(gray) - 1
+                masks.append(cv2.resize(np.isin(self.sem[k], static).astype(np.uint8) * 255, (640, 360),
+                                        interpolation=cv2.INTER_NEAREST))
+            f += 1
+        cap.release()
+        Km = np.median(self.K, axis=0)
+        K640 = Km.copy()
+        K640[:2] *= 2.0
+        s_at = [s_tel[min(int(fr), len(s_tel) - 1)] for fr in self.frames]
+        steps = [0.0] + [max(0.05, s_at[i] - s_at[i - 1]) for i in range(1, len(s_at))]
+        self.traj = zm.visual_odometry(gray, masks, K640, steps, self.frames)
+        self.Km = Km
+        self.cache: Dict[int, Dict] = {}
+        self.fps = fps
+        # vehicle tracks in world coordinates
+        # road surface connected to the ego lane (before any direction cut), to tell oncoming traffic on our surface
+        # from oncoming traffic behind a median
+        self.cw0 = [zm.carriageway(self.sem[k], self.road, self.sep, self.occ, self.ego) & (self.depth[k] > 0)
+                    for k in range(len(self.frames))]
+        self.vworld: Dict[int, List] = {}
+        for fr, tid, cls, *box in self.veh.tolist():
+            k = int(np.argmin(np.abs(self.frames - fr)))
+            p = zm.vehicle_ground(box, self.depth[k], self.K[k], self.traj.R[k], self.traj.C[k], self.frame_wh)
+            if p is not None:
+                self.vworld.setdefault(int(tid), []).append((int(fr), p, box, int(cls), self.on_mask(self.cw0[k], box)))
+
+    def maps(self, k: int) -> Dict:
+        if k not in self.cache:
+            zm = self.zm
+            P = zm.pixels_to_world(self.depth[k], self.K[k], self.traj.R[k], self.traj.C[k])
+            s, lat = zm.along_track(P[..., [0, 2]], self.traj)
+            valid = self.depth[k] > 0
+            cw = self.cw0[k] & valid
+            surface = cw & np.isin(self.sem[k], self.road)     # what gets painted: road, not the vehicles on it
+            # left boundary of our direction: one-way > oncoming traffic on this surface > yellow centre line > no cut
+            fr = int(self.frames[k])
+            bound, cue = zm.direction_boundary(
+                self.one_way,
+                zm.oncoming_boundary(self.vworld, self.traj, self.fps, self.s_of_frame(fr)),
+                zm.yellow_marking_lat(self.rgb_small[k], self.sem[k], self.mark, lat, cw))
+            if bound is not None:
+                cw = cw & (lat >= bound)
+                surface = surface & (lat >= bound)
+            self.cache = {k: {"s": s, "lat": lat, "cw": cw, "surface": surface, "cue": cue}}   # one frame: in order
+        return self.cache[k]
+
+    def on_mask(self, mask: np.ndarray, box) -> bool:
+        """Is the ground point of a box (1280-wide frame pixels) on the given small-map mask (2-pixel tolerance)?"""
+        hh, ww = mask.shape
+        u = int(min(ww - 1, max(0, (box[0] + box[2]) / 2 * ww / self.frame_wh[0])))
+        v = int(min(hh - 1, max(0, box[3] * hh / self.frame_wh[1] - 1)))
+        return bool(mask[max(0, v - 2):v + 1, max(0, u - 2):u + 3].any())
+
+    def s_of_frame(self, f: int) -> float:
+        return float(np.interp(f, self.frames, self.traj.s))
+
+    def vehicles_at(self, f: int, zones: List[Tuple[float, float, str]]) -> List[Dict]:
+        """Vehicles seen within 2 frames of f, with their s, whether inside a zone and whether stopped."""
+        out = []
+        for tid, obs in self.vworld.items():
+            near = [o for o in obs if abs(o[0] - f) <= 2]
+            if not near:
+                continue
+            fr, p, box, cls, _ = near[0]
+            s, lat = self.zm.along_track(p[[0, 2]][None], self.traj)
+            s = float(s[0])
+            past = [o for o in obs if fr - self.fps * STOP_WINDOW_S <= o[0] <= fr]
+            speed = None
+            if len(past) >= 2 and past[-1][0] > past[0][0]:
+                speed = float(np.linalg.norm((past[-1][1] - past[0][1])[[0, 2]]) / ((past[-1][0] - past[0][0]) / self.fps))
+            stopped = speed is not None and speed < self.zm.STOP_MPS and (past[-1][0] - past[0][0]) / self.fps >= self.zm.STOP_S
+            k = int(np.argmin(np.abs(self.frames - fr)))
+            on_cw = self.on_mask(self.maps(k)["cw"], box)
+            inside = [code for s0, s1, code in zones if s0 <= s < s1] if on_cw else []
+            out.append({"box": box, "p": p, "s": s, "inside": inside, "stopped": stopped, "speed": speed})
+        return out
+
+
+STOP_WINDOW_S = 2.0
+NO_STOP_CODES = ("P.130", "P.131a", "P.131b", "P.131c")
+
+
+def lane_overlay(rm: Dict, k: int, lanes: Dict, regs: List[Dict], s_of: List[float], f: int, n: int, size):
+    """RGBA overlay (output size) of the zones on the ego lane, from metric depth: green where the lane is inside a zone,
+    a bright line where a zone starts, red where it ends."""
+    if k not in lanes:
+        lanes[k] = ego_lane(rm["road"][k], rm["marking"][k], rm["ego"][k], rm["depth"][k])
+    lane, depth = lanes[k], rm["depth"][k]
+    h, w = lane.shape
+    rgba = np.zeros((h, w, 4), np.uint8)
+    for r in regs:
+        d_start = s_of[min(r["start"], n - 1)] - s_of[f]
+        d_end = None if r["end"] is None else s_of[min(r["end"], n - 1)] - s_of[f]
+        if d_end is not None and d_end <= 0:
+            continue
+        inside = lane & (depth >= max(d_start, 0)) & (depth <= (d_end if d_end is not None else 1e9))
+        rgba[inside] = (46, 200, 110, 90)
+        if d_start > 0:
+            rgba[lane & (np.abs(depth - d_start) < max(0.6, 0.04 * d_start))] = (90, 255, 150, 230)
+        if d_end is not None:
+            rgba[lane & (np.abs(depth - d_end) < max(0.6, 0.04 * d_end))] = (255, 80, 80, 230)
+    return Image.fromarray(rgba, "RGBA").resize(size, Image.NEAREST)
+
+
+def draw_geo(canvas: Image.Image, geo: "GeoClip", f: int, regs: List[Dict], H: int, f_small, f_mid,
+             entry_codes: frozenset = frozenset()) -> None:
+    """Zone on the carriageway (world-anchored), vehicles inside / stopped, and a top-down inset of the road.
+    Signs of extent kind road_entry (no-entry, Art. 26.3) have no zone: they are drawn as a line at the entry point."""
+    k = int(np.argmin(np.abs(geo.frames - f)))
+    m = geo.maps(k)
+    zones = [(geo.s_of_frame(r["start"]), geo.s_of_frame(r["end"]) if r["end"] is not None else np.inf, r["sign"])
+             for r in regs if r["sign"] not in entry_codes]
+    entries = [(geo.s_of_frame(r["start"]), r["sign"]) for r in regs if r["sign"] in entry_codes]
+    h, w = m["cw"].shape
+    rgba = np.zeros((h, w, 4), np.uint8)
+    for s0, s1, code in zones:
+        rgba[m["surface"] & (m["s"] >= s0) & (m["s"] < s1)] = (46, 200, 110, 95)
+        rgba[m["surface"] & (np.abs(m["s"] - s0) < 0.8)] = (90, 255, 150, 235)
+        if np.isfinite(s1):
+            rgba[m["surface"] & (np.abs(m["s"] - s1) < 0.8)] = (255, 80, 80, 235)
+    for s0, code in entries:      # no-entry signs (Art. 26.3): a line at the point of entry, no area
+        rgba[m["surface"] & (np.abs(m["s"] - s0) < 0.8)] = (255, 200, 60, 235)
+    ov = Image.fromarray(rgba, "RGBA").resize((W_OUT, H), Image.Resampling.BILINEAR)
+    canvas.paste(ov, (0, 0), ov)
+    dr = ImageDraw.Draw(canvas, "RGBA")
+    s_ego = geo.s_of_frame(f)
+    y_txt = H - 150
+    for s0, s1, code in zones:
+        if s0 - s_ego > 0.5:
+            dr.text((W_OUT // 2 + 140, y_txt), f"{code} zone starts in ~{s0 - s_ego:.0f} m", font=f_mid,
+                    fill=(90, 255, 150), stroke_width=2, stroke_fill=(0, 0, 0))
+            y_txt -= 24
+    for s0, code in entries:
+        if s0 - s_ego > 0.5:
+            dr.text((W_OUT // 2 + 140, y_txt), f"{code} no-entry point in ~{s0 - s_ego:.0f} m", font=f_mid,
+                    fill=(255, 200, 60), stroke_width=2, stroke_fill=(0, 0, 0))
+            y_txt -= 24
+    vs = geo.vehicles_at(f, zones)
+    for v in vs:
+        sx, sy = W_OUT / geo.frame_wh[0], H / geo.frame_wh[1]
+        x1, y1, x2, y2 = v["box"][0] * sx, v["box"][1] * sy, v["box"][2] * sx, v["box"][3] * sy
+        bad = v["stopped"] and any(c in NO_STOP_CODES for c in v["inside"])
+        col = (235, 50, 50) if bad else (245, 160, 40) if v["inside"] else (170, 170, 170)
+        dr.rectangle([x1, y1, x2, y2], outline=col, width=3 if v["inside"] else 1)
+        if v["inside"]:
+            tag = ("STOPPED in " if v["stopped"] else "in ") + ",".join(v["inside"])
+            dr.text((x1, y2 + 2), tag, font=f_small, fill=col, stroke_width=2, stroke_fill=(0, 0, 0))
+    # top-down inset: ego at the bottom centre, heading up, 3 px per metre
+    S, sc = 240, 3.0
+    x0, y0 = W_OUT - S - 10, 10
+    dr.rectangle([x0, y0, x0 + S, y0 + S], fill=(15, 20, 25, 200))
+    Rk, Ck = geo.traj.R[k], geo.traj.C[k]
+    fwd = (Rk @ np.array([0, 0, 1.0]))[[0, 2]]
+    fwd /= np.linalg.norm(fwd) + 1e-9
+    right = np.array([fwd[1], -fwd[0]])
+
+    def to_px(p):
+        d = np.asarray(p)[[0, 2]] - Ck[[0, 2]]
+        return x0 + S / 2 + float(d @ right) * sc, y0 + S - 25 - float(d @ fwd) * sc
+
+    pts = [to_px(c) for c in geo.traj.C]
+    dr.line(pts, fill=(140, 140, 140), width=2)
+    for s0, s1, _ in zones:
+        seg = [to_px(c) for c, s in zip(geo.traj.C, geo.traj.s) if s0 <= s < s1]
+        last = geo.traj.C[-1]
+        if np.isinf(s1) and len(geo.traj.C) > 1:              # open zone: continue ahead of the last pose
+            hdg = (geo.traj.R[-1] @ np.array([0, 0, 1.0]))
+            seg.append(to_px(last + hdg * 40))
+        if len(seg) >= 2:
+            dr.line(seg, fill=(46, 200, 110), width=9)
+    for v in vs:
+        bad = v["stopped"] and any(c in NO_STOP_CODES for c in v["inside"])
+        col = (235, 50, 50) if bad else (245, 160, 40) if v["inside"] else (170, 170, 170)
+        cx, cy = to_px(v["p"])
+        if x0 < cx < x0 + S and y0 < cy < y0 + S:
+            dr.ellipse([cx - 4, cy - 4, cx + 4, cy + 4], fill=col)
+    ex, ey = x0 + S / 2, y0 + S - 25
+    dr.polygon([(ex, ey - 9), (ex - 6, ey + 6), (ex + 6, ey + 6)], fill=(255, 255, 255))
+    dr.text((x0 + 6, y0 + 4), "top view (approx.)", font=f_small, fill=(220, 220, 220))
+    dr.text((x0 + 6, y0 + S - 20), f"our side: {m['cue']}", font=f_small, fill=(220, 220, 220))
+
+
 def render(clip: str, video: Path, data: Dict, gold: Dict, speed: List, onto, out: Path, ffmpeg: str,
-           road: bool = True) -> None:
+           road: bool = True, roadmap: Optional[Dict] = None, geo: Optional["GeoClip"] = None) -> None:
     cap = cv2.VideoCapture(str(video))
     fps = cap.get(cv2.CAP_PROP_FPS) or 30.0
     n = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
@@ -192,6 +448,7 @@ def render(clip: str, video: Path, data: Dict, gold: Dict, speed: List, onto, ou
     vp = horizon(video, W_OUT, H)
     hood = H * 0.80          # band stops above the bonnet
     far_m = 60.0
+    lanes: Dict[int, np.ndarray] = {}
     x_of = lambda f: int(140 + (W_OUT - 160) * f / max(1, n - 1))  # noqa: E731
     for f in range(n):
         ok, img = cap.read()
@@ -201,9 +458,27 @@ def render(clip: str, video: Path, data: Dict, gold: Dict, speed: List, onto, ou
         canvas = Image.new("RGB", (W_OUT, Ht), (24, 28, 34))
         canvas.paste(Image.fromarray(cv2.cvtColor(img, cv2.COLOR_BGR2RGB)), (0, 0))
         dr = ImageDraw.Draw(canvas, "RGBA")
+        zone_regs = [r for r in sys_regs if road and r["ok"] and r["start"] is not None]
+        if geo is not None:
+            draw_geo(canvas, geo, f, zone_regs, H, f_small, f_mid,
+                     frozenset(c for c in onto.main_codes() if onto.extent_kind(c) == "road_entry"))
+            dr = ImageDraw.Draw(canvas, "RGBA")
+            zone_regs = []
+        if roadmap is not None and zone_regs:
+            # zone on the ego lane from segmentation + metric depth (see load_roadmap / ego_lane)
+            k = int(np.argmin(np.abs(roadmap["frames"] - f)))
+            ov = lane_overlay(roadmap, k, lanes, zone_regs, s_of, f, n, (W_OUT, H))
+            canvas.paste(ov, (0, 0), ov)
+            dr = ImageDraw.Draw(canvas, "RGBA")
+            for r in zone_regs:
+                d_start = s_of[min(r["start"], n - 1)] - s_of[f]
+                if 0 < d_start < 60:
+                    dr.text((W_OUT // 2 + 120, H - 150), f"{r['sign']} zone starts in ~{d_start:.0f} m", font=f_mid,
+                            fill=(90, 255, 150), stroke_width=2, stroke_fill=(0, 0, 0))
+            zone_regs = []
         # zone on the road: distances ahead from the overlay-speed s axis (approximate flat-road projection)
         cam_near = max(1.5, 1.3 * 0.35 * W_OUT / max(hood - vp[1], 1))   # distance seen at the bonnet edge
-        for r in [r for r in sys_regs if road and r["ok"] and r["start"] is not None]:
+        for r in zone_regs:
             d_start = s_of[min(r["start"], n - 1)] - s_of[f]
             d_end = None if r["end"] is None else s_of[min(r["end"], n - 1)] - s_of[f]
             if d_end is not None and d_end <= cam_near:
@@ -296,7 +571,13 @@ def main() -> None:
     ap.add_argument("--clips", nargs="*", default=None, help="clip ids or 8-char prefixes (default: all)")
     ap.add_argument("--speed-mps", type=float, default=8.0, help="ego_s constant speed used by the run")
     ap.add_argument("--concat", default=None, help="also join all rendered clips into <out>/<name>")
-    ap.add_argument("--no-road", action="store_true", help="skip the approximate zone band drawn on the road")
+    ap.add_argument("--no-road", action="store_true", help="skip the zone drawn on the road")
+    ap.add_argument("--geo", default=None,
+                    help="verdict-geo-maps output folder (geo/<clip>.npz, labels.json): zone on the carriageway anchored to "
+                         "the road with visual odometry + metric depth, vehicles inside the zone, top-down inset")
+    ap.add_argument("--roadmaps", default=None,
+                    help="verdict-road-maps output (<clip>.npz): draw the zone on the segmented ego lane with metric depth "
+                         "instead of the flat-road approximation")
     args = ap.parse_args()
 
     import imageio_ffmpeg
@@ -313,9 +594,18 @@ def main() -> None:
         video = Path(args.clips_dir) / clip / "video.mp4"
         fps = cv2.VideoCapture(str(video)).get(cv2.CAP_PROP_FPS) or 30.0
         data = load_clip(Path(args.work), clip, onto, fps, args.speed_mps)
+        geo = None
+        if args.geo and (Path(args.geo) / "geo" / f"{clip}.npz").exists():
+            labels = {int(k): v for k, v in json.loads((Path(args.geo) / "labels.json").read_text(encoding="utf-8")).items()}
+            spd = load_speed(Path(args.telemetry) if args.telemetry else None, clip)
+            n_fr = int(cv2.VideoCapture(str(video)).get(cv2.CAP_PROP_FRAME_COUNT))
+            one_way = any(t["cls"] == "One way street" for t in data["tracks"])
+            geo = GeoClip(Path(args.geo) / "geo" / f"{clip}.npz", labels, video, ego_s(spd, n_fr, fps, args.speed_mps), fps,
+                          one_way)
         render(clip, video, data, load_labels(Path(args.labels) if args.labels else None, clip),
                load_speed(Path(args.telemetry) if args.telemetry else None, clip), onto, out / f"{clip}.mp4", ffmpeg,
-               road=not args.no_road)
+               road=not args.no_road, roadmap=load_roadmap(Path(args.roadmaps) if args.roadmaps else None, clip),
+               geo=geo)
         done.append(out / f"{clip}.mp4")
         print("->", done[-1], flush=True)
     if args.concat and done:

@@ -1,0 +1,13 @@
+# X1 small-sign settings on RoadBuddy (reports/11): far speed-limit signs are only visible in a few frames, so the
+# detector runs on every frame with a lower confidence threshold; everything else as smoke_roadbuddy.
+experiment: x1_smallsign
+ego_s:
+  method: constant_speed
+  fps: 0.6
+  speed_mps: 8.0
+detect_track:
+  imgsz: 1920
+  frame_stride: 1
+  conf: 0.15
+packet:
+  variant: I4

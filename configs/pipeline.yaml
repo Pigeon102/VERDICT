@@ -51,6 +51,8 @@ packet:
   i0_num_frames: 8
   i0_max_width: 1280        # I0 frames are downscaled to this width (8 x 2560 px frames overflow a 16k context)
   skip_unmapped: true       # no packet for tracks whose top-k has no ontology regulation code (lights, arrows...)
+  i0_around_candidate: false  # I0: sample the frames around the candidate's track instead of the whole clip
+  i0_pad_frames: 15
 
 mllm:
   endpoint: http://localhost:8000/v1
@@ -60,6 +62,8 @@ mllm:
   confidence_temperature: 0.7
   sample_confidence: false  # true: N extra samples per packet for the agreement confidence (slower)
   schema_mode: response_format   # response_format | guided_json (old vLLM) | none
+  force_schema: false       # true: every packet variant gets the answer schema (fair I0-I3 vs I4 comparison)
+  code_glossary: false      # true: the system prompt lists every allowed sign code with its name (fair I0-I3 vs I4)
 
 reasoning:
   event_conf_min: 0.7       # events above this confidence can invalidate a later end choice

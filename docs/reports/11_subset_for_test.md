@@ -164,20 +164,88 @@ Phát hiện:
 4. Gần như mọi vùng đều để mở, khớp với nhãn (mục 7), nên chỉ số "quyết định kết thúc đúng" ở đây chủ yếu đo việc VLM không bịa ra điểm kết thúc. Muốn đo điểm kết thúc thật cần video dài.
 5. Lượt I0 đầu tiên lỗi vì 8 frame nguyên cỡ 2560×1440 vượt 16k token. Đã sửa: frame I0 thu về tối đa 1280 px (`packet.i0_max_width`).
 
-### 9.1 VLM một mình so với pipeline (cùng Qwen3.5-4B, notebook v2)
+### 9.1 VLM một mình so với pipeline: lượt chạy công bằng (notebook v4, 09/11/2026)
 
-| Cấu hình | Đầu vào | Câu trả lời dùng được (đúng schema) | Có nhắc mã QCVN nào | Biển đã gán nhãn được nhắc tới |
-| --- | --- | --- | --- | --- |
-| I0 | 8 frame thô, không schema, không ontology | 0/110 | 0/110 | 0/41 |
-| I1 | ảnh cắt biển, không chữ, không schema | 0/110 | 0/110 | 0/41 |
-| I4 | gói đầy đủ + luật ontology + schema | 110/110 | 110/110 | 30/41 |
+Lượt đầu (v2) chưa công bằng: I0/I1 không có schema và không có bảng tra mã, còn I0 đưa cùng một bộ frame cho mọi ứng viên trong clip. Lượt v3 thêm schema cho tất cả, nhưng thiếu bảng tra mã, nên I0/I1 chọn bừa những mã đầu danh sách (DP.133–135). Lượt v4 dưới đây là lượt dùng để báo cáo.
 
-- **VLM một mình không cho ra câu trả lời dùng được.** Không có schema và ontology, Qwen3.5-4B tự đặt cấu trúc JSON riêng, không dùng mã QCVN, và bịa nội dung luật. Ví dụ, ở clip có P.130 và P.102 nó viết về "biển cấm rẽ trái"; ở I1 nó tạo một "điều khoản 4.2.1" lặp chữ liên tục. Có 4 câu trả lời I0 và 1 câu I1 bị lặp chữ.
-- Bảng này so "mô hình một mình không ràng buộc" với "pipeline". Ma trận đầy đủ trong đặc tả còn một ô **I0 có schema**, chưa chạy. Cần chạy ô này để tách phần đóng góp của schema khỏi phần của gói bằng chứng.
-- **Đọc số tốc độ:** ở 68586eba, khi chỉ có ảnh cắt (I1), mô hình đọc đúng "60 km/h" (nhãn: 60). Cùng clip đó ở I4, nó chép số 40 từ phần chữ của detector. Đây là bằng chứng thứ hai cho giả thuyết 2, nhưng mới là 1 ca: ở các ứng viên P.127 khác trong I1, mô hình không nhắc tới số nào. Điều khoản mô hình trích ("Điều 10, Khoản 1") là bịa.
-- Hệ quả cho thiết kế: phải giữ schema và ontology. Số tốc độ nên lấy từ bước đọc ảnh cắt (OCR hoặc VLM chỉ xem ảnh), không đưa số đoán từ tên lớp detector vào gói, hoặc nếu đưa thì phải kèm độ tin cậy thấp.
+**Thiết lập** (`configs/experiments/x3_fair.yaml`):
+- **Câu hỏi:** mỗi ứng viên biển (một track của detector) là một câu hỏi: "trả về MỘT quy định dạng JSON: mã QCVN, tham số, sự kiện kết thúc vùng hoặc 'open', các ID bằng chứng".
+- **Tập câu hỏi:** 24 clip, 82 ứng viên (track có mã thuộc ontology), giống nhau ở mọi dòng. Câu hỏi nằm ở `results/kaggle_vlm_run_v4/out/results/work_*/<clip>/packets/`, câu trả lời ở `ir_raw.jsonl`.
+- **Công bằng:** mọi dòng dùng cùng schema đầu ra (giải mã có ràng buộc), cùng bảng tra mã và tên biển (`mllm.code_glossary`), cùng mô hình Qwen3.5-4B, cùng temperature 0. I0 nhận các frame quanh lúc track của ứng viên xuất hiện.
+- **Đáp án:** bản nhãn v2, 41 quy định (31 nếu bỏ nhãn độ tin cậy thấp).
+- **Các dòng:**
+  - B0: không có mô hình; mã top-1 của detector, tham số suy từ tên lớp, điểm kết thúc là sự kiện hợp lệ đầu tiên (`scripts/baseline_rules_only.py`).
+  - I0: mô hình chỉ xem frame.
+  - I1: mô hình chỉ xem ảnh cắt biển.
+  - I4: mô hình xem gói bằng chứng đầy đủ.
 
-## 10. Lệnh
+  Câu trả lời của cả bốn dòng đều đi qua cùng validator và ASP.
+
+| Dòng | Biển được nêu đúng mã (nội dung câu trả lời) | Vùng được chấp nhận đúng mã (biển xe đã qua) | Quyết định kết thúc đúng | Biển thừa | Số tốc độ đúng (P.127) |
+| --- | --- | --- | --- | --- | --- |
+| B0 không mô hình | 30/41 (73%) | 22/30 (73%) | 20/22 | 18 | 0/8 |
+| I0 chỉ frame | 15/41 (37%) | 1/30 (3%) | 1/1 | 2 | 0/8 |
+| I1 chỉ ảnh cắt | 10/41 (24%) | 6/30 (20%) | 6/6 | 31 | 0/8 |
+| I4 pipeline | 28/41 (68%) | 20/30 (67%) | 19/20 | 13 | 1/8 |
+
+Bỏ các nhãn độ tin cậy thấp: nêu đúng mã B0 26/31, I0 11/31, I1 8/31, I4 25/31; vùng đúng B0 19/23, I0 1/23, I1 5/23, I4 18/23. Chi tiết: `results/subset_for_test/zones_report_fair_v4_{all,skiplow}.md`.
+
+Kết luận:
+1. **Mô hình chạy một mình nhận ra được một phần biển (15/41) nhưng câu trả lời không kiểm chứng được.** Nó trích ID bằng chứng không tồn tại (86 lần) và không xác định được điểm kết thúc (56 lần `end_unknown`), nên chỉ 1/30 vùng qua được. Vì vậy phải giữ thiết kế: bằng chứng có ID, biểu mẫu cố định, luật ASP. M2 dùng lại thiết kế này với track xe và đa giác vùng thay cho frame thô.
+2. **Trong pipeline, mô hình chỉ ngang chứ không hơn detector + luật (B0).** Mô hình đổi mã của detector 14 lần, cả 14 lần đều sai (P.127 thành DP.134, P.106a thành DP.133), và validator chặn hết. Với mã biển, detector là đủ; validator phải giữ làm lưới an toàn.
+3. **Số tốc độ chưa có ai đọc được:** B0 đúng 0/8, I4 đúng 1/8. Cần một bước đọc riêng trên ảnh cắt.
+4. **Giá trị của mô hình phải được chứng minh ở những dữ kiện detector không cung cấp được:** chữ và hình trên biển phụ, số tốc độ, nút giao hay ngõ hẻm, biển có áp dụng cho đường của xe không, và trong M2 là hành vi xe (dừng, đỗ, đi trong làn nào). Subset hiện tại không có các dữ kiện này. Benchmark tiếp theo phải xây quanh chúng, và kết quả sẽ quyết định với từng loại dữ kiện: dùng mô hình hay bộ đọc riêng, đưa gì vào gói bằng chứng, chọn mô hình nào (≤13B), và ngưỡng từ chối trả lời.
+
+Giới hạn: nhãn v2 là đề xuất của Sonnet, mới kiểm một phần, nên phải chấm lại khi Nhân xác nhận. Mới thử một mô hình (Qwen3.5-4B) trên 24 clip ngắn.
+
+## 10. Đặt vùng hiệu lực lên mặt đường (nền cho M2)
+
+Mục tiêu: vùng hiệu lực phải là một vùng gắn với mặt đường, phủ mọi làn của phần đường cùng chiều đi, bám đường cong và cố định giữa các frame, để M2 kiểm tra được xe khác có nằm trong vùng hay không. Hai bản đầu đều sai cách biểu diễn: bản 1 dùng phép chiếu mặt phẳng với tiêu cự giả định; bản 2 chỉ tô làn của xe mình ±1,75 m, tính lại từng frame. Bản 3 dưới đây là bản dùng.
+
+**Phương pháp** (`src/verdict/geometry/zone_map.py`, notebook Kaggle `verdict-geo-maps`, `scripts/render_zone_video.py --geo`):
+1. **Thông số camera và depth:** MoGe-2 cho thông số camera và depth theo mét ở từng frame (cứ 3 frame lấy 1). Tiêu cự ước lượng khoảng 0,69 × chiều rộng ảnh, trong khi bản cũ giả định 0,42.
+2. **Quỹ đạo xe:** ORB + essential matrix, chỉ dùng điểm trên vật đứng yên (theo Mask2Former Mapillary), cho hướng và góc quay. Độ dài mỗi bước lấy từ tốc độ đọc trên dashcam, nên trục quãng đường khớp với trục của M1.
+3. **Vị trí dọc theo đường:** mỗi pixel mặt đường được chiếu ra tọa độ thế giới bằng depth, thông số camera và vị trí camera, rồi tính (s, độ lệch ngang) so với quỹ đạo.
+4. **Phần đường cùng chiều đi:** mặt đường nối với vị trí xe mình, ở mỗi hàng pixel bị chặn bởi dải phân cách, rào chắn, lề đường hoặc vỉa hè. Xe và người trên đường không làm cắt phần đường này.
+5. **Vùng trong một frame:** các pixel mặt đường thuộc phần đường cùng chiều đi có s ∈ [s bắt đầu, s kết thúc). Biển cấm đi vào (`road_entry`, Điều 26.3) không có vùng, chỉ vẽ một vạch tại điểm đi vào.
+6. **Tách chiều xe chạy:** phần đường cùng chiều đi được cắt ở bên trái theo thứ tự tin cậy:
+   - có biển "One way street" thì không cắt;
+   - có xe chạy ngược chiều (tốc độ dọc theo đường < −1,5 m/s) mà điểm tiếp đất nằm trên cùng mặt đường với mình, tức đường hai chiều không phân cách, thì cắt cách chiếc xe ngược chiều gần nhất nửa làn;
+   - có vạch tim màu vàng thì cắt tại vạch. Dấu hiệu này bị bỏ qua khi chính mặt đường cũng ngả vàng (đèn natri ban đêm);
+   - còn lại thì dải phân cách và rào chắn đã giới hạn sẵn, không cắt thêm.
+
+   Trên 24 clip (`results/zone_geometry/direction_cues.md`): 33% frame dùng xe ngược chiều, 1% dùng vạch vàng, 5% là đường một chiều, 61% đã có phân cách hoặc chỉ một chiều.
+7. **Xe khác:** YOLO bản COCO + ByteTrack. Lấy điểm tiếp đất của xe (depth ở dải dưới của ô) ra tọa độ thế giới. Xe "trong vùng" khi s nằm trong vùng và điểm tiếp đất thuộc phần đường cùng chiều đi. Xe "đứng yên" khi tốc độ theo tọa độ thế giới dưới 1 m/s trong ít nhất 2 giây. Xe đứng yên trong vùng P.130/P.131 được đánh dấu đỏ.
+
+**Độ chính xác của quỹ đạo** (`scripts/eval_trajectory.py`, `results/zone_geometry/trajectory_report.md`): so quỹ đạo từ visual odometry với GPS in trên dashcam ở cùng các frame, khớp bằng phép xoay + tịnh tiến, không co giãn. **Sai số hình dạng có trung vị 2,7 m, tối đa 5,2 m, trên 14 clip** có ít nhất 4 điểm GPS và quãng đường GPS từ 20 m trở lên. Hai clip (44790612, 4169b9fc) có hướng lệch 30–45° do visual odometry trôi. Độ phân giải của GPS khoảng 1 m.
+
+**Giới hạn:**
+- Đường hai chiều không phân cách mà trong khung hình không có xe ngược chiều lẫn vạch vàng thì chưa tách được. Cần nhớ ranh giới từ các đoạn trước trên cùng con đường, hoặc dùng mô hình tìm làn chuyên dụng.
+- Trong nút giao lớn, xe đi ngang hoặc rẽ có thể bị coi là xe ngược chiều (ví dụ clip 5913f9d3). Thường thì vùng hiệu lực kết thúc ngay ở nút giao nên ảnh hưởng ít, nhưng cần lọc theo hướng chuyển động.
+- Depth và thông số camera đến từ một mô hình ảnh đơn, nên vị trí chỉ chính xác ở mức vài mét. Điều này đủ để biết xe có trong vùng hay không, nhưng chưa đủ để xác định từng làn.
+- Luật "đứng yên trong vùng cấm dừng đỗ" chưa có ngoại lệ: xe buýt ở trạm, xe dừng chờ đèn hoặc vì kẹt xe vẫn bị đánh dấu. Phần này là luật của M2, phải đưa vào ASP.
+- Chưa có nhãn để chấm "xe X có trong vùng không". Cần gán tay khoảng 200 trường hợp để đo precision và recall.
+
+### 10.1 Bỏ sót biển nhỏ và đọc số tốc độ
+
+Clip 341c6494 không có vùng 70 km/h vì pipeline không tạo được track cho biển này: biển nhỏ, nằm cao bên phải, chỉ thấy rõ trong vài frame, mà detector chỉ chạy mỗi 3 frame với ngưỡng 0,25. Detector có lớp "Speed limit 70", nhưng dữ liệu huấn luyện chủ yếu là biển ở giữa ảnh (biểu đồ nhãn của E1). Detector đọc số tốc độ sai ở cả 8/8 nhãn P.127.
+
+Ba thay đổi, chấm bằng baseline không mô hình B0 trên cùng 24 clip và cùng đáp án (`results/subset_for_test/zones_report_smallsign_final.md`):
+1. `configs/experiments/x1_smallsign.yaml`: detector chạy trên mọi frame, ngưỡng 0,15 (notebook Kaggle `verdict-small-signs`).
+2. `events.from_tracks`: chỉ sinh `same_family_sign` khi biển sau thật sự là biển khác, tức bắt đầu sau biển trước ít nhất 3 giây và có số khác nếu đã đọc được số. Track trùng của cùng một biển và các biển cùng giàn không còn làm kết thúc vùng của nhau.
+3. `scripts/read_speed_crops.py`: RapidOCR đọc số trên ảnh cắt phóng to (phần trong viền đỏ), bỏ phiếu giữa các ảnh cắt. Số này thay cho số đoán từ tên lớp; đọc không được thì để trống.
+
+| | Cấu hình cũ | Cấu hình mới |
+| --- | --- | --- |
+| Tìm đúng biển (biển xe đã qua) | 22/30 | 27/30 |
+| Quyết định kết thúc đúng | 20/22 | 26/27 |
+| Kết thúc nhầm | 1 | 0 |
+| Số tốc độ đúng (P.127) | 0/8 | 6/8 |
+| Biển thừa (phần lớn là biển ngoài phạm vi 9 mã) | 18 | 39 |
+
+Hai ca tốc độ còn sai (688c7015, 7129cec7) là giàn biển có 80 và 60 cho hai loại xe: hệ thống ra cả hai số, còn nhãn chỉ ghi 80. Muốn đúng phải đọc biển phụ loại xe và gán số cho đúng loại xe hoặc làn, tức phần biển theo làn / theo loại xe. Số track tăng từ 82 lên 166 vì một biển bị tách thành nhiều track; việc này chưa làm sai kết quả nhờ thay đổi 2, nhưng nên gộp track ngay trong tracker.
+
+## 11. Lệnh
 
 ```bash
 # nhập nhãn (máy nào cũng chạy được)

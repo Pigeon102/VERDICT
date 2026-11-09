@@ -10,7 +10,7 @@ from __future__ import annotations
 import json
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Callable, Dict, List, Optional
+from typing import Any, Callable, Dict, List, Optional, Tuple
 
 from verdict.schemas.io import Event, OcrResult, SignGroup, Track
 from verdict.schemas.packet import EvidencePacket, SceneObservationGraph
@@ -191,7 +191,13 @@ def events(ctx: Context) -> None:
     _need(ctx, "tracks.jsonl", "ego_s.csv")
     states = read_ego_csv(ctx.f("ego_s.csv"))
     family = {c: e["family"] for c, e in ctx.onto.entries.items() if e.get("family")}
-    groups = [from_tracks(ctx.tracks(with_candidates=False), ctx.onto.class_map(), states, family)]
+    values = {}
+    if ctx.f("speeds.json").exists():      # numbers read from the sign crops (scripts/read_speed_crops.py)
+        values = {int(k): v["speed_kmh"] for k, v in json.loads(ctx.f("speeds.json").read_text(encoding="utf-8")).items()
+                  if v.get("speed_kmh")}
+    fps = (ctx.meta() or {}).get("fps") or 30.0
+    groups = [from_tracks(ctx.tracks(with_candidates=False), ctx.onto.class_map(), states, family, values,
+                          min_gap_frames=round(3 * fps))]
     scores = ctx.f("intersection_scores.json")     # written by the X5 model when available
     if scores.exists():
         sc = json.loads(scores.read_text(encoding="utf-8"))
@@ -228,9 +234,9 @@ def load_graph(path: Path) -> SceneObservationGraph:
     return SceneObservationGraph(nodes=d["nodes"], edges=[tuple(e) for e in d["edges"]])
 
 
-def _i0_frames(ctx: Context, n: int, max_width: int = 0) -> List[str]:
-    """n frames spread over the clip for I0; video frames are downscaled to max_width (0 = keep), since
-    8 full 2560x1440 frames exceed a 16k-token context."""
+def _i0_frames(ctx: Context, n: int, max_width: int = 0, span: Optional[Tuple[int, int]] = None) -> List[str]:
+    """n frames spread over the clip (or over span = (first, last) frame) for I0; video frames are downscaled to
+    max_width (0 = keep), since 8 full 2560x1440 frames exceed a 16k-token context."""
     from verdict.perception.frames import frame_files, iter_frames, num_frames
 
     src = ctx.source
@@ -241,7 +247,8 @@ def _i0_frames(ctx: Context, n: int, max_width: int = 0) -> List[str]:
     import cv2
 
     total = num_frames(src)
-    wanted = {int(i * total / n) for i in range(n)}
+    a, b = (0, total - 1) if span is None else (max(0, span[0]), min(total - 1, span[1]))
+    wanted = {a + int(i * (b - a + 1) / n) for i in range(n)}
     out_dir = ctx.f("i0_frames")
     out_dir.mkdir(exist_ok=True)
     paths = []
@@ -261,15 +268,23 @@ def packet(ctx: Context) -> None:
     _need(ctx, "scene_graph.json")
     c = ctx.cfg["packet"]
     g = load_graph(ctx.f("scene_graph.json"))
-    frames = _i0_frames(ctx, c["i0_num_frames"], c.get("i0_max_width", 0)) if c["variant"] == "I0" else None
+    i0 = c["variant"] == "I0"
+    frames = _i0_frames(ctx, c["i0_num_frames"], c.get("i0_max_width", 0)) if i0 else None
     signs = sorted(g.of_kind("sign"))
     if c.get("skip_unmapped", True):
         # a track whose top-k holds no regulation code of the ontology (traffic light, mandatory arrow...) gets no
         # packet: otherwise the MLLM invents a code for it and the non-blocking sign_not_in_candidates lets it through
         main = set(ctx.onto.main_codes())
         signs = [sid for sid in signs if any(code in main for code, _ in g.nodes[sid].get("codes", []))]
-    packets = [build(g, sid, ctx.onto, c["variant"], frames=frames, max_events=c["max_events"],
-                     detector_top_k=c["detector_top_k"]) for sid in signs]
+    spans = {}
+    if i0 and c.get("i0_around_candidate", False):
+        # frames-only still has to say which sign is asked about: sample around the candidate's track (S<track_id>)
+        pad = c.get("i0_pad_frames", 15)
+        spans = {f"S{t.track_id}": (min(t.frames) - pad, max(t.frames) + pad) for t in ctx.tracks(with_candidates=False)
+                 if t.frames}
+    packets = [build(g, sid, ctx.onto, c["variant"],
+                     frames=_i0_frames(ctx, c["i0_num_frames"], c.get("i0_max_width", 0), spans[sid]) if sid in spans
+                     else frames, max_events=c["max_events"], detector_top_k=c["detector_top_k"]) for sid in signs]
     write_jsonl(ctx.f(f"packets/{c['variant']}.jsonl"), packets)
 
 
@@ -288,10 +303,19 @@ def mllm(ctx: Context) -> None:
     if not c.get("model") or c["model"] == "TBD":
         raise StageError("set mllm.model (the name served by vLLM) in the experiment config or with --model")
     schema = json.loads(ctx.onto_build["output_schema"].read_text(encoding="utf-8"))
+    glossary = ""
+    if c.get("code_glossary", False):
+        # the answer options of semantic.sign with their names: without them a model that only sees images can pick a
+        # code from the enum but cannot know which code means which sign (it then takes the first ones, DP.133-135)
+        glossary = " Các mã biển hợp lệ cho semantic.sign: " + "; ".join(
+            f"{code} = {ctx.onto.entries[code]['name']}" for code in sorted(ctx.onto.main_codes())) + "."
     rows = []
     for p in read_packets(ctx.f(f"packets/{variant}.jsonl")):
         msgs = messages(p)
-        js = schema if p.constrained_output else None
+        if glossary:
+            msgs[0] = {**msgs[0], "content": msgs[0]["content"] + glossary}
+        # force_schema gives every variant the answer schema, so I0-I3 are compared with I4 on content, not on format
+        js = schema if p.constrained_output or c.get("force_schema", False) else None
         raw = chat(msgs, c["endpoint"], c["model"], c["temperature"], json_schema=js,
                    schema_mode=c.get("schema_mode", "response_format"))[0]
         row = {"candidate_id": p.candidate_id, "raw": raw}

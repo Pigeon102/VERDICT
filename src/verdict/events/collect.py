@@ -17,15 +17,20 @@ from verdict.schemas.io import EgoState, Event, Track
 
 
 def from_tracks(tracks: List[Track], class_map: Dict[str, str], states: List[EgoState],
-                family: Optional[Dict[str, str]] = None) -> List[Event]:
+                family: Optional[Dict[str, str]] = None, values: Optional[Dict[int, object]] = None,
+                min_gap_frames: int = 90) -> List[Event]:
     """One event per tracked sign, typed by its QCVN code.
 
-    `family` maps a code to its family (e.g. P.127 -> "speed_limit"); a sign of
-    a family already seen earlier also yields a `same_family_sign` event.
+    `family` maps a code to its family (e.g. P.127 -> "speed_limit"); a later sign of a family already seen yields a
+    `same_family_sign` event only when it is a different sign: it must start at least `min_gap_frames` after the
+    previous one of that family ended (overlapping or adjacent tracks are one sign split by the tracker, or signs of
+    one gantry for different vehicles), and when both values are known (`values`: track id -> value read from the
+    crop, e.g. the speed) they must differ (a repeated sign with the same value does not replace anything).
     """
     family = family or {}
+    values = values or {}
     events: List[Event] = []
-    seen_family = set()
+    last_of_family: Dict[str, Track] = {}
     for t in sorted(tracks, key=lambda t: max(t.frames)):
         if t.is_supplement:
             continue
@@ -38,10 +43,15 @@ def from_tracks(tracks: List[Track], class_map: Dict[str, str], states: List[Ego
         events.append(Event(f"T{t.track_id}", code, frame, s, conf, "x1_detector"))
         fam = family.get(code)
         if fam:
-            if fam in seen_family:
-                events.append(Event(f"T{t.track_id}F", "same_family_sign", frame, s, conf, "x1_detector",
-                                    attrs={"family": fam, "code": code}))
-            seen_family.add(fam)
+            prev = last_of_family.get(fam)
+            if prev is not None:
+                separate = min(t.frames) - max(prev.frames) >= min_gap_frames
+                v_new, v_old = values.get(t.track_id), values.get(prev.track_id)
+                differs = v_new is None or v_old is None or v_new != v_old
+                if separate and differs:
+                    events.append(Event(f"T{t.track_id}F", "same_family_sign", frame, s, conf, "x1_detector",
+                                        attrs={"family": fam, "code": code}))
+            last_of_family[fam] = t
     return events
 
 
