@@ -123,16 +123,18 @@ def pixels_to_world(depth: np.ndarray, K: np.ndarray, R: np.ndarray, C: np.ndarr
 
 
 def ground_plane_depth(depth: np.ndarray, K: np.ndarray, road: np.ndarray, iters: int = 200, tol: float = 0.08,
-                       max_z: float = 35.0, seed: int = 0) -> Optional[np.ndarray]:
+                       max_z: float = 35.0, seed: int = 0, return_plane: bool = False):
     """Depth of every pixel on a plane fitted (RANSAC) to the road points closer than max_z, by intersecting the pixel
     rays with it; pixels whose ray does not hit the plane in front of the camera get 0. Removes the per-pixel noise of
-    the monocular depth on the road, so lane lines and zone edges come out straight. None when no plane fits."""
+    the monocular depth on the road, so lane lines and zone edges come out straight. None when no plane fits.
+    return_plane: also return the plane (a, b, c) of y = a x + b z + c in camera coordinates (y down)."""
+    none = (None, None) if return_plane else None
     h, w = depth.shape
     u, v = np.meshgrid(np.arange(w) + 0.5, np.arange(h) + 0.5)
     rays = np.stack([(u - K[0, 2]) / K[0, 0], (v - K[1, 2]) / K[1, 1], np.ones_like(u)], -1)
     m = road & (depth > 0) & (depth < max_z)
     if m.sum() < 60:
-        return None
+        return none
     X = rays[m] * depth[m][:, None]
     rng = np.random.default_rng(seed)
     best, best_n = None, 0
@@ -150,7 +152,7 @@ def ground_plane_depth(depth: np.ndarray, K: np.ndarray, road: np.ndarray, iters
         if inl.sum() > best_n:
             best, best_n = (nrm, d), int(inl.sum())
     if best is None or best_n < 0.3 * len(X):
-        return None
+        return none
     nrm, d = best
     inl = np.abs(X @ nrm + d) < tol * np.maximum(1.0, X[:, 2] / 10)
     A = np.c_[X[inl][:, 0], X[inl][:, 2], np.ones(inl.sum())]          # refine: y = a x + b z + c on the inliers
@@ -161,7 +163,63 @@ def ground_plane_depth(depth: np.ndarray, K: np.ndarray, road: np.ndarray, iters
     with np.errstate(divide="ignore", invalid="ignore"):
         t = -dd / denom                                             # ray point t * r satisfies n . x + c = 0
     t = np.where(np.isfinite(t) & (t > 0) & (t < 200), t, 0.0)
-    return t.astype(np.float32)
+    t = t.astype(np.float32)
+    return (t, (float(coef[0]), float(coef[1]), float(coef[2]))) if return_plane else t
+
+
+def fit_lane_lines(marking: np.ndarray, gdepth: np.ndarray, K: np.ndarray, z_range: Tuple[float, float] = (4.0, 35.0),
+                   max_lines: int = 6, tol: float = 0.18, min_inliers: int = 12, min_span: float = 6.0,
+                   max_slope: float = 0.35, seed: int = 0) -> List[Tuple[float, float]]:
+    """Lane lines of one frame, in camera ground coordinates: lane-marking pixels are placed on the frame's own ground
+    plane (gdepth = ground_plane_depth), giving (X lateral, Z forward); lines X = a + b Z roughly parallel to the
+    heading (|b| <= max_slope) are found one after another with RANSAC. Dashes of one line add up along Z; crosswalk
+    stripes and stop lines lie across the road and are rejected by the slope. Independent of the odometry."""
+    h, w = marking.shape
+    vv, uu = np.nonzero(marking & (gdepth >= z_range[0]) & (gdepth <= z_range[1]))
+    if len(uu) < min_inliers:
+        return []
+    Z = gdepth[vv, uu].astype(np.float64)
+    X = ((uu + 0.5) - K[0, 2]) / K[0, 0] * Z
+    pts = np.c_[X, Z]
+    rng = np.random.default_rng(seed)
+    lines: List[Tuple[float, float]] = []
+    left = np.ones(len(pts), bool)
+    for _ in range(max_lines):
+        idx = np.flatnonzero(left)
+        if len(idx) < min_inliers:
+            break
+        best, best_in = None, None
+        for _ in range(150):
+            i, j = rng.choice(idx, 2, replace=False)
+            dz = pts[j, 1] - pts[i, 1]
+            if abs(dz) < 1.0:
+                continue
+            b = (pts[j, 0] - pts[i, 0]) / dz
+            if abs(b) > max_slope:
+                continue
+            a = pts[i, 0] - b * pts[i, 1]
+            inl = idx[np.abs(pts[idx, 0] - (a + b * pts[idx, 1])) < tol * np.maximum(1.0, pts[idx, 1] / 15)]
+            if best_in is None or len(inl) > len(best_in):
+                best, best_in = (a, b), inl
+        if best is None or len(best_in) < min_inliers:
+            break
+        zs = pts[best_in, 1]
+        if zs.max() - zs.min() < min_span:
+            left[best_in] = False
+            continue
+        A = np.c_[np.ones(len(best_in)), pts[best_in, 1]]
+        (a, b), *_ = np.linalg.lstsq(A, pts[best_in, 0], rcond=None)    # refine on the inliers
+        if abs(b) <= max_slope and all(abs((a + b * 10) - (a2 + b2 * 10)) > 1.5 for a2, b2 in lines):
+            lines.append((float(a), float(b)))
+        left[best_in] = False
+    return sorted(lines, key=lambda l: l[0] + l[1] * 10)
+
+
+def project_ground_point(X: float, Z: float, plane: Tuple[float, float, float], K: np.ndarray) -> Tuple[float, float]:
+    """Pixel (u, v) of the ground point (X lateral, Z forward) on the plane y = a x + b z + c (camera coordinates)."""
+    a, b, c = plane
+    Y = a * X + b * Z + c
+    return K[0, 0] * X / Z + K[0, 2], K[1, 1] * Y / Z + K[1, 2]
 
 
 def along_track(points_xz: np.ndarray, traj: Trajectory) -> Tuple[np.ndarray, np.ndarray]:

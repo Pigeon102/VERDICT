@@ -144,6 +144,8 @@
     "smooth_trajectory",
     "pixels_to_world",
     "ground_plane_depth",
+    "fit_lane_lines",
+    "project_ground_point",
     "along_track",
     "carriageway",
     "yellow_marking_lat",
