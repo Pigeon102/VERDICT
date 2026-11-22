@@ -1,0 +1,1415 @@
+<title>VERDICT Tổng Thể</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: sticky header with tab strip; one tab visible at a time (hash routed); long-form reference, 60–70ch prose, wide tables scroll in place. */
+:root{
+  --bg:#f5f7f9; --surface:#ffffff; --fg:#17202a; --muted:#5a6773; --line:#d6dde4;
+  --accent:#1d4f91; --accent-soft:#e3ecf7; --red:#b3261e; --red-soft:#fbe9e7;
+  --amber:#8a5a00; --amber-soft:#fff3d6; --green:#1f6b3a; --green-soft:#e2f2e7;
+  --code-bg:#eef2f6;
+  --f-body:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f1418; --surface:#161d23; --fg:#e4e9ee; --muted:#9aa7b3; --line:#2b3640;
+  --accent:#7fb0ef; --accent-soft:#1a2a3d; --red:#f2a199; --red-soft:#3a1f1d;
+  --amber:#f0c36a; --amber-soft:#3a2f17; --green:#8fd3a5; --green-soft:#17301f; --code-bg:#1c252d; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1418; --surface:#161d23; --fg:#e4e9ee; --muted:#9aa7b3; --line:#2b3640;
+  --accent:#7fb0ef; --accent-soft:#1a2a3d; --red:#f2a199; --red-soft:#3a1f1d;
+  --amber:#f0c36a; --amber-soft:#3a2f17; --green:#8fd3a5; --green-soft:#17301f; --code-bg:#1c252d; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.6;margin:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+.hwrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:12px 0;max-width:1180px;margin:0 auto}
+.brand{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.brand h1{font-size:1.25rem;margin:0;letter-spacing:.01em}
+.brand span{color:var(--muted);font-size:.85rem}
+nav{display:flex;gap:2px;overflow-x:auto;margin-top:8px;scrollbar-width:thin}
+nav a{flex:0 0 auto;padding:8px 12px;color:var(--muted);text-decoration:none;font-size:.86rem;font-weight:500;border-bottom:2px solid transparent;white-space:nowrap}
+nav a:hover{color:var(--fg)}
+nav a[aria-current="page"]{color:var(--accent);border-bottom-color:var(--accent)}
+nav a:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+main{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 64px;max-width:1180px;margin:0 auto}
+section.tab>*{min-width:0}
+h2{font-size:1.45rem;margin:.2em 0 .4em;text-wrap:balance}
+h3{font-size:1.12rem;margin:1.8em 0 .5em;text-wrap:balance;color:var(--accent)}
+h4{font-size:1rem;margin:1.4em 0 .4em}
+p,li{max-width:78ch}
+.lead{color:var(--muted);max-width:80ch;margin-top:0}
+code,pre,.mono{font-family:var(--f-mono);font-size:.84em}
+code{background:var(--code-bg);padding:1px 5px;border-radius:4px}
+pre{background:var(--code-bg);padding:12px 14px;border-radius:6px;overflow-x:auto;line-height:1.5;border:1px solid var(--line)}
+pre code{background:none;padding:0}
+.tbl{overflow-x:auto;margin:10px 0 16px;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.88rem}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{background:var(--accent-soft);font-weight:600;white-space:nowrap}
+tr:last-child td{border-bottom:none}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.note,.warn,.ok{padding:10px 14px;border-radius:6px;margin:12px 0;max-width:86ch}
+.note{background:var(--accent-soft);border-left:3px solid var(--accent)}
+.warn{background:var(--amber-soft);border-left:3px solid var(--amber)}
+.ok{background:var(--green-soft);border-left:3px solid var(--green)}
+.bad{color:var(--red);font-weight:600}
+.pill{display:inline-block;font-size:.74rem;font-weight:600;padding:1px 8px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
+.p-have{color:var(--green)} .p-part{color:var(--amber)} .p-miss{color:var(--red)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px;min-width:0}
+.card h4{margin-top:0}
+.eq{font-family:var(--f-mono);background:var(--code-bg);padding:10px 14px;border-radius:6px;overflow-x:auto;white-space:pre;font-size:.84rem;border:1px solid var(--line)}
+ul.chk{list-style:none;padding-left:0}
+ul.chk li{display:flex;gap:8px;align-items:flex-start;padding:3px 0}
+ul.chk input{margin-top:5px;accent-color:var(--accent)}
+.phase{border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:14px 0;background:var(--surface)}
+.phase h4{margin:0 0 6px}
+.gate{font-size:.88rem;color:var(--muted)}
+.mermaid{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px;overflow-x:auto}
+.tag{font-family:var(--f-mono);font-size:.78rem;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+
+<header><div class="hwrap">
+  <div class="brand"><h1>VERDICT · Tổng thể dự án</h1><span>Nhóm 6 · HCMUT DATH HK261 · bản 22/11/2026 · bản để review</span></div>
+  <nav id="tabs" aria-label="Các phần">
+    <a href="#tong-quan">1. Tổng quan</a>
+    <a href="#ly-thuyet">2. Bài toán &amp; lý thuyết</a>
+    <a href="#kien-truc">3. Kiến trúc hệ thống</a>
+    <a href="#perception">4. Perception</a>
+    <a href="#latent-hub">5. Latent hub</a>
+    <a href="#vlm-asp">6. VLM &amp; ASP</a>
+    <a href="#code">7. Code</a>
+    <a href="#kiem-chung">8. Kiểm chứng đúng</a>
+    <a href="#thi-nghiem">9. Thí nghiệm &amp; ablation</a>
+    <a href="#du-lieu">10. Dữ liệu</a>
+    <a href="#ke-hoach">11. Kế hoạch</a>
+    <a href="#paper">12. Paper</a>
+    <a href="#rui-ro">13. Rủi ro &amp; quyết định</a>
+  </nav>
+</div></header>
+
+<main>
+
+<!-- ============================================================ 1 -->
+<section class="tab" id="tong-quan">
+<h2>Tổng quan và phạm vi</h2>
+<p class="lead">VERDICT xác định vùng hiệu lực của biển báo theo QCVN 41:2024 (bắt đầu, kết thúc, làn, loại xe) từ một video dashcam, rồi kết luận xe nào vi phạm. Bối cảnh là giao thông hỗn hợp Việt Nam, nhiều xe máy. Mọi kết luận phải truy ngược được về bằng chứng; thiếu bằng chứng thì hệ thống từ chối kết luận.</p>
+
+<h3>Câu chuyện của bài</h3>
+<ol>
+<li><b>Bài toán chưa ai làm.</b> MapDR (CVPR 2025) gán luật với làn trên bản đồ HD nhưng không xác định luật hiệu lực tới đâu. Benchmark VLM (arXiv 2503.21505) hỏi trên từng ảnh. DashCop (WACV 2025) không xét biển. Chưa có công trình nào xác định vùng hiệu lực theo luật, kiểm chứng bằng luật, trong giao thông hỗn hợp.</li>
+<li><b>Chia vai rõ ràng.</b>
+  <ul>
+  <li>Perception tạo bằng chứng có ID.</li>
+  <li>Code tính các fact tất định.</li>
+  <li>VLM chỉ quyết định các fact cần diễn giải (7 loại câu hỏi).</li>
+  <li>Ontology và ASP quyết định luật, và từ chối khi thiếu tiền đề.</li>
+  </ul></li>
+<li><b>Latent communication.</b> Bằng chứng của nhiều họ model khác nhau (CNN detector, OCR CTC, OCR seq2seq, ViT depth, Mask2Former, tracker, ReID) được đưa về <b>một không gian token chung, neo trong hệ tọa độ đường</b>. Token có thể giải mã ngược về đầu ra của từng model, nên chứng minh được là không mất thông tin. Từ đó token đi vào Qwen3.5-4B.</li>
+<li><b>Bằng chứng thực nghiệm.</b> So sánh với các baseline (Z0, Z1, kiểu MapDR, VLM end-to-end, luật không VLM) và ablation từng thành phần: bỏ perception, bỏ latent, bỏ ASP, bỏ hub, bỏ hệ tọa độ đường, bỏ counterfactual, bỏ từng họ model.</li>
+</ol>
+
+<h3>Đóng góp</h3>
+<div class="tbl"><table>
+<tr><th>#</th><th>Đóng góp</th><th>Chứng minh bằng</th></tr>
+<tr><td>C1</td><td>Hình thức hóa vùng hiệu lực theo QCVN 41:2024 cho giao thông hỗn hợp: vùng dọc trục s, quy định theo làn và loại xe (gồm biển ghép đặt bên đường), điểm đi vào, kết luận ba giá trị với từ chối có lý do. Ontology 53 biển + 7 biển phụ</td><td>Định nghĩa (tab 2), ontology, metric, độ đồng thuận nhãn</td></tr>
+<tr><td>C2</td><td>Bộ dữ liệu dashcam Việt Nam: vùng hiệu lực, quy định theo làn, ID xe qua che khuất, vi phạm, gán trên cùng các đoạn video</td><td>Thống kê, độ đồng thuận (tab 10)</td></tr>
+<tr><td>C3</td><td>Latent Evidence Hub: token theo thực thể từ các model chuyên biệt đóng băng, khác họ; neo hệ tọa độ đường; giải mã ngược được; nối vào VLM; VLM chỉ quyết định fact loại I; ASP giữ quyền kết luận</td><td>Ablation A0–A12 (tab 9), chứng nhận thông tin (tab 5)</td></tr>
+<tr><td>C4</td><td>Thành phần perception cho giao thông hỗn hợp:
+  <ul>
+  <li>theo dõi xe trong hệ thế giới, giữ ID qua che khuất;</li>
+  <li>ghép người lái với xe;</li>
+  <li>phân tích biển ghép và gán ô ↔ làn;</li>
+  <li>vị trí và hướng mặt biển;</li>
+  <li>phát hiện nút giao / ngõ hẻm.</li>
+  </ul></td><td>Thí nghiệm X-T, X-P (tab 9)</td></tr>
+</table></div>
+
+<h3>Phạm vi</h3>
+<div class="grid2">
+<div class="card"><h4>Trong phạm vi</h4>
+<ul>
+<li><b>Vùng hiệu lực</b> cho 9 mã: P.127, DP.134, P.125, DP.133, DP.135, P.101, P.102, P.130, P.131a.</li>
+<li><b>Quy định theo làn và loại xe:</b> P.127b, P.127c (DP.127 kết thúc), R.412a–h (R.412i–p kết thúc).</li>
+<li><b>Vi phạm:</b>
+  <ul>
+  <li>xe mình đi vào đường cấm (P.101, P.102);</li>
+  <li>xe khác dừng / đỗ trong vùng cấm (P.130, P.131a);</li>
+  <li>xe khác đi sai làn dành riêng (R.412);</li>
+  <li>xe khác đi sai làn theo loại xe (P.127c).</li>
+  </ul></li>
+<li><b>Đầu vào:</b> chỉ video RGB một camera.</li>
+</ul></div>
+<div class="card"><h4>Ngoài phạm vi (future work)</h4>
+<ul>
+<li><b>Mọi vi phạm tốc độ.</b> Không có nguồn tốc độ đáng tin cậy. Biển tốc độ vẫn được dựng vùng và gán theo làn.</li>
+<li>Vi phạm cần trạng thái đèn tại nút giao, rẽ sai hướng, khoảng cách an toàn.</li>
+<li>Bản đồ HD, định vị trên bản đồ, GPS làm đầu vào (GPS chỉ dùng làm đáp án đo sai số).</li>
+<li>Fine-tune VLM ngoài LoRA; fine-tune các model chuyên biệt, trừ detector xe nếu đo thấy kém.</li>
+</ul></div>
+</div>
+
+<h3>Hiện trạng (22/11/2026)</h3>
+<div class="tbl"><table>
+<tr><th>Thí nghiệm</th><th>Kết quả</th><th>Lưu ý</th></tr>
+<tr><td>E1 detector biển</td><td>YOLO26-M: mAP50:95 0,86, 36 ms / ảnh</td><td></td></tr>
+<tr><td>E2 ontology</td><td>53 biển + 7 biển phụ; 48 test ASP</td><td>Entry biển theo làn còn <code>verified: false</code></td></tr>
+<tr><td>E3 perception (24 clip)</td><td>Biển 22 → 27/30; số trên biển 0 → 6/8; kết thúc nhầm 1 → 0</td><td>Nhãn v2 chờ xác nhận</td></tr>
+<tr><td>E4 vùng end-to-end</td><td>27/30 vùng đúng; quyết định kết thúc 26/27</td><td><span class="bad">Trục s trong pipeline là tốc độ hằng số 8 m/s.</span> Metric bằng mét chưa tính được</td></tr>
+<tr><td>E4b vùng trên mặt đường</td><td>Quỹ đạo lệch 2,7 m (trung vị) so với GPS</td><td>Thang đo lấy từ tốc độ overlay; sẽ đổi sang depth</td></tr>
+<tr><td>E5 telemetry</td><td>Quãng đường lệch 8% (trung vị)</td><td>Nay chỉ dùng để kiểm tra chéo</td></tr>
+<tr><td>E6 VLM</td><td>VLM một mình 1/30; trong pipeline 20/30; không hơn detector ở mã biển</td><td>Động cơ cho phân loại fact D / H / I</td></tr>
+</table></div>
+<div class="warn">Các phần chưa có trong pipeline:
+<ul>
+<li>sự kiện nút giao (code mới là khung);</li>
+<li>phân tích biển ghép;</li>
+<li>vị trí biển;</li>
+<li>module xe đầy đủ;</li>
+<li>luật vi phạm (<code>asp/verdict.lp</code> mới là placeholder).</li>
+</ul>
+Các phần hình học, làn và xe hiện nằm trong script hoặc notebook, chưa có test.</div>
+</section>
+
+<!-- ============================================================ 2 -->
+<section class="tab" id="ly-thuyet" hidden>
+<h2>Bài toán và khung lý thuyết</h2>
+<p class="lead">Tab này định nghĩa mọi đối tượng, cách tính vùng hiệu lực, cách kết luận vi phạm, và các mệnh đề mà phần thiết kế dựa vào. Mỗi mệnh đề có cách kiểm chứng (tab 8).</p>
+
+<h3>2.1 Đối tượng</h3>
+<div class="eq">Video          V = (I_t), t = 0..T−1, tần số f (fps)
+Pose camera    (R_t, C_t) ∈ SO(3) × R³ trong hệ thế giới W (gốc tại camera ở t = 0)
+Mặt đất        Π_t: y = a_t·x + b_t·z + c_t (khớp RANSAC trên điểm 3D của pixel mặt đường)
+Quỹ đạo        γ(t) = hình chiếu của C_t lên Π, làm trơn
+Trục s         s(t) = độ dài cung của γ từ 0 tới t;  σ_s(t) = độ bất định
+(s, ℓ)         với điểm X trên mặt đất: s(X) = vị trí chiếu lên γ, ℓ(X) = khoảng cách có dấu (+ là bên phải)
+Thực thể       S (biển), P (ô biển ghép), U (biển phụ), E (sự kiện), L (làn), V (xe), ego (xe mình)</div>
+
+<h3>2.2 Quy định và vùng hiệu lực</h3>
+<div class="eq">Quy định       r = (code, θ, a_r)          θ: tham số (số, khung giờ, loại xe), a_r: biển neo
+Điểm qua biển  s_r⁰ = s(t*) với t* = thời điểm đầu tiên xe mình tới mặt phẳng ngang qua biển
+               (từ vị trí 3D của biển, P7); cộng offset nếu có S.502
+Tập kết thúc   Term(code) ⊆ {junction, end_sign(code), same_family_new, length(S.501), ...}  (từ ontology)
+               ngõ hẻm KHÔNG thuộc Term (Điều 26.9)
+Điểm kết thúc  s_r^end = min{ s_e : e ∈ E, type(e) ∈ Term(code), s_e > s_r⁰, e hợp lệ }
+Vùng           Z_r = [s_r⁰, s_r^end)       nếu có e;
+               Z_r = [s_r⁰, s_end_video)   gắn cờ "open" (bị kiểm duyệt phải) nếu không có
+Biển đi vào    code ∈ {P.101, P.102}: không có vùng; ràng buộc tại điểm đi vào (Điều 26.3)
+Diện tích      A_r(t) = { pixel p : p ∈ mặt đường ∩ phần đường cùng chiều, s(p) ∈ Z_r }</div>
+
+<h3>2.3 Quy định theo làn (biển ghép)</h3>
+<div class="eq">Biển ghép r có n ô, đếm từ trái: r_i = (θ_i, VehTypes_i), i = 1..n
+Ánh xạ         π: {1..n} → L_ours ∪ {⊥}         L_ours = các làn cùng chiều, đếm từ trái
+Quy định con   r_i áp cho xe v tại t  ⇔  lane(v, t) = π(i)  ∧  s(v, t) ∈ Z_r
+P.127c         xe v thuộc loại c phải ở làn π(i) với c ∈ VehTypes_i  (QCVN B.27c: "đi đúng làn đường")
+R.412x         làn dưới biển chỉ cho loại reserved_for(x); xe loại khác trong làn đó là vi phạm</div>
+<p><b>Mệnh đề 6 (gán ô ↔ làn tất định).</b> Nếu một trong hai điều kiện sau thỏa:</p>
+<ul>
+<li>biển treo trên làn, và hình chiếu tâm ô xuống mặt đường rơi vào đúng một làn;</li>
+<li>biển đặt bên đường, và n = |L_ours| thấy được (theo quy ước bố trí của QCVN B.27b, B.27c);</li>
+</ul>
+<p>thì π(i) xác định duy nhất: π(i) = làn chứa hình chiếu, hoặc π(i) = i. Ngoài hai trường hợp đó, π là fact loại I (VLM, câu hỏi Q1); không đủ bằng chứng thì π = ⊥ và mọi kết luận theo làn bị từ chối.</p>
+
+<h3>2.4 Kết luận ba giá trị và từ chối</h3>
+<div class="eq">Mỗi fact f có xác suất p_f (từ model, đã hiệu chỉnh) và ngưỡng τ_f ∈ (0,5; 1]:
+  val(f) = T   nếu p_f ≥ τ_f
+  val(f) = F   nếu p_f ≤ 1 − τ_f
+  val(f) = U   ngược lại (không xác định)
+
+Vi phạm loại k có tập tiền đề quyết định Prem_k. Đánh giá theo logic Kleene K3:
+  violation(v, r) = ∧_{f ∈ Prem_k} val(f)
+
+  T → Violation      F → Compliant      U → Abstain(v, r, {f : val(f) = U})</div>
+<p><b>Mệnh đề 1 (từ chối an toàn).</b> Nếu mọi fact được khẳng định (T hoặc F) đều đúng và luật đúng, thì mọi kết luận Violation / Compliant đều đúng. Tổng quát:</p>
+<div class="eq">P(kết luận sai | đã kết luận) ≤ Σ_{f ∈ Prem_k} P(f sai | f được khẳng định)</div>
+<p><i>Chứng minh:</i> một kết luận sai đòi hỏi ít nhất một tiền đề được khẳng định mà sai; áp dụng union bound.</p>
+<p><i>Hệ quả thiết kế:</i> chọn τ_f trên tập hiệu chỉnh sao cho tỉ lệ sai của từng fact khi được khẳng định ≤ ε / |Prem_k|. Khi đó tỉ lệ kết luận sai ≤ ε. Ngưỡng được chọn bằng tính toán, không chọn tay.</p>
+
+<h3>2.5 Phân loại fact</h3>
+<div class="tbl"><table>
+<tr><th>Loại</th><th>Định nghĩa</th><th>Ai quyết định</th><th>Hệ quả</th></tr>
+<tr><td>D</td><td>Là hàm tất định của đầu ra các module khác</td><td>Code</td><td>Không cần VLM; kiểm thử bằng đáp án chính xác</td></tr>
+<tr><td>H</td><td>Có head được huấn luyện cho đúng dữ kiện đó</td><td>Model chuyên biệt</td><td>Theo E6, VLM không thêm giá trị</td></tr>
+<tr><td>I</td><td>Không có head; cần ngoại hình + ngữ cảnh + luật</td><td>VLM</td><td>Chỉ chỗ này có latent và benchmark VLM</td></tr>
+</table></div>
+
+<h3>2.6 Lý thuyết của kênh latent</h3>
+<p>Mỗi model chuyên biệt k gồm hai phần: x → h_k (đặc trưng trước head) → y_k = g_k(h_k) (đầu ra ký hiệu). Kênh chữ truyền S(y); kênh latent truyền z = E(h, y, geo).</p>
+<p><b>Mệnh đề 2 (giới hạn trên của lợi ích).</b> Vì y là hàm của h, ta có I(Y; h, y) = I(Y; y) + I(Y; h | y). Sai số Bayes khi biết (h, y) không lớn hơn khi biết y, và bằng nhau khi I(Y; h | y) = 0. Hệ quả:</p>
+<ul>
+<li>Với fact loại H (mã biển; head 82 lớp của YOLO26-M được huấn luyện cho đúng việc đó), I(Y; h | y) ≈ 0, nên latent không có lợi. Đây là bài <b>đối chứng</b>.</li>
+<li>Với fact loại I, y không chứa Y, nên lợi ích có thể lớn.</li>
+<li>Kiến trúc thật cho thấy chỗ thông tin bị bỏ: head là <code>Conv2d(256 → 82)</code>, ảnh của nó có hạng ≤ 82, nên ít nhất 174 chiều của h bị bỏ đi.</li>
+</ul>
+<p><b>Mệnh đề 3 (chứng nhận bảo toàn thông tin, cận biến phân Barber–Agakov).</b> Với mọi bộ giải mã q:</p>
+<div class="eq">I(Y_k; z) ≥ H(Y_k) − E[ −log q(Y_k | z) ]</div>
+<p>Vì vậy cross-entropy của decoder đọc lại fact Y_k từ token z cho một <b>cận dưới có thể đo</b> của lượng thông tin z giữ về Y_k. So với probe đọc thẳng từ h: nếu hai cross-entropy gần nhau, hub không làm mất thông tin về Y_k.</p>
+<p><b>Mệnh đề 4 (counterfactual buộc mô hình dùng latent).</b> Xây cặp (X_t, Z, Y) và (X_t, Z', Y') với cùng phần chữ X_t, latent khác, nhãn khác (Y ≠ Y'), bằng cách đổi chỗ latent của hai thực thể và đổi nhãn theo. Khi đó mọi bộ dự đoán chỉ dùng X_t sai ít nhất một nửa số cặp, nên cực tiểu loss đòi hỏi dùng Z. Điều này đúng theo cách xây dữ liệu, không cần thực nghiệm.</p>
+<p><b>Mệnh đề 5 (theo dõi trong hệ thế giới).</b> Giả sử:</p>
+<ul>
+<li>detection và hình học không nhiễu;</li>
+<li>mọi xe chuyển động với vận tốc hằng số trong W;</li>
+<li>không có hai xe trong cùng cổng ghép.</li>
+</ul>
+<p>Khi đó tracker không đổi ID qua mọi đoạn che khuất ≤ T_lost: dự đoán trùng vị trí thật, và chỉ detection thật nằm trong cổng. Xe đứng yên (vận tốc = 0) là trường hợp đặc biệt: cổng không nở theo thời gian.</p>
+
+<h3>2.7 Metric</h3>
+<div class="tbl"><table>
+<tr><th>Tầng</th><th>Metric</th><th>Định nghĩa</th></tr>
+<tr><td>Vùng</td><td>Đúng quy định</td><td>Quy định có nhãn được hệ thống tạo vùng với đúng mã (và đúng θ)</td></tr>
+<tr><td>Vùng</td><td>Trạng thái kết thúc</td><td>open / kết thúc khớp nhãn</td></tr>
+<tr><td>Vùng</td><td>Sai số điểm bắt đầu / kết thúc</td><td>|s_pred − s_gt| (m), chỉ trên quy định có cả hai</td></tr>
+<tr><td>Vùng</td><td>Zone IoU</td><td>|Z_pred ∩ Z_gt| / |Z_pred ∪ Z_gt| trên trục s</td></tr>
+<tr><td>Vùng</td><td>Kết thúc nhầm</td><td>Hệ thống kết thúc vùng trong khi nhãn nói còn hiệu lực</td></tr>
+<tr><td>Làn</td><td>Đúng π</td><td>π(i) khớp nhãn với mọi i; tách treo / bên đường</td></tr>
+<tr><td>Vi phạm</td><td>P / R / F1</td><td>Theo loại vi phạm và loại xe (xe máy / ô tô)</td></tr>
+<tr><td>Tin cậy</td><td>Coverage–risk</td><td>Tỉ lệ đã kết luận và tỉ lệ sai trong số đã kết luận, quét τ</td></tr>
+<tr><td>Theo dõi</td><td>HOTA, IDF1, IDSW, ghép lại sau che khuất</td><td>Trên nhãn MOT; thêm sai số thời gian đứng yên</td></tr>
+<tr><td>Latent</td><td>Cận thông tin, evidence sensitivity</td><td>Mệnh đề 3; tỉ lệ đáp án đổi đúng khi latent bị can thiệp</td></tr>
+</table></div>
+</section>
+
+<!-- ============================================================ 3 -->
+<section class="tab" id="kien-truc" hidden>
+<h2>Kiến trúc hệ thống</h2>
+<p class="lead">Đi ngược từ đầu ra: hệ thống kết luận gì, ASP cần fact gì, ai tạo từng fact, đi qua kênh nào.</p>
+
+<h3>3.1 Các quyết định đã chốt (22/11/2026)</h3>
+<div class="tbl"><table>
+<tr><th>#</th><th>Quyết định</th><th>Nội dung</th></tr>
+<tr><td>D1</td><td>Đầu ra</td><td>Vùng hiệu lực + quy định theo làn; 4 loại vi phạm (tab 1); không có tốc độ</td></tr>
+<tr><td>D2</td><td>Hợp đồng fact</td><td>Bảng 3.3</td></tr>
+<tr><td>D3</td><td>Phân loại D / H / I</td><td>Bảng 3.4; VLM trả lời Q1–Q7</td></tr>
+<tr><td>D4</td><td>Perception</td><td>P1–P10 (tab 4)</td></tr>
+<tr><td>D5</td><td>Bằng chứng cho VLM</td><td>Bảng ở tab 6</td></tr>
+<tr><td>D6</td><td>Hệ quy chiếu</td><td>Frame gốc; trục s từ VO với thang đo từ depth MoGe; hệ thế giới W; ID theo tiền tố</td></tr>
+</table></div>
+
+<h3>3.2 Luồng tổng</h3>
+<pre class="mermaid">
+flowchart LR
+  V[Video RGB] --> P5[P5 Hình học đường<br/>MoGe-2, Mask2Former, VO]
+  V --> P1[P1 Biển<br/>YOLO26-M + tracker]
+  V --> P9[P9 Xe<br/>detector + tracker W + ReID]
+  P5 --> P6[P6 Làn]
+  P5 --> P7[P7 Vị trí biển]
+  P1 --> P7
+  P1 --> P3[P3 OCR<br/>v6 det/rec + VietOCR]
+  P1 --> P2[P2 Biển ghép]
+  P3 --> P2
+  P1 --> P4[P4 Biển phụ]
+  P5 --> P8[P8 Nút giao / ngõ hẻm]
+  P5 --> P9
+  P6 --> P9
+  P1 --> P10[P10 Ngữ cảnh]
+  P9 --> P10
+  P2 & P3 & P4 & P6 & P7 & P8 & P9 & P10 --> ST[(Kho thực thể<br/>ID, frame, s, sym, geo, feat, crop)]
+  ST -->|fact D, H| ASP[Ontology + ASP]
+  ST -->|Q1–Q7: sym/geo chữ + token latent| HUB[Latent hub] --> VLM[Qwen3.5-4B]
+  VLM -->|IR JSON có ID| VAL[Validator] --> ASP
+  ASP --> OUT[Vùng hiệu lực · quy định theo làn · Violation / Compliant / Abstain · trace]
+</pre>
+
+<h3>3.3 Hợp đồng fact cho ASP</h3>
+<p>Khoảng cách là số nguyên đơn vị 0,1 m (<code>s_scale = 10</code>). Mỗi fact có xác suất; giá trị T / F / U theo mục 2.4.</p>
+<div class="tbl"><table>
+<tr><th>Predicate</th><th>Nghĩa</th><th>Loại</th><th>Bên tạo</th><th>Dùng cho</th></tr>
+<tr><td><code>regulation(R,Code)</code></td><td>Quy định và mã</td><td>H</td><td>P1</td><td>Vùng</td></tr>
+<tr><td><code>param(R,K,V)</code></td><td>Tham số (số trên biển)</td><td>H</td><td>P3</td><td>Vùng</td></tr>
+<tr><td><code>supp(R,Kind,Value)</code></td><td>Nội dung và nghĩa biển phụ</td><td>I (VLM đọc) + H (OCR kiểm đồng thuận)</td><td>VLM Q3, P3, P4</td><td>Vùng</td></tr>
+<tr><td><code>panel(R,I,Value,VehTypes)</code></td><td>Ô thứ I</td><td>H (số) + I (loại xe)</td><td>P2, P3, VLM Q2</td><td>Làn</td></tr>
+<tr><td><code>panel_lane(R,I,L)</code></td><td>Ô I ↔ làn L</td><td>D / I</td><td>Code (Mệnh đề 6), VLM Q1</td><td>Làn</td></tr>
+<tr><td><code>applies_to_ego_road(R)</code></td><td>Biển áp cho phần đường của mình</td><td>D / I</td><td>P7, VLM Q4</td><td>Vùng</td></tr>
+<tr><td><code>pass_s(R,S)</code></td><td>Xe mình qua biển tại s</td><td>D</td><td>P7</td><td>Vùng</td></tr>
+<tr><td><code>event(E,S,Conf)</code></td><td>Có chỗ mở (nút giao / ngõ hẻm)</td><td>H</td><td>P8</td><td>Vùng</td></tr>
+<tr><td><code>event_kind(E,junction|alley)</code></td><td>Loại chỗ mở</td><td>I</td><td>VLM Q5</td><td>Vùng</td></tr>
+<tr><td><code>end_sign(E,Code,S)</code>, <code>same_family(E,R,S)</code></td><td>Biển kết thúc / biển cùng họ</td><td>H + D</td><td>P1, code</td><td>Vùng</td></tr>
+<tr><td><code>lanes(Sbin,N)</code>, <code>lane_dir(Sbin,L,Dir)</code></td><td>Số làn và chiều theo đoạn s</td><td>H + D</td><td>P6</td><td>Làn</td></tr>
+<tr><td><code>ego_enters(R,T)</code></td><td>Xe mình qua điểm đi vào</td><td>D</td><td>P5, P7</td><td>Vi phạm</td></tr>
+<tr><td><code>vehicle(V,Class)</code></td><td>Loại xe theo <code>vehicle_types</code></td><td>H</td><td>P9</td><td>Vi phạm</td></tr>
+<tr><td><code>veh_at(V,T,S,Lat)</code></td><td>Vị trí</td><td>D</td><td>P9 + P5</td><td>Vi phạm</td></tr>
+<tr><td><code>veh_lane(V,T,L)</code></td><td>Làn của xe (xác suất)</td><td>D</td><td>P9 + P6</td><td>Vi phạm</td></tr>
+<tr><td><code>veh_stationary(V,T0,T1)</code></td><td>Đứng yên liên tục, cùng ID</td><td>D</td><td>P9</td><td>Vi phạm</td></tr>
+<tr><td><code>veh_parked(V)</code> / <code>veh_stopped_only(V)</code></td><td>Đỗ hay chỉ dừng</td><td>I</td><td>VLM Q6</td><td>Vi phạm</td></tr>
+<tr><td><code>exception(V,R,Kind)</code></td><td>Ngoại lệ</td><td>I</td><td>VLM Q7 (+P10)</td><td>Vi phạm</td></tr>
+</table></div>
+
+<h3>3.4 Hệ quy chiếu và ID</h3>
+<div class="tbl"><table>
+<tr><th>Thứ</th><th>Định nghĩa</th><th>Bên tạo</th><th>Hiện trạng</th></tr>
+<tr><td>Thời gian</td><td>Chỉ số frame gốc; t = frame / fps</td><td>Đọc video</td><td><span class="pill p-have">có</span></td></tr>
+<tr><td>Hệ thế giới W</td><td>Gốc tại camera ở frame 0; trục y hướng xuống (theo OpenCV)</td><td>P5 (VO)</td><td><span class="pill p-part">có, ngoài package</span></td></tr>
+<tr><td>Thang đo</td><td>Độ dài bước VO từ điểm 3D theo mét của MoGe (tab 4, P5)</td><td>P5</td><td><span class="pill p-miss">chưa</span> (đang dùng tốc độ overlay)</td></tr>
+<tr><td>Trục s</td><td>Độ dài cung của quỹ đạo đã làm trơn, kèm σ</td><td>P5</td><td><span class="pill p-miss">pipeline đang dùng tốc độ hằng số</span></td></tr>
+<tr><td>ID</td><td><code>S</code> biển, <code>P</code> ô, <code>U</code> biển phụ, <code>E</code> sự kiện, <code>L</code> ranh giới làn, <code>V</code> xe, <code>ego</code>. Duy nhất trong video, không đổi giữa các bước</td><td>Kho thực thể</td><td><span class="pill p-part">có cho S, E</span></td></tr>
+</table></div>
+
+<h3>3.5 Kho thực thể (giao diện chung)</h3>
+<pre><code>{
+  "id": "P2", "type": "panel", "parent": "S3",
+  "source": {"module": "P2.panels", "version": "0.1.0", "model_sha": "…"},
+  "frames": [212, 215, 218],
+  "sym": {"content": {"number": 0.94, "pictogram": 0.04, "arrow": 0.02},
+          "ocr_digits": [["60", 0.91], ["80", 0.06]], "order": 2, "n_panels": 3},
+  "geo": {"s": 41.2, "lat": 6.8, "height": 2.4, "sigma_s": 1.1},
+  "feat_ref": {"file": "feat/P2.npz", "keys": ["yolo_roi_256x2x2", "ctc_ptilde"]},
+  "crops": ["crops/P2_f215.jpg"]
+}</code></pre>
+<p>Mọi module chỉ giao tiếp qua kho này, với khóa chung là frame, s và ID. Fact loại D và H được sinh bằng code từ kho. Fact loại I đi qua VLM, rồi qua validator.</p>
+</section>
+
+<!-- ============================================================ 4 -->
+<section class="tab" id="perception" hidden>
+<h2>Perception: từng model, kiến trúc, đầu vào, đầu ra</h2>
+<p class="lead">Mỗi module ghi ba thứ vào kho: <b>sym</b> (ký hiệu kèm xác suất), <b>geo</b> (vị trí trên mặt đường), <b>feat</b> (tensor trước head, cho latent hub). Kích thước tensor ghi ở đây đã kiểm tra trực tiếp trên model thật, trừ chỗ ghi "kiểm ở P0".</p>
+
+<h3>Tổng hợp</h3>
+<div class="tbl"><table>
+<tr><th>#</th><th>Module</th><th>Model</th><th>Fact tạo ra</th><th>Hiện trạng</th></tr>
+<tr><td>P1</td><td>Biển</td><td>YOLO26-M (E1) + tracker hệ thế giới</td><td>regulation, end_sign, same_family</td><td><span class="pill p-part">có, cần tap feat + đổi tracker</span></td></tr>
+<tr><td>P2</td><td>Biển ghép</td><td>Mới: nắn phẳng + tách cột + phân loại nội dung ô</td><td>panel (cấu trúc)</td><td><span class="pill p-miss">chưa có</span></td></tr>
+<tr><td>P3</td><td>OCR</td><td>PP-OCRv6 small det; v6 rec + giải mã MAP theo ngữ pháp cho số; VietOCR cho chữ tiếng Việt</td><td>param, panel (số), supp (chuỗi)</td><td><span class="pill p-part">có v4 / VietOCR</span></td></tr>
+<tr><td>P4</td><td>Biển phụ</td><td>Detector 1 lớp "biển phụ" + ghép</td><td>supp (vị trí, ghép)</td><td><span class="pill p-part">luật thủ công</span></td></tr>
+<tr><td>P5</td><td>Hình học đường</td><td>MoGe-2 ViT-L, Mask2Former Swin-L, VO</td><td>s, pose, mặt đường</td><td><span class="pill p-part">có, ngoài package</span></td></tr>
+<tr><td>P6</td><td>Làn</td><td>Khớp vạch trên mặt đất, bản đồ làn theo s</td><td>lanes, lane_dir, veh_lane</td><td><span class="pill p-part">bản đầu</span></td></tr>
+<tr><td>P7</td><td>Vị trí, hướng biển</td><td>Hình học trên điểm 3D + pháp tuyến MoGe + lớp Mapillary</td><td>pass_s, applies_to_ego_road (D)</td><td><span class="pill p-miss">chưa có</span></td></tr>
+<tr><td>P8</td><td>Nút giao / ngõ hẻm</td><td>Mới: phát hiện chỗ mở của phần đường trên hệ s</td><td>event</td><td><span class="pill p-miss">chưa có</span></td></tr>
+<tr><td>P9</td><td>Xe</td><td>YOLO11m (COCO) hoặc fine-tune + ghép người lái + tracker W + ReID</td><td>vehicle, veh_at, veh_lane, veh_stationary</td><td><span class="pill p-part">YOLO11m + ByteTrack trong notebook</span></td></tr>
+<tr><td>P10</td><td>Ngữ cảnh</td><td>Lớp của P1 (đèn, trạm buýt) + thống kê P9</td><td>bằng chứng cho Q7</td><td><span class="pill p-miss">chưa có</span></td></tr>
+</table></div>
+
+<h3>P1. Phát hiện và theo dõi biển</h3>
+<div class="grid2">
+<div class="card"><h4>Kiến trúc (đã kiểm tra)</h4>
+<ul>
+<li>YOLO26-M, checkpoint <code>checkpoints/e1_yolo26m_best.pt</code>, 82 lớp.</li>
+<li>Checkpoint có cả nhánh một-đối-một (<code>one2one_cv3</code>), nhưng ultralytics 8.3.183 chạy với <code>end2end=False</code>: suy luận dùng nhánh <code>cv2</code> / <code>cv3</code> rồi NMS. Đã kiểm trên frame thật. Cần kiểm K1.3: đường suy luận này có cho lại mAP của E1 không.</li>
+<li>Đầu vào head ở ảnh 640:
+  <ul>
+  <li>P3 <code>(256, 80, 80)</code>, stride 8;</li>
+  <li>P4 <code>(512, 40, 40)</code>, stride 16;</li>
+  <li>P5 <code>(512, 20, 20)</code>, stride 32.</li>
+  </ul>
+  Tổng 8.400 anchor; ở 1920 là 75.600.</li>
+<li>Nhánh phân loại tầng l: <code>cv3[l]</code> = DWConv(3×3) → Conv(1×1) → DWConv → Conv → <b>256 kênh</b> → <code>Conv2d(256, 82)</code>.</li>
+<li>Lớp hữu ích ngoài biển cấm:
+  <ul>
+  <li><code>Green Light</code>, <code>Red Light</code>, <code>Bus Stop</code> (dùng cho P10);</li>
+  <li><code>One way street</code> (dùng cho P5);</li>
+  <li><code>Lane Allocation</code> (đầu vào P2);</li>
+  <li><code>End of all prohibition</code>.</li>
+  </ul></li>
+</ul></div>
+<div class="card"><h4>Đầu ra</h4>
+<ul>
+<li><b>sym:</b> track <code>S*</code>: top-5 lớp + xác suất (trung bình theo frame), box theo frame, crop tốt nhất (diện tích × độ tin cậy × độ nét).</li>
+<li><b>geo:</b> do P7 tính.</li>
+<li><b>feat:</b> <code>h_t ∈ R^256</code> = đầu ra của <code>cv3[l][-2]</code> tại anchor (l, i, j) đã sinh ra detection, ở mỗi frame. Theo track: lưu cả chuỗi; hub tự gộp.</li>
+</ul></div>
+</div>
+<h4>Lấy đặc trưng tại anchor</h4>
+<pre><code># hook lưu bản đồ 256 kênh của nhánh cls ở cả 3 tầng
+feats = {}
+for l in range(3):
+    head.cv3[l][-2].register_forward_hook(lambda m, i, o, l=l: feats.__setitem__(l, o))
+y, raw = model(x)                     # y: (1, 4 + 82, A) box + xác suất trước NMS, A = Σ H_l·W_l
+B = xywh2xyxy(y[0, :4].T.clone())     # giữ bản sao TRƯỚC NMS (NMS của ultralytics sửa tensor tại chỗ)
+det = non_max_suppression(y, conf_thres, iou_thres)[0]
+a = int((B - det[k, :4]).abs().sum(1).argmin())   # khớp chính xác: sai lệch 0 (đã kiểm)
+l, i, j = level_and_cell(a, sizes=[(80, 80), (40, 40), (20, 20)])
+h = feats[l][0, :, i, j]              # (256,)
+# K1.1 (đã chạy): head.cv3[l][-1](h[None, :, None, None]) == logits tại anchor a, sai lệch ≤ 1,1e-5</code></pre>
+<h4>Tracker</h4>
+<p>Biển là vật đứng yên, nên dùng chung tracker hệ thế giới với P9, với tiên nghiệm vận tốc bằng 0. Vị trí 3D của biển gần như không đổi giữa các frame, nên các track bị tách (82 → 166 ở E3) sẽ được gộp đúng bằng khoảng cách trong W, không cần luật nối track theo khung hình.</p>
+
+<h3>P2. Phân tích biển ghép <span class="pill p-miss">xây mới</span></h3>
+<p><b>Đầu vào:</b> crop các biển thuộc lớp <code>Lane Allocation</code>, các biển tốc độ có tỉ lệ ngang / cao > 1,6, và biển phụ.</p>
+<ol>
+<li><b>Nắn phẳng.</b>
+  <ul>
+  <li>Ngưỡng HSV cho nền xanh của biển (P.127b/c, R.412 nền xanh) hoặc nền trắng (biển phụ).</li>
+  <li>Lấy contour lớn nhất, xấp xỉ 4 góc bằng <code>cv2.approxPolyDP</code>.</li>
+  <li>Biến đổi homography về khung chuẩn rộng 384 px, giữ tỉ lệ.</li>
+  </ul></li>
+<li><b>Tách ô.</b>
+  <ul>
+  <li>Đường phân cách giữa các ô là vạch trắng dọc. Lấy profile cột = tỉ lệ pixel trắng theo cột trên ảnh đã nắn; đỉnh vượt ngưỡng thì là vạch phân cách.</li>
+  <li>Kiểm chéo bằng số box chữ số của PP-OCRv6 det: mỗi ô số có đúng một box.</li>
+  <li>Kết quả: n ô, xếp trái → phải, kèm box trong crop và trong frame.</li>
+  </ul></li>
+<li><b>Phân loại nội dung ô:</b> {số, hình xe, mũi tên, hình vạch làn, trống}.
+  <ul>
+  <li>Model: ResNet-18 (torchvision, ImageNet) thay lớp cuối thành 5 lớp.</li>
+  <li>Dữ liệu: ô tổng hợp dựng từ hình vẽ QCVN (Hình B.27d, B.27e, R.412a–h trong <code>docs/refs/51-bgtvt.pdf</code>), tăng cường bằng phối cảnh, mờ, lóa, đổi màu; cộng ô thật từ video.</li>
+  </ul></li>
+<li><b>Không phân loại hình loại xe ở P2.</b> Loại xe trên ô là fact loại I (Q2), để VLM quyết định. Có một bộ phân loại 6 lớp huấn luyện riêng, nhưng chỉ dùng làm baseline "head chuyên dụng" (nhánh Probe ở tab 9), không đưa vào pipeline chính.</li>
+</ol>
+<div class="grid2">
+<div class="card"><h4>Đầu ra</h4>
+<ul>
+<li><b>sym:</b> <code>P*</code>: thứ tự, n, loại nội dung (xác suất), số vạch làn vẽ trên biển nếu có.</li>
+<li><b>geo:</b> thứ tự ô; vị trí 3D lấy theo biển cha (P7).</li>
+<li><b>feat:</b> <code>RoIAlign(F_l, box_ô, 2×2)</code> trên bản đồ 256 kênh của P1, ra (256, 2, 2) = 1.024. Ô và biển dùng chung không gian đặc trưng.</li>
+</ul></div>
+<div class="card"><h4>Kiểm tra</h4>
+<ul>
+<li>Số ô và thứ tự đúng 100% trên các giàn biển của 3 clip (2c55aef7, 7129cec7, 688c7015) và trên ô tổng hợp có đáp án.</li>
+<li>Nắn phẳng: góc dự đoán lệch < 3 px so với góc tổng hợp.</li>
+<li>RoIAlign trên box cả biển (không tách ô) phải gần <code>h</code> tại anchor của biển đó (cosine).</li>
+</ul></div>
+</div>
+
+<h3>P3. OCR (đã chốt 22/11: phát hiện PP-OCRv6 small; số → nhận dạng v6; chữ tiếng Việt → VietOCR)</h3>
+<div class="ok"><b>Đã chạy kiểm chứng trên dữ liệu thật</b> (script trong <code>scripts/checks/ppv6_*.py</code>, <code>vietocr_check.py</code>):
+<ul>
+<li><b>Bộ phát hiện v6 small</b> (ONNX chính thức): ra bản đồ xác suất (B, 1, H, W). Trên dải telemetry tìm đúng 2 dòng; v6 rec đọc <code>S720 13/10/2025 15:00:38 40KM/HE:106.71082 N:10.78945</code>, khớp overlay.</li>
+<li><b>Bộ nhận dạng v6 small:</b> C = 18.710 = blank + 18.708 ký tự + space. Từ điển có chữ Hán: trên crop nhỏ, giải mã tự do ra '源', '見', '16:四'.</li>
+<li><b>Giải mã theo ngữ pháp</b> (MAP với xác suất CTC đầy đủ):
+  <ul>
+  <li>số tốc độ: đúng 3/3, biên ≈ 11 nats;</li>
+  <li>khung giờ: đúng <code>6:00-9:00</code> (biên 2,03); 3 dòng sai "00" ↔ "30" đều có biên thấp (0,10–1,73).</li>
+  </ul>
+  Ngưỡng biên khoảng 2 nats tách được đúng / sai trên 7 lần đọc này. Ngưỡng thật phải hiệu chỉnh trên nhãn E.</li>
+<li><b>VietOCR:</b> K3.3 qua (trạng thái ẩn ở đầu vào <code>fc</code> tái tạo đúng token). Trên khung giờ đọc kém hơn v6 nhiều ('00-90', '1019'), nên số đi qua v6 là đúng.</li>
+</ul></div>
+
+<div class="ok"><b>Thử VLM đọc biển phụ</b> (Kaggle <code>verdict-vlm-read-supp</code>, Qwen3.5-4B fp16, greedy, tắt thinking; kết quả lưu ở <code>results/checks/vlm_read_supp.json</code>).
+<div class="tbl"><table>
+<tr><th>Crop</th><th>Đáp án đúng</th><th>v6 + MAP ngữ pháp</th><th>VietOCR</th><th>VLM, chỉ ảnh</th><th>VLM, ảnh + chuỗi OCR sai</th></tr>
+<tr><td>Khung giờ 1</td><td>6:00-9:00 / 16:00-19:00</td><td>6:00-9:00 ✓ / 16:00-19:30 ✗</td><td>00-90 / 1019</td><td><b>6:00 - 9:00 / 16:00 - 19:00 ✓</b></td><td>đúng (không chép "6:0-90")</td></tr>
+<tr><td>Khung giờ 2</td><td>9:00-16:00 / 19:00-6:00</td><td>9:30-16:30 ✗ / 19:00-6:30 ✗</td><td>90-10 / 19-0540</td><td><b>9:00 - 16:00 / 19:00 - 6:00 ✓</b></td><td>đúng</td></tr>
+<tr><td>Biển 70</td><td>70</td><td>70 ✓ (biên 11,6)</td><td>—</td><td>70 ✓</td><td>70 (không chép "60")</td></tr>
+<tr><td>Băng rôn "CẤM …" (độ phân giải rất thấp)</td><td>dòng 2 không đọc được bằng mắt</td><td>—</td><td>Cam / CONSTRUCTION</td><td>"CAM / CẢNH BÁO XE ĐẠP" (log p nhỏ nhất −2,45: không chắc)</td><td><span class="bad">chép nguyên "Cam / CONSTRUCTION"</span>, log p nhỏ nhất −0,78 (tự tin hơn)</td></tr>
+</table></div>
+<p><b>Kết luận:</b></p>
+<ol>
+<li>Khi chữ còn đọc được, VLM đọc biển phụ đúng 4/4 dòng khung giờ, trong khi v6 + ngữ pháp đúng 1/4 và VietOCR 0/4.</li>
+<li>Khi ảnh không đọc được, VLM <b>chép chuỗi OCR trong prompt</b> và còn tự tin hơn. Vì vậy <b>không đưa chuỗi OCR vào prompt</b> của câu hỏi đọc chữ.</li>
+<li>Log-prob nhỏ nhất của token tách được trường hợp không đọc được (−2,45, so với ≥ −0,66 ở các dòng đúng), nhưng chỉ khi không có gợi ý OCR.</li>
+</ol>
+<p>Mới có 4 crop, nên đây là bằng chứng định hướng. Kết luận cuối phải đo trên nhãn E.</p></div>
+<h4>3.1 Định tuyến: mỗi loại nội dung đi đường nào</h4>
+<div class="tbl"><table>
+<tr><th>Tuyến</th><th>Nội dung</th><th>Lấy vùng chữ</th><th>Nhận dạng</th><th>Giải mã</th><th>Ngữ pháp G (tập chuỗi hợp lệ)</th></tr>
+<tr><td>R1</td><td>Số trên biển tốc độ, ô biển ghép loại "số" (P2)</td><td>Phần trong viền đỏ / ô đã tách; không cần det</td><td>v6 rec</td><td>MAP CTC trên G</td><td>{5, 10, …, 120}</td></tr>
+<tr><td>R2</td><td>Dòng số trên biển phụ: khung giờ (S.508), khoảng cách (S.501, S.502), tải trọng / chiều cao</td><td>v6 det small trên crop phóng ×3 khi chiều cao crop &lt; 100 px</td><td><b>Đọc chính: VLM (Q3), chỉ nhận ảnh crop.</b> Đọc phụ độc lập: v6 rec</td><td>VLM: kiểm đầu ra bằng G. v6: MAP CTC trên G. Quy tắc đồng thuận ở 3.1b</td><td>Khung giờ <code>H:MM-H:MM</code> (MM ∈ {00, 15, 30, 45}, 9.216 chuỗi); khoảng cách <code>\d{1,4} ?(m|km)</code> (bội 10); một hoặc nhiều dòng</td></tr>
+<tr><td>R3</td><td>Dòng chữ tiếng Việt trên biển phụ (loại xe, "trừ …", hướng, chữ giải thích)</td><td>v6 det small</td><td><b>Đọc chính: VLM (Q3), chỉ nhận ảnh crop.</b> Đọc phụ độc lập: VietOCR</td><td>VLM: chuẩn hóa về cụm từ của ontology. VietOCR: MAP theo từ điển cụm từ (teacher forcing). Quy tắc đồng thuận ở 3.1b</td><td>Cụm từ của biển phụ trong ontology (S.501–S.509) + tên loại xe</td></tr>
+<tr><td>R4</td><td>Dải telemetry (kiểm tra chéo trục s)</td><td>v6 det trên 12% dưới cùng của frame</td><td>v6 rec</td><td>Regex theo trường</td><td>Ngày, giờ, <code>\d+KM/H</code>, <code>E:\d+\.\d+</code>, <code>N:\d+\.\d+</code></td></tr>
+<tr><td>R5</td><td>Biển số (chỉ khi cần, P9)</td><td>Detector biển số</td><td>v6 rec</td><td>MAP CTC trên G</td><td>Ngữ pháp biển số Việt Nam (ô tô 1 / 2 dòng, xe máy 2 dòng)</td></tr>
+</table></div>
+<h4>3.1b Quy tắc đồng thuận cho R2 / R3 (hai bộ đọc độc lập)</h4>
+<div class="eq">VLM đọc từ ảnh (không có chuỗi OCR trong prompt)  → y_V, độ tin cậy c_V = min_t log p(token_t)
+OCR đọc độc lập                                  → y_O, độ tin cậy m (biên MAP của v6 hoặc VietOCR)
+Chuẩn hóa cả hai (bỏ khoảng trắng, đưa về G hoặc về cụm từ ontology):
+  y_V = y_O                         → T, giá trị y_V          (hai bộ đọc độc lập cùng ra một kết quả)
+  y_V ≠ y_O, c_V ≥ τ_V, y_V ∈ G     → T, giá trị y_V          (VLM chắc chắn, đúng ngữ pháp)
+  còn lại                           → U (từ chối / không dùng biển phụ đó)
+τ_V hiệu chỉnh trên nhãn E theo Mệnh đề 1.</div>
+<p>Tách hai bộ đọc là để tránh lỗi chép chữ: VLM không bao giờ thấy chuỗi OCR. Đồng thuận giữa hai nguồn độc lập là tín hiệu tin cậy mạnh hơn độ tin cậy của từng nguồn riêng lẻ.</p>
+<p><b>Phân dòng R2 hay R3:</b> dùng chính P̃ của v6 trên dòng đó. Nếu khối lượng xác suất của cột "chữ cái" (trừ blank) &lt; 0,2 thì đi R2, ngược lại đi R3. Một dòng lẫn số và chữ (ví dụ "Trừ 7h-9h") đi R3, rồi phần số được kiểm chéo bằng R2 trên cùng dòng.</p>
+
+<h4>3.2 Giải mã MAP theo ngữ pháp (lý do và công thức)</h4>
+<div class="eq">CTC:     p(y | x) = Σ_{π ∈ B⁻¹(y)} Π_t P[t, π_t]       (B: gộp ký tự lặp rồi bỏ blank)
+MAP:     y* = argmax_{y ∈ G} log p(y | x)                  tính đúng bằng thuật toán forward, O(T·|y|) mỗi chuỗi
+Nhiều crop của cùng một track:  y* = argmax_{y ∈ G} Σ_c log p(y | x_c)   (các góc nhìn coi như độc lập)
+Độ tin cậy:  biên m = log p(y* | x) − max_{y ≠ y*} log p(y | x)
+Fact:    val = T nếu m ≥ τ_m (hiệu chỉnh theo Mệnh đề 1 trên nhãn E); ngược lại U → Q3 (VLM) hoặc từ chối</div>
+<ul>
+<li><b>Vì sao không giải mã greedy:</b> greedy chỉ lấy một đường căn chỉnh. Khi hai số 0 in dính nhau, đường greedy không có blank xen giữa nên gộp "00" thành "0". Thuật toán forward cộng trên mọi đường căn chỉnh, nên chuỗi đúng vẫn nhận đúng xác suất của nó. Bản thân G loại bỏ chữ Hán và các chuỗi vô nghĩa.</li>
+<li><b>Đã kiểm:</b> kéo giãn ảnh theo chiều ngang (×1,5, ×2) không sửa được lỗi "00". Giải mã theo ngữ pháp sửa được ở dòng có tín hiệu đủ rõ; ở dòng còn lại, biên thấp nên đúng là phải từ chối.</li>
+</ul>
+
+<h4>3.3 Tiền xử lý (theo <code>inference.yml</code> chính thức)</h4>
+<ul>
+<li><b>v6 det small:</b>
+  <ul>
+  <li>ảnh BGR, chia 255, chuẩn hóa ImageNet (mean 0,485 / 0,456 / 0,406; std 0,229 / 0,224 / 0,225);</li>
+  <li>cạnh dài ≤ 960, làm tròn bội 32;</li>
+  <li>hậu xử lý DB: ngưỡng 0,2, box_thresh 0,45, unclip 1,4.</li>
+  </ul>
+  Crop nhỏ (&lt; 100 px) phóng ×3 bằng nội suy bicubic trước.</li>
+<li><b>v6 rec small:</b> ảnh BGR, cao 48, rộng theo tỉ lệ (bội 8), chuẩn hóa (x/255 − 0,5)/0,5. Đầu ra (T, 18.710), T = W/8.</li>
+<li><b>VietOCR:</b> RGB, cao 32 (<code>image_height</code>), rộng trong [32, 512]. Memory (T_enc, 1, 256); trạng thái ẩn decoder (L, 256).</li>
+<li><b>Chặn theo chất lượng:</b> chiều cao dòng chữ gốc &lt; 10 px thì không đọc; fact là U.</li>
+</ul>
+
+<h4>3.4 Đầu ra cho kho thực thể và cho hub</h4>
+<div class="tbl"><table>
+<tr><th>Tuyến</th><th>sym (vào ASP / chữ cho VLM)</th><th>feat (vào hub)</th><th>Đã kiểm</th></tr>
+<tr><td>R1, R2, R5</td><td>y*, biên m, top-3 chuỗi trong G kèm log p</td><td>P̃ ∈ R^{T×13} = [blank, 0–9, Σ chữ cái, Σ ký tự khác] của từng crop / dòng</td><td>P̃ là phép gộp chính xác: tổng hàng sai ≤ 3,1e-5 (float32); 10 cột chữ số chép đúng 0,0</td></tr>
+<tr><td>R2, R3</td><td>y_V của VLM, y_O của OCR, c_V, m, kết quả đồng thuận (T / U)</td><td>Ảnh crop đi thẳng vào vision encoder của VLM; P̃ (R2) và memory VietOCR (R3) vào hub</td><td>4 crop (bảng trên)</td></tr>
+<tr><td>R3 (OCR phụ)</td><td>Chuỗi VietOCR, cụm từ khớp từ điển + biên, hoặc "không khớp"</td><td>Memory encoder (T_enc × 256) + trạng thái ẩn decoder (L × 256)</td><td>K3.3 qua trên 6 dòng</td></tr>
+<tr><td>R4</td><td>Giờ, GPS (chỉ để kiểm tra chéo)</td><td>—</td><td>Đọc đúng dải của clip 341c6494</td></tr>
+</table></div>
+
+<h4>3.5 Kiểm tra cho P3</h4>
+<ul>
+<li><b>K3.1:</b> P̃ là phép gộp chính xác của P (tổng hàng, cột chữ số). Không yêu cầu giải mã greedy trên P̃ bằng chuỗi engine, vì gộp cột có thể đổi argmax.</li>
+<li><b>K3.2:</b> forward CTC đúng: so với brute-force cộng mọi đường căn chỉnh trên P ngẫu nhiên nhỏ (T ≤ 6). <b>Đã qua</b> (2,2e-16).</li>
+<li><b>K3.3:</b> trạng thái ẩn VietOCR tái tạo token (đã qua).</li>
+<li><b>K3.4:</b> định tuyến R2 / R3 đúng trên các dòng có nhãn.</li>
+<li><b>X-P OCR (tab 9):</b> trên nhãn E, so:
+  <ul>
+  <li>greedy v6;</li>
+  <li>MAP ngữ pháp v6;</li>
+  <li>VietOCR;</li>
+  <li>v4;</li>
+  <li>một bộ nhận dạng v6 tiếng Việt của cộng đồng (<code>tieubaoca/pp-ocrv6-medium-rec-vietnamese</code>, chưa kiểm, chỉ là ứng viên cho R3).</li>
+  </ul>
+  Báo độ đúng cả chuỗi và đường coverage–risk theo biên m.</li>
+</ul>
+
+<h3>P4. Biển phụ</h3>
+<ul>
+<li><b>Hiện tại:</b> luật thủ công tìm "bảng sáng có nét tối" ngay dưới biển chính (<code>supp_candidates.py</code>).</li>
+<li><b>Đề xuất:</b> một detector YOLO <b>1 lớp</b> "biển phụ" (dễ hơn nhiều so với tách S.501–S.509). Nội dung do P3 + Q3 quyết định.
+  <ul>
+  <li>Ghép với biển chính trong hệ W: cùng cột, tức |Δs| < 1 m, |Δℓ| < 0,5 m, và nằm dưới biển chính.</li>
+  <li>Huấn luyện fine-tune từ YOLO26-M của E1 (dùng lại backbone), khoảng 500–1.000 box biển phụ.</li>
+  </ul></li>
+<li><b>feat:</b> như P1, trên box biển phụ.</li>
+</ul>
+
+<h3>P5. Hình học đường</h3>
+<div class="tbl"><table>
+<tr><th>Thành phần</th><th>Kiến trúc (đã kiểm tra)</th><th>Đầu ra</th><th>Tap cho hub</th></tr>
+<tr><td>MoGe-2 <code>Ruicheng/moge-2-vitl-normal</code></td><td>Encoder DINOv2-L (ViT-L/14, 1.024 chiều; lấy tầng trung gian, chiếu 1×1 về <code>dim_out</code>), 1.200–3.600 token; neck chung; các head points / normal / mask; <code>scale_head</code> trên CLS cho thang đo mét</td><td>Điểm 3D theo mét mỗi pixel, pháp tuyến, mask hợp lệ, K</td><td>Pháp tuyến tại biển (P7); thống kê điểm 3D</td></tr>
+<tr><td>Mask2Former <code>facebook/mask2former-swin-large-mapillary-vistas-semantic</code></td><td>Swin-L (embed 192, depths 2-2-18-2); pixel decoder ra mask feature 256 kênh ở 1/4; 100 query, hidden 256; <b>65 lớp Mapillary v1.2</b></td><td>Nhãn mỗi pixel</td><td>Mask feature 256 kênh, RoIAlign theo vùng (P8, P9)</td></tr>
+<tr><td>VO</td><td>ORB 3.000 điểm + essential matrix RANSAC, chỉ trên pixel tĩnh (lớp Mapillary tĩnh)</td><td>R_t, hướng t_t</td><td>—</td></tr>
+<tr><td><b>Thang đo (mới)</b></td><td>Với điểm khớp tĩnh có điểm 3D MoGe X_t, X_{t+1}: giải độ dài bước bằng Umeyama không co giãn (đã biết R): t* = argmin Σ‖X_{t+1} − (R X_t + t)‖, lọc ngoại lai RANSAC</td><td>Độ dài bước theo mét</td><td>—</td></tr>
+<tr><td>Mặt đất, phần đường</td><td>RANSAC mặt phẳng trên điểm của pixel <code>Road</code>; phần đường cùng chiều chặn bởi <code>Curb</code>, <code>Barrier</code>, <code>Guard Rail</code>, <code>Sidewalk</code>; dấu hiệu tách chiều (mục 10 của <code>docs/reports/11_subset_for_test.md</code>)</td><td>Π_t, mask phần đường, (s, ℓ) mỗi pixel</td><td>—</td></tr>
+</table></div>
+<p>Lớp Mapillary có ích, đã kiểm tra trong bộ 65 lớp:</p>
+<ul>
+<li><code>Traffic Sign (Front)</code> / <code>Traffic Sign (Back)</code>: hướng mặt biển (P7).</li>
+<li><code>Traffic Sign Frame</code>: giá long môn / khung biển (P7).</li>
+<li><code>Curb Cut</code>: chỗ vỉa hè hạ thấp, dấu hiệu ngõ hẻm / lối vào (P8).</li>
+<li><code>Crosswalk - Plain</code>, <code>Lane Marking - Crosswalk</code> (P8).</li>
+<li><code>Parking</code>: mặt đỗ xe (Q6).</li>
+<li><code>Bike Lane</code>, <code>Service Lane</code> (P6).</li>
+<li><code>Motorcyclist</code>, <code>Bicyclist</code> (P9).</li>
+<li><code>Traffic Light</code> (P10).</li>
+</ul>
+<p><b>Kiểm tra:</b></p>
+<ul>
+<li>Chiếu ngược rồi chiếu xuôi trùng điểm gốc (< 1e-6).</li>
+<li>Thang đo từ depth: sai số hình dạng quỹ đạo so với GPS trên 14 clip, so với bản dùng tốc độ overlay (đang là 2,7 m).</li>
+<li>Stage cho kết quả bằng script cũ trên 24 clip.</li>
+</ul>
+
+<h3>P6. Làn</h3>
+<ol>
+<li>Pixel <code>Lane Marking - General</code> trên phần đường cùng chiều → điểm 3D → tọa độ mặt đất (X, Z) trong W.</li>
+<li><b>Bản đồ làn theo s (mới):</b> vạch kẻ là vật tĩnh trong W, nên tích lũy điểm vạch của nhiều frame vào lưới (s, ℓ) với ô 0,5 m × 0,1 m, chỉ lấy điểm cách camera 4–30 m. Mỗi đoạn s dài 5 m: lấy các đỉnh theo ℓ, khớp đường X = a + bZ + cZ² (cong) cho từng ranh giới, theo dõi qua các đoạn.</li>
+<li><b>Loại vạch:</b> tỉ lệ có điểm dọc theo ranh giới: > 0,8 là liền, 0,2–0,8 là đứt.</li>
+<li><b>Chiều của làn:</b> lấy từ dấu hiệu của P5. Làn xe máy: phân biệt bằng vạch liền + bề rộng 1,5–3 m (QCVN), cộng <code>Bike Lane</code>.</li>
+<li>Không đoán làn trong nút giao (đoạn s nằm trong vùng mở của P8).</li>
+<li><b>Baseline so sánh:</b> CLRerNet hoặc UFLDv2 (mã nguồn mở, huấn luyện trên CULane), chiếu xuống mặt đất bằng depth.</li>
+</ol>
+<p><b>Đầu ra:</b></p>
+<ul>
+<li><b>sym:</b> <code>L*</code>: số làn cùng chiều, loại vạch, làn của xe mình.</li>
+<li><b>geo:</b> ranh giới theo (s, ℓ).</li>
+<li><b>feat:</b> hệ số (a, b, c), bề rộng, loại vạch, mật độ điểm.</li>
+</ul>
+
+<h3>P7. Vị trí và hướng mặt biển <span class="pill p-miss">xây mới</span></h3>
+<ul>
+<li><b>Vị trí 3D:</b> trung vị điểm 3D MoGe trên các pixel <code>Traffic Sign (Front|Back)</code> nằm trong box biển, gộp qua các frame trong W.</li>
+<li><b>Chiều cao</b> so với mặt đất Π; <b>ℓ</b> so với ranh giới phần đường.</li>
+<li><b>Kiểu đặt</b> (code, loại D):
+  <ul>
+  <li>"treo trên làn" nếu cạnh dưới biển cao > 4,0 m và ℓ nằm trong phần đường;</li>
+  <li>"bên phải" nếu ℓ > ranh giới phải;</li>
+  <li>"giải phân cách" nếu điểm chân cột thuộc lớp <code>Barrier</code> / <code>Curb</code> giữa hai chiều;</li>
+  <li>"bên trái" nếu ℓ nhỏ hơn ranh giới trái.</li>
+  </ul></li>
+<li><b>Hướng mặt biển:</b>
+  <ul>
+  <li>pháp tuyến n = trung vị pháp tuyến MoGe trên pixel biển; d = hướng di chuyển của xe mình;</li>
+  <li>"hướng về mình" nếu cos(−n, d) > 0,7 và tỉ lệ pixel <code>Traffic Sign (Back)</code> < 0,2;</li>
+  <li>trường hợp không rõ đưa sang Q4 (VLM).</li>
+  </ul></li>
+<li><b>Điểm qua biển:</b> s_r⁰ = s(vị trí 3D của biển) theo <code>along_track</code>. Cách này thay cho "frame cuối của track", vốn sai khi biển ra khỏi khung hình sớm.</li>
+<li><b>Kiểm tra:</b> cảnh tổng hợp (camera, biển ở vị trí và hướng biết trước) cho kiểu đặt và hướng đúng; s_r⁰ khớp nhãn "frame xe đi ngang biển".</li>
+</ul>
+
+<h3>P8. Nút giao / ngõ hẻm <span class="pill p-miss">xây mới</span></h3>
+<ol>
+<li>Tích lũy trên lưới (s, ℓ) giống P6, cho các lớp <code>Road</code>, <code>Curb</code>, <code>Sidewalk</code>, <code>Curb Cut</code>, <code>Crosswalk*</code>, <code>Lane Marking - Crosswalk</code>, với các điểm cách camera 5–30 m.</li>
+<li>Với mỗi phía, tại mỗi ô s: w(s) = độ rộng ngang của mặt đường vượt ra ngoài ranh giới phần đường (lề / vỉa hè).</li>
+<li><b>Chỗ mở</b> = đoạn s liên tục có w(s) > 2 m, hoặc có <code>Curb Cut</code> dài > 2 m. Thuộc tính:
+  <ul>
+  <li>độ dài chỗ mở dọc s;</li>
+  <li>phía;</li>
+  <li>chiều sâu w lớn nhất;</li>
+  <li>có vạch người đi bộ / vạch dừng;</li>
+  <li>có đèn (P1 / Mapillary);</li>
+  <li>có biển nút giao (lớp <code>Intersection with …</code> của P1).</li>
+  </ul></li>
+<li><b>Sự kiện</b> E tại s = đầu chỗ mở, độ tin cậy từ độ ổn định qua các frame.</li>
+<li><b>Loại (nút giao hay ngõ hẻm)</b> là Q5 (VLM). Baseline luật: ngõ hẻm nếu độ dài chỗ mở < ngưỡng và không có vạch / đèn. Ngưỡng do Nhân chốt theo định nghĩa trong văn bản.</li>
+</ol>
+<ul>
+<li><b>feat:</b> mask feature Mask2Former (256 kênh) RoIAlign trên vùng chỗ mở trong frame nhìn rõ nhất, cộng vector thuộc tính.</li>
+<li><b>Kiểm tra:</b> cảnh tổng hợp; recall và sai số s so với nhãn A.</li>
+</ul>
+
+<h3>P9. Xe trong giao thông hỗn hợp</h3>
+<div class="grid2">
+<div class="card"><h4>Detector</h4>
+<ul>
+<li>Bước đầu: YOLO11m COCO (đã kiểm tra: Detect 3 tầng (256, 80, 80), (512, 40, 40), (512, 20, 20); nhánh cls ra 256 kênh → <code>Conv2d(256, 80)</code>).</li>
+<li>Ánh xạ lớp COCO → ontology:
+  <ul>
+  <li>car → car;</li>
+  <li>motorcycle → motorbike;</li>
+  <li>bicycle → bicycle;</li>
+  <li>bus → bus / coach;</li>
+  <li>truck → truck;</li>
+  <li>person → pedestrian hoặc người lái.</li>
+  </ul></li>
+<li>Đo recall theo lớp, theo khoảng cách (≤ 40 m) và mức che trên nhãn B. Nếu recall xe máy < ngưỡng chốt trước thì fine-tune với lớp = <code>vehicle_types</code> + other + pedestrian. Dữ liệu: nhãn B, cộng bộ CCTV Đà Nẵng 23.364 ảnh (khác góc nhìn, chỉ dùng tiền huấn luyện).</li>
+<li>Chạy mọi frame (không lấy 1/3), ảnh 1280.</li>
+</ul></div>
+<div class="card"><h4>Ghép người lái</h4>
+<ul>
+<li>Box <code>person</code> được ghép vào box xe máy / xe đạp nếu:
+  <ul>
+  <li>điểm giữa cạnh dưới của người nằm trong nửa trên của box xe mở rộng 30% lên trên;</li>
+  <li>IoA(người, box xe mở rộng) > 0,5.</li>
+  </ul></li>
+<li>Thực thể ghép có điểm tiếp đất lấy từ cạnh dưới box xe; lưu số người trên xe.</li>
+<li>Kiểm chéo bằng lớp <code>Motorcyclist</code> của Mapillary.</li>
+</ul></div>
+</div>
+<h4>Tracker trong hệ thế giới</h4>
+<div class="eq">Trạng thái     x = (X, Z, Ẋ, Ż) trên mặt đất trong W
+Quan sát       g = điểm giữa cạnh dưới box, chiếu ngược bằng điểm 3D MoGe (trung vị dải đáy box)
+Hiệp phương sai Σ_g:  σ_Z ≈ c·Z,  σ_X ≈ σ_px·Z/f
+               phóng to ×4 nếu cạnh dưới box chạm box khác (bị che)
+Dự đoán        vận tốc hằng số; Q theo lớp (xe máy có gia tốc ngang lớn hơn)
+Ghép mỗi frame (Hungarian từng tầng):
+  1. detection tin cậy cao ↔ track đang hoạt động:
+       chi phí = d_M² (cổng χ²₂,0.99 = 9,21) + w_a·(1 − cos ngoại hình) + phạt khác lớp
+  2. detection tin cậy thấp ↔ track còn lại: chỉ dùng chuyển động
+  3. detection còn lại ↔ track đã mất (≤ T_lost):
+       hiệp phương sai P + k·Q; ngưỡng ngoại hình chặt hơn
+  4. tạo track mới (ở trạng thái thử tới khi được ghép n_init lần)
+Đứng yên       ‖v‖ < 0,5 m/s liên tục ≥ 2 s → khoảng [T0, T1]; cùng ID qua che khuất</div>
+<ul>
+<li><b>ReID:</b> chọn bằng thí nghiệm trên cặp cùng xe / khác xe quanh sự kiện che khuất (nhãn C). Ứng viên:
+  <ul>
+  <li>OSNet-x1.0 (torchreid, 512 chiều; ngoại hình người lái);</li>
+  <li>FastReID R50 trên VeRi-776 (2.048 chiều; ô tô);</li>
+  <li>đặc trưng 256 chiều của chính detector (không thêm mạng).</li>
+  </ul></li>
+<li><b>Biển số:</b> không bắt buộc. Chỉ thêm nếu tỉ lệ giữ ID sau che khuất trên xe đứng yên không đạt. Khi đó: detector biển số huấn luyện trên bộ dữ liệu biển số có sẵn, OCR đọc chuỗi, và chuỗi chỉ dùng làm ràng buộc khi ghép.</li>
+<li><b>Gán làn:</b> P(làn = j) = khối lượng của N(g, Σ_g) nằm giữa hai ranh giới của làn j. Nếu max < 0,8 thì <code>veh_lane_unknown</code>.</li>
+<li><b>Đầu ra:</b>
+  <ul>
+  <li><b>sym:</b> <code>V*</code>: xác suất lớp, box, cờ bị che;</li>
+  <li><b>geo:</b> chuỗi (s, ℓ), xác suất làn, các khoảng đứng yên;</li>
+  <li><b>feat:</b> cls 256 chiều gộp theo track, vector ReID, quỹ đạo 2 s (8 điểm × 2), mask feature Mask2Former 256 chiều trên vùng chân xe.</li>
+  </ul></li>
+</ul>
+
+<h3>P10. Ngữ cảnh cho ngoại lệ</h3>
+<ul>
+<li><b>Đèn:</b> lớp <code>Green Light</code> / <code>Red Light</code> của P1, kèm vị trí 3D (P7) và s.</li>
+<li><b>Trạm buýt:</b> lớp <code>Bus Stop</code> của P1, kèm s.</li>
+<li><b>Kẹt xe:</b> tỉ lệ xe đứng yên trong làn của xe đang xét, trong 30 m phía trước (từ P9).</li>
+<li>Ba bằng chứng này đi vào Q7. Không tự sinh fact ngoại lệ.</li>
+</ul>
+</section>
+
+<!-- ============================================================ 5 -->
+<section class="tab" id="latent-hub" hidden>
+<h2>Latent hub: đưa bằng chứng của mọi model vào VLM</h2>
+<p class="lead">Mỗi model chuyên biệt đưa tensor ngay trước head của nó vào hub. Hub gồm hai phần:</p>
+<ul class="lead">
+<li><b>Encoder Transformer theo thực thể:</b> nén tập token thô của một thực thể thành vài token trong không gian chung ℝ^512, có thể giải mã ngược lại được.</li>
+<li><b>MLP cầu nối:</b> đưa token từ ℝ^512 vào không gian embedding 2560 chiều của Qwen3.5-4B.</li>
+</ul>
+<p class="lead">Mọi điểm lấy tensor và đường chèn ở tab này đã được <b>chạy kiểm chứng ngày 22/11/2026</b> (mục 5.2, tab 8).</p>
+
+<h3>5.1 Vì sao cần encoder, không chỉ MLP</h3>
+<div class="grid2">
+<div class="card"><h4>Chính Qwen3.5 cũng làm như vậy</h4>
+<p>Đường ảnh của Qwen3.5-4B (đã đọc trong <code>modeling_qwen3_5.py</code>):</p>
+<ol>
+<li>ViT 24 tầng, rộng 1.024;</li>
+<li><code>PatchMerger</code> gộp 2×2 patch: LayerNorm → <code>Linear(4096, 4096)</code> → GELU → <code>Linear(4096, 2560)</code>;</li>
+<li>chèn vào chuỗi token.</li>
+</ol>
+<p>MLP chỉ là bộ chiếu cuối cùng. Phần biểu diễn nằm ở encoder. Hub của VERDICT làm theo đúng khuôn này: <b>encoder theo thực thể + MLP cầu nối</b>.</p></div>
+<div class="card"><h4>MLP trên vector đã gộp làm mất thông tin</h4>
+<ul>
+<li>Tensor lấy ra của phần lớn model là một <b>tập hoặc chuỗi</b>: các ô RoI 7×7, các frame của track, T vị trí CTC, L bước của decoder.</li>
+<li>Gộp trung bình rồi đưa qua MLP <b>không đơn ánh</b>. Ví dụ: hai ma trận CTC của "70" và "07" có cùng trung bình theo vị trí, nên ra cùng một vector. Khi đó mọi MLP phía sau đều cho cùng đầu ra, và thông tin về thứ tự chữ số bị mất hẳn.</li>
+<li>Encoder self-attention có mã hóa vị trí, cộng query học được (kiểu Perceiver), giữ được thứ tự và cấu trúc không gian. Phép đo ở 5.6 chứng nhận điều này.</li>
+<li>Ablation A17 (tab 9) so trực tiếp MLP trên vector gộp với encoder.</li>
+</ul></div>
+</div>
+
+<h3>5.2 Điểm lấy tensor của từng model (đã chạy kiểm chứng)</h3>
+<div class="tbl"><table>
+<tr><th>Họ</th><th>Model</th><th>Tensor lấy ra</th><th>Kích thước</th><th>Kiểm chứng đã chạy</th></tr>
+<tr><td>sign, panel</td><td>YOLO26-M (ultralytics 8.3.183)</td><td>Đầu ra <code>head.cv3[l][-2]</code> (bản đồ 256 kênh của nhánh phân loại). Model đang chạy chế độ <b>có NMS</b> (<code>end2end=False</code>), nên dùng <code>cv3</code>, không dùng <code>one2one_cv3</code></td><td>(256, 80, 80) · (256, 40, 40) · (256, 20, 20) ở ảnh 640</td><td><b>K1.1 qua:</b> trên 4 detection ở frame thật của clip 341c6494, <code>cv3[l][-1](h)</code> tái tạo đúng logits (sai lệch ≤ 1,1e-5); sigmoid ra đúng độ tin cậy (0,882 / 0,854 / 0,889 / 0,736). Anchor tìm bằng khớp box chính xác (sai lệch 0)</td></tr>
+<tr><td>digits</td><td>PP-OCRv6 rec</td><td>Đầu ra ONNX <code>fetch_name_0</code> = softmax CTC</td><td>(T, C), T = W/8; small: C = 18.710 = blank + 18.708 ký tự + space</td><td><b>Qua:</b> tổng mỗi hàng = 1; P̃ là phép gộp chính xác (10 cột số chép đúng 0,0); MAP ngữ pháp đọc "70" 3/3 (biên ≈ 11 nats)</td></tr>
+<tr><td>text</td><td>VietOCR <code>vgg_transformer</code> 0.3.13</td><td>(a) <code>transformer.forward_encoder(cnn(img))</code> = memory ảnh; (b) đầu vào của <code>transformer.fc</code> = trạng thái ẩn decoder</td><td>(a) T_enc × 256; (b) L × 256</td><td><b>K3.3 qua</b> trên 6 dòng thật: argmax của <code>fc(hidden)</code> = token đã giải mã; memory có dạng (T_enc, 1, 256)</td></tr>
+<tr><td>road</td><td>Mask2Former Swin-L Mapillary (transformers)</td><td><code>outputs.pixel_decoder_last_hidden_state</code>: đặc trưng pixel f_p; nhãn = argmax_c Σ_q p(c|q)·σ(m_q·f_p)</td><td>(256, H/4, W/4)</td><td>Đã đọc mã nguồn: trường có sẵn trong đầu ra</td></tr>
+<tr><td>vehicle</td><td>YOLO11m COCO</td><td><code>cv3[l][-2]</code> (cùng cấu trúc với P1)</td><td>256 kênh mỗi tầng</td><td>Đã kiểm kích thước; K1.1 cho xe chạy ở P0</td></tr>
+<tr><td>vehicle (ngoại hình)</td><td>ReID (chọn bằng thí nghiệm)</td><td>Vector embedding</td><td>OSNet 512 / FastReID 2.048</td><td>Ở giai đoạn 3</td></tr>
+<tr><td>geom</td><td>MoGe-2 ViT-L</td><td>Chỉ dùng <b>đầu ra</b>: điểm 3D theo mét, pháp tuyến, mask</td><td>(H, W, 3), (H, W, 3)</td><td>Đang dùng trong <code>.npz</code>. Đặc trưng encoder DINOv2 là tùy chọn (kiểm <code>dim_out</code> ở P0)</td></tr>
+<tr><td>lane, event</td><td>P6, P8 (code)</td><td>Điểm ranh giới theo (s, ℓ); thuộc tính chỗ mở</td><td>—</td><td>K6.1, K8.1</td></tr>
+</table></div>
+
+<h3>5.3 Tập token thô của từng thực thể</h3>
+<div class="tbl"><table>
+<tr><th>Họ</th><th>Token thô của một thực thể</th><th>Số token n</th><th>d_in</th><th>Vị trí nội bộ (PE_intra)</th><th>k_τ token ra</th></tr>
+<tr><td>sign</td><td>4 frame nét nhất; mỗi frame: RoIAlign 7×7 trên <code>cv3[l][-2]</code> quanh box (49 token) + 1 token anchor h (đúng vector của head)</td><td>200</td><td>256 (+ độ tin cậy, diện tích box)</td><td>(frame, hàng, cột) + cờ "anchor"</td><td>2</td></tr>
+<tr><td>panel</td><td>RoIAlign 4×4 trên cùng bản đồ, box của ô</td><td>16</td><td>256</td><td>(hàng, cột)</td><td>2</td></tr>
+<tr><td>digits</td><td>T hàng của P̃ (13 cột: blank, 0–9, Σ chữ cái, Σ ký tự khác) của v6 rec, top-3 crop hoặc mỗi dòng R2</td><td>3 × T</td><td>13</td><td>(crop, vị trí t)</td><td>1</td></tr>
+<tr><td>text</td><td>Memory encoder VietOCR + trạng thái ẩn decoder</td><td>T_enc + L</td><td>256</td><td>(nguồn, vị trí)</td><td>2</td></tr>
+<tr><td>road</td><td>RoIAlign 7×7 trên <code>pixel_decoder_last_hidden_state</code> ở vùng liên quan (chân xe, chỗ mở, chân cột biển) + histogram 65 lớp</td><td>49 + 1</td><td>256 / 65</td><td>(hàng, cột)</td><td>1</td></tr>
+<tr><td>geom</td><td>Thống kê điểm 3D và pháp tuyến trên pixel của thực thể</td><td>1</td><td>16</td><td>—</td><td>1</td></tr>
+<tr><td>lane</td><td>10 điểm dọc ranh giới, mỗi điểm (s, ℓ) + loại vạch</td><td>10</td><td>4</td><td>thứ tự dọc s</td><td>1</td></tr>
+<tr><td>vehicle</td><td>4 frame × (RoIAlign 7×7 + anchor) trên YOLO11m + 1 token ReID + 8 token quỹ đạo (Δs, Δℓ, t) + 1 token thời gian đứng yên</td><td>210</td><td>256 / 512 / 3</td><td>(frame, hàng, cột); thời gian</td><td>3</td></tr>
+<tr><td>event</td><td>RoIAlign 7×7 Mask2Former trên vùng chỗ mở + 1 token thuộc tính</td><td>50</td><td>256 / 12</td><td>(hàng, cột)</td><td>2</td></tr>
+</table></div>
+
+<h3>5.4 Encoder theo thực thể (kích thước tensor đầy đủ)</h3>
+<div class="eq">Với một thực thể e thuộc họ τ, tập token thô X ∈ R^{n × d_in}:
+
+  U⁰ = W_in^(τ,kind) X + e_kind + PE_intra(pos)           ∈ R^{n × 512}   (chiếu riêng theo loại token)
+  U  = SelfAttnEncoder_shared(U⁰)                          ∈ R^{n × 512}   (2 tầng pre-norm, d 512, 8 head, ff 2.048)
+                                                                            chỉ trong thực thể e: không trộn thực thể
+  T  = CrossAttnResampler_shared(Q_τ, U)                   ∈ R^{k_τ × 512} (2 tầng; Q_τ ∈ R^{k_τ × 512} học được theo họ)
+  T  ← T + e_type(τ) + e_slot(1..k_τ) + W_g·Fourier(s/100, ℓ/10, h/5) + W_t·Fourier(t/T_video)
+
+  Thân encoder dùng chung cho mọi họ; riêng theo họ: W_in, Q_τ, e_type.
+  Một thực thể có nhiều họ (ví dụ ô = panel + digits + geom) thì ghép token của các họ đó.</div>
+<p><b>Ràng buộc gắn ID.</b> Self-attention ở đây chỉ chạy trong một thực thể, nên token của thực thể e chỉ chứa thông tin của e. Thông tin của các thực thể chỉ trộn với nhau ở mixer (5.5), và sau mixer vẫn bị buộc giải mã về đúng thực thể của nó (5.6).</p>
+
+<h3>5.5 Mixer cấp cảnh (nơi các họ trao đổi)</h3>
+<div class="eq">Z = SelfAttnEncoder(2 tầng, d 512, 8 head)( concat_e T_e ,
+        attn_bias[a, b] = −‖(s_a, ℓ_a) − (s_b, ℓ_b)‖ / λ )      λ học được, khởi tạo 10 m</div>
+<p>Token ô biển chú ý tới token làn và biển cha ở gần; token xe chú ý tới làn, chỗ mở và lớp mặt đường quanh nó. Ablation A10 bỏ mixer.</p>
+
+<h3>5.6 Decoder chứng nhận thông tin (chỉ khi huấn luyện)</h3>
+<div class="tbl"><table>
+<tr><th>Họ</th><th>Fact giải mã từ token của chính thực thể (sau mixer)</th><th>Loss</th><th>Probe tham chiếu trên tensor gốc</th></tr>
+<tr><td>sign</td><td>Lớp YOLO (82 lớp, đích = phân phối của detector)</td><td>KL</td><td>Logistic trên token anchor h</td></tr>
+<tr><td>panel</td><td>Loại nội dung (5), thứ tự ô</td><td>CE</td><td>Logistic trên 16 × 256</td></tr>
+<tr><td>digits</td><td>Chuỗi số</td><td>CTC trên decoder 1 tầng</td><td>Giải mã greedy trên P̃</td></tr>
+<tr><td>text</td><td>Chuỗi VietOCR</td><td>CE từng ký tự (decoder 1 tầng)</td><td>Chính VietOCR</td></tr>
+<tr><td>geom, lane</td><td>Chiều cao, ℓ, s (theo bin), kiểu đặt, loại vạch</td><td>NLL Gaussian / CE</td><td>Hồi quy tuyến tính</td></tr>
+<tr><td>vehicle</td><td>Lớp xe, đứng yên, làn</td><td>CE</td><td>Logistic</td></tr>
+<tr><td>mọi họ</td><td>Tái tạo token thô bị che (che ngẫu nhiên 30% token, đoán lại)</td><td>1 − cos</td><td>—</td></tr>
+<tr><td>đồng tham chiếu</td><td>Cùng vật thể, khác họ (sign ↔ digits; vehicle ↔ ReID ở hai thời điểm; panel ↔ geom)</td><td>InfoNCE</td><td>—</td></tr>
+</table></div>
+<div class="eq">Chứng nhận (Mệnh đề 3):  Î(Y_k; z) = H(Y_k) − CE_k(hub)
+Tiêu chí:               CE_k(hub) ≤ CE_k(probe trên tensor gốc) + δ_k   với mọi fact k
+Gắn ID:                 ma trận "token của e giải mã ra fact của e'" phải gần đường chéo</div>
+
+<h3>5.7 MLP cầu nối vào Qwen3.5-4B</h3>
+<div class="eq">ẑ = Linear(2560, 2560)( GELU( Linear(512, 2560)( LayerNorm(z) ) ) )       (cùng dạng PatchMerger của Qwen)
+ẑ ← g_τ · ρ · ẑ / RMS(ẑ)
+    ρ = trung vị RMS các hàng embed_tokens của Qwen3.5-4B (đo ở P0)
+    g_τ học được, khởi tạo 1</div>
+<p><b>Vì sao phải khớp RMS:</b> Qwen là pre-norm (<code>residual + layer(RMSNorm(h))</code>, đã đọc trong <code>Qwen3_5DecoderLayer</code>). Vector chèn vào có độ lớn sai sẽ lấn át residual stream qua cả 32 tầng.</p>
+<p><b>Nếu C2b không qua</b> (cầu nối làm mất thông tin), thay MLP bằng encoder 2 tầng rộng 1.024 rồi mới chiếu ra 2560. Đây là ablation A18.</p>
+
+<h3>5.8 Chèn vào Qwen3.5 (đã chạy kiểm chứng)</h3>
+<div class="tbl"><table>
+<tr><th>Sự thật đã kiểm</th><th>Cách làm</th></tr>
+<tr><td><code>lm_head.weight</code> trỏ cùng bộ nhớ với <code>model.language_model.embed_tokens.weight</code></td><td>Không thêm token, không resize, không huấn luyện embedding</td></tr>
+<tr><td>Placeholder: <code>&lt;|vision_pad|&gt;</code> = 248055, token đặc biệt có sẵn, không phải <code>&lt;|image_pad|&gt;</code> (248056) hay <code>&lt;|video_pad|&gt;</code> (248057)</td><td>Dùng làm <code>&lt;ev&gt;</code>; chặn sinh bằng <code>bad_words_ids</code>; <code>mm_token_type_ids = 0</code> tại vị trí này (là token chữ)</td></tr>
+<tr><td>transformers 5.24: khi có ảnh, <b>bắt buộc truyền <code>mm_token_type_ids</code></b> (1 tại token ảnh) để tính M-RoPE</td><td>Luôn truyền; processor tự sinh tensor này</td></tr>
+<tr><td><code>Qwen3_5Model</code> nhận được cùng lúc <code>input_ids</code> và <code>inputs_embeds</code>; token ảnh được chèn sau bước embedding; vị trí tính từ <code>input_ids</code></td><td>Huấn luyện: tự tính embedding, thay hàng placeholder, truyền cả hai. Sinh: forward hook trên <code>embed_tokens</code></td></tr>
+</table></div>
+<div class="ok"><b>Đã chạy</b> trên một Qwen3.5 thu nhỏ khởi tạo ngẫu nhiên: cùng lớp <code>Qwen3_5ForConditionalGeneration</code>, 3 tầng Gated DeltaNet + 1 tầng full attention, có vision encoder và 4 token ảnh, nên đi qua đúng các dòng code của bản 4B. Kết quả:
+<ul>
+<li><b>K0.1:</b> thay Z = embedding của token w thì logits trùng prompt chứa w, sai lệch <b>0,0</b>.</li>
+<li><b>K0.3:</b> position_ids giống hệt.</li>
+<li><b>K0.2:</b> đường hook trùng tham chiếu (sai lệch 0,0); sinh greedy 8 token giống hệt.</li>
+<li><b>K11.2:</b> gradient tới được Z, không tham số nào của model nhận gradient.</li>
+</ul>
+Script: <code>scripts/checks/k0_qwen_inject.py</code>.</div>
+<pre><code>EV = 248055                                              # &lt;|vision_pad|&gt;
+def build_inputs(model, input_ids, Z):
+    emb = model.model.language_model.embed_tokens(input_ids)    # (B, L, 2560)
+    mask = input_ids == EV
+    assert int(mask.sum()) == Z.shape[0]                         # hợp đồng số lượng
+    emb = emb.clone(); emb[mask] = Z.to(emb.dtype)               # Z theo thứ tự xuất hiện
+    return emb
+out = model(input_ids=ids, inputs_embeds=build_inputs(model, ids, Z),
+            pixel_values=pix, image_grid_thw=thw, mm_token_type_ids=(ids == IMG).int(),
+            labels=labels)</code></pre>
+
+<h3>5.9 Ví dụ trọn luồng với kích thước thật: giàn P.127b bên đường, 3 ô, 3 làn</h3>
+<div class="tbl"><table>
+<tr><th>Bước</th><th>Tensor</th></tr>
+<tr><td>Tap S3 (biển)</td><td>4 × (49 + 1) = 200 token × 256</td></tr>
+<tr><td>Tap P1, P2, P3 (mỗi ô)</td><td>panel 16 × 256; digits 3 × 6 × 13; geom 1 × 16</td></tr>
+<tr><td>Tap L1–L4 (ranh giới)</td><td>10 × 4 mỗi ranh giới</td></tr>
+<tr><td>Encoder</td><td>S3 → 2 token; mỗi ô → 2 + 1 + 1 = 4 token; mỗi ranh giới → 1 token. Tổng 2 + 12 + 4 = 18 token × 512</td></tr>
+<tr><td>Mixer</td><td>18 × 512 → 18 × 512 (bias theo khoảng cách (s, ℓ))</td></tr>
+<tr><td>Cầu nối</td><td>18 × 2560, đã khớp RMS</td></tr>
+<tr><td>Prompt</td><td>Khoảng 120 token chữ + 18 placeholder + token ảnh crop (giới hạn <code>max_pixels</code>)</td></tr>
+<tr><td>Đầu ra Q1</td><td><code>{"mapping":[{"panel":"P1","lane":"L1"},…],"evidence":["S3","P1",…]}</code> → validator → <code>panel_lane/3</code> → ASP</td></tr>
+</table></div>
+
+<h3>5.10 Huấn luyện ba giai đoạn</h3>
+<div class="tbl"><table>
+<tr><th>Giai đoạn</th><th>Huấn luyện</th><th>Đóng băng</th><th>Dữ liệu</th><th>Cổng qua</th></tr>
+<tr><td>S0 hub</td><td>W_in, thân encoder, Q_τ, mixer, decoder</td><td>Mọi model chuyên biệt, VLM</td><td>Mọi thực thể từ mọi video; đích là đầu ra của chính các model và hình học (không cần nhãn người)</td><td>C2a: CE_k(hub) ≤ CE_k(probe) + δ_k; ma trận gắn ID gần đường chéo</td></tr>
+<tr><td>S1 cầu nối</td><td>MLP cầu nối, g_τ</td><td>Hub, VLM</td><td>Bài "mô tả [ID]"</td><td>C2b: ≈ probe; xáo trộn Z thì rơi về mức ngẫu nhiên</td></tr>
+<tr><td>S2 bài chính</td><td>LoRA r = 16 + cầu nối</td><td>Hub, vision encoder, embedding</td><td>Q1–Q7 (episode ghép từ thực thể thật + episode thật) + cặp counterfactual</td><td>C3; đối chứng F0 không giảm</td></tr>
+</table></div>
+<p><b>LoRA gắn vào các module sau</b> (tên đã đọc trong mã nguồn):</p>
+<ul>
+<li>8 tầng full attention: <code>q_proj</code>, <code>k_proj</code>, <code>v_proj</code>, <code>o_proj</code>;</li>
+<li>24 tầng Gated DeltaNet: <code>in_proj_qkv</code>, <code>in_proj_z</code>, <code>out_proj</code>;</li>
+<li>cả 32 tầng: MLP <code>gate_proj</code>, <code>up_proj</code>, <code>down_proj</code>.</li>
+</ul>
+<p>Không gắn vào <code>conv1d</code>, <code>in_proj_b</code>, vision encoder, embedding.</p>
+<p><b>Tham số:</b></p>
+<ul>
+<li>Thân encoder dùng chung khoảng 12,6M;</li>
+<li>chiếu theo họ cộng query khoảng 1,5M;</li>
+<li>mixer khoảng 6,3M;</li>
+<li>cầu nối khoảng 7,9M;</li>
+<li>LoRA khoảng 30M.</li>
+</ul>
+
+<h3>5.11 Bảo đảm đầu cuối</h3>
+<ol>
+<li><b>Fact loại D và H không đi qua VLM.</b> Test K11.5: bật / tắt hub thì mọi fact D / H giống hệt.</li>
+<li><b>Đường chèn đúng tuyệt đối</b> (K0.1–K0.3, đã chạy). Code tap đúng tuyệt đối (K1.1, K3.1, đã chạy; K3.3 ở P0).</li>
+<li><b>Thông tin được chứng nhận hai lần:</b> sau hub (C2a) và sau cầu nối (C2b), đều so với probe trên tensor gốc.</li>
+<li><b>VLM thật sự dùng latent:</b> kiểm bằng counterfactual (Mệnh đề 4) và evidence sensitivity (C3).</li>
+<li><b>Đầu ra VLM vẫn là JSON có ID</b>, qua validator rồi ASP. Lỗi kết luận bị chặn bởi ngưỡng tính theo Mệnh đề 1.</li>
+</ol>
+</section>
+
+<!-- ============================================================ 6 -->
+<section class="tab" id="vlm-asp" hidden>
+<h2>VLM và ASP</h2>
+
+<h3>6.1 Bảy câu hỏi cho VLM (chỉ fact loại I)</h3>
+<div class="tbl"><table>
+<tr><th>Q</th><th>Khi nào hỏi</th><th>JSON trả về</th><th>Bằng chứng (sym/geo chữ + token latent)</th><th>Ảnh</th></tr>
+<tr><td>Q1</td><td>Mệnh đề 6 không quyết định được π</td><td><code>{"mapping":[{"panel":"P1","lane":"L1"},…] | "unknown","evidence":[…]}</code></td><td>P2 (ô, sơ đồ làn trên biển), P6 (làn, loại vạch, bề rộng), P7 (kiểu đặt)</td><td>Crop biển; frame làn rõ nhất</td></tr>
+<tr><td>Q2</td><td>Ô có nội dung "hình xe"</td><td><code>{"panel":"P2","vehicle_types":["truck","bus"],"evidence":[…]}</code></td><td>P2, P3</td><td>Crop ô</td></tr>
+<tr><td>Q3</td><td><b>Mọi biển phụ</b> (VLM là bộ đọc chính của R2 / R3)</td><td><code>{"supp":"U4","lines":["6:00 - 9:00",…],"kind":"time_window","value":[{"from":"06:00","to":"09:00"},…]}</code></td><td>P4 (biển phụ thuộc biển chính nào). <b>Không đưa chuỗi OCR</b> (đã thấy lỗi chép chữ); OCR chỉ dùng để kiểm đồng thuận sau</td><td>Crop biển phụ, phóng tới ≥ 448 px chiều cao</td></tr>
+<tr><td>Q4</td><td>P7 không chắc biển có áp cho đường mình</td><td><code>{"sign":"S3","applies":true|false|"unknown"}</code></td><td>P1, P7 (kiểu đặt, pháp tuyến, tỉ lệ mặt sau), P5, P6</td><td>Crop + frame</td></tr>
+<tr><td>Q5</td><td>Mỗi chỗ mở E của P8</td><td><code>{"event":"E2","kind":"junction|alley|unknown"}</code></td><td>P8 (thuộc tính), P5</td><td>Frame quanh E</td></tr>
+<tr><td>Q6</td><td>Xe đứng yên trong vùng P.131a</td><td><code>{"vehicle":"V7","state":"parked|stopped|unknown"}</code></td><td>P9 (thời gian đứng yên, khoảng cách tới lề, làn, lớp <code>Parking</code>)</td><td>Crop xe</td></tr>
+<tr><td>Q7</td><td>Xe đứng yên trong vùng P.130 / P.131a</td><td><code>{"vehicle":"V7","exception":"none|bus_stop|red_light|congestion|unknown"}</code></td><td>P10, P9</td><td>Frame quanh xe</td></tr>
+</table></div>
+<p>Mọi câu trả lời có trường <code>evidence</code> (danh sách ID). Validator từ chối nếu:</p>
+<ul>
+<li>ID không có trong gói bằng chứng;</li>
+<li>giá trị ngoài miền cho phép;</li>
+<li>mâu thuẫn với fact loại D (ví dụ gán ô cho làn không tồn tại).</li>
+</ul>
+
+<h3>6.2 <code>asp/verdict.lp</code> (phác thảo, viết sau khi Nhân chốt ngoại lệ)</h3>
+<pre><code>% ---- giá trị ba trị từ xác suất và ngưỡng (Mệnh đề 1)
+val(F, t) :- fact(F, P), thr(F, T), P >= T.
+val(F, f) :- fact(F, P), thr(F, T), P <= 1000 - T.          % xác suất x1000
+val(F, u) :- premise(F), not val(F, t), not val(F, f).
+
+% ---- trong vùng
+in_zone(V, R, T) :- veh_at(V, T, S, _), zone(R, S0, S1), S0 <= S, S < S1,
+                    lane_ok(V, R, T).
+lane_ok(V, R, T) :- zone(R, _, _), not lane_rule(R).
+lane_ok(V, R, T) :- lane_rule(R), panel_lane(R, I, L), veh_lane(V, T, L).
+
+% ---- P.130 cấm dừng và đỗ
+viol(V, R, T0, T1) :- regulation(R, p130), veh_stationary(V, T0, T1),
+                      in_zone(V, R, T0), in_zone(V, R, T1),
+                      not exception_any(V, R), decisive_known(V, R).
+
+% ---- P.131a cấm đỗ: cần thêm veh_parked
+viol(V, R, T0, T1) :- regulation(R, p131a), veh_stationary(V, T0, T1),
+                      in_zone(V, R, T0), val(parked(V), t),
+                      not exception_any(V, R), decisive_known(V, R).
+
+% ---- R.412 làn dành riêng
+viol(V, R, T, T)   :- regulation(R, Code), reserved_for(Code, C), in_lane_of(V, R, T),
+                      vehicle(V, C2), C2 != C, decisive_known(V, R).
+
+% ---- P.127c đi sai làn theo loại xe
+viol(V, R, T, T)   :- regulation(R, p127c), vehicle(V, C), veh_lane(V, T, L), in_zone(V, R, T),
+                      panel_lane(R, I, L), not panel_allows(R, I, C), decisive_known(V, R).
+
+% ---- P.101 / P.102 xe mình đi vào
+viol(ego, R, T, T) :- regulation(R, Code), road_entry(Code), ego_enters(R, T),
+                      val(applies(R), t).
+
+% ---- từ chối có lý do
+abstain(V, R, F) :- candidate(V, R), premise_of(V, R, F), val(F, u).
+decisive_known(V, R) :- candidate(V, R), not abstain(V, R, _).
+compliant(V, R)  :- candidate(V, R), decisive_known(V, R), not viol(V, R, _, _).</code></pre>
+<div class="note"><b>Cần Nhân chốt từ văn bản:</b>
+<ul>
+<li>định nghĩa "dừng xe" và "đỗ xe" (Luật TTATGT), dùng cho Q6;</li>
+<li>các ngoại lệ hợp lệ của P.130 / P.131a;</li>
+<li>thời gian đứng yên tối thiểu để tính là "dừng";</li>
+<li>R.412e (làn buýt vạch đứt: xe khác được đi nhưng phải nhường), cần một luật riêng.</li>
+</ul></div>
+
+<h3>6.3 Test ASP</h3>
+<ul>
+<li>Mỗi luật vi phạm có ít nhất 4 kịch bản fact viết tay:
+  <ul>
+  <li>vi phạm;</li>
+  <li>tuân thủ;</li>
+  <li>từ chối (thiếu từng tiền đề quyết định, mỗi tiền đề một kịch bản);</li>
+  <li>ngoại lệ.</li>
+  </ul></li>
+<li>Kiểm tra đột biến (<code>scripts/asp_mutation_check.py</code> đã có): bỏ một điều kiện trong luật thì ít nhất một test phải thất bại.</li>
+</ul>
+</section>
+
+<!-- ============================================================ 7 -->
+<section class="tab" id="code" hidden>
+<h2>Cấu trúc code</h2>
+<p class="lead">Mọi phần đang nằm trong script hoặc notebook được đưa về thành stage trong package, có test. Mỗi stage đọc / ghi file trong thư mục làm việc của clip, kèm phiên bản schema và mã băm config.</p>
+
+<h3>7.1 Thứ tự stage</h3>
+<div class="eq">decode → geometry(P5) → lanes(P6) → signs(P1) → placement(P7) → ocr(P3) → panels(P2) → supp(P4)
+       → vehicles(P9) → openings(P8) → context(P10) → store → facts(D,H) → questions(Q1–Q7)
+       → hub_tokens → vlm → validate → asp(zone.lp + verdict.lp) → outputs + trace</div>
+
+<h3>7.2 Cây thư mục</h3>
+<pre><code>src/verdict/
+  store/        entity.py (schema + phiên bản), io.py, ids.py
+  geometry/     moge.py, seg.py, vo.py (thang đo từ depth), ground.py, along.py,
+                lanes.py (P6), placement.py (P7), openings.py (P8)
+  perception/   signs.py (P1 + tap anchor), panels.py (P2), ocr_v6.py, ocr_vietocr.py,
+                ocr_grammar.py (P3), supp.py (P4), context.py (P10)
+  vehicles/     detector.py, rider.py, tracker_world.py, reid.py, stationary.py (P9)
+  latent/       taps.py, encoders.py, mixer.py, decoders.py, hub.py, bridge.py,
+                inject.py, episodes.py, counterfactual.py,
+                train_s0.py, train_s1.py, train_s2.py, certify.py
+  vlm/          questions.py (schema Q1–Q7), serialize_text.py, prompts.py,
+                run_hf.py (latent), run_vllm.py (chữ)
+  validator/    (có) + kiểm Q1–Q7
+  reasoning/    facts.py (kho → fact ASP), asp_runner.py
+  eval/         zones.py, lanes.py, mot.py, violations.py, latent.py, stats.py
+asp/            zone.lp (có), priority.lp (có), verdict.lp (viết mới)
+tests/          một thư mục cho mỗi package; tests/fixtures/ có cảnh tổng hợp</code></pre>
+
+<h3>7.3 Hợp đồng giữa các stage</h3>
+<div class="tbl"><table>
+<tr><th>Stage</th><th>Đọc</th><th>Ghi</th></tr>
+<tr><td>geometry</td><td>video</td><td><code>geo/{frames,K,points_ds,normal_ds,sem}.npz</code>, <code>pose.npz</code>, <code>ego_s.csv</code></td></tr>
+<tr><td>lanes</td><td>geo, pose</td><td><code>lanes.jsonl</code> (theo đoạn s), <code>lanes_feat.npz</code></td></tr>
+<tr><td>signs</td><td>video, pose, geo</td><td><code>tracks.jsonl</code> (S*), <code>feat/sign_*.npz</code></td></tr>
+<tr><td>placement</td><td>tracks, geo, pose</td><td><code>placement.jsonl</code> (s_r⁰, ℓ, chiều cao, kiểu đặt, hướng)</td></tr>
+<tr><td>ocr / panels / supp</td><td>tracks, crops</td><td><code>ocr.jsonl</code>, <code>panels.jsonl</code>, <code>supp.jsonl</code>, feat</td></tr>
+<tr><td>vehicles</td><td>video, geo, pose, lanes</td><td><code>vehicles.jsonl</code> (V*), <code>feat/veh_*.npz</code></td></tr>
+<tr><td>openings</td><td>geo, pose, signs</td><td><code>events.jsonl</code> (E*)</td></tr>
+<tr><td>store</td><td>tất cả ở trên</td><td><code>entities.jsonl</code> (schema 3.5)</td></tr>
+<tr><td>facts</td><td>entities</td><td><code>facts_dh.lp</code></td></tr>
+<tr><td>questions → vlm → validate</td><td>entities, hub</td><td><code>answers.jsonl</code>, <code>facts_i.lp</code></td></tr>
+<tr><td>asp</td><td>facts_dh, facts_i, ontology</td><td><code>zones.jsonl</code>, <code>verdicts.jsonl</code>, <code>trace.json</code></td></tr>
+</table></div>
+
+<h3>7.4 Tracker hệ thế giới (lõi)</h3>
+<pre><code>class WorldTracker:
+    def step(self, t, dets, pose, geo):
+        g, Sg = ground_points(dets, geo.points[t], pose[t])          # (N,2), (N,2,2)
+        for tr in self.active + self.lost: tr.predict(dt=1/fps)       # CV trong W
+        hi, lo = split_by_conf(dets)
+        m1 = hungarian(cost(self.active, hi, g, Sg, w_app), gate=9.21)
+        m2 = hungarian(cost_motion(unmatched_tracks(m1), lo), gate=9.21)
+        m3 = hungarian(cost(self.lost_within(T_lost), unmatched_dets(m1),
+                            inflate=True, app_thresh=strict), gate=9.21)
+        self.update(m1, m2, m3); self.spawn(unmatched_hi); self.age_out(T_lost)</code></pre>
+
+<h3>7.5 Chạy thí nghiệm</h3>
+<ul>
+<li>Mỗi lần chạy có config YAML trong <code>configs/experiments/</code>. Mã băm config, commit, phiên bản model đều được ghi vào <code>run.json</code>.</li>
+<li>Kết quả bảng được sinh bằng script từ <code>run.json</code>. Không gõ số bằng tay.</li>
+</ul>
+</section>
+
+<!-- ============================================================ 8 -->
+<section class="tab" id="kiem-chung" hidden>
+<h2>Kiểm chứng code và tiền đề</h2>
+<p class="lead">Mỗi phép kiểm tra so với một đáp án biết chính xác. Không qua thì không sang bước sau.</p>
+
+<div class="ok"><b>Đã chạy ngày 22/11/2026</b> (script trong <code>scripts/checks/</code>):
+<ul>
+<li><b>K0.1, K0.2, K0.3, K11.2 (Qwen3.5 thu nhỏ, cùng code path):</b> sai lệch logits 0,0; position_ids giống hệt; sinh greedy giống hệt; gradient chỉ tới Z.</li>
+<li><b>K1.1 (YOLO26-M, frame thật):</b> sai lệch logits ≤ 1,1e-5 trên 4 detection; khớp box chính xác.</li>
+<li><b>K3.1 (PP-OCRv6 tiny, 3 crop 70 km/h thật):</b> tổng mỗi hàng = 1; giải mã greedy ra "70" cả 3 lần.</li>
+<li><b>Từ điển PP-OCRv6 small:</b> chỉ có 22 / 66 nguyên âm tiếng Việt có dấu, nên chữ tiếng Việt phải dùng VietOCR.</li>
+<li><b>PP-OCRv6 small det + rec (ONNX chính thức):</b> dải telemetry đọc đúng; P̃ gộp chính xác; giải mã tự do sinh chữ Hán trên crop nhỏ.</li>
+<li><b>MAP theo ngữ pháp:</b> đúng 4/7 lần đọc (số 3/3, khung giờ 1/4). Cả 3 lần sai đều có biên &lt; 2 nats, lần đúng thấp nhất có biên 2,03.</li>
+<li><b>VietOCR K3.3:</b> qua 6/6 dòng; đọc khung giờ kém hơn v6.</li>
+<li><b>VLM đọc biển phụ</b> (Kaggle): khung giờ 4/4 dòng đúng khi chỉ có ảnh; có chuỗi OCR sai trong prompt thì chép sai ở crop không đọc được. Từ đó: VLM là bộ đọc chính, không nhận chuỗi OCR, OCR kiểm đồng thuận.</li>
+<li><b>K3.2 forward CTC:</b> khớp brute-force với sai lệch 2,2e-16 (sau khi sửa lỗi chuỗi rỗng do chính phép kiểm này phát hiện).</li>
+</ul></div>
+<h3>8.1 Kiểm tra đúng-sai theo module</h3>
+<div class="tbl"><table>
+<tr><th>#</th><th>Module</th><th>Kiểm tra</th><th>Ngưỡng</th></tr>
+<tr><td>K0.1</td><td>Qwen chèn</td><td>Thay Z = embedding của một token chữ w; logits bằng prompt có w</td><td>Sai lệch tối đa &lt; 1e-3 (bf16)</td></tr>
+<tr><td>K0.2</td><td>Qwen chèn</td><td>Đường <code>inputs_embeds</code> (huấn luyện) và đường hook (sinh) cho cùng logits</td><td>&lt; 1e-3</td></tr>
+<tr><td>K0.3</td><td>Qwen chèn</td><td>Có ảnh + placeholder: phần ảnh và <code>position_ids</code> không đổi so với không có hook</td><td>Bằng nhau</td></tr>
+<tr><td>K0.4</td><td>Qwen sinh</td><td>Không bao giờ sinh token placeholder</td><td>0 / 1.000</td></tr>
+<tr><td>K1.1</td><td>P1 tap</td><td><code>cv3[l][-1](h)</code> bằng logits của detection</td><td>&lt; 1e-4 (fp32)</td></tr>
+<tr><td>K1.2</td><td>P1</td><td>Tất định (chạy hai lần)</td><td>Giống hệt</td></tr>
+<tr><td>K1.3</td><td>P1</td><td>Đường suy luận hiện tại (ultralytics 8.3.183, <code>end2end=False</code> + NMS) cho lại mAP của E1 trên tập test E1</td><td>Chênh &lt; 0,01 mAP50:95</td></tr>
+<tr><td>K2.1</td><td>P2</td><td>Số ô, thứ tự trên ô tổng hợp + 3 clip thật</td><td>100%</td></tr>
+<tr><td>K3.1</td><td>P3</td><td>P̃ là phép gộp chính xác của P: tổng hàng bằng 1, 10 cột chữ số chép nguyên (<b>đã qua</b>)</td><td>&lt; 1e-4 (float32); 0</td></tr>
+<tr><td>K3.2</td><td>P3</td><td>Forward CTC so với brute-force trên P ngẫu nhiên nhỏ (T ≤ 6, 200 trường hợp). <b>Đã qua: 2,2e-16.</b> Lần chạy đầu đã bắt được một lỗi với chuỗi rỗng (mảng dịch hai bước bị broadcast); lỗi không ảnh hưởng MAP ngữ pháp vì G không có chuỗi rỗng</td><td>&lt; 1e-9</td></tr>
+<tr><td>K3.3</td><td>P3</td><td>VietOCR: argmax của <code>fc(trạng thái ẩn decoder)</code> = chuỗi đã giải mã (<b>đã qua</b> 6/6)</td><td>100%</td></tr>
+<tr><td>K3.5</td><td>P3</td><td>Định tuyến R2 / R3 theo khối lượng chữ cái trong P̃, trên các dòng có nhãn</td><td>Đúng</td></tr>
+<tr><td>K3.4</td><td>Hub</td><td>Hai chuỗi CTC "70" và "07": vector gộp trung bình giống nhau, token của encoder khác nhau (minh họa 5.1)</td><td>Đúng</td></tr>
+<tr><td>K5.1</td><td>P5</td><td>Chiếu ngược rồi chiếu xuôi</td><td>&lt; 1e-6</td></tr>
+<tr><td>K5.2</td><td>P5</td><td>Stage bằng script cũ trên 24 clip (với thang đo cũ)</td><td>Bằng nhau</td></tr>
+<tr><td>K6.1</td><td>P6</td><td>Cảnh tổng hợp có làn biết trước: số làn, ranh giới</td><td>Đúng; sai số ranh giới &lt; 0,1 m khi không nhiễu</td></tr>
+<tr><td>K7.1</td><td>P7</td><td>Cảnh tổng hợp: kiểu đặt, hướng, s_r⁰</td><td>Đúng</td></tr>
+<tr><td>K8.1</td><td>P8</td><td>Cảnh tổng hợp có chỗ mở biết trước</td><td>Phát hiện đủ, s sai &lt; 1 m</td></tr>
+<tr><td>K9.1</td><td>P9</td><td>Mô phỏng Mệnh đề 5 (quỹ đạo camera và xe biết trước, có che)</td><td>0 lần đổi ID; thời gian đứng yên đúng</td></tr>
+<tr><td>K9.2</td><td>P9</td><td>Chế độ "ảnh + chỉ chuyển động" so với ByteTrack của ultralytics trên cùng detection</td><td>Cùng ID</td></tr>
+<tr><td>K9.3</td><td>P9</td><td>Ghép người lái trên box dựng tay</td><td>Đúng mọi trường hợp</td></tr>
+<tr><td>K10.1</td><td>ASP</td><td>Kịch bản fact cho từng vi phạm (6.3); kiểm tra đột biến</td><td>Đúng; mọi đột biến bị bắt</td></tr>
+<tr><td>K11.1</td><td>Hub</td><td>Hoán vị thực thể → hàng Z hoán vị theo; placeholder nhận đúng hàng</td><td>Đúng</td></tr>
+<tr><td>K11.2</td><td>Hub</td><td>Gradient: S0 chỉ hub; S1 chỉ B, g; S2 chỉ LoRA, B</td><td>Đúng</td></tr>
+<tr><td>K11.3</td><td>Huấn luyện</td><td>Overfit 32 episode</td><td>≈ 100%</td></tr>
+<tr><td>K11.4</td><td>Dữ liệu</td><td>Cặp counterfactual: phần chữ giống hệt, nhãn đúng nhãn gốc; không rò rỉ giữa fold</td><td>Đúng</td></tr>
+<tr><td>K11.5</td><td>Đầu cuối</td><td>Bật / tắt hub: mọi fact D / H giống hệt</td><td>Giống hệt</td></tr>
+<tr><td>K12.1</td><td>Eval</td><td>Dự đoán hoàn hảo = 100%; ngẫu nhiên = kỳ vọng; luật top-1 = số tính tay</td><td>Đúng</td></tr>
+<tr><td>K12.2</td><td>Đầu cuối</td><td>Golden test: 1 clip, đầu ra đóng băng; mọi thay đổi code phải giữ nguyên hoặc cập nhật có lý do</td><td>Bằng nhau</td></tr>
+</table></div>
+
+<h3>8.2 Kiểm tra tiền đề (quyết định có làm tiếp không)</h3>
+<div class="tbl"><table>
+<tr><th>#</th><th>Tiền đề</th><th>Cách kiểm</th><th>Nếu không qua</th></tr>
+<tr><td>C1</td><td>Có thông tin để truyền: I(Y; h | y) &gt; 0 với fact loại I</td><td>Logistic trên (y, geo) so với (h, y, geo), chia fold theo clip; đối chứng mã biển phải ≈ 0</td><td>Không fact nào qua thì dừng nhánh latent, báo kết quả âm</td></tr>
+<tr><td>C2a</td><td>Hub không mất thông tin</td><td>CE_k(hub) ≤ CE_k(probe) + δ_k (Mệnh đề 3)</td><td>Sửa encoder (k_τ, d_h, loss) trước khi qua S1</td></tr>
+<tr><td>C2b</td><td>Cầu nối không mất thông tin</td><td>Bài mô tả qua VLM ≈ probe; xáo trộn Z thì rơi về mức ngẫu nhiên</td><td>Sửa B, ρ, g</td></tr>
+<tr><td>C3</td><td>VLM dùng latent</td><td>Evidence sensitivity; chỉ số ngược thấp</td><td>Tăng counterfactual; kiểm lazy</td></tr>
+<tr><td>C4</td><td>Tracker giữ ID</td><td>Tỉ lệ ghép lại đúng sau che khuất trên xe đứng yên (nhãn C)</td><td>Thêm biển số (P9)</td></tr>
+<tr><td>C5</td><td>Thang đo từ depth đủ tốt</td><td>Sai số quỹ đạo so với GPS ≤ bản dùng tốc độ overlay + 1 m</td><td>Dùng telemetry khi có; ghi rõ giới hạn</td></tr>
+</table></div>
+</section>
+
+<!-- ============================================================ 9 -->
+<section class="tab" id="thi-nghiem" hidden>
+<h2>Thí nghiệm và ablation</h2>
+<p class="lead">Mọi thí nghiệm dùng cùng tập kiểm tra và cùng metric, chia fold theo clip, có kiểm định ghép cặp (McNemar cho đúng / sai, bootstrap 95% cho số liên tục). Các nhánh chính chạy 3 seed. Mọi cấu hình được đăng ký trước khi chạy.</p>
+
+<h3>9.1 X-Z: vùng hiệu lực (so với phương pháp khác)</h3>
+<div class="tbl"><table>
+<tr><th>Phương pháp</th><th>Mô tả</th><th>Trả lời câu hỏi</th></tr>
+<tr><td>Z0</td><td>Vùng = các frame thấy biển</td><td>Heuristic yếu nhất</td></tr>
+<tr><td>Z1</td><td>Biển → chỗ mở kế tiếp (không phân biệt ngõ hẻm, không biết biển hết, không biết biển đi vào)</td><td>Giá trị của luật QCVN</td></tr>
+<tr><td>MapDR-style</td><td>Trích luật + gán làn, không suy luận vùng theo thời gian (dựng lại theo bài báo)</td><td>So với công trình gần nhất</td></tr>
+<tr><td>I0</td><td>VLM end-to-end trên frame</td><td>Có cần perception không</td></tr>
+<tr><td>B0</td><td>Perception + luật, fact loại I lấy mặc định / từ chối</td><td>Có cần VLM không</td></tr>
+<tr><td>VERDICT-text</td><td>Pipeline đầy đủ, VLM nhận chữ (Tu)</td><td>Baseline chính</td></tr>
+<tr><td>VERDICT-latent</td><td>Pipeline đầy đủ, VLM nhận chữ + latent (H)</td><td>Method đề xuất</td></tr>
+</table></div>
+
+<h3>9.2 Ablation (mỗi dòng trả lời một câu hỏi)</h3>
+<div class="tbl"><table>
+<tr><th>#</th><th>Bỏ / thay</th><th>Câu hỏi</th><th>Đo trên</th></tr>
+<tr><td>A0</td><td>Không perception: VLM nhìn frame thô (I0)</td><td>Perception có ý nghĩa không</td><td>Vùng, Q1–Q7, vi phạm</td></tr>
+<tr><td>A1</td><td>Không VLM: luật mặc định cho fact loại I (B0)</td><td>VLM có ý nghĩa không</td><td>Như trên</td></tr>
+<tr><td>A2</td><td><b>Không latent: chỉ chữ (Tu)</b></td><td>Latent có ý nghĩa không</td><td>Q1–Q7, vùng, vi phạm</td></tr>
+<tr><td>A3</td><td>Chỉ latent, không chữ ký hiệu (L)</td><td>Latent một mình có đủ không</td><td>Q1–Q7</td></tr>
+<tr><td>A4</td><td>Không ASP: VLM xuất thẳng vùng và kết luận</td><td>Kiểm chứng bằng luật có ý nghĩa không</td><td>Vùng, vi phạm, kết luận sai</td></tr>
+<tr><td>A5</td><td>Không validator</td><td>Validator chặn được gì</td><td>Số câu trả lời sai lọt qua</td></tr>
+<tr><td>A6</td><td>Không từ chối (ép hai giá trị)</td><td>Từ chối giảm kết luận sai bao nhiêu</td><td>Coverage–risk</td></tr>
+<tr><td>A7</td><td>Hub dùng tọa độ ảnh thay hệ đường</td><td>Neo hệ đường có ý nghĩa không</td><td>Q1, Q4, Q6</td></tr>
+<tr><td>A8</td><td>Bỏ S0 (không loss tái tạo)</td><td>Chứng nhận thông tin có giúp không</td><td>C2, Q1–Q7</td></tr>
+<tr><td>A9</td><td>Không hub: adapter riêng từng họ nối thẳng vào VLM</td><td>Không gian chung có ý nghĩa không</td><td>Q1–Q7</td></tr>
+<tr><td>A10</td><td>Không mixer</td><td>Trao đổi giữa các họ có ý nghĩa không</td><td>Q1, Q4, Q5</td></tr>
+<tr><td>A11</td><td>Không counterfactual</td><td>Có chống lazy VLM không</td><td>Evidence sensitivity, Q1–Q7</td></tr>
+<tr><td>A12</td><td>Bỏ từng họ khỏi hub: sign / panel / digits / text / road / geom / lane / vehicle / event</td><td>Mỗi họ đóng góp gì</td><td>Q1–Q7</td></tr>
+<tr><td>A13</td><td>Tracker: ảnh thay vì W; không ReID; ByteTrack / BoT-SORT / Deep OC-SORT</td><td>Theo dõi hệ thế giới có ý nghĩa không</td><td>HOTA, IDF1, ghép lại sau che khuất, thời gian đứng yên, vi phạm dừng / đỗ</td></tr>
+<tr><td>A14</td><td>Gán ô ↔ làn: chỉ luật / luật + VLM / chỉ VLM</td><td>Phân vai D / I đúng chưa</td><td>Đúng π, vi phạm P.127c</td></tr>
+<tr><td>A15</td><td>Trục s: tốc độ hằng số / VO + depth / telemetry (khi có)</td><td>Thang đo ảnh hưởng vùng thế nào</td><td>Sai số điểm bắt đầu / kết thúc, Zone IoU</td></tr>
+<tr><td>A16</td><td>Perception từng phần: số từ lớp detector thay OCR; không P7 (frame cuối track); không P8 (không sự kiện); P2 tắt</td><td>Từng thành phần perception sửa fact nào</td><td>Fact tương ứng + đầu ra</td></tr>
+<tr><td>A17</td><td>Encoder theo thực thể → MLP trên vector đã gộp trung bình</td><td>Encoder có cần không (5.1)</td><td>C2a, Q1–Q7</td></tr>
+<tr><td>A18</td><td>Cầu nối MLP → cầu nối encoder 2 tầng</td><td>MLP cầu nối có đủ không</td><td>C2b, Q1–Q7</td></tr>
+<tr><td>A19</td><td>Đọc biển phụ: VLM chỉ ảnh / VLM + chuỗi OCR / chỉ OCR / đồng thuận hai nguồn</td><td>Cách đọc nào đúng nhất, có bị chép chữ không</td><td>Độ đúng cả chuỗi, coverage–risk, tỉ lệ chép chuỗi OCR sai</td></tr>
+<tr><td>Probe</td><td>Head chuyên dụng huấn luyện cho từng fact loại I trên (h, y, geo)</td><td>Mốc tham chiếu; VLM có lợi thế gì</td><td>Q1–Q7</td></tr>
+</table></div>
+
+<h3>9.3 X-P: thành phần perception</h3>
+<ul>
+<li><b>OCR:</b> greedy v6 / MAP ngữ pháp v6 / VietOCR / v4 / ứng viên v6 tiếng Việt cộng đồng, trên nhãn E; độ đúng cả chuỗi và coverage–risk theo biên m.</li>
+<li><b>Làn:</b> bản của mình / CLRerNet / UFLDv2, F1 kiểu CULane, cộng sai số ranh giới trên mặt đất.</li>
+<li><b>P2:</b> số ô, thứ tự. <b>P7:</b> kiểu đặt, hướng. <b>P8:</b> recall, sai số s.</li>
+<li><b>Detector xe:</b> recall theo lớp, khoảng cách, mức che.</li>
+</ul>
+
+<h3>9.4 X-V: vi phạm</h3>
+<p>P / R / F1 theo 4 loại vi phạm, tách xe máy / ô tô; đường coverage–risk; số kết luận sai trên mỗi 100 xe được kiểm.</p>
+
+<h3>9.5 Đăng ký trước</h3>
+<ul class="chk" data-k="prereg">
+<li><input type="checkbox" id="pr1"><label for="pr1">Danh sách phương pháp, nhánh, ablation và câu hỏi mỗi dòng trả lời</label></li>
+<li><input type="checkbox" id="pr2"><label for="pr2">Siêu tham số cố định: LoRA r, learning rate, số bước, batch, độ dài, kích thước crop, d_h, k_τ</label></li>
+<li><input type="checkbox" id="pr3"><label for="pr3">Fold, seed, metric, kiểm định thống kê, δ_k, ε cho ngưỡng τ</label></li>
+<li><input type="checkbox" id="pr4"><label for="pr4">Luật quyết định: nhánh thắng có ý nghĩa thống kê mới đưa vào pipeline; hòa thì giữ chữ (rẻ hơn)</label></li>
+<li><input type="checkbox" id="pr5"><label for="pr5">Commit bản đăng ký; mọi sửa đổi sau khi đã nhìn kết quả test phải tăng phiên bản và ghi lý do</label></li>
+</ul>
+</section>
+
+<!-- ============================================================ 10 -->
+<section class="tab" id="du-lieu" hidden>
+<h2>Dữ liệu: đã có, còn thiếu</h2>
+<p class="lead">Nguyên tắc: gán mọi loại nhãn trên cùng một bộ đoạn video, phần lớn trong một lượt xem. Cỡ mẫu: một tỉ lệ đúng quanh 80%, đo trên 250 mẫu, có khoảng tin cậy 95% là ±5 điểm.</p>
+
+<h3>10.1 Tài sản đang có</h3>
+<div class="tbl"><table>
+<tr><th>Tài sản</th><th>Chi tiết</th><th>Dùng cho</th></tr>
+<tr><td>24 clip RoadBuddy</td><td>4–12 s mỗi clip; nhãn quy định v2 (mô hình đề xuất, chờ Nhân xác nhận); <code>lane_scope</code> đều là ALL</td><td>Kiểm tra code, đối chứng, F1 số</td></tr>
+<tr><td>File <code>.npz</code> hình học</td><td>24 clip: depth, nhãn Mapillary, K, box xe (1/3 frame)</td><td>K5.2, phát triển P6–P8</td></tr>
+<tr><td>Track biển, crop</td><td>24 clip (<code>results/work_B0_small3</code>)</td><td>P2, P3</td></tr>
+<tr><td>Dải telemetry</td><td>21 / 24 clip đọc được; GPS làm đáp án</td><td>C5, A15</td></tr>
+<tr><td>Ontology + QCVN</td><td>53 + 7; văn bản và PDF có hình vẽ biển</td><td>P2 tổng hợp, ASP</td></tr>
+<tr><td>Detector E1</td><td>YOLO26-M 82 lớp + dữ liệu huấn luyện của E1</td><td>P1, P4 (fine-tune)</td></tr>
+<tr><td>Bộ dữ liệu biển số</td><td>Bạn đã có</td><td>P9 (nếu cần)</td></tr>
+<tr><td>Bộ CCTV Đà Nẵng</td><td>23.364 ảnh, có xe máy (camera cố định)</td><td>Tiền huấn luyện detector xe</td></tr>
+<tr><td><b>Streetview subset</b> (<code>data/streetview_subset</code>, kiểm tra 23/11)</td><td>45 clip × 3 phút = 135,6 phút, 1280×720, ~25 fps, dashcam tự quay ở TP.HCM, ban ngày. 7 chuỗi liền (3–33 phút). 75 quy định (P.102 27, P.131a 24, P.130 19, P.127 5), chỉ có mã + frame thấy biển. Không có tốc độ / GPS trên video; có vệt phản chiếu trên kính; có giàn biển theo làn (MOVI1544). Chi tiết: <code>docs/final/04_du_lieu_can_gan.md</code></td><td><b>Bộ đoạn chung chính</b> cho lượt 1–4 (A, C, F, G, H)</td></tr>
+<tr><td>315 video vòng 2</td><td><span class="bad">Không có trong repo local</span></td><td>Nguồn chính cho mọi nhãn</td></tr>
+</table></div>
+
+<h3>10.2 Nhãn cần</h3>
+<div class="tbl"><table>
+<tr><th>#</th><th>Nhãn</th><th>Dùng cho</th><th>Đã có</th><th>Quy mô tối thiểu</th><th>Công cụ</th></tr>
+<tr><td>A</td><td>Video dài: frame xe đi ngang biển, điểm kết thúc, chỗ mở (nút giao / ngõ hẻm, kèm loại)</td><td>X-Z, P8, Q5</td><td><span class="pill p-miss">không</span></td><td>20–30 đoạn, mỗi đoạn vài phút</td><td><code>tools/annotator</code> (có)</td></tr>
+<tr><td>B</td><td>Box xe theo lớp ontology (người lái ghép), mức che</td><td>P9 detector</td><td><span class="pill p-miss">không</span></td><td>1.000–2.000 frame từ các đoạn của A</td><td>CVAT</td></tr>
+<tr><td>C</td><td>ID xe theo thời gian, đánh dấu sự kiện che khuất</td><td>P9 tracker, ReID, C4</td><td><span class="pill p-miss">không</span></td><td>20–30 đoạn 10–20 s; vài trăm sự kiện che khuất</td><td>CVAT (chế độ track)</td></tr>
+<tr><td>D</td><td>Biển số</td><td>P9 (nếu cần)</td><td><span class="pill p-have">bộ có sẵn</span></td><td>Vài trăm từ video của mình để kiểm tra</td><td>—</td></tr>
+<tr><td>E</td><td>Crop có đáp án: số trên biển / ô, chữ biển phụ, telemetry</td><td>P3, F1</td><td><span class="pill p-part">8 biển P.127; telemetry</span></td><td>~250 crop số (gồm ≥ 100 dòng khung giờ / khoảng cách); 100–200 dòng chữ tiếng Việt. Dùng để hiệu chỉnh τ_m</td><td>Script crop + gõ đáp án</td></tr>
+<tr><td>F</td><td>Mức thực thể cho Q1–Q7: π, loại xe trên ô, biển áp cho đường mình, đỗ / dừng, ngoại lệ</td><td>C1, X-L</td><td><span class="pill p-miss">gần như không</span></td><td>~250 mỗi câu hỏi, ít nhất Q1, Q2, Q4, Q6</td><td>Mở rộng annotator</td></tr>
+<tr><td>G</td><td>Làn kiểu CULane trên frame + số làn theo đoạn s</td><td>P6</td><td><span class="pill p-miss">không</span></td><td>Vài trăm frame</td><td>CVAT polyline</td></tr>
+<tr><td>H</td><td>Vi phạm theo từng xe</td><td>X-V</td><td><span class="pill p-miss">không</span></td><td>Trên các đoạn của A và C</td><td>Mở rộng annotator</td></tr>
+<tr><td>P2-syn</td><td>Ô tổng hợp từ hình QCVN</td><td>P2</td><td><span class="pill p-part">có hình trong PDF</span></td><td>Vài nghìn (sinh tự động)</td><td>Script</td></tr>
+<tr><td>Hub-S0</td><td>Thực thể không nhãn (đích là đầu ra của chính các model)</td><td>S0</td><td><span class="pill p-part">24 clip</span></td><td>Mọi video có được</td><td>Pipeline</td></tr>
+</table></div>
+
+<h3>10.3 Quy trình gán nhãn</h3>
+<ol>
+<li>Chọn 20–30 đoạn dài: có biển trong phạm vi, có xe máy dày, ngày / đêm, có đường hai chiều không phân cách, có giàn biển theo làn nếu tìm được.</li>
+<li>Lượt xem 1, trên mỗi đoạn:
+  <ul>
+  <li>sự kiện vùng (A);</li>
+  <li>ID xe + sự kiện che khuất (C);</li>
+  <li>xe đứng yên, đỗ / dừng, ngoại lệ, vi phạm (F-Q6, F-Q7, H).</li>
+  </ul></li>
+<li>Lấy mẫu frame cho B và G.</li>
+<li>Cắt crop cho E và F (Q1, Q2, Q4).</li>
+<li>20% gán hai lần để đo độ đồng thuận (Cohen κ cho nhãn loại; sai số frame cho điểm bắt đầu / kết thúc).</li>
+<li>Chia: fold theo đoạn nguồn (không theo frame), cố định một lần, ghi ra file.</li>
+</ol>
+</section>
+
+<!-- ============================================================ 11 -->
+<section class="tab" id="ke-hoach" hidden>
+<h2>Kế hoạch và checklist</h2>
+<p class="lead">Làm tuần tự theo giai đoạn. Một giai đoạn chỉ xong khi mọi mục đã tích và mọi kiểm tra liên quan ở tab 8 đã qua. Ô tích chỉ lưu trên trình duyệt của bạn.</p>
+
+<div class="phase"><h4>Giai đoạn 0: hợp đồng</h4>
+<ul class="chk">
+<li><input type="checkbox" id="k01"><label for="k01">D1–D6 ghi thành tài liệu (đã có: <code>docs/final/02_luong_he_thong.md</code>, trang này)</label></li>
+<li><input type="checkbox" id="k02"><label for="k02">Schema kho thực thể + test đọc / ghi</label></li>
+<li><input type="checkbox" id="k03"><label for="k03">Nhân chốt ngoại lệ P.130 / P.131a, định nghĩa dừng / đỗ, ngưỡng thời gian</label></li>
+<li><input type="checkbox" id="k04"><label for="k04"><code>asp/verdict.lp</code> + kịch bản test 6.3 + kiểm tra đột biến (K10.1)</label></li>
+</ul><p class="gate">Xong khi: ASP chạy đúng trên fact viết tay cho cả 4 vi phạm.</p></div>
+
+<div class="phase"><h4>Giai đoạn 1: nền hình học</h4>
+<ul class="chk">
+<li><input type="checkbox" id="k11"><label for="k11">P5 thành stage (MoGe-2, Mask2Former, VO); K5.1, K5.2</label></li>
+<li><input type="checkbox" id="k12"><label for="k12">Thang đo từ depth; C5 so với GPS trên 14 clip; nối vào <code>ego_s</code> (bỏ tốc độ hằng số)</label></li>
+<li><input type="checkbox" id="k13"><label for="k13">P6 bản đồ làn theo s, khớp cong, loại vạch; K6.1</label></li>
+<li><input type="checkbox" id="k14"><label for="k14">P7 vị trí, hướng, s_r⁰; K7.1</label></li>
+</ul><p class="gate">Xong khi: mọi kiểm tra qua; E3 / E4 chạy lại với trục s mới, có số theo mét.</p></div>
+
+<div class="phase"><h4>Giai đoạn 2: biển, chữ, biển ghép</h4>
+<ul class="chk">
+<li><input type="checkbox" id="k21"><label for="k21">P1 tap anchor (K1.1, K1.2); tracker hệ thế giới cho biển</label></li>
+<li><input type="checkbox" id="k22"><label for="k22">P3: so OCR trên nhãn E; chốt engine; P̃ (K3.1, K3.2)</label></li>
+<li><input type="checkbox" id="k23"><label for="k23">P2: bộ sinh ô tổng hợp, nắn phẳng, tách ô, ResNet-18 nội dung; K2.1</label></li>
+<li><input type="checkbox" id="k24"><label for="k24">P4: detector 1 lớp biển phụ; ghép trong W</label></li>
+</ul><p class="gate">Xong khi: biển ghép trong 3 clip được tách và đọc đúng; Mệnh đề 6 cho π trên giàn biển thấy đủ làn.</p></div>
+
+<div class="phase"><h4>Giai đoạn 3: xe</h4>
+<ul class="chk">
+<li><input type="checkbox" id="k31"><label for="k31">Bộ mô phỏng; tracker hệ thế giới; K9.1, K9.2, K9.3</label></li>
+<li><input type="checkbox" id="k32"><label for="k32">Có nhãn B: đo YOLO11m COCO; quyết định fine-tune</label></li>
+<li><input type="checkbox" id="k33"><label for="k33">Có nhãn C: chọn ReID; C4; quyết định biển số</label></li>
+<li><input type="checkbox" id="k34"><label for="k34">P10 ngữ cảnh</label></li>
+</ul><p class="gate">Xong khi: X-T có bảng so với ByteTrack / BoT-SORT / Deep OC-SORT.</p></div>
+
+<div class="phase"><h4>Giai đoạn 4: chỗ mở</h4>
+<ul class="chk">
+<li><input type="checkbox" id="k41"><label for="k41">P8 trên lưới (s, ℓ); K8.1; recall trên nhãn A</label></li>
+</ul></div>
+
+<div class="phase"><h4>Giai đoạn 5: hệ thống chạy đủ bằng chữ</h4>
+<ul class="chk">
+<li><input type="checkbox" id="k51"><label for="k51">Kho thực thể → fact D, H → ASP</label></li>
+<li><input type="checkbox" id="k52"><label for="k52">Q1–Q7: schema, serializer chữ (Tu), validator</label></li>
+<li><input type="checkbox" id="k53"><label for="k53">Chạy B0, I0, VERDICT-text trên các đoạn A; golden test K12.2</label></li>
+</ul><p class="gate">Xong khi: có bảng X-Z và X-V bản đầu, không có latent.</p></div>
+
+<div class="phase"><h4>Giai đoạn 6: latent hub</h4>
+<ul class="chk">
+<li><input type="checkbox" id="k61"><label for="k61">P0 Qwen: K0.1–K0.4; đo ρ; chọn placeholder</label></li>
+<li><input type="checkbox" id="k62"><label for="k62">C1 với nhãn F (nếu không qua: dừng nhánh latent)</label></li>
+<li><input type="checkbox" id="k63"><label for="k63">Tap đủ 9 họ; S0; C2a</label></li>
+<li><input type="checkbox" id="k64"><label for="k64">Bộ ghép episode, counterfactual (K11.4); S1; C2b</label></li>
+<li><input type="checkbox" id="k65"><label for="k65">S2; K11.1–K11.3, K11.5; C3</label></li>
+</ul></div>
+
+<div class="phase"><h4>Giai đoạn 7: thí nghiệm</h4>
+<ul class="chk">
+<li><input type="checkbox" id="k71"><label for="k71">Đăng ký trước (tab 9.5), commit</label></li>
+<li><input type="checkbox" id="k72"><label for="k72">X-Z, X-V, A0–A16, Probe, X-P, X-T</label></li>
+<li><input type="checkbox" id="k73"><label for="k73">Bảng và hình sinh tự động từ <code>run.json</code></label></li>
+</ul></div>
+
+<div class="phase"><h4>Giai đoạn 8: paper</h4>
+<ul class="chk">
+<li><input type="checkbox" id="k81"><label for="k81">Viết theo outline (tab 12); mọi con số trích từ bảng sinh tự động</label></li>
+</ul></div>
+
+<h3>Song song, phía Nhân</h3>
+<ul class="chk">
+<li><input type="checkbox" id="n1"><label for="n1">Đưa 315 video vào chỗ lưu chung; chọn 20–30 đoạn dài</label></li>
+<li><input type="checkbox" id="n2"><label for="n2">Xác nhận nhãn 24 clip</label></li>
+<li><input type="checkbox" id="n3"><label for="n3">Nhãn A, C, H trong một lượt xem; rồi B, G, E, F</label></li>
+<li><input type="checkbox" id="n4"><label for="n4">Kiểm chứng entry biển theo làn (<code>verified</code>)</label></li>
+</ul>
+</section>
+
+<!-- ============================================================ 12 -->
+<section class="tab" id="paper" hidden>
+<h2>Outline paper</h2>
+<p class="lead">Tên làm việc: <i>VERDICT: Regulatory Zones in Mixed Traffic from Dashcam Video via a Latent Evidence Hub</i>.</p>
+<div class="tbl"><table>
+<tr><th>Mục</th><th>Nội dung</th><th>Bằng chứng</th></tr>
+<tr><td>1. Introduction</td><td>Ví dụ: biển P.130 trước một ngõ hẻm và một nút giao; một giàn P.127c đặt bên đường; xe máy đỗ bị xe khác che. Ba thách thức: luật quyết định vùng, làn / loại xe, giao thông hỗn hợp. Đóng góp C1–C4</td><td>Hình 1 (khung hình có vùng, làn, xe)</td></tr>
+<tr><td>2. Related work</td><td>TSR; luật và làn (MapDR); VLM cho lái xe và benchmark; đưa perception vào LLM (chữ, token, Q-Former; MapDR RuleVLM, TOKEN, G-Retriever); logic luật giao thông; theo dõi trong giao thông hỗn hợp, xe hai bánh (DashCop)</td><td>Bảng so sánh tính năng</td></tr>
+<tr><td>3. Problem formulation</td><td>Mục 2.1–2.4: vùng, Term, censoring, biển đi vào, quy định theo làn, K3 và từ chối; Mệnh đề 1, 6</td><td>—</td></tr>
+<tr><td>4. Ontology và dataset</td><td>Ontology QCVN; quy trình gán nhãn; thống kê; độ đồng thuận</td><td>Bảng thống kê</td></tr>
+<tr><td>5. Method</td><td>5.1 Perception và hệ quy chiếu (P1–P10); 5.2 phân loại fact D / H / I; 5.3 Latent Evidence Hub (tap, encoder, neo đường, mixer, chứng nhận thông tin, cầu nối, chèn); 5.4 huấn luyện S0–S2, counterfactual; 5.5 validator + ASP</td><td>Hình 2 (kiến trúc), Hình 3 (hub)</td></tr>
+<tr><td>6. Experiments</td><td>6.1 thiết lập, metric; 6.2 vùng so với Z0, Z1, MapDR-style, I0, B0; 6.3 latent (Tu, H, L, Probe) trên Q1–Q7; 6.4 ablation A0–A16; 6.5 vi phạm, tách xe máy / ô tô; 6.6 tracker; 6.7 coverage–risk</td><td>Bảng chính; bảng ablation; đường coverage–risk</td></tr>
+<tr><td>7. Analysis</td><td>Chứng nhận thông tin (CE hub so với probe); evidence sensitivity; lỗi điển hình; VLM tin chữ hơn ảnh (E6)</td><td>Hình phân tích</td></tr>
+<tr><td>8. Limitations</td><td>Depth một ảnh; không có tốc độ; tập nhỏ; quy ước bố trí biển</td><td>—</td></tr>
+<tr><td>9. Conclusion</td><td>—</td><td>—</td></tr>
+</table></div>
+</section>
+
+<!-- ============================================================ 13 -->
+<section class="tab" id="rui-ro" hidden>
+<h2>Rủi ro, quyết định đã chốt, câu hỏi mở</h2>
+
+<h3>Đối chiếu với yêu cầu của bạn</h3>
+<div class="tbl"><table>
+<tr><th>Bạn yêu cầu</th><th>Ở đâu</th><th>Trạng thái</th></tr>
+<tr><td>Gộp M1 và M2, không tách giai đoạn</td><td>Tab 1, 3; <code>docs/final/01_proposal.md</code>, <code>docs/final/05_ke_hoach.md</code></td><td><span class="pill p-have">đúng</span></td></tr>
+<tr><td>Bỏ Paper 2, chỉ làm Paper 1</td><td>Không có phần speculative decoding</td><td><span class="pill p-have">đúng</span></td></tr>
+<tr><td>Đo tốc độ ra future work; framework + dataset + baseline latent</td><td>Tab 1</td><td><span class="pill p-have">đúng</span></td></tr>
+<tr><td>Biển theo làn, kể cả đặt bên đường; tự biết làn nào áp luật nào</td><td>Tab 2 (2.3, Mệnh đề 6), P2, Q1</td><td><span class="pill p-have">đúng</span></td></tr>
+<tr><td>Detect xe, giữ ID qua che khuất; biển số không bắt buộc (detector huấn luyện trên dữ liệu có sẵn, OCR đọc)</td><td>P9, Mệnh đề 5, C4</td><td><span class="pill p-have">đúng</span></td></tr>
+<tr><td>Giao thông hỗn hợp</td><td>P9 (ghép người lái, lớp ontology), P.127c, R.412, ablation tách xe máy</td><td><span class="pill p-have">đúng</span></td></tr>
+<tr><td>OCR lai: phát hiện PP-OCRv6 small, nhận dạng VietOCR; chữ biển phụ có thể để VLM đọc</td><td>P3 (VLM là bộ đọc chính cho biển phụ, OCR kiểm đồng thuận)</td><td><span class="pill p-have">đã chốt 22/11</span> Phát hiện: v6 small. Chữ số: v6 rec + giải mã MAP theo ngữ pháp. Chữ tiếng Việt: VietOCR. Đã kiểm trên dữ liệu thật (P3).</td></tr>
+<tr><td>Latent hub: kiểm từng model, cách đưa token qua; MLP không đủ thì dùng encoder</td><td>Tab 5 (tap đã chạy kiểm; encoder theo thực thể + MLP cầu nối theo khuôn PatchMerger của Qwen; A17, A18)</td><td><span class="pill p-have">đúng</span></td></tr>
+<tr><td>Lý thuyết vững trước khi chạy; checklist kiểm chứng</td><td>Tab 2, 8</td><td><span class="pill p-have">đúng</span></td></tr>
+<tr><td>Ablation: không perception, không latent, ...</td><td>Tab 9: A0–A18 + Probe</td><td><span class="pill p-have">đúng</span></td></tr>
+<tr><td>Plan cho thành phần chưa có: làm gì, dùng của ai, kiến trúc</td><td>Tab 4 (P2, P7, P8, P10, P9), tab 11</td><td><span class="pill p-have">đúng</span></td></tr>
+<tr><td>Dữ liệu: có gì, thiếu gì</td><td>Tab 10</td><td><span class="pill p-have">đúng</span></td></tr>
+<tr><td>Không ước lượng ngày</td><td>Tab 11</td><td><span class="pill p-have">đúng</span></td></tr>
+</table></div>
+<h3>Đã chốt (22/11/2026)</h3>
+<ul>
+<li>Phạm vi: vùng hiệu lực + quy định theo làn / loại xe + 4 loại vi phạm; tốc độ là future work.</li>
+<li>Gán ô ↔ làn theo Mệnh đề 6, các trường hợp còn lại giao cho VLM (Q1).</li>
+<li>VLM chỉ trả lời Q1–Q7; ASP giữ quyền kết luận.</li>
+<li>Perception P1–P10; P2, P7, P8, P10 xây mới.</li>
+<li>OCR: PP-OCRv6 small det; số qua v6 rec + MAP ngữ pháp với từ chối theo biên; chữ tiếng Việt qua VietOCR.</li>
+<li>Biển số không bắt buộc.</li>
+<li>Không chia M1 / M2.</li>
+</ul>
+
+<h3>Rủi ro</h3>
+<div class="tbl"><table>
+<tr><th>Rủi ro</th><th>Phát hiện ở</th><th>Xử lý</th></tr>
+<tr><td>Thiếu nhãn (A, C, F) chặn mọi kết luận chính</td><td>Ngay bây giờ</td><td>Ưu tiên gán nhãn trên một bộ đoạn chung; bắt đầu với 20 đoạn</td></tr>
+<tr><td>C1 không qua (latent không có thông tin để truyền)</td><td>Giai đoạn 6</td><td>Dừng nhánh latent; paper giữ C1, C2, C4 và báo kết quả âm cho C3</td></tr>
+<tr><td>Thang đo từ depth kém hơn tốc độ overlay</td><td>C5</td><td>Dùng telemetry khi có; báo giới hạn</td></tr>
+<tr><td>Detector COCO yếu với xe máy dày</td><td>Giai đoạn 3</td><td>Fine-tune với nhãn B + CCTV Đà Nẵng</td></tr>
+<tr><td>Ít giàn biển theo làn trong dữ liệu</td><td>Khi chọn đoạn</td><td>Chủ động tìm đoạn có giàn; dùng ô tổng hợp cho P2, nhưng chỉ kết luận trên dữ liệu thật</td></tr>
+<tr><td>Chèn embedding sai hoặc tràn bộ nhớ trên T4</td><td>P0</td><td>Kiểm tra K0.x; dùng 3090; giảm độ dài</td></tr>
+<tr><td>Nhãn do mô hình đề xuất còn sai</td><td>Luôn</td><td>Người xác nhận; đo độ đồng thuận</td></tr>
+</table></div>
+
+<h3>Câu hỏi mở</h3>
+<ul>
+<li>Chỗ lưu và quyền truy cập 315 video.</li>
+<li>Có server RTX 3090 không, hay chỉ Kaggle T4.</li>
+<li>Định nghĩa ngõ hẻm và ngưỡng (P8), định nghĩa dừng / đỗ, ngoại lệ: Nhân tra văn bản.</li>
+<li>Giữ hay bỏ P.101 / P.102 trong phạm vi vùng: hiện chấm như ràng buộc tại điểm đi vào.</li>
+<li>Hạn nộp thật của môn và hội nghị / tạp chí mục tiêu.</li>
+</ul>
+
+<h3>Nguồn chính</h3>
+<ul>
+<li><a href="https://openaccess.thecvf.com/content/CVPR2025/html/Chang_Driving_by_the_Rules_A_Benchmark_for_Integrating_Traffic_Sign_CVPR_2025_paper.html">MapDR, CVPR 2025</a></li>
+<li><a href="https://arxiv.org/pdf/2503.21505">arXiv 2503.21505</a></li>
+<li><a href="https://arxiv.org/html/2503.00428v1">DashCop, WACV 2025</a></li>
+<li><a href="https://huggingface.co/blog/PaddlePaddle/pp-ocrv6">PP-OCRv6</a></li>
+<li><a href="https://huggingface.co/Ruicheng/moge-2-vitl-normal">MoGe-2</a></li>
+<li><a href="https://huggingface.co/facebook/mask2former-swin-large-mapillary-vistas-semantic">Mask2Former Mapillary</a></li>
+<li><a href="https://huggingface.co/Qwen/Qwen3.5-4B">Qwen3.5-4B</a></li>
+<li><a href="https://github.com/pbcquoc/vietocr">VietOCR</a></li>
+<li><a href="https://arxiv.org/pdf/2206.14651">BoT-SORT</a></li>
+<li><a href="https://www.techscience.com/cmc/v88n1/67301">CCTV Đà Nẵng</a></li>
+</ul>
+<p class="tag">Tài liệu trong repo: docs/final/02_luong_he_thong.md · docs/research/02_latent_evidence_plan.md · docs/research/03_perception_review_and_vehicles.md · docs/final/01_proposal.md</p>
+</section>
+
+</main>
+
+<script>
+(function(){
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('section.tab'));
+  var links = Array.prototype.slice.call(document.querySelectorAll('#tabs a'));
+  function show(){
+    var id = (location.hash || '#tong-quan').slice(1);
+    if(!document.getElementById(id) || !document.getElementById(id).classList.contains('tab')) id = 'tong-quan';
+    tabs.forEach(function(s){ s.hidden = s.id !== id; });
+    links.forEach(function(a){ if(a.getAttribute('href') === '#' + id){ a.setAttribute('aria-current','page'); try{ a.scrollIntoView({block:'nearest',inline:'nearest'}); }catch(e){} } else { a.removeAttribute('aria-current'); } });
+    window.scrollTo(0,0);
+  }
+  window.addEventListener('hashchange', show);
+  show();
+  // checklist: per-viewer convenience only
+  var KEY = 'verdict-master-checks';
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e) { state = {}; }
+  Array.prototype.slice.call(document.querySelectorAll('ul.chk input[type=checkbox]')).forEach(function(cb){
+    if(state[cb.id]) cb.checked = true;
+    cb.addEventListener('change', function(){
+      state[cb.id] = cb.checked;
+      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e) {}
+    });
+  });
+})();
+</script>

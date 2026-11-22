@@ -1,5 +1,7 @@
 # Roadmap Người B — pipeline và train model M1
 
+> **Lịch sử (22/11/2026):** file này viết khi dự án còn chia M1 / M2 thành hai giai đoạn. Nay vùng hiệu lực và kết luận tuân thủ làm chung. Xem [final/01_proposal.md](final/01_proposal.md) và [final/05_ke_hoach.md](final/05_ke_hoach.md).
+
 Cập nhật: 26/09/2026 · Bản gốc có thể sửa và comment: https://claude.ai/code/artifact/80c6f9db-4f0d-49d4-b6b1-f1e22f1ca40d
 
 ## Tóm tắt

@@ -1,5 +1,7 @@
 # VERDICT — Tổng quan dự án
 
+Cập nhật 22/11/2026: vùng hiệu lực và kết luận tuân thủ làm chung, không tách M1 / M2 (mục 6).
+
 **VERDICT: Vision-Language Enforcement and Regulatory Zone Detection with Inferential Compliance Tracking**
 
 Đồ án Tổng hợp (Programming Integration Project), học kỳ 261, Nhóm 6 — Trường Đại học Bách khoa, ĐHQG TP.HCM.
@@ -66,21 +68,38 @@ Sau khi rà literature ([literature_review.md](../literature_review.md)), nhóm 
 4. **Dataset/benchmark Việt Nam** có nhãn Regulatory Zone (tập gold nhỏ, đóng băng).
 5. **Phân tích khả năng kiểm chứng**: quy định nào kiểm chứng được từ camera hành trình, quy định nào không.
 
-## 6. Phạm vi: M1 và M2
+## 6. Phạm vi: một hệ thống, hai đầu ra
 
-| Milestone | Nội dung | Trạng thái |
-| --- | --- | --- |
-| **M1 — Build Regulatory Zone** | Perception biển chính/phụ/OCR, sự kiện kết thúc, ontology, dataset, MLLM → Regulatory IR → Ontology → ASP → zone | Đang làm; kế hoạch 12 tuần từ 28/09/2026: [VERDICT_ke_hoach_M1.md](VERDICT_ke_hoach_M1.md) |
-| **M2 — Verification & Reasoning** | Trạng thái phương tiện và hành vi, suy luận vi phạm bằng ASP, abstain khi thiếu bằng chứng, chuỗi giải thích | Sau M1 |
+Từ 22/11/2026, nhóm không chia M1 / M2 thành hai giai đoạn nữa. Hai đầu ra được làm và chấm cùng lúc, trên cùng bộ nhãn:
 
-Những thứ để dành cho M2 hoặc hướng phát triển: encoder học được (typed Q-Former), vòng chiếu zone ngược về ảnh, nhánh phương tiện, vạch kẻ đường, đèn giao thông, định vị trên bản đồ.
+| Đầu ra | Nội dung |
+| --- | --- |
+| Vùng hiệu lực | Quy định nào, bắt đầu và kết thúc ở đâu (trục s), áp cho làn và loại xe nào, nằm ở đâu trên mặt đường |
+| Kết luận tuân thủ | Xe mình: vượt tốc độ, đi vào đường cấm. Xe khác: dừng / đỗ trong vùng cấm, sai làn dành riêng. Mỗi kết luận là `Violation` / `Compliant` / `Abstain`, kèm lý do |
 
-## 7. Trạng thái hiện tại (27/09/2026)
+- Proposal hiện hành: [final/01_proposal.md](final/01_proposal.md).
+- Kế hoạch chung theo tuần: [final/05_ke_hoach.md](final/05_ke_hoach.md).
+- Ngoài phạm vi: đèn giao thông, bản đồ HD, encoder học được, fine-tune VLM.
 
-- **Đã xong**: thí nghiệm E1 (so sánh 4 detector, chọn YOLO26-M) và E2 (thử gộp biển báo + đèn giao thông, kết luận tách module). Chi tiết: [02_nhat_ky_thi_nghiem.md](02_nhat_ky_thi_nghiem.md).
-- **Đã chốt**: kiến trúc M1, kế hoạch 12 tuần, phân công, roadmap Người B.
-- **Hạ tầng**: server GPU cũ (MIG H100) đã hết hạn; nhóm chuyển sang server RTX 3090.
-- **Chưa có**: video own dashcam, nhãn biển phụ/OCR/sự kiện/zone, ontology.
+## 7. Trạng thái hiện tại (22/11/2026)
+
+- **Đã xong:**
+  - E1: so sánh detector, chọn YOLO26-M.
+  - E2: ontology 53 biển + 7 biển phụ, 48 test ASP.
+  - E3: perception trên 24 clip; biển tìm được 22 → 27/30, đọc đúng tốc độ 0 → 6/8.
+  - E4: vùng hiệu lực end-to-end, 27/30.
+  - E4b: vùng trên mặt đường, làn, xe trong vùng.
+  - E5: telemetry, sai số quãng đường 8%.
+  - E6: VLM một mình đúng 1/30, trong pipeline 20/30.
+  - Chi tiết: [reports/11_subset_for_test.md](reports/11_subset_for_test.md).
+- **Đang làm:**
+  - Gán nhãn vòng 2 (315 video).
+  - Tập video dài có nhãn.
+  - Luật vi phạm trong ASP.
+  - Làn và biển theo làn.
+- **Hạ tầng:** Kaggle T4 và server RTX 3090.
+
+Mục 4 và 5 ở trên là bản tháng 9. Câu hỏi nghiên cứu và đóng góp hiện hành nằm trong [final/01_proposal.md](final/01_proposal.md) mục 4 và 5.
 
 ## 8. Tài liệu liên quan
 

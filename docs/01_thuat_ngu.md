@@ -94,4 +94,4 @@ Mã theo QCVN 41:2019; cần đối chiếu lại với QCVN 41:2024 khi xây on
 | M3 | 9 | Đóng băng ontology v1.0 và D9 |
 | M4 | 10 | Kết quả trên gold |
 
-Lưu ý: "M1/M2" viết tắt còn dùng cho **Milestone 1/2 của dự án** (xây zone / suy luận vi phạm). Mốc trong kế hoạch 12 tuần luôn đi kèm chữ "mốc" hoặc số tuần để phân biệt.
+Lưu ý: "M1/M2" từng dùng cho **Milestone 1/2 của dự án** (xây zone / suy luận vi phạm). Từ 22/11/2026 hai phần làm chung, nên tài liệu mới gọi là "vùng hiệu lực" và "kết luận tuân thủ". Mốc trong kế hoạch 12 tuần luôn đi kèm chữ "mốc" hoặc số tuần để phân biệt.

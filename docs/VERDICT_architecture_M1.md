@@ -1,5 +1,7 @@
 # VERDICT — Kiến trúc M1 (đã chốt)
 
+> **Lịch sử (22/11/2026):** file này viết khi dự án còn chia M1 / M2 thành hai giai đoạn. Nay vùng hiệu lực và kết luận tuân thủ làm chung. Xem [final/01_proposal.md](final/01_proposal.md) và [final/05_ke_hoach.md](final/05_ke_hoach.md).
+
 Chốt ngày 26/09/2026. Bản nháp đầy đủ, gồm cả phần để dành cho M2, nằm ở file `architecture` ở thư mục gốc.
 
 ```text

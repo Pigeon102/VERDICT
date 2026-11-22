@@ -1,8 +1,10 @@
 # Tài liệu dự án VERDICT
 
-Thư mục này chứa toàn bộ tài liệu của VERDICT (Đồ án Tổng hợp HK261, Nhóm 6): dự án làm gì, đã làm được gì, kiến trúc, dữ liệu, kế hoạch và cách dùng repo. Cập nhật lần cuối 27/09/2026.
+Thư mục này chứa toàn bộ tài liệu của VERDICT (Đồ án Tổng hợp HK261, Nhóm 6): dự án làm gì, đã làm được gì, kiến trúc, dữ liệu, kế hoạch và cách dùng repo. Cập nhật lần cuối 22/11/2026. Từ ngày này, vùng hiệu lực và kết luận tuân thủ làm chung một hệ thống, không chia M1 / M2.
 
 ## Đọc theo thứ tự nào
+
+**Đọc trước tiên: [final/README.md](final/README.md)**, bộ tài liệu tổng hợp chính thức (23/11/2026): proposal, luồng hệ thống, khung lý thuyết, perception, latent hub, kiểm chứng, ablation, dữ liệu cần, kế hoạch, outline paper.
 
 **Người A đọc trước:** [08_ghi_chu_cho_nguoi_A.md](08_ghi_chu_cho_nguoi_A.md) — những gì đã đổi trong ontology từ commit `fcc0437` và việc cần làm tiếp.
 
@@ -10,13 +12,14 @@ Thư mục này chứa toàn bộ tài liệu của VERDICT (Đồ án Tổng h�
 
 | # | File | Nội dung |
 | --- | --- | --- |
-| 1 | [00_tong_quan_du_an.md](00_tong_quan_du_an.md) | Dự án làm gì, vì sao khó, hướng tiếp cận, câu hỏi nghiên cứu, đóng góp, phạm vi M1/M2, thành viên, trạng thái |
+| 0 | [final/01_proposal.md](final/01_proposal.md) · [final/05_ke_hoach.md](final/05_ke_hoach.md) | Proposal hiện hành và kế hoạch chung: vùng hiệu lực + kết luận tuân thủ |
+| 1 | [00_tong_quan_du_an.md](00_tong_quan_du_an.md) | Dự án làm gì, vì sao khó, hướng tiếp cận, phạm vi, thành viên, trạng thái |
 | 2 | [01_thuat_ngu.md](01_thuat_ngu.md) | Thuật ngữ và mọi mã viết tắt: Regulatory Zone, IR, D1–D9, X1–X6, I0–I4, mã biển QCVN |
 | 3 | [02_nhat_ky_thi_nghiem.md](02_nhat_ky_thi_nghiem.md) | Dòng thời gian quyết định; kết quả E1, E2; checkpoint; bài học hạ tầng |
-| 4 | [VERDICT_architecture_M1.md](VERDICT_architecture_M1.md) | Kiến trúc M1 đã chốt: thành phần, Regulatory IR, validator, ASP, phần để dành cho M2 |
+| 4 | [VERDICT_architecture_M1.md](VERDICT_architecture_M1.md) | Kiến trúc chốt 26/09 cho phần vùng hiệu lực (lịch sử; pipeline hiện tại ở final/01_proposal.md mục 6) |
 | 5 | [05_thiet_ke_ontology.md](05_thiet_ke_ontology.md) | Thiết kế ontology QCVN 41:2024: 6 tầng, YAML, biên dịch, rule ASP, quy trình |
-| 6 | [VERDICT_ke_hoach_M1.md](VERDICT_ke_hoach_M1.md) · [HTML](VERDICT_ke_hoach_M1.html) | Kế hoạch 12 tuần cho 2 người: bước cốt lõi, dataset, ontology, pipeline, thí nghiệm, lịch, mốc, rủi ro |
-| 7 | [VERDICT_roadmap_nguoi_B.md](VERDICT_roadmap_nguoi_B.md) · [HTML](VERDICT_roadmap_nguoi_B.html) | Roadmap train cho Người B trên RTX 3090: config khởi đầu, metric, giao nhận |
+| 6 | [VERDICT_ke_hoach_M1.md](VERDICT_ke_hoach_M1.md) · [HTML](VERDICT_ke_hoach_M1.html) | Kế hoạch 12 tuần bản tháng 9 (lịch sử; thay bằng VERDICT_ke_hoach.md) |
+| 7 | [VERDICT_roadmap_nguoi_B.md](VERDICT_roadmap_nguoi_B.md) · [HTML](VERDICT_roadmap_nguoi_B.html) | Roadmap Người B bản tháng 9 (lịch sử; thay bằng VERDICT_ke_hoach.md) |
 | 8 | [03_du_lieu.md](03_du_lieu.md) | Nguồn dữ liệu công khai, license, dữ liệu tự tạo, quy tắc, hướng dẫn quay own dashcam |
 | 9 | [04_huong_dan_repo.md](04_huong_dan_repo.md) | Cấu trúc repo, script có sẵn, tải checkpoint, môi trường, quy ước |
 | 10 | [CODEGRAPH.md](CODEGRAPH.md) · [generated](codegraph.generated.md) | Bản đồ code: kiến trúc → module, các tầng, sửa việc X ở đâu, chỗ A/B chạm nhau; đồ thị import + luồng dữ liệu sinh tự động |
@@ -45,7 +48,7 @@ Các link trên đang ở chế độ private; muốn thành viên khác mở đ
 
 ## Khi tài liệu mâu thuẫn nhau
 
-Thứ tự ưu tiên: **kiến trúc M1 đã chốt** > kế hoạch M1 > roadmap Người B > proposal và các file ở thư mục gốc. Proposal và `architecture` viết trước khi chốt, nên một số chỗ (GPS, BEV, encoder học được, temporal làm cổng lọc frame) không còn đúng với M1.
+Thứ tự ưu tiên: **docs/final (23/11)** > đặc tả `design/M1_dac_ta.md` > kiến trúc chốt 26/09 > kế hoạch M1 và roadmap Người B (tháng 9) > `proposal.md` và các file khác ở thư mục gốc. Các file tháng 9 còn chia M1 / M2 thành hai giai đoạn; cách chia đó không còn dùng.
 
 ## Câu hỏi còn mở
 

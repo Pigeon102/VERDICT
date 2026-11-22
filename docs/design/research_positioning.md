@@ -1,6 +1,6 @@
 # Định vị nghiên cứu: novelty, contribution và các phép so sánh cần có
 
-Nhựt, 09/11/2026. Tài liệu này trả lời: bài cần chứng minh điều gì, so với ai, bằng thí nghiệm nào, và phần nào đã có số.
+Nhựt, 09/11/2026. Tài liệu này trả lời: bài cần chứng minh điều gì, so với ai, bằng thí nghiệm nào, và phần nào đã có số. Bản tổng hợp hiện hành: [final/01_proposal.md](../final/01_proposal.md).
 
 ## 1. Khoảng trống
 
@@ -20,7 +20,7 @@ Nhựt, 09/11/2026. Tài liệu này trả lời: bài cần chứng minh điề
 | C1 | Bài toán mới: vùng hiệu lực theo luật (bắt đầu, kết thúc, làn, loại xe) từ video dashcam, với ontology QCVN 41:2024 và các trường hợp đặc biệt (ngõ hẻm không kết thúc vùng, Điều 26.9; biển cấm đi vào không có vùng, Điều 26.3) | Định nghĩa + bộ dữ liệu + metric (đặc tả M1) | Đã có ontology 53 biển + 7 biển phụ, đặc tả, metric |
 | C2 | Phương pháp neuro-symbolic: perception tạo bằng chứng có ID, VLM chỉ điền biểu mẫu, ASP quyết định luật và từ chối khi sai luật | So với VLM end-to-end, luật heuristic, kiểu MapDR (mục 3) | Có kết quả đầu (E6), cần dữ liệu dài |
 | C3 | Perception có ý nghĩa: mỗi thành phần cải thiện một dữ kiện cụ thể | Ablation từng thành phần (mục 4) | Có 3 bằng chứng: OCR số tốc độ, gộp track, biển nhỏ |
-| C4 | Giao thông hỗn hợp: luật theo loại xe và theo làn cho xe máy; kiểm tra xe khác (đặc biệt xe máy) có trong vùng, đứng yên trong vùng cấm | Thí nghiệm M2 (mục 5) | Có hạ tầng (BEV, làn, xe trong vùng), chưa có nhãn |
+| C4 | Kết luận tuân thủ trong giao thông hỗn hợp: luật theo loại xe và theo làn; xe mình và xe khác (đặc biệt xe máy) trong vùng, đứng yên trong vùng cấm | Thí nghiệm vi phạm (mục 5) | Có hạ tầng (BEV, làn, xe trong vùng), chưa có nhãn |
 | C5 | Bộ dữ liệu dashcam Việt Nam có nhãn vùng hiệu lực và nhãn xe máy trong vùng | Thống kê + đồng thuận gán nhãn | 315 video đang gán, 24 clip subset |
 
 ## 3. So với phương pháp khác (C2)
@@ -58,7 +58,7 @@ Những gì đặc thù Việt Nam mà các công trình trên không có:
 3. **Biển bị xe máy che:** đo tỉ lệ biển bị che và tác động lên recall; tracker phải nối lại track bị đứt.
 4. **Ngõ hẻm dày đặc:** Điều 26.9 (ngõ hẻm không kết thúc vùng) gặp rất thường xuyên ở Việt Nam. Heuristic Z1 sẽ kết thúc vùng sai ở mỗi con hẻm; đây là chỗ phương pháp có luật tạo khác biệt rõ.
 
-Thí nghiệm M2 đề xuất:
+Thí nghiệm vi phạm đề xuất (làm cùng lúc với phần vùng hiệu lực, trên cùng đoạn video):
 
 | Thí nghiệm | Nhãn cần | Metric |
 | --- | --- | --- |
@@ -72,6 +72,6 @@ Thí nghiệm M2 đề xuất:
 1. Tập kiểm tra từ video YouTube dài, có nhãn người xác nhận: điểm bắt đầu, điểm kết thúc, sự kiện nút giao / ngõ hẻm. Không có tập này thì không so sánh được C2.
 2. Chạy Z0, Z1 và một bản dựng lại kiểu MapDR trên cùng tập.
 3. Hoàn thiện perception cho làn và biển ghép (đang làm), phân loại loại xe cho xe đã theo dõi.
-4. Gán nhãn và chạy các thí nghiệm M2 cho xe máy.
+4. Gán nhãn và chạy các thí nghiệm vi phạm, tách xe máy và ô tô.
 
 Nguồn: [MapDR, CVPR 2025](https://openaccess.thecvf.com/content/CVPR2025/html/Chang_Driving_by_the_Rules_A_Benchmark_for_Integrating_Traffic_Sign_CVPR_2025_paper.html); [arXiv 2503.21505](https://arxiv.org/pdf/2503.21505); [DashCop, WACV 2025](https://arxiv.org/html/2503.00428v1).
