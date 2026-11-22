@@ -17,7 +17,8 @@ Mỗi phép kiểm tra so với một đáp án biết chính xác. Không qua t
 - **PP-OCRv6 small det + rec (ONNX chính thức):** dải telemetry đọc đúng; P̃ gộp chính xác; giải mã tự do sinh chữ Hán trên crop nhỏ.
 - **MAP theo ngữ pháp:** đúng 4/7 lần đọc (số 3/3, khung giờ 1/4). Cả 3 lần sai đều có biên \< 2 nats, lần đúng thấp nhất có biên 2,03.
 - **VietOCR K3.3:** qua 6/6 dòng; đọc khung giờ kém hơn v6.
-- **VLM đọc biển phụ** (Kaggle): khung giờ 4/4 dòng đúng khi chỉ có ảnh; có chuỗi OCR sai trong prompt thì chép sai ở crop không đọc được. Từ đó: VLM là bộ đọc chính, không nhận chuỗi OCR, OCR kiểm đồng thuận.
+- **VLM đọc biển phụ** (Kaggle): khung giờ 4/4 dòng đúng khi chỉ có ảnh; có chuỗi OCR sai trong prompt thì chép sai ở crop không đọc được. Từ đó: VLM là bộ đọc chính, không nhận chuỗi OCR.
+- **OCR làm bản nháp, VLM xác minh** (Kaggle CPU): đầu ra giống hệt VLM tự đọc 7/7, kể cả bản nháp sai ("60" cho biển 70 không bị chép); bản nháp đúng giảm lượt gọi model 26 → 1.
 - **K3.2 forward CTC:** khớp brute-force với sai lệch 2,2e-16 (sau khi sửa lỗi chuỗi rỗng do chính phép kiểm này phát hiện).
 
 </div>

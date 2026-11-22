@@ -45,7 +45,7 @@ Các script trong [`scripts/checks/`](../../scripts/checks/) đều chạy lại
 | `k32_ctc_forward_bruteforce.py` | Thuật toán forward CTC so với brute-force | Qua, sai lệch 2,2e-16 |
 | `vietocr_check.py` | Trạng thái ẩn VietOCR tái tạo token | Qua 6/6 |
 
-Thử VLM đọc biển phụ trên Kaggle (`verdict-vlm-read-supp`): đúng 4/4 dòng khung giờ khi chỉ có ảnh; chép chuỗi OCR sai nếu đưa chuỗi đó vào prompt. Bài thử "OCR làm bản nháp, VLM xác minh" (speculative decoding) đang chờ chạy.
+Thử VLM đọc biển phụ trên Kaggle (`verdict-vlm-read-supp`): đúng 4/4 dòng khung giờ khi chỉ có ảnh; chép chuỗi OCR sai nếu đưa chuỗi đó vào prompt. Bài thử "OCR làm bản nháp, VLM xác minh" (Kaggle CPU): đầu ra giống hệt VLM tự đọc 7/7, kể cả khi bản nháp sai; bản nháp đúng giảm lượt gọi model từ 26 xuống 1. Chi tiết ở phần 4, mục 3.1b.
 
 ## Tài liệu cũ
 

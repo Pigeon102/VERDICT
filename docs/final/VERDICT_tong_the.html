@@ -499,15 +499,36 @@ h = feats[l][0, :, i, j]              # (256,)
 <tr><td>R4</td><td>Dải telemetry (kiểm tra chéo trục s)</td><td>v6 det trên 12% dưới cùng của frame</td><td>v6 rec</td><td>Regex theo trường</td><td>Ngày, giờ, <code>\d+KM/H</code>, <code>E:\d+\.\d+</code>, <code>N:\d+\.\d+</code></td></tr>
 <tr><td>R5</td><td>Biển số (chỉ khi cần, P9)</td><td>Detector biển số</td><td>v6 rec</td><td>MAP CTC trên G</td><td>Ngữ pháp biển số Việt Nam (ô tô 1 / 2 dòng, xe máy 2 dòng)</td></tr>
 </table></div>
-<h4>3.1b Quy tắc đồng thuận cho R2 / R3 (hai bộ đọc độc lập)</h4>
-<div class="eq">VLM đọc từ ảnh (không có chuỗi OCR trong prompt)  → y_V, độ tin cậy c_V = min_t log p(token_t)
-OCR đọc độc lập                                  → y_O, độ tin cậy m (biên MAP của v6 hoặc VietOCR)
-Chuẩn hóa cả hai (bỏ khoảng trắng, đưa về G hoặc về cụm từ ontology):
-  y_V = y_O                         → T, giá trị y_V          (hai bộ đọc độc lập cùng ra một kết quả)
-  y_V ≠ y_O, c_V ≥ τ_V, y_V ∈ G     → T, giá trị y_V          (VLM chắc chắn, đúng ngữ pháp)
-  còn lại                           → U (từ chối / không dùng biển phụ đó)
-τ_V hiệu chỉnh trên nhãn E theo Mệnh đề 1.</div>
-<p>Tách hai bộ đọc là để tránh lỗi chép chữ: VLM không bao giờ thấy chuỗi OCR. Đồng thuận giữa hai nguồn độc lập là tín hiệu tin cậy mạnh hơn độ tin cậy của từng nguồn riêng lẻ.</p>
+<h4>3.1b OCR làm bản nháp, VLM xác minh (ý tưởng từ speculative decoding)</h4>
+<p>OCR không được đưa vào prompt, vì đã thấy lỗi chép chữ. Thay vào đó, OCR đóng vai <b>bản nháp</b>:</p>
+<div class="eq">Prompt chỉ có ảnh crop. Bản nháp d = chuỗi OCR (đã đưa về đúng định dạng VLM được yêu cầu xuất) + &lt;|im_end|&gt;.
+1. Một lượt forward trên [prompt ; d]  → token argmax của VLM tại từng vị trí của d
+2. Giữ tiền tố dài nhất k mà argmax = d_i;  tại vị trí đầu tiên khác, lấy token của VLM
+3. Từ đó VLM tự sinh tiếp như bình thường (greedy)
+Tính chất: đầu ra GIỐNG HỆT VLM tự đọc một mình (quy nạp trên vị trí token, giải mã greedy).
+           Bản nháp chỉ quyết định số lượt gọi model, không bao giờ quyết định nội dung.
+Tín hiệu đồng thuận (miễn phí): k = |d| (giữ trọn bản nháp) ⇔ OCR và VLM đọc ra cùng một chuỗi</div>
+<div class="ok"><b>Đã chạy</b> (Kaggle CPU, Qwen3.5-4B fp32; <code>results/checks/vlm_ocr_draft_cpu.json</code>):
+<div class="tbl"><table>
+<tr><th>Crop</th><th>Bản nháp</th><th>VLM tự đọc</th><th>Có bản nháp</th><th>Token nháp được giữ</th><th>Lượt gọi model (tự đọc → có nháp)</th></tr>
+<tr><td>Khung giờ 1</td><td>OCR: 6:00 - 9:00 / 16:00 - 19:<b>30</b></td><td>6:00 - 9:00 / 16:00 - 19:00</td><td>giống hệt</td><td>21 / 24</td><td>26 → 5</td></tr>
+<tr><td>Khung giờ 1</td><td>Đúng</td><td>như trên</td><td>giống hệt</td><td>24 / 24</td><td>26 → 1 (14 s thay vì 30 s)</td></tr>
+<tr><td>Khung giờ 2</td><td>OCR: 9:<b>30</b> - 16:<b>30</b> / …</td><td>9:00 - 16:00 / 19:00 - 6:00</td><td>giống hệt</td><td>2 / 24</td><td>26 → 24</td></tr>
+<tr><td>Khung giờ 2</td><td>Đúng</td><td>như trên</td><td>giống hệt</td><td>24 / 24</td><td>26 → 1 (18 s thay vì 33 s)</td></tr>
+<tr><td>Biển 70</td><td>OCR: 70</td><td>70</td><td>giống hệt</td><td>3 / 3</td><td>5 → 1</td></tr>
+<tr><td>Biển 70</td><td>Sai cố ý: 60</td><td>70</td><td>giống hệt (<b>không chép 60</b>)</td><td>0 / 3</td><td>5 → 5</td></tr>
+<tr><td>Băng rôn "CẤM …"</td><td>VietOCR: Cam / CONSTRUCTION</td><td>CÁM / CẤU LỆNH XE ĐẾN THỜI</td><td>giống hệt (<b>không chép</b>)</td><td>0 / 5</td><td>19 → 19</td></tr>
+</table></div>
+<p>Đầu ra chữ giống hệt VLM tự đọc ở cả <b>7/7</b> trường hợp, kể cả khi bản nháp sai. Khi bản nháp đúng, số lượt gọi model giảm từ 26 xuống 1. Khi bản nháp sai, không lợi gì, nhưng cũng không hại tới kết quả; bản cài đặt thử còn chậm hơn vì chạy lại phần đầu chuỗi.</p>
+<p>Băng rôn không đọc được cho ra hai chuỗi khác nhau ở hai lần chạy: GPU fp16 ra "CAM / CẢNH BÁO XE ĐẠP", CPU fp32 ra "CÁM / CẤU LỆNH XE ĐẾN THỜI". Đây là dấu hiệu VLM đang bịa, nên crop dưới ngưỡng chất lượng phải ra U.</p></div>
+<div class="eq">Quy tắc kết luận cho R2 / R3:
+  giữ trọn bản nháp OCR (k = |d|)                → T   (hai bộ đọc độc lập đồng thuận)
+  không giữ trọn, nhưng c_V ≥ τ_V và kết quả ∈ G  → T   (tin VLM; c_V = log p nhỏ nhất của token)
+  còn lại, hoặc chiều cao chữ &lt; ngưỡng           → U</div>
+<ul>
+<li><b>Khi cài đặt thật:</b> Qwen3.5 có 24 tầng Gated DeltaNet, trạng thái hồi quy không cắt ngắn được như KV-cache. Vì vậy phải lưu trạng thái cache trước lượt xác minh và khôi phục sau đó (bản thử chạy lại cả phần đầu chuỗi nên chậm).</li>
+<li><b>Lợi về tốc độ là phụ.</b> Đầu ra chỉ khoảng 20 token và prefill ảnh mới là phần tốn. Lợi chính là tín hiệu đồng thuận có được mà không cần thêm lượt gọi VLM. Đây không phải đóng góp của paper (Paper 2 đã bỏ).</li>
+</ul>
 <p><b>Phân dòng R2 hay R3:</b> dùng chính P̃ của v6 trên dòng đó. Nếu khối lượng xác suất của cột "chữ cái" (trừ blank) &lt; 0,2 thì đi R2, ngược lại đi R3. Một dòng lẫn số và chữ (ví dụ "Trừ 7h-9h") đi R3, rồi phần số được kiểm chéo bằng R2 trên cùng dòng.</p>
 
 <h4>3.2 Giải mã MAP theo ngữ pháp (lý do và công thức)</h4>
@@ -1055,7 +1076,8 @@ tests/          một thư mục cho mỗi package; tests/fixtures/ có cảnh t
 <li><b>PP-OCRv6 small det + rec (ONNX chính thức):</b> dải telemetry đọc đúng; P̃ gộp chính xác; giải mã tự do sinh chữ Hán trên crop nhỏ.</li>
 <li><b>MAP theo ngữ pháp:</b> đúng 4/7 lần đọc (số 3/3, khung giờ 1/4). Cả 3 lần sai đều có biên &lt; 2 nats, lần đúng thấp nhất có biên 2,03.</li>
 <li><b>VietOCR K3.3:</b> qua 6/6 dòng; đọc khung giờ kém hơn v6.</li>
-<li><b>VLM đọc biển phụ</b> (Kaggle): khung giờ 4/4 dòng đúng khi chỉ có ảnh; có chuỗi OCR sai trong prompt thì chép sai ở crop không đọc được. Từ đó: VLM là bộ đọc chính, không nhận chuỗi OCR, OCR kiểm đồng thuận.</li>
+<li><b>VLM đọc biển phụ</b> (Kaggle): khung giờ 4/4 dòng đúng khi chỉ có ảnh; có chuỗi OCR sai trong prompt thì chép sai ở crop không đọc được. Từ đó: VLM là bộ đọc chính, không nhận chuỗi OCR.</li>
+<li><b>OCR làm bản nháp, VLM xác minh</b> (Kaggle CPU): đầu ra giống hệt VLM tự đọc 7/7, kể cả bản nháp sai ("60" cho biển 70 không bị chép); bản nháp đúng giảm lượt gọi model 26 → 1.</li>
 <li><b>K3.2 forward CTC:</b> khớp brute-force với sai lệch 2,2e-16 (sau khi sửa lỗi chuỗi rỗng do chính phép kiểm này phát hiện).</li>
 </ul></div>
 <h3>8.1 Kiểm tra đúng-sai theo module</h3>

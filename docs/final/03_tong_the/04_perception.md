@@ -177,15 +177,48 @@ Mới có 4 crop, nên đây là bằng chứng định hướng. Kết luận c
 
 </div>
 
-#### 3.1b Quy tắc đồng thuận cho R2 / R3 (hai bộ đọc độc lập)
+#### 3.1b OCR làm bản nháp, VLM xác minh (ý tưởng từ speculative decoding)
+
+OCR không được đưa vào prompt, vì đã thấy lỗi chép chữ. Thay vào đó, OCR đóng vai **bản nháp**:
 
 <div class="eq">
 
-VLM đọc từ ảnh (không có chuỗi OCR trong prompt) → y_V, độ tin cậy c_V = min_t log p(token_t) OCR đọc độc lập → y_O, độ tin cậy m (biên MAP của v6 hoặc VietOCR) Chuẩn hóa cả hai (bỏ khoảng trắng, đưa về G hoặc về cụm từ ontology): y_V = y_O → T, giá trị y_V (hai bộ đọc độc lập cùng ra một kết quả) y_V ≠ y_O, c_V ≥ τ_V, y_V ∈ G → T, giá trị y_V (VLM chắc chắn, đúng ngữ pháp) còn lại → U (từ chối / không dùng biển phụ đó) τ_V hiệu chỉnh trên nhãn E theo Mệnh đề 1.
+Prompt chỉ có ảnh crop. Bản nháp d = chuỗi OCR (đã đưa về đúng định dạng VLM được yêu cầu xuất) + \<\|im_end\|\>. 1. Một lượt forward trên \[prompt ; d\] → token argmax của VLM tại từng vị trí của d 2. Giữ tiền tố dài nhất k mà argmax = d_i; tại vị trí đầu tiên khác, lấy token của VLM 3. Từ đó VLM tự sinh tiếp như bình thường (greedy) Tính chất: đầu ra GIỐNG HỆT VLM tự đọc một mình (quy nạp trên vị trí token, giải mã greedy). Bản nháp chỉ quyết định số lượt gọi model, không bao giờ quyết định nội dung. Tín hiệu đồng thuận (miễn phí): k = \|d\| (giữ trọn bản nháp) ⇔ OCR và VLM đọc ra cùng một chuỗi
 
 </div>
 
-Tách hai bộ đọc là để tránh lỗi chép chữ: VLM không bao giờ thấy chuỗi OCR. Đồng thuận giữa hai nguồn độc lập là tín hiệu tin cậy mạnh hơn độ tin cậy của từng nguồn riêng lẻ.
+<div class="ok">
+
+**Đã chạy** (Kaggle CPU, Qwen3.5-4B fp32; `results/checks/vlm_ocr_draft_cpu.json`):
+
+<div class="tbl">
+
+| Crop | Bản nháp | VLM tự đọc | Có bản nháp | Token nháp được giữ | Lượt gọi model (tự đọc → có nháp) |
+|----|----|----|----|----|----|
+| Khung giờ 1 | OCR: 6:00 - 9:00 / 16:00 - 19:**30** | 6:00 - 9:00 / 16:00 - 19:00 | giống hệt | 21 / 24 | 26 → 5 |
+| Khung giờ 1 | Đúng | như trên | giống hệt | 24 / 24 | 26 → 1 (14 s thay vì 30 s) |
+| Khung giờ 2 | OCR: 9:**30** - 16:**30** / … | 9:00 - 16:00 / 19:00 - 6:00 | giống hệt | 2 / 24 | 26 → 24 |
+| Khung giờ 2 | Đúng | như trên | giống hệt | 24 / 24 | 26 → 1 (18 s thay vì 33 s) |
+| Biển 70 | OCR: 70 | 70 | giống hệt | 3 / 3 | 5 → 1 |
+| Biển 70 | Sai cố ý: 60 | 70 | giống hệt (**không chép 60**) | 0 / 3 | 5 → 5 |
+| Băng rôn "CẤM …" | VietOCR: Cam / CONSTRUCTION | CÁM / CẤU LỆNH XE ĐẾN THỜI | giống hệt (**không chép**) | 0 / 5 | 19 → 19 |
+
+</div>
+
+Đầu ra chữ giống hệt VLM tự đọc ở cả **7/7** trường hợp, kể cả khi bản nháp sai. Khi bản nháp đúng, số lượt gọi model giảm từ 26 xuống 1. Khi bản nháp sai, không lợi gì, nhưng cũng không hại tới kết quả; bản cài đặt thử còn chậm hơn vì chạy lại phần đầu chuỗi.
+
+Băng rôn không đọc được cho ra hai chuỗi khác nhau ở hai lần chạy: GPU fp16 ra "CAM / CẢNH BÁO XE ĐẠP", CPU fp32 ra "CÁM / CẤU LỆNH XE ĐẾN THỜI". Đây là dấu hiệu VLM đang bịa, nên crop dưới ngưỡng chất lượng phải ra U.
+
+</div>
+
+<div class="eq">
+
+Quy tắc kết luận cho R2 / R3: giữ trọn bản nháp OCR (k = \|d\|) → T (hai bộ đọc độc lập đồng thuận) không giữ trọn, nhưng c_V ≥ τ_V và kết quả ∈ G → T (tin VLM; c_V = log p nhỏ nhất của token) còn lại, hoặc chiều cao chữ \< ngưỡng → U
+
+</div>
+
+- **Khi cài đặt thật:** Qwen3.5 có 24 tầng Gated DeltaNet, trạng thái hồi quy không cắt ngắn được như KV-cache. Vì vậy phải lưu trạng thái cache trước lượt xác minh và khôi phục sau đó (bản thử chạy lại cả phần đầu chuỗi nên chậm).
+- **Lợi về tốc độ là phụ.** Đầu ra chỉ khoảng 20 token và prefill ảnh mới là phần tốn. Lợi chính là tín hiệu đồng thuận có được mà không cần thêm lượt gọi VLM. Đây không phải đóng góp của paper (Paper 2 đã bỏ).
 
 **Phân dòng R2 hay R3:** dùng chính P̃ của v6 trên dòng đó. Nếu khối lượng xác suất của cột "chữ cái" (trừ blank) \< 0,2 thì đi R2, ngược lại đi R3. Một dòng lẫn số và chữ (ví dụ "Trừ 7h-9h") đi R3, rồi phần số được kiểm chéo bằng R2 trên cùng dòng.
 
