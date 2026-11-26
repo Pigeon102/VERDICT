@@ -157,6 +157,7 @@ flowchart LR
   subgraph n_pkg_eval[eval]
     n_verdict_eval_detection[detection]
     n_verdict_eval_metrics[metrics]
+    n_verdict_eval_streetview[streetview]
     n_verdict_eval_zone_match[zone_match]
   end
   subgraph n_pkg_events[events]
@@ -292,6 +293,7 @@ flowchart LR
 | --- | --- | --- | --- | --- | --- |
 | `verdict.eval.detection` | [detection.py](../src/verdict/eval/detection.py) | Detection metrics (X1) via the shared E1 script. | `compute` | `utils.config` | — |
 | `verdict.eval.metrics` | [metrics.py](../src/verdict/eval/metrics.py) | Metrics for X2-X6 (detection metrics for X1 live in verdict.eval.detection). | `edit_distance`, `cer`, `event_recall`, `rule_key`, `rule_prf`, `zone_iou`, `risk_coverage`, `aurc` | — | `experiments.x2_ocr`, `experiments.x3_mllm`, `experiments.x5_events`, `eval.zone_match` |
+| `verdict.eval.streetview` | [streetview.py](../src/verdict/eval/streetview.py) | Streetview drive: chain time axis, labels -> gold rows for zone scoring (configs/datasets/streetview.yaml). | `ClipPos`, `load_config`, `probe_videos`, `build_index`, `chain_time`, `load_labels`, `gold_rows`, `false_zones` | — | — |
 | `verdict.eval.zone_match` | [zone_match.py](../src/verdict/eval/zone_match.py) | Match predicted regulations to gold regulations (X6) and score the zones. | `Match`, `MatchResult`, `match`, `score`, `per_gold_rows` | `eval.metrics` | `experiments.x6_zone` |
 | `verdict.events.collect` | [collect.py](../src/verdict/events/collect.py) | Collect candidate termination events on the s axis (X5) -> events.jsonl. | `from_tracks`, `video_end`, `merge`, `classify_junctions` | `geometry.ego_s`, `schemas.io` | `pipeline.execute` |
 | `verdict.events.features` | [features.py](../src/verdict/events/features.py) | Per-frame features for the intersection detector. | `extract` | — | — |

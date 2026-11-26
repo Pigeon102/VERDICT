@@ -34,6 +34,23 @@
     "verdict.eval.zone_match"
    ]
   },
+  "verdict.eval.streetview": {
+   "path": "src/verdict/eval/streetview.py",
+   "kind": "module",
+   "summary": "Streetview drive: chain time axis, labels -> gold rows for zone scoring (configs/datasets/streetview.yaml).",
+   "imports": [],
+   "defines": [
+    "ClipPos",
+    "load_config",
+    "probe_videos",
+    "build_index",
+    "chain_time",
+    "load_labels",
+    "gold_rows",
+    "false_zones"
+   ],
+   "imported_by": []
+  },
   "verdict.eval.zone_match": {
    "path": "src/verdict/eval/zone_match.py",
    "kind": "module",

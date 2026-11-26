@@ -1,0 +1,23 @@
+# Streetview drive, 09/09/2026, Ho Chi Minh City (own dashcam). Clips are 3-minute files recorded back to back;
+# continuity was checked by OCR of the burned-in clock (gap 0 s between consecutive clips inside a chain).
+# Chain time axis: t = sum of durations of the earlier clips in the chain + frame / fps (fps read from each file).
+video_dirs:
+  - data/streetview_subset/videos         # 45 clips with in-scope signs
+  - data/streetview_nosign/nosign_clips   # 16 clips with no in-scope sign (kept for continuity)
+chains:
+  chain1: [MOVI1536, MOVI1537, MOVI1538, MOVI1539, MOVI1540, MOVI1541, MOVI1542, MOVI1543, MOVI1544, MOVI1545,
+           MOVI1546, MOVI1547, MOVI1548, MOVI1549, MOVI1550, MOVI1551, MOVI1552, MOVI1553, MOVI1554, MOVI1555,
+           MOVI1556, MOVI1557, MOVI1558, MOVI1559]
+  chain2: [MOVI1561, MOVI1562, MOVI1563]
+  chain3: [MOVI1565, MOVI1566, MOVI1567, MOVI1568, MOVI1569, MOVI1570, MOVI1571, MOVI1572, MOVI1573, MOVI1574,
+           MOVI1575, MOVI1576, MOVI1577, MOVI1578, MOVI1579, MOVI1580, MOVI1581, MOVI1582, MOVI1583, MOVI1584,
+           MOVI1585, MOVI1586, MOVI1587, MOVI1588, MOVI1589, MOVI1590, MOVI1591, MOVI1592, MOVI1593, MOVI1594,
+           MOVI1595, MOVI1596, MOVI1597, MOVI1598]
+# chain ends: what a zone still active at the end of the chain becomes
+chain_end:
+  chain1: censored_garage    # MOVI1560 = parking garage
+  chain2: censored_garage    # MOVI1564 = parking garage
+  chain3: open_chain_end
+notes:
+  MOVI1553: burned-in clock disagrees with MOVI1554 (car parked in a lot); kept in the chain by file order
+  MOVI1561-1563: recorded at about 20.4 fps; the other clips at about 24.9 fps
