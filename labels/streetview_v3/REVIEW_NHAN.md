@@ -34,7 +34,7 @@ Người duyệt: Nhân. Duyệt bằng `scripts/streetview_review_tool.py` (31 
 - Cộng cố định 28 frame vào nhãn cũ đưa 61/68 mục vào trong ±25 frame của frame Nhân chọn (nhãn cũ nguyên bản: 28/68). Ước lượng từ kích thước khung biển cho 39/68, kém hơn.
 - Ngoại lệ (lệch hơn 60 frame, nhãn có thể trỏ nhầm biển khi có nhiều biển hoặc xe phải rẽ vào làn): `MOVI1544|r1`, `MOVI1547|m2`, `MOVI1566|r4`, `MOVI1572|m3`, `MOVI1573|m3`.
 - Quy tắc Nhân dùng: frame mà chân cột biển (hoặc mốc trên đường cạnh cột) chạm mép dưới ảnh hoặc chui xuống dưới nắp capo; nếu không thấy chân cột thì lấy lúc mặt biển ra hẳn khỏi ảnh cộng khoảng 25 frame. Ngưỡng chấp nhận ±25 frame.
-- Các mục bỏ qua mà Nhân ghi lý do **biển không áp cho làn đang đi**: . Nhãn `applies_to_ego_road` của các mục này cần xem lại. `MOVI1588|r2` bỏ qua vì có 2 biển trong cùng khung. Các mục bỏ qua còn lại không ghi lý do: `MOVI1548|r1`, `MOVI1548|r2`, `MOVI1558|r3`, `MOVI1566|r3`, `MOVI1588|m1`, `MOVI1592|m1`, `MOVI1593|r3`, `MOVI1593|m1`, `MOVI1594|r2`, `MOVI1594|m1`, `MOVI1595|r2`, `MOVI1595|r3`, `MOVI1595|m1`, `MOVI1595|m2`, `MOVI1596|r3`, `MOVI1596|m1`, `MOVI1596|m2`, `MOVI1597|r3`, `MOVI1597|m1`, `MOVI1597|m2`.
+- Các mục bỏ qua mà Nhân ghi lý do **biển không áp cho làn đang đi**: `MOVI1548|r1`, `MOVI1548|r2`, `MOVI1558|r3`, `MOVI1595|r3`. Nhãn `applies_to_ego_road` của các mục này cần xem lại. `MOVI1588|r2` bỏ qua vì có 2 biển trong cùng khung. Các mục bỏ qua còn lại không ghi lý do: `MOVI1566|r3`, `MOVI1588|m1`, `MOVI1592|m1`, `MOVI1593|r3`, `MOVI1593|m1`, `MOVI1594|r2`, `MOVI1594|m1`, `MOVI1595|r2`, `MOVI1595|m1`, `MOVI1595|m2`, `MOVI1596|r3`, `MOVI1596|m1`, `MOVI1596|m2`, `MOVI1597|r3`, `MOVI1597|m1`, `MOVI1597|m2`.
 
 ## 3. Chưa làm
 
