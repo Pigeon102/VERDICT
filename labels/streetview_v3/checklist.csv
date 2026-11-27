@@ -1,32 +1,32 @@
 ﻿item,group,sign,sign_frame,pass_frame,end,applies,sheet,code_ok,pass_ok,end_ok,applies_ok,fix_note
-MOVI1541|r1,random,P.102,684,718,,no,sheets/MOVI1541_r1.jpg,,,,,
-MOVI1546|r1,random,P.102,462,470,,no,sheets/MOVI1546_r1.jpg,,,,,
-MOVI1555|r1,random,P.102,3522,3548,,no,sheets/MOVI1555_r1.jpg,,,,,
-MOVI1555|r4,random,P.131a,204,222,MOVI1555 f640 (intersection),yes,sheets/MOVI1555_r4.jpg,,,,,
-MOVI1567|r1,random,P.130,252,285,MOVI1567 f455 (intersection),yes,sheets/MOVI1567_r1.jpg,,,,,
-MOVI1568|r3,random,P.131a,1002,1022,MOVI1568 f1935 (intersection),yes,sheets/MOVI1568_r3.jpg,,,,,
-MOVI1569|r1,random,P.130,2376,2478,MOVI1570 f3270 (intersection),yes,sheets/MOVI1569_r1.jpg,,,,,
-MOVI1569|r2,random,P.131a,2454,2478,MOVI1570 f3270 (intersection),yes,sheets/MOVI1569_r2.jpg,,,,,
-MOVI1570|r1,random,P.130,3372,3388,MOVI1571 f2150 (intersection),yes,sheets/MOVI1570_r1.jpg,,,,,
-MOVI1573|r1,random,P.102,3006,3012,,no,sheets/MOVI1573_r1.jpg,,,,,
-MOVI1579|r1,random,P.102,4452,4486,,no,sheets/MOVI1579_r1.jpg,,,,,
-MOVI1583|r2,random,P.131a,3516,3517,MOVI1583 f4160 (intersection),yes,sheets/MOVI1583_r2.jpg,,,,,
-MOVI1592|r1,random,P.102,1530,1636,,no,sheets/MOVI1592_r1.jpg,,,,,
-MOVI1594|r2,random,P.131a,384,566,MOVI1594 f3244 (intersection),yes,sheets/MOVI1594_r2.jpg,,,,,
-MOVI1597|r3,random,P.131a,630,652,MOVI1597 f900 (intersection),yes,sheets/MOVI1597_r3.jpg,,,,,
-MOVI1544|r1,changed_or_new,P.127,504,515,MOVI1544 f2490 (intersection),yes,sheets/MOVI1544_r1.jpg,,,,,
-MOVI1544|r3,changed_or_new,P.130,468,490,MOVI1544 f2490 (intersection),yes,sheets/MOVI1544_r3.jpg,,,,,
-MOVI1555|n1,changed_or_new,P.102,130,175,,no,sheets/MOVI1555_n1.jpg,,,,,
-MOVI1555|n2,changed_or_new,P.102,180,222,,no,sheets/MOVI1555_n2.jpg,,,,,
-MOVI1555|n3,changed_or_new,P.127,3490,3535,MOVI1555 f3920 (intersection),yes,sheets/MOVI1555_n3.jpg,,,,,
-MOVI1555|n4,changed_or_new,P.130,3536,3548,MOVI1555 f3920 (intersection),yes,sheets/MOVI1555_n4.jpg,,,,,
-MOVI1586|m3,round2_new,P.131a,3398,3440,MOVI1586 f3985 (intersection),yes,sheets/MOVI1586_m3.jpg,,,,,
-MOVI1595|m2,round2_new,P.131a,3390,3412,MOVI1596 f1030 (intersection),yes,sheets/MOVI1595_m2.jpg,,,,,
-MOVI1587|m2,round2_new,P.131a,2840,2915,MOVI1587 f3200 (intersection),yes,sheets/MOVI1587_m2.jpg,,,,,
-MOVI1593|m1,round2_new,P.131a,3250,3288,MOVI1594 f235 (intersection),yes,sheets/MOVI1593_m1.jpg,,,,,
-MOVI1596|m2,round2_new,P.131a,4300,4320,MOVI1597 f20 (intersection),yes,sheets/MOVI1596_m2.jpg,,,,,
-MOVI1568|m3,q4_negative,P.131a,3666,3690,,no,sheets/MOVI1568_m3.jpg,,,,,
-MOVI1585|m4,q4_negative,P.131a,3256,3268,,no,sheets/MOVI1585_m4.jpg,,,,,
-MOVI1587|m1,q4_negative,P.131a,650,680,,no,sheets/MOVI1587_m1.jpg,,,,,
-MOVI1588|m2,q4_negative,P.131a,3130,3165,,no,sheets/MOVI1588_m2.jpg,,,,,
-MOVI1597|m3,q4_negative,P.131a,2100,2145,MOVI1597 f2890 (intersection),unsure,sheets/MOVI1597_m3.jpg,,,,,
+MOVI1541|r1,random,P.102,684,718,,no,sheets/MOVI1541_r1.jpg,y,n,,y,
+MOVI1546|r1,random,P.102,462,470,,no,sheets/MOVI1546_r1.jpg,y,y,,y,
+MOVI1555|r1,random,P.102,3522,3548,,no,sheets/MOVI1555_r1.jpg,y,n,,y,thiếu biển
+MOVI1555|r4,random,P.131a,204,222,MOVI1555 f640 (intersection),yes,sheets/MOVI1555_r4.jpg,y,n,y,y,
+MOVI1567|r1,random,P.130,252,285,MOVI1567 f455 (intersection),yes,sheets/MOVI1567_r1.jpg,y,n,n,y,
+MOVI1568|r3,random,P.131a,1002,1022,MOVI1568 f1935 (intersection),yes,sheets/MOVI1568_r3.jpg,y,n,y,y,
+MOVI1569|r1,random,P.130,2376,2478,MOVI1570 f3270 (intersection),yes,sheets/MOVI1569_r1.jpg,y,n,y,y,thiếu biển
+MOVI1569|r2,random,P.131a,2454,2478,MOVI1570 f3270 (intersection),yes,sheets/MOVI1569_r2.jpg,y,n,y,y,thiếu biển
+MOVI1570|r1,random,P.130,3372,3388,MOVI1571 f2150 (intersection),yes,sheets/MOVI1570_r1.jpg,y,n,y,y,
+MOVI1573|r1,random,P.102,3006,3012,,no,sheets/MOVI1573_r1.jpg,y,y,,y,thiếu biển
+MOVI1579|r1,random,P.102,4452,4486,,no,sheets/MOVI1579_r1.jpg,y,n,,y,
+MOVI1583|r2,random,P.131a,3516,3517,MOVI1583 f4160 (intersection),yes,sheets/MOVI1583_r2.jpg,?,?,y,?,không thấy biển
+MOVI1592|r1,random,P.102,1530,1636,,no,sheets/MOVI1592_r1.jpg,y,?,,n,biển P.102 nằm ở đường rẽ nhưng mình k rẽ
+MOVI1594|r2,random,P.131a,384,566,MOVI1594 f3244 (intersection),yes,sheets/MOVI1594_r2.jpg,y,n,y,y,thiếu biển
+MOVI1597|r3,random,P.131a,630,652,MOVI1597 f900 (intersection),yes,sheets/MOVI1597_r3.jpg,y,n,y,y,
+MOVI1544|r1,changed_or_new,P.127,504,515,MOVI1544 f2490 (intersection),yes,sheets/MOVI1544_r1.jpg,y,n,n,y,"k chia biển theo làn, 3 biển 2 lane?"
+MOVI1544|r3,changed_or_new,P.130,468,490,MOVI1544 f2490 (intersection),yes,sheets/MOVI1544_r3.jpg,y,n,n,y,"k chia biển theo làn, 3 biển 2 lane?"
+MOVI1555|n1,changed_or_new,P.102,130,175,,no,sheets/MOVI1555_n1.jpg,y,n,,y,
+MOVI1555|n2,changed_or_new,P.102,180,222,,no,sheets/MOVI1555_n2.jpg,y,n,,y,trùng cái trước r
+MOVI1555|n3,changed_or_new,P.127,3490,3535,MOVI1555 f3920 (intersection),yes,sheets/MOVI1555_n3.jpg,y,n,n,y,
+MOVI1555|n4,changed_or_new,P.130,3536,3548,MOVI1555 f3920 (intersection),yes,sheets/MOVI1555_n4.jpg,y,n,y,y,
+MOVI1586|m3,round2_new,P.131a,3398,3440,MOVI1586 f3985 (intersection),yes,sheets/MOVI1586_m3.jpg,y,n,y,y,thiếu biển
+MOVI1595|m2,round2_new,P.131a,3390,3412,MOVI1596 f1030 (intersection),yes,sheets/MOVI1595_m2.jpg,y,n,y,y,
+MOVI1587|m2,round2_new,P.131a,2840,2915,MOVI1587 f3200 (intersection),yes,sheets/MOVI1587_m2.jpg,y,n,y,y,
+MOVI1593|m1,round2_new,P.131a,3250,3288,MOVI1594 f235 (intersection),yes,sheets/MOVI1593_m1.jpg,y,n,y,y,
+MOVI1596|m2,round2_new,P.131a,4300,4320,MOVI1597 f20 (intersection),yes,sheets/MOVI1596_m2.jpg,y,n,y,y,
+MOVI1568|m3,q4_negative,P.131a,3666,3690,,no,sheets/MOVI1568_m3.jpg,y,n,y,y,
+MOVI1585|m4,q4_negative,P.131a,3256,3268,,no,sheets/MOVI1585_m4.jpg,y,n,?,n,
+MOVI1587|m1,q4_negative,P.131a,650,680,,no,sheets/MOVI1587_m1.jpg,y,n,?,y,chưa qua đc biển?
+MOVI1588|m2,q4_negative,P.131a,3130,3165,,no,sheets/MOVI1588_m2.jpg,y,n,?,n,biển cho làn đi thẳng nhưng mình rẽ phải
+MOVI1597|m3,q4_negative,P.131a,2100,2145,MOVI1597 f2890 (intersection),unsure,sheets/MOVI1597_m3.jpg,y,n,y,y,
