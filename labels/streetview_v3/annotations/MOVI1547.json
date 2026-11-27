@@ -1,0 +1,91 @@
+{
+ "format": "verdict-annotations/2",
+ "ontology_version": "0.3",
+ "tool": "scripts/streetview_detect_draft.py (DRAFT - human review required)",
+ "video": {
+  "file": "MOVI1547.mp4",
+  "fps": 24.895,
+  "duration_s": 181.08,
+  "num_frames": 4508
+ },
+ "annotator": "sonnet-proposal-D",
+ "regulations": [
+  {
+   "id": "m1",
+   "sign": "P.131a",
+   "sign_frame": 1752,
+   "frame_start": 1772,
+   "start_before_clip": false,
+   "frame_end": null,
+   "end_open": true,
+   "end_reason": null,
+   "supplements": [],
+   "lane_scope": [
+    "ALL"
+   ],
+   "vehicle_scope": [
+    "all"
+   ],
+   "note": "[proposal-D] Nhóm q4 1547_a (detector f1648-1770). Clip MOVI1547 không có nhãn nào. Cột rời khung bên phải quanh f1770.",
+   "sign_frame_first_det": 1648,
+   "end": {
+    "clip": "MOVI1547",
+    "frame": 1935,
+    "reason": "intersection",
+    "confidence": "medium",
+    "evidence": "Đường nhỏ một chiều: từ f1850 có ngõ/đường cắt bên trái, vạch qua đường f1890-1950; xe ta đi qua vạch khoảng f1935. Không thấy giao lộ nào trước đó giữa f1772 và f1850."
+   },
+   "applies_to_ego_road": {
+    "value": "yes",
+    "confidence": "medium",
+    "evidence": "Biển tròn viền đỏ có một gạch chéo (P.131a) trên cột bên lề phải, quay mặt tròn về phía xe ta, cạnh biển xanh hình chữ nhật; cột ở lề đường xe ta đang chạy."
+   },
+   "pass_frame_confidence": "medium",
+   "label_source": "sonnet-proposal-D (needs human check)",
+   "review": {
+    "by": "sonnet-proposal-D",
+    "decision": "keep",
+    "reason": "added by agent D from q4_review group; checked against stills"
+   }
+  },
+  {
+   "id": "m2",
+   "sign": "P.131a",
+   "sign_frame": 3226,
+   "frame_start": 3305,
+   "start_before_clip": false,
+   "frame_end": null,
+   "end_open": true,
+   "end_reason": null,
+   "supplements": [],
+   "lane_scope": [
+    "ALL"
+   ],
+   "vehicle_scope": [
+    "all"
+   ],
+   "note": "[proposal-D] Nhóm q4 1547_b (detector f2954-3302, xe bò). Vùng mới sau giao lộ có đèn f2820-3100 (vùng m1 đã kết thúc ở f1935).",
+   "sign_frame_first_det": 2954,
+   "end": {
+    "clip": "MOVI1547",
+    "frame": 3410,
+    "reason": "intersection",
+    "confidence": "medium",
+    "evidence": "Sau cột (f3305) xe còn bò trong dòng xe; vạch qua đường kèm đường cắt xuất hiện f3380-3440, xe qua khoảng f3410. Giữa f2820-3100 xe kẹt ở giao lộ có đèn nên vùng 1547_a đã kết thúc trước đó."
+   },
+   "applies_to_ego_road": {
+    "value": "yes",
+    "confidence": "medium",
+    "evidence": "Biển tròn một gạch chéo (P.131a) trên cột lề phải, phía trên biển tam giác vàng cảnh báo, mặt tròn hướng về xe ta; xe ta chạy sát lề phải qua cột trong lúc kẹt xe (f2954-3302)."
+   },
+   "pass_frame_confidence": "medium",
+   "label_source": "sonnet-proposal-D (needs human check)",
+   "review": {
+    "by": "sonnet-proposal-D",
+    "decision": "keep",
+    "reason": "added by agent D from q4_review group; checked against stills"
+   }
+  }
+ ],
+ "events": []
+}

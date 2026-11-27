@@ -1,74 +1,196 @@
 {
-  "format": "verdict-annotations/2",
-  "ontology_version": "0.3",
-  "tool": "scripts/streetview_detect_draft.py (DRAFT - human review required)",
-  "video": {
-    "file": "MOVI1573.mp4",
-    "fps": 24.922,
-    "duration_s": 180.56,
-    "num_frames": 4500
+ "format": "verdict-annotations/2",
+ "ontology_version": "0.3",
+ "tool": "scripts/streetview_detect_draft.py (DRAFT - human review required)",
+ "video": {
+  "file": "MOVI1573.mp4",
+  "fps": 24.922,
+  "duration_s": 180.56,
+  "num_frames": 4500
+ },
+ "annotator": "sonnet-proposal-B",
+ "regulations": [
+  {
+   "id": "r1",
+   "sign": "P.102",
+   "sign_frame": 3006,
+   "frame_start": 3012,
+   "start_before_clip": false,
+   "frame_end": null,
+   "end_open": false,
+   "end_reason": null,
+   "supplements": [],
+   "lane_scope": [
+    "ALL"
+   ],
+   "vehicle_scope": [
+    "all"
+   ],
+   "note": "[streetview draft] detector 60 hits, first conf 0.63; đã xem crop: khớp | pass: cột biển ra khỏi mép trái ảnh ở f~3012 (biển nằm cao nên khuất sớm); ước lượng.",
+   "sign_frame_first_det": 2934,
+   "pass_frame_confidence": "medium",
+   "applies_to_ego_road": {
+    "value": "no",
+    "confidence": "high",
+    "evidence": "Biển cấm đi ngược chiều kèm biển xanh hướng đi gắn trên cột ở mũi dải phân cách bên trái, sau nút giao đèn (f2960-3000); chiều ngược lại/đường nhánh, không áp dụng cho làn xe đang chạy."
+   },
+   "label_source": "sonnet-proposal (needs human check)"
   },
-  "annotator": "sonnet-proposal-B",
-  "regulations": [
+  {
+   "id": "r2",
+   "sign": "P.130",
+   "sign_frame": 2616,
+   "frame_start": 2620,
+   "start_before_clip": false,
+   "frame_end": 2775,
+   "end_open": false,
+   "end_reason": "intersection",
+   "supplements": [],
+   "lane_scope": [
+    "ALL"
+   ],
+   "vehicle_scope": [
+    "all"
+   ],
+   "note": "[streetview draft] detector 55 hits, first conf 0.77; đã xem crop: khớp | pass: biển rời mép phải ảnh ở f~2620 (f2615 còn x≈0.96, f2640 hết). Vùng cấm ngắn (~6 s), kết thúc tại vạch dừng nút giao f~2775.",
+   "sign_frame_first_det": 2544,
+   "pass_frame_confidence": "medium",
+   "applies_to_ego_road": {
+    "value": "yes",
+    "confidence": "medium",
+    "evidence": "Biển P.130 gắn trên cột bên phải vỉa hè (f2540-2615), cùng bên đường xe chạy, không kèm biển hướng dẫn trên dải phân cách."
+   },
+   "end": {
+    "clip": "MOVI1573",
+    "frame": 2775,
+    "reason": "intersection",
+    "confidence": "high",
+    "evidence": "Nút giao đèn tín hiệu có giàn biển; vạch dừng ở f~2760-2774, vạch qua đường f~2790-2800; xe vào nút giao ~f2800. Không có ngã tư nào khác giữa biển và nút giao này."
+   },
+   "label_source": "sonnet-proposal (needs human check)",
+   "supplements_observed": [
     {
-      "id": "r1",
-      "sign": "P.102",
-      "sign_frame": 3006,
-      "frame_start": 3012,
-      "start_before_clip": false,
-      "frame_end": null,
-      "end_open": false,
-      "end_reason": null,
-      "supplements": [],
-      "lane_scope": [
-        "ALL"
-      ],
-      "vehicle_scope": [
-        "all"
-      ],
-      "note": "[streetview draft] detector 60 hits, first conf 0.63; đã xem crop: khớp | pass: cột biển ra khỏi mép trái ảnh ở f~3012 (biển nằm cao nên khuất sớm); ước lượng.",
-      "sign_frame_first_det": 2934,
-      "pass_frame_confidence": "medium",
-      "applies_to_ego_road": {
-        "value": "no",
-        "confidence": "high",
-        "evidence": "Biển cấm đi ngược chiều kèm biển xanh hướng đi gắn trên cột ở mũi dải phân cách bên trái, sau nút giao đèn (f2960-3000); chiều ngược lại/đường nhánh, không áp dụng cho làn xe đang chạy."
-      },
-      "label_source": "sonnet-proposal (needs human check)"
-    },
-    {
-      "id": "r2",
-      "sign": "P.130",
-      "sign_frame": 2616,
-      "frame_start": 2620,
-      "start_before_clip": false,
-      "frame_end": 2775,
-      "end_open": false,
-      "end_reason": "intersection",
-      "supplements": [],
-      "lane_scope": [
-        "ALL"
-      ],
-      "vehicle_scope": [
-        "all"
-      ],
-      "note": "[streetview draft] detector 55 hits, first conf 0.77; đã xem crop: khớp | pass: biển rời mép phải ảnh ở f~2620 (f2615 còn x≈0.96, f2640 hết). Vùng cấm ngắn (~6 s), kết thúc tại vạch dừng nút giao f~2775.",
-      "sign_frame_first_det": 2544,
-      "pass_frame_confidence": "medium",
-      "applies_to_ego_road": {
-        "value": "yes",
-        "confidence": "medium",
-        "evidence": "Biển P.130 gắn trên cột bên phải vỉa hè (f2540-2615), cùng bên đường xe chạy, không kèm biển hướng dẫn trên dải phân cách."
-      },
-      "end": {
-        "clip": "MOVI1573",
-        "frame": 2775,
-        "reason": "intersection",
-        "confidence": "high",
-        "evidence": "Nút giao đèn tín hiệu có giàn biển; vạch dừng ở f~2760-2774, vạch qua đường f~2790-2800; xe vào nút giao ~f2800. Không có ngã tư nào khác giữa biển và nút giao này."
-      },
-      "label_source": "sonnet-proposal (needs human check)"
+     "present": true,
+     "text": "6h - 9h / 16h - 19h (không chắc, chữ số mờ)",
+     "readable": "partly",
+     "note": "agent B crop at sign_frame"
     }
-  ],
-  "events": []
+   ]
+  },
+  {
+   "id": "m1",
+   "sign": "P.131a",
+   "sign_frame": 3030,
+   "frame_start": 3050,
+   "start_before_clip": false,
+   "frame_end": null,
+   "end_open": true,
+   "end_reason": null,
+   "supplements": [],
+   "lane_scope": [
+    "ALL"
+   ],
+   "vehicle_scope": [
+    "all"
+   ],
+   "note": "[proposal-D] Nhóm q4 1573_b (review gốc: low). Vùng r2 trước đó kết thúc ở f2775.",
+   "sign_frame_first_det": 2998,
+   "end": {
+    "clip": "MOVI1573",
+    "frame": 3440,
+    "reason": "intersection",
+    "confidence": "low",
+    "evidence": "Chỗ hở dải phân cách có vạch vàng ~f3380 và vạch qua đường ~f3440; mốc f3440 là ước lượng."
+   },
+   "applies_to_ego_road": {
+    "value": "yes",
+    "confidence": "low",
+    "evidence": "Cột lề phải sát tường: đĩa xanh viền đỏ có gạch chéo phía trên (P.131a), dưới có biển trắng viền đỏ (cấm xe tải?), biển phụ nhỏ; quay mặt về xe ta. Mặt biển nhỏ nên mã biển độ chắc chắn thấp."
+   },
+   "pass_frame_confidence": "medium",
+   "label_source": "sonnet-proposal-D (needs human check)",
+   "review": {
+    "by": "sonnet-proposal-D",
+    "decision": "keep",
+    "reason": "added by agent D from q4_review group; checked against stills"
+   }
+  },
+  {
+   "id": "m2",
+   "sign": "P.131a",
+   "sign_frame": 3754,
+   "frame_start": 3795,
+   "start_before_clip": false,
+   "frame_end": null,
+   "end_open": true,
+   "end_reason": null,
+   "supplements": [],
+   "lane_scope": [
+    "ALL"
+   ],
+   "vehicle_scope": [
+    "all"
+   ],
+   "note": "[proposal-D] Nhóm q4 1573_c (detector f3712-3792). Nhắc lại: 1573_d (f4190, P.123 trên đĩa xanh P.131a/P.130 mặt trơn, cột góc giao lộ đường sắt) cùng vùng, không có giao lộ giữa. Vạch vàng f3935-4230 không chắc.",
+   "sign_frame_first_det": 3712,
+   "end": {
+    "clip": "MOVI1573",
+    "frame": 4300,
+    "reason": "intersection",
+    "confidence": "low",
+    "evidence": "Giao lộ có đường sắt/vạch qua đường tại f4260-4300 (cột P.123 ở góc gần bên phải); xe ta qua khoảng f4300. Có vạch dẫn hướng vàng f3935-4230 có thể là chỗ hở dải phân cách (không chắc)."
+   },
+   "applies_to_ego_road": {
+    "value": "yes",
+    "confidence": "medium",
+    "evidence": "Cột góc TASCO, đĩa xanh viền đỏ có gạch chéo phía trên biển xanh chỉ làn và tam giác vàng, quay mặt về xe ta đi thẳng; cột gần hơn (f3730) có biển trắng cấm."
+   },
+   "pass_frame_confidence": "medium",
+   "label_source": "sonnet-proposal-D (needs human check)",
+   "review": {
+    "by": "sonnet-proposal-D",
+    "decision": "keep",
+    "reason": "added by agent D from q4_review group; checked against stills"
+   }
+  },
+  {
+   "id": "m3",
+   "sign": "P.131a",
+   "sign_frame": 4414,
+   "frame_start": 4435,
+   "start_before_clip": false,
+   "frame_end": null,
+   "end_open": true,
+   "end_reason": null,
+   "supplements": [],
+   "lane_scope": [
+    "ALL"
+   ],
+   "vehicle_scope": [
+    "all"
+   ],
+   "note": "[proposal-D] Nhóm q4 1573_e (f4414). Nhắc lại: cột Highlands f4464 (1573_f, cũng P.131a trên biển trắng), cùng vùng.",
+   "sign_frame_first_det": 4390,
+   "end": {
+    "clip": "MOVI1574",
+    "frame": 760,
+    "reason": "intersection",
+    "confidence": "low",
+    "evidence": "Vùng mới sau giao lộ đường sắt f4260-4300. Từ cuối MOVI1573 đến MOVI1574 f700-940 có đường nhánh phải với vạch dẫn vàng ~f705-765, chỗ hở dải phân cách f780, vạch qua đường f880-950; mốc f760 là ước lượng."
+   },
+   "applies_to_ego_road": {
+    "value": "yes",
+    "confidence": "medium",
+    "evidence": "Cột quán cà phê King Coffee: đĩa xanh gạch chéo rõ phía trên biển trắng; quay mặt về xe ta trên đường ta đi."
+   },
+   "pass_frame_confidence": "medium",
+   "label_source": "sonnet-proposal-D (needs human check)",
+   "review": {
+    "by": "sonnet-proposal-D",
+    "decision": "keep",
+    "reason": "added by agent D from q4_review group; checked against stills"
+   }
+  }
+ ],
+ "events": []
 }

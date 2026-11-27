@@ -77,7 +77,15 @@
      "left_panel": "80?",
      "right_panel": "60?"
     }
-   }
+   },
+   "supplements_observed": [
+    {
+     "present": true,
+     "text": "",
+     "readable": "yes",
+     "note": "agent B crop at sign_frame"
+    }
+   ]
   }
  ],
  "events": []

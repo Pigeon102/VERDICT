@@ -1,74 +1,196 @@
 {
-  "format": "verdict-annotations/2",
-  "ontology_version": "0.3",
-  "tool": "scripts/streetview_detect_draft.py (DRAFT - human review required)",
-  "video": {
-    "file": "MOVI1597.mp4",
-    "fps": 24.934,
-    "duration_s": 180.52,
-    "num_frames": 4501
+ "format": "verdict-annotations/2",
+ "ontology_version": "0.3",
+ "tool": "scripts/streetview_detect_draft.py (DRAFT - human review required)",
+ "video": {
+  "file": "MOVI1597.mp4",
+  "fps": 24.934,
+  "duration_s": 180.52,
+  "num_frames": 4501
+ },
+ "annotator": "sonnet-proposal-B",
+ "regulations": [
+  {
+   "id": "r1",
+   "sign": "P.102",
+   "sign_frame": 1704,
+   "frame_start": 1740,
+   "start_before_clip": false,
+   "frame_end": null,
+   "end_open": false,
+   "end_reason": null,
+   "supplements": [],
+   "lane_scope": [
+    "ALL"
+   ],
+   "vehicle_scope": [
+    "all"
+   ],
+   "note": "[streetview draft] detector 6 hits, first conf 0.52; đã xem crop: khớp | pass: biển ở mép trên-trái ảnh ở f1732, hết ở f~1740 (chân cột cam còn đến f1760).",
+   "sign_frame_first_det": 1680,
+   "pass_frame_confidence": "medium",
+   "applies_to_ego_road": {
+    "value": "no",
+    "confidence": "high",
+    "evidence": "Biển cấm đi ngược chiều kèm biển xanh hướng đi trên cột cam-trắng ở mũi dải phân cách bên trái (f1620-1732), ngay trước đoạn dải phân cách sắt; thuộc chiều ngược lại, không áp dụng cho làn xe đi thẳng."
+   },
+   "label_source": "sonnet-proposal (needs human check)"
   },
-  "annotator": "sonnet-proposal-B",
-  "regulations": [
+  {
+   "id": "r3",
+   "sign": "P.131a",
+   "sign_frame": 630,
+   "frame_start": 652,
+   "start_before_clip": false,
+   "frame_end": 900,
+   "end_open": false,
+   "end_reason": "intersection",
+   "supplements": [],
+   "lane_scope": [
+    "ALL"
+   ],
+   "vehicle_scope": [
+    "all"
+   ],
+   "note": "[streetview draft] detector 32 hits, first conf 0.50; đã xem crop: đã pick tay | pass: biển rời mép phải ảnh ở f~652. End: vạch qua đường giao lộ f~900, sai số ±20 frame. Sau f900 còn nút giao khác (f~1380) và nút đèn (f~1930).",
+   "sign_frame_first_det": 558,
+   "pass_frame_confidence": "medium",
+   "applies_to_ego_road": {
+    "value": "yes",
+    "confidence": "medium",
+    "evidence": "Biển P.131a trên cột sát vỉa hè bên phải đường, kèm biển phụ chữ nhật nhỏ (f570-645), cùng phía làn xe đang chạy; biển trượt ra mép phải ảnh ở f~645-652. Hint cũ ghi 648 gần đúng."
+   },
+   "end": {
+    "clip": "MOVI1597",
+    "frame": 900,
+    "reason": "intersection",
+    "confidence": "medium",
+    "evidence": "Đường cắt ngang có vạch qua đường dưới đầu xe ở f882-896 và xe cộ chạy ngang ở f910-938; đây là giao lộ thực đầu tiên sau biển (f660-840 là đường liền). Hint cũ ghi 1930 là nút đèn tín hiệu ở xa hơn. Giữa f900 và f1930 còn các biển nhắc lại P.131a (f1184, f1704) nên người duyệt có thể gộp thành chuỗi vùng cấm."
+   },
+   "label_source": "sonnet-proposal (needs human check)",
+   "supplements_observed": [
     {
-      "id": "r1",
-      "sign": "P.102",
-      "sign_frame": 1704,
-      "frame_start": 1740,
-      "start_before_clip": false,
-      "frame_end": null,
-      "end_open": false,
-      "end_reason": null,
-      "supplements": [],
-      "lane_scope": [
-        "ALL"
-      ],
-      "vehicle_scope": [
-        "all"
-      ],
-      "note": "[streetview draft] detector 6 hits, first conf 0.52; đã xem crop: khớp | pass: biển ở mép trên-trái ảnh ở f1732, hết ở f~1740 (chân cột cam còn đến f1760).",
-      "sign_frame_first_det": 1680,
-      "pass_frame_confidence": "medium",
-      "applies_to_ego_road": {
-        "value": "no",
-        "confidence": "high",
-        "evidence": "Biển cấm đi ngược chiều kèm biển xanh hướng đi trên cột cam-trắng ở mũi dải phân cách bên trái (f1620-1732), ngay trước đoạn dải phân cách sắt; thuộc chiều ngược lại, không áp dụng cho làn xe đi thẳng."
-      },
-      "label_source": "sonnet-proposal (needs human check)"
-    },
-    {
-      "id": "r3",
-      "sign": "P.131a",
-      "sign_frame": 630,
-      "frame_start": 652,
-      "start_before_clip": false,
-      "frame_end": 900,
-      "end_open": false,
-      "end_reason": "intersection",
-      "supplements": [],
-      "lane_scope": [
-        "ALL"
-      ],
-      "vehicle_scope": [
-        "all"
-      ],
-      "note": "[streetview draft] detector 32 hits, first conf 0.50; đã xem crop: đã pick tay | pass: biển rời mép phải ảnh ở f~652. End: vạch qua đường giao lộ f~900, sai số ±20 frame. Sau f900 còn nút giao khác (f~1380) và nút đèn (f~1930).",
-      "sign_frame_first_det": 558,
-      "pass_frame_confidence": "medium",
-      "applies_to_ego_road": {
-        "value": "yes",
-        "confidence": "medium",
-        "evidence": "Biển P.131a trên cột sát vỉa hè bên phải đường, kèm biển phụ chữ nhật nhỏ (f570-645), cùng phía làn xe đang chạy; biển trượt ra mép phải ảnh ở f~645-652. Hint cũ ghi 648 gần đúng."
-      },
-      "end": {
-        "clip": "MOVI1597",
-        "frame": 900,
-        "reason": "intersection",
-        "confidence": "medium",
-        "evidence": "Đường cắt ngang có vạch qua đường dưới đầu xe ở f882-896 và xe cộ chạy ngang ở f910-938; đây là giao lộ thực đầu tiên sau biển (f660-840 là đường liền). Hint cũ ghi 1930 là nút đèn tín hiệu ở xa hơn. Giữa f900 và f1930 còn các biển nhắc lại P.131a (f1184, f1704) nên người duyệt có thể gộp thành chuỗi vùng cấm."
-      },
-      "label_source": "sonnet-proposal (needs human check)"
+     "present": true,
+     "text": "6:00 - 2?:00",
+     "readable": "partly",
+     "note": "re-crop near pass f644-648"
     }
-  ],
-  "events": []
+   ]
+  },
+  {
+   "id": "m1",
+   "sign": "P.131a",
+   "sign_frame": 1180,
+   "sign_frame_first_det": 1128,
+   "frame_start": 1192,
+   "start_before_clip": false,
+   "frame_end": null,
+   "end_open": true,
+   "end_reason": null,
+   "end": {
+    "clip": "MOVI1597",
+    "frame": 1345,
+    "reason": "intersection",
+    "confidence": "medium",
+    "evidence": "Cross street (wide junction mouth, road opening on both sides) at f1300-1380; ego crosses it at f~1345 along a yellow centre line."
+   },
+   "supplements": [],
+   "lane_scope": [
+    "ALL"
+   ],
+   "vehicle_scope": [
+    "all"
+   ],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "confidence": "medium",
+    "evidence": "Right-curb pole at a shop: blue red-ring disc (slash) over a plate, frontal; review notes two tracks (P.131a and P.130) for the same pole."
+   },
+   "pass_frame_confidence": "medium",
+   "note": "[D2] sign leaves image at f~1192 (gone at f1200). The yellow warning triangle at f1320 is a separate sign.",
+   "label_source": "sonnet-proposal-D (needs human check)",
+   "review": {
+    "by": "sonnet-proposal-D",
+    "decision": "keep",
+    "reason": "added from q4_review (ego_road_missed) after viewing frames"
+   }
+  },
+  {
+   "id": "m2",
+   "sign": "P.131a",
+   "sign_frame": 1700,
+   "sign_frame_first_det": 1604,
+   "frame_start": 1720,
+   "start_before_clip": false,
+   "frame_end": null,
+   "end_open": true,
+   "end_reason": null,
+   "end": {
+    "clip": "MOVI1597",
+    "frame": 1950,
+    "reason": "intersection",
+    "confidence": "medium",
+    "evidence": "Median fence f1760-1880 without cross streets; signalised junction with zebra at f1880-1950; ego (behind a Honda SUV) reaches the crosswalk at f~1950 (the ego then turns left)."
+   },
+   "supplements": [],
+   "lane_scope": [
+    "ALL"
+   ],
+   "vehicle_scope": [
+    "all"
+   ],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "confidence": "medium",
+    "evidence": "Right-curb pole near shop signs, next to the P.102 / keep-right pole of 1597|r1: blue red-ring disc (slash) over a plate, frontal."
+   },
+   "pass_frame_confidence": "medium",
+   "note": "[D2] NOT a reminder of 1597_a: a cross street (f1300-1380) lies between them, so it is a new regulation. Sign leaves image at f~1720.",
+   "label_source": "sonnet-proposal-D (needs human check)",
+   "review": {
+    "by": "sonnet-proposal-D",
+    "decision": "keep",
+    "reason": "added from q4_review (ego_road_missed) after viewing frames"
+   }
+  },
+  {
+   "id": "m3",
+   "sign": "P.131a",
+   "sign_frame": 2100,
+   "sign_frame_first_det": 2034,
+   "frame_start": 2145,
+   "start_before_clip": false,
+   "frame_end": null,
+   "end_open": true,
+   "end_reason": null,
+   "end": {
+    "clip": "MOVI1597",
+    "frame": 2890,
+    "reason": "intersection",
+    "confidence": "medium",
+    "evidence": "After the left turn (f2000-2140) the road runs straight between shops until the zebra crossing / cross street at f2850-2900; ego crosses it at f~2890."
+   },
+   "supplements": [],
+   "lane_scope": [
+    "ALL"
+   ],
+   "vehicle_scope": [
+    "all"
+   ],
+   "applies_to_ego_road": {
+    "value": "unsure",
+    "confidence": "low",
+    "evidence": "Round blue red-ring disc on the corner pole at the junction (f2030-2145), frontal when the ego passes at f~2145, but the ego TURNS LEFT through this junction (f2000-2140), so whether the sign faces the road the ego ends up on or the road it left could not be established."
+   },
+   "pass_frame_confidence": "low",
+   "note": "[D2] review group 1597_c. Sign leaves image at f~2145 (left side). Zone end given conditional on the sign governing the new street.",
+   "label_source": "sonnet-proposal-D (needs human check)",
+   "review": {
+    "by": "sonnet-proposal-D",
+    "decision": "keep",
+    "reason": "added from q4_review (ego_road_missed) after viewing frames"
+   }
+  }
+ ],
+ "events": []
 }

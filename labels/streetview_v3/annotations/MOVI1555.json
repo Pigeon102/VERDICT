@@ -101,7 +101,15 @@
     "evidence": "Biển cấm (đỗ/dừng) cùng cột với biển 70 km/h ở đầu dải chia bên phải, kèm biển phụ chữ đỏ \"CẤM ĐỖ XE...\"; quay mặt về phía xe tới nhưng đặt ở đầu dải chia nên chưa chắc cho phần đường của ta (gợi ý cũ nói \"no\")."
    },
    "pass_frame_confidence": "medium",
-   "label_source": "sonnet-proposal (needs human check)"
+   "label_source": "sonnet-proposal (needs human check)",
+   "supplements_observed": [
+    {
+     "present": true,
+     "text": "CẤM ...",
+     "readable": "partly",
+     "note": "agent B crop at sign_frame"
+    }
+   ]
   },
   {
    "id": "r4",
@@ -134,7 +142,15 @@
     "evidence": "Biển P.131a (tròn xanh viền đỏ gạch chéo) gắn cột bên phải mép đường, quay mặt về phía xe tới trên chính tuyến ta đi."
    },
    "pass_frame_confidence": "medium",
-   "label_source": "sonnet-proposal (needs human check)"
+   "label_source": "sonnet-proposal (needs human check)",
+   "supplements_observed": [
+    {
+     "present": true,
+     "text": "6.00 - ??.00 (khung giờ, không đọc rõ)",
+     "readable": "partly",
+     "note": "agent B crop at sign_frame"
+    }
+   ]
   },
   {
    "id": "n1",
@@ -281,6 +297,44 @@
     "by": "claude-review-1 (2026-11-27)",
     "decision": "keep",
     "reason": "added by agent C; checked against its stills; P.130 vs P.131a inferred, disk washed out"
+   }
+  },
+  {
+   "id": "m1",
+   "sign": "P.131a",
+   "sign_frame": 820,
+   "frame_start": 850,
+   "start_before_clip": false,
+   "frame_end": null,
+   "end_open": true,
+   "end_reason": null,
+   "supplements": [],
+   "lane_scope": [
+    "ALL"
+   ],
+   "vehicle_scope": [
+    "all"
+   ],
+   "note": "[proposal-D] Nhóm q4 1555_a. Vùng r4 trước đó kết thúc ở giao lộ f640.",
+   "sign_frame_first_det": 750,
+   "end": {
+    "clip": "MOVI1555",
+    "frame": 1100,
+    "reason": "intersection",
+    "confidence": "low",
+    "evidence": "Đường góc bên phải (có xe ra vào) quanh f1080-1100; còn vạch qua đường rõ hơn ở f1340. Chưa thấy giao lộ nào giữa f850 và f1080."
+   },
+   "applies_to_ego_road": {
+    "value": "yes",
+    "confidence": "medium",
+    "evidence": "P.131a kèm biển phụ giờ trên cột góc cửa hàng GS25 ngay sau giao lộ, quay mặt về xe ta trên đường ta đi."
+   },
+   "pass_frame_confidence": "medium",
+   "label_source": "sonnet-proposal-D (needs human check)",
+   "review": {
+    "by": "sonnet-proposal-D",
+    "decision": "keep",
+    "reason": "added by agent D from q4_review group; checked against stills"
    }
   }
  ],

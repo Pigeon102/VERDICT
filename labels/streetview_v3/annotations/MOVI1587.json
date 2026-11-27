@@ -49,7 +49,15 @@
     "merged": [
      "r3"
     ]
-   }
+   },
+   "supplements_observed": [
+    {
+     "present": true,
+     "text": "6:00 - ?2:00",
+     "readable": "partly",
+     "note": "re-crop near pass f766-770"
+    }
+   ]
   },
   {
    "id": "r3",
@@ -88,6 +96,84 @@
     "decision": "merged",
     "reason": "same physical sign as r2 (same pole, same pass and end)",
     "into": "r2"
+   },
+   "supplements_observed": [
+    {
+     "present": true,
+     "text": "",
+     "readable": "no",
+     "note": "agent B crop at sign_frame"
+    }
+   ]
+  },
+  {
+   "id": "m1",
+   "sign": "P.131a",
+   "sign_frame": 650,
+   "sign_frame_first_det": 638,
+   "frame_start": 680,
+   "start_before_clip": false,
+   "frame_end": null,
+   "end_open": false,
+   "end_reason": null,
+   "end": null,
+   "supplements": [],
+   "lane_scope": [
+    "ALL"
+   ],
+   "vehicle_scope": [
+    "all"
+   ],
+   "applies_to_ego_road": {
+    "value": "no",
+    "confidence": "low",
+    "evidence": "Near-right corner pole of the signalised junction (f600-680) with two stacked blue red-ring discs and two blue street-name boards; the discs are strongly foreshortened (narrow ellipses at f625-648, 0.4-0.5 aspect vs ~0.75 expected for a face square to the road from that angle), i.e. turned toward the right cross street, while the ego goes straight and passes the frontal P.131a pole on the far corner (labelled 1587 r2, f714). Low-res blur."
+   },
+   "pass_frame_confidence": "low",
+   "note": "[D2] not_ego_road case 1587_a, agreed with low confidence after viewing f600-740; face orientation inferred from ellipse shape only.",
+   "label_source": "sonnet-proposal-D (needs human check)",
+   "review": {
+    "by": "sonnet-proposal-D",
+    "decision": "keep",
+    "reason": "added from q4_review (not_ego_road / negative) after viewing frames"
+   }
+  },
+  {
+   "id": "m2",
+   "sign": "P.131a",
+   "sign_frame": 2840,
+   "sign_frame_first_det": 1672,
+   "frame_start": 2915,
+   "start_before_clip": false,
+   "frame_end": null,
+   "end_open": true,
+   "end_reason": null,
+   "end": {
+    "clip": "MOVI1587",
+    "frame": 3200,
+    "reason": "intersection",
+    "confidence": "medium",
+    "evidence": "After the junction (ego crosses f~2700-2780) the road runs straight; side street opens on the right at f3150 and a zebra crossing / cross street at f3190-3200; ego crosses it at f~3200."
+   },
+   "supplements": [],
+   "lane_scope": [
+    "ALL"
+   ],
+   "vehicle_scope": [
+    "all"
+   ],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "confidence": "medium",
+    "evidence": "Far-right corner pole across the signalised junction: blue red-ring disc with slash (P.131a) over a plate and an orange children warning triangle, round and frontal to the ego, which waits ~800 frames at the red light (f1712-2700) then crosses and passes it."
+   },
+   "pass_frame_confidence": "medium",
+   "note": "[D2] review group 1587_d is one pole, three track fragments (approach f1672-2164, crossing f2484-2562, f2702-2912); frame_start = ego passes pole f2915. The wait at the red light is not part of the zone (zone starts after passing).",
+   "label_source": "sonnet-proposal-D (needs human check)",
+   "review": {
+    "by": "sonnet-proposal-D",
+    "decision": "keep",
+    "reason": "added from q4_review (ego_road_missed) after viewing frames"
    }
   }
  ],

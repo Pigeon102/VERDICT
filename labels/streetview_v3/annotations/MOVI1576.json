@@ -1,74 +1,196 @@
 {
-  "format": "verdict-annotations/2",
-  "ontology_version": "0.3",
-  "tool": "scripts/streetview_detect_draft.py (DRAFT - human review required)",
-  "video": {
-    "file": "MOVI1576.mp4",
-    "fps": 24.939,
-    "duration_s": 181.08,
-    "num_frames": 4516
+ "format": "verdict-annotations/2",
+ "ontology_version": "0.3",
+ "tool": "scripts/streetview_detect_draft.py (DRAFT - human review required)",
+ "video": {
+  "file": "MOVI1576.mp4",
+  "fps": 24.939,
+  "duration_s": 181.08,
+  "num_frames": 4516
+ },
+ "annotator": "sonnet-proposal-B",
+ "regulations": [
+  {
+   "id": "r1",
+   "sign": "P.102",
+   "sign_frame": 2388,
+   "frame_start": 2410,
+   "start_before_clip": false,
+   "frame_end": null,
+   "end_open": false,
+   "end_reason": null,
+   "supplements": [],
+   "lane_scope": [
+    "ALL"
+   ],
+   "vehicle_scope": [
+    "all"
+   ],
+   "note": "[streetview draft] detector 5 hits, first conf 0.35; đã xem crop: khớp | pass: cột biển ra khỏi mép trái ảnh ở f~2410 (f2400 còn ở x≈0.1); ước lượng.",
+   "sign_frame_first_det": 2358,
+   "pass_frame_confidence": "medium",
+   "applies_to_ego_road": {
+    "value": "no",
+    "confidence": "high",
+    "evidence": "Biển cấm đi ngược chiều trên cột ở mũi dải phân cách bên trái, đầu chỗ mở dải phân cách (f2360-2400); thuộc chiều ngược lại/đường nhánh, không áp dụng cho làn xe đang chạy."
+   },
+   "label_source": "sonnet-proposal (needs human check)"
   },
-  "annotator": "sonnet-proposal-B",
-  "regulations": [
+  {
+   "id": "r3",
+   "sign": "P.130",
+   "sign_frame": 48,
+   "frame_start": 54,
+   "start_before_clip": false,
+   "frame_end": 905,
+   "end_open": false,
+   "end_reason": "intersection",
+   "supplements": [],
+   "lane_scope": [
+    "ALL"
+   ],
+   "vehicle_scope": [
+    "all"
+   ],
+   "note": "[streetview draft] detector 49 hits, first conf 0.88; đã xem crop: khớp | pass: biển rời mép phải ảnh ở f~54 khi còn xa (biển lệch phải nhiều), nên mốc pass chỉ ước lượng; sai số có thể vài chục frame. Vùng cấm kết thúc tại nút giao lớn f~905.",
+   "sign_frame_first_det": 48,
+   "pass_frame_confidence": "low",
+   "applies_to_ego_road": {
+    "value": "yes",
+    "confidence": "medium",
+    "evidence": "Biển P.130 kèm biển phụ xanh trên cột bên phải đường, mặt biển hướng về phía xe (f0-48); đứng cạnh một xe tải đỗ, cùng bên với làn đi thẳng. Biển ở xa (nhỏ) và lệch hẳn sang mép phải nên chưa chắc nó nằm đúng ở vị trí xe tới."
+   },
+   "end": {
+    "clip": "MOVI1576",
+    "frame": 905,
+    "reason": "intersection",
+    "confidence": "medium",
+    "evidence": "Nút giao lớn có vạch qua đường sơn đỏ-trắng và mũi tên chọn làn (f740-940); mép vạch qua đường dưới đầu xe ~f905-930. Trước đó (f100-140) chỉ có vạch qua đường cho người đi bộ giữa đoạn, không thấy ngã tư thật."
+   },
+   "label_source": "sonnet-proposal (needs human check)",
+   "supplements_observed": [
     {
-      "id": "r1",
-      "sign": "P.102",
-      "sign_frame": 2388,
-      "frame_start": 2410,
-      "start_before_clip": false,
-      "frame_end": null,
-      "end_open": false,
-      "end_reason": null,
-      "supplements": [],
-      "lane_scope": [
-        "ALL"
-      ],
-      "vehicle_scope": [
-        "all"
-      ],
-      "note": "[streetview draft] detector 5 hits, first conf 0.35; đã xem crop: khớp | pass: cột biển ra khỏi mép trái ảnh ở f~2410 (f2400 còn ở x≈0.1); ước lượng.",
-      "sign_frame_first_det": 2358,
-      "pass_frame_confidence": "medium",
-      "applies_to_ego_road": {
-        "value": "no",
-        "confidence": "high",
-        "evidence": "Biển cấm đi ngược chiều trên cột ở mũi dải phân cách bên trái, đầu chỗ mở dải phân cách (f2360-2400); thuộc chiều ngược lại/đường nhánh, không áp dụng cho làn xe đang chạy."
-      },
-      "label_source": "sonnet-proposal (needs human check)"
-    },
-    {
-      "id": "r3",
-      "sign": "P.130",
-      "sign_frame": 48,
-      "frame_start": 54,
-      "start_before_clip": false,
-      "frame_end": 905,
-      "end_open": false,
-      "end_reason": "intersection",
-      "supplements": [],
-      "lane_scope": [
-        "ALL"
-      ],
-      "vehicle_scope": [
-        "all"
-      ],
-      "note": "[streetview draft] detector 49 hits, first conf 0.88; đã xem crop: khớp | pass: biển rời mép phải ảnh ở f~54 khi còn xa (biển lệch phải nhiều), nên mốc pass chỉ ước lượng; sai số có thể vài chục frame. Vùng cấm kết thúc tại nút giao lớn f~905.",
-      "sign_frame_first_det": 48,
-      "pass_frame_confidence": "low",
-      "applies_to_ego_road": {
-        "value": "yes",
-        "confidence": "medium",
-        "evidence": "Biển P.130 kèm biển phụ xanh trên cột bên phải đường, mặt biển hướng về phía xe (f0-48); đứng cạnh một xe tải đỗ, cùng bên với làn đi thẳng. Biển ở xa (nhỏ) và lệch hẳn sang mép phải nên chưa chắc nó nằm đúng ở vị trí xe tới."
-      },
-      "end": {
-        "clip": "MOVI1576",
-        "frame": 905,
-        "reason": "intersection",
-        "confidence": "medium",
-        "evidence": "Nút giao lớn có vạch qua đường sơn đỏ-trắng và mũi tên chọn làn (f740-940); mép vạch qua đường dưới đầu xe ~f905-930. Trước đó (f100-140) chỉ có vạch qua đường cho người đi bộ giữa đoạn, không thấy ngã tư thật."
-      },
-      "label_source": "sonnet-proposal (needs human check)"
+     "present": true,
+     "text": "",
+     "readable": "no",
+     "note": "agent B crop at sign_frame"
     }
-  ],
-  "events": []
+   ]
+  },
+  {
+   "id": "m1",
+   "sign": "P.130",
+   "sign_frame": 1660,
+   "frame_start": 1690,
+   "start_before_clip": false,
+   "frame_end": null,
+   "end_open": true,
+   "end_reason": null,
+   "supplements": [],
+   "lane_scope": [
+    "ALL"
+   ],
+   "vehicle_scope": [
+    "all"
+   ],
+   "note": "[proposal-D] Nhóm q4 1576_b. Vùng r3 trước đó kết thúc f905. Nhắc lại cùng vùng (cùng loại cột, không có giao lộ): 1576_c f1735, 1576_d f1785, 1576_e f1896, 1576_f f2238. P.130 so với P.131a không đọc chắc.",
+   "sign_frame_first_det": 1604,
+   "end": {
+    "clip": "MOVI1576",
+    "frame": 2585,
+    "reason": "intersection",
+    "confidence": "low",
+    "evidence": "Đường 3 làn có cây, nhiều cột nhắc lại. Đường cắt bên phải f2554-2616 (xe đi ngang) là giao lộ đầu tiên rõ; xe ta qua khoảng f2585. Chỗ hở dải phân cách trái có P.102 ~f2395 và vạch qua đường giữa đoạn ~f2215 không chắc là giao lộ (phương án khác: f2395)."
+   },
+   "applies_to_ego_road": {
+    "value": "yes",
+    "confidence": "medium",
+    "evidence": "Cột lề phải có đĩa xanh viền đỏ (X) kèm biển phụ giờ trắng, biển xanh nhỏ và chân cam-trắng, quay mặt về xe ta. Hai mảnh track của cùng một cột."
+   },
+   "pass_frame_confidence": "medium",
+   "label_source": "sonnet-proposal-D (needs human check)",
+   "review": {
+    "by": "sonnet-proposal-D",
+    "decision": "keep",
+    "reason": "added by agent D from q4_review group; checked against stills"
+   }
+  },
+  {
+   "id": "m2",
+   "sign": "P.130",
+   "sign_frame": 2600,
+   "frame_start": 2616,
+   "start_before_clip": false,
+   "frame_end": null,
+   "end_open": true,
+   "end_reason": null,
+   "supplements": [],
+   "lane_scope": [
+    "ALL"
+   ],
+   "vehicle_scope": [
+    "all"
+   ],
+   "note": "[proposal-D] Nhóm q4 1576_g (f2554-2612). Vùng mới sau đường cắt f2554-2616. Nhắc lại: 1576_h f2735 (cột trong cây gần giàn làn).",
+   "sign_frame_first_det": 2554,
+   "end": {
+    "clip": "MOVI1576",
+    "frame": 2850,
+    "reason": "intersection",
+    "confidence": "low",
+    "evidence": "Khúc cuối đường lên cầu vượt: từ f2810 có làn rẽ/nhánh bên phải với cọc cam (nhập/tách làn) trước giàn biển nhà ga T1/T2; mốc f2850 là ước lượng. Phương án khác: không có giao lộ cho tới đường vòng sân bay f3750-3850."
+   },
+   "applies_to_ego_road": {
+    "value": "yes",
+    "confidence": "low",
+    "evidence": "Cột lề phải ở góc đường cắt (cây che), đĩa xanh viền đỏ có gạch kèm biển phụ nhỏ, quay mặt về xe ta; hình mờ nên mã biển độ chắc chắn thấp."
+   },
+   "pass_frame_confidence": "low",
+   "label_source": "sonnet-proposal-D (needs human check)",
+   "review": {
+    "by": "sonnet-proposal-D",
+    "decision": "keep",
+    "reason": "added by agent D from q4_review group; checked against stills"
+   }
+  },
+  {
+   "id": "m3",
+   "sign": "P.130",
+   "sign_frame": 3976,
+   "frame_start": 3990,
+   "start_before_clip": false,
+   "frame_end": null,
+   "end_open": true,
+   "end_reason": null,
+   "supplements": [],
+   "lane_scope": [
+    "ALL"
+   ],
+   "vehicle_scope": [
+    "all"
+   ],
+   "note": "[proposal-D] Nhóm q4 1576_j (f3954-3986). Đảo phân luồng: độ chắc chắn thấp; cần người duyệt xác nhận nhánh nào được áp dụng.",
+   "sign_frame_first_det": 3954,
+   "end": {
+    "clip": "MOVI1576",
+    "frame": 4260,
+    "reason": "intersection",
+    "confidence": "low",
+    "evidence": "Đoạn đường dốc vòng f3990-4150 không có giao lộ; ở f4250 có vạch ô vàng nhập/tách làn trước khu sảnh nhà ga (MOVI1576 f4260). Phương án khác: biển P.130 mới ở MOVI1577 f0 (cùng họ) hoặc trạm thu phí ở MOVI1578."
+   },
+   "applies_to_ego_road": {
+    "value": "unsure",
+    "confidence": "low",
+    "evidence": "Đĩa tròn P.130 (X) trên cột sơn đỏ-trắng ở đảo trái của ngã ba tách ramp sân bay; tròn và quay mặt về xe ta nhưng nằm ở đảo phân luồng giữa hai nhánh, cạnh các biển cấm xe máy/người đi bộ ở đảo phải, nên chưa chắc biển điều chỉnh nhánh mà xe ta đi."
+   },
+   "pass_frame_confidence": "low",
+   "label_source": "sonnet-proposal-D (needs human check)",
+   "review": {
+    "by": "sonnet-proposal-D",
+    "decision": "keep",
+    "reason": "added by agent D from q4_review group; checked against stills"
+   }
+  }
+ ],
+ "events": []
 }

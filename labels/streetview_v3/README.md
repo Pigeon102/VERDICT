@@ -1,21 +1,30 @@
 # Nhãn streetview v3 (bản duyệt lượt 1)
 
-Đây là nhãn vùng hiệu lực cho drive streetview: 61 clip, 3 chuỗi, gồm 81 quy định.
-- **Nguồn nhãn:** 2 agent Sonnet đề xuất, thêm 1 agent bổ sung biển bị sót; Claude duyệt lượt 1. **Chưa có người duyệt.**
-- **Biên bản duyệt lượt 1:** [REVIEW_DONE.md](REVIEW_DONE.md). Mỗi quyết định gộp, loại hoặc sửa nằm trong trường `review` của quy định tương ứng.
+Đây là nhãn vùng hiệu lực cho drive streetview: 61 clip, 3 chuỗi, gồm 127 quy định.
+- **Nguồn nhãn:**
+  - Lượt 1: 2 agent Sonnet đề xuất, thêm 1 agent bổ sung biển bị sót; Claude duyệt.
+  - Lượt 2: chạy detector E1 trên cả drive, xem các track không khớp nhãn nào, rồi 2 agent gán bổ sung các vùng bị sót (id `m*`, `label_source` = `sonnet-proposal-D`).
+  - **Chưa có người duyệt.**
+- **Biên bản duyệt:** [REVIEW_DONE.md](REVIEW_DONE.md). Mỗi quyết định gộp, loại hoặc sửa nằm trong trường `review` của quy định tương ứng.
+- **Biển phụ quan sát được:** ghi trong trường `supplements_observed`. Ở 720p phần lớn không đọc được chữ.
 - **Code đọc nhãn:** `verdict.eval.streetview` (`load_labels`, `gold_rows`, `excluded`). Cấu hình chuỗi ở `configs/datasets/streetview.yaml`.
 
 | Nội dung | Số lượng |
 | --- | --- |
-| Vùng làm đáp án | 46: P.131a 21, P.130 19, P.127 6 |
-| Biển P.102 không có vùng | 29 |
-| Đã gộp hoặc loại | 6 |
+| Vùng làm đáp án | 85: P.131a 52, P.130 27, P.127 6 |
+| Biển không có vùng | 33: 29 P.102 (`road_entry`) và 4 biển áp cho đường khác (`not_ego_road`) |
+| Không chắc | 2 (MOVI1576 m3, MOVI1597 m3), không chấm điểm |
+| Đã gộp hoặc loại | 7 |
 
-## Việc cần người làm: duyệt 21 mục
+## Việc cần người làm: duyệt 31 mục
 
 Kết quả dùng làm số "độ đồng thuận giữa nhãn mô hình và nhãn người" trong paper.
 
-1. Mở [checklist.csv](checklist.csv). Mỗi dòng là một quy định. Gồm 15 mục chọn ngẫu nhiên (`group = random`) và 6 mục mới thêm hoặc đã sửa (`changed_or_new`).
+1. Mở [checklist.csv](checklist.csv). Mỗi dòng là một quy định, theo cột `group`:
+   - `random`: 15 mục chọn ngẫu nhiên;
+   - `changed_or_new`: 6 mục lượt 1 đã sửa hoặc mới thêm;
+   - `round2_new`: 5 vùng gán bổ sung ở lượt 2;
+   - `q4_negative`: 5 biển mà nhãn ghi là áp cho đường khác, hoặc không chắc. Đây là các ca khó nhất, cần xem kỹ.
 2. Mở ảnh ở cột `sheet` (thư mục `sheets/`). Mỗi ảnh có:
    - `sign`: frame thấy biển rõ nhất;
    - `pass`: frame xe đi ngang biển, tức lúc biển vừa ra khỏi ảnh;

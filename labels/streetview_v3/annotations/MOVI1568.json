@@ -1,48 +1,156 @@
 {
-  "format": "verdict-annotations/2",
-  "ontology_version": "0.3",
-  "tool": "scripts/streetview_detect_draft.py (DRAFT - human review required)",
-  "video": {
-    "file": "MOVI1568.mp4",
-    "fps": 24.917,
-    "duration_s": 181.12,
-    "num_frames": 4513
+ "format": "verdict-annotations/2",
+ "ontology_version": "0.3",
+ "tool": "scripts/streetview_detect_draft.py (DRAFT - human review required)",
+ "video": {
+  "file": "MOVI1568.mp4",
+  "fps": 24.917,
+  "duration_s": 181.12,
+  "num_frames": 4513
+ },
+ "annotator": "sonnet-proposal-A",
+ "regulations": [
+  {
+   "id": "r3",
+   "sign": "P.131a",
+   "sign_frame": 1002,
+   "frame_start": 1022,
+   "start_before_clip": false,
+   "frame_end": null,
+   "end_open": true,
+   "end_reason": null,
+   "supplements": [],
+   "lane_scope": [
+    "ALL"
+   ],
+   "vehicle_scope": [
+    "all"
+   ],
+   "note": "[streetview draft] detector 16 hits, first conf 0.56; đã xem crop: khớp | [proposal-A] Cột (có biển cờ/banner xanh phía trước) rời khung bên phải quanh f1018-1025. Biển sign_frame 1002 là lúc còn xa.",
+   "sign_frame_first_det": 996,
+   "end": {
+    "clip": "MOVI1568",
+    "frame": 1935,
+    "reason": "intersection",
+    "confidence": "medium",
+    "evidence": "Giao lộ có vạch qua đường rộng và đường cắt ngang bên trái (dải phân cách mở) khoảng f1920-1995; mốc là lúc xe chạm vạch qua đường f1935. Từ f1022 đến đó chỉ thấy lối vào nhỏ."
+   },
+   "applies_to_ego_road": {
+    "value": "yes",
+    "confidence": "medium",
+    "evidence": "Biển P.131a (tròn xanh-đỏ) cùng biển xanh chỉ làn (ô tô, xe máy) gắn trên cột bên phải đường ngay sau giao lộ có vạch qua đường (f980-1010), quay mặt về xe tới; ta tiếp tục đi thẳng."
+   },
+   "pass_frame_confidence": "medium",
+   "label_source": "sonnet-proposal (needs human check)"
   },
-  "annotator": "sonnet-proposal-A",
-  "regulations": [
-    {
-      "id": "r3",
-      "sign": "P.131a",
-      "sign_frame": 1002,
-      "frame_start": 1022,
-      "start_before_clip": false,
-      "frame_end": null,
-      "end_open": true,
-      "end_reason": null,
-      "supplements": [],
-      "lane_scope": [
-        "ALL"
-      ],
-      "vehicle_scope": [
-        "all"
-      ],
-      "note": "[streetview draft] detector 16 hits, first conf 0.56; đã xem crop: khớp | [proposal-A] Cột (có biển cờ/banner xanh phía trước) rời khung bên phải quanh f1018-1025. Biển sign_frame 1002 là lúc còn xa.",
-      "sign_frame_first_det": 996,
-      "end": {
-        "clip": "MOVI1568",
-        "frame": 1935,
-        "reason": "intersection",
-        "confidence": "medium",
-        "evidence": "Giao lộ có vạch qua đường rộng và đường cắt ngang bên trái (dải phân cách mở) khoảng f1920-1995; mốc là lúc xe chạm vạch qua đường f1935. Từ f1022 đến đó chỉ thấy lối vào nhỏ."
-      },
-      "applies_to_ego_road": {
-        "value": "yes",
-        "confidence": "medium",
-        "evidence": "Biển P.131a (tròn xanh-đỏ) cùng biển xanh chỉ làn (ô tô, xe máy) gắn trên cột bên phải đường ngay sau giao lộ có vạch qua đường (f980-1010), quay mặt về xe tới; ta tiếp tục đi thẳng."
-      },
-      "pass_frame_confidence": "medium",
-      "label_source": "sonnet-proposal (needs human check)"
-    }
-  ],
-  "events": []
+  {
+   "id": "m1",
+   "sign": "P.131a",
+   "sign_frame": 2125,
+   "frame_start": 2150,
+   "start_before_clip": false,
+   "frame_end": null,
+   "end_open": true,
+   "end_reason": null,
+   "supplements": [],
+   "lane_scope": [
+    "ALL"
+   ],
+   "vehicle_scope": [
+    "all"
+   ],
+   "note": "[proposal-D] Nhóm q4 1568_b. Vùng r3 trước đó kết thúc ở f1935. Mốc kết thúc độ chắc chắn thấp vì xe đứng yên lâu.",
+   "sign_frame_first_det": 2078,
+   "end": {
+    "clip": "MOVI1568",
+    "frame": 3650,
+    "reason": "intersection",
+    "confidence": "low",
+    "evidence": "Xe ta kẹt hàng dài f2470-3400 trước giao lộ có đèn; giao lộ có đèn ở f3640 (vạch qua đường f3640-3660, xe ta qua khoảng f3650). Có chỗ hở dải phân cách bên trái f2190-2400 và đường cắt bên trái f3250-3400 nhưng không chắc là giao lộ."
+   },
+   "applies_to_ego_road": {
+    "value": "yes",
+    "confidence": "medium",
+    "evidence": "Đĩa tròn viền đỏ, xanh bên trong, có gạch chéo trên cột lề phải phía trên biển xanh chỉ làn (3 mũi tên) ở mặt tiền cửa hàng, quay mặt về xe ta trên đường ta đi."
+   },
+   "pass_frame_confidence": "medium",
+   "label_source": "sonnet-proposal-D (needs human check)",
+   "review": {
+    "by": "sonnet-proposal-D",
+    "decision": "keep",
+    "reason": "added by agent D from q4_review group; checked against stills"
+   }
+  },
+  {
+   "id": "m2",
+   "sign": "P.131a",
+   "sign_frame": 3700,
+   "frame_start": 3722,
+   "start_before_clip": false,
+   "frame_end": null,
+   "end_open": true,
+   "end_reason": null,
+   "supplements": [],
+   "lane_scope": [
+    "ALL"
+   ],
+   "vehicle_scope": [
+    "all"
+   ],
+   "note": "[proposal-D] Nhóm q4 1568_c (detector f3584-3720). Vùng mới sau giao lộ f3640-3660. Kết thúc ở MOVI1569.",
+   "sign_frame_first_det": 3584,
+   "end": {
+    "clip": "MOVI1569",
+    "frame": 2420,
+    "reason": "intersection",
+    "confidence": "low",
+    "evidence": "Xe ta kẹt đoạn đường có dải phân cách giữa từ MOVI1568 f3780 đến MOVI1569 f2000 (chỗ hở dải phân cách trái ~f2100-2200 của MOVI1569 không chắc là giao lộ). Vạch qua đường và đường cắt f2400-2440 của MOVI1569; xe ta qua ~f2420. Biển P.130 của MOVI1569 r1 ngay sau đó (f2478)."
+   },
+   "applies_to_ego_road": {
+    "value": "yes",
+    "confidence": "medium",
+    "evidence": "Biển tròn viền đỏ, trong xanh, có gạch chéo trên cột ở góc xa-phải của giao lộ, phía trên biển xanh chỉ làn; quay mặt về xe ta đi thẳng. Cột đối diện (góc trái, mặt nghiêng) là m3 và không áp dụng cho đường ta."
+   },
+   "pass_frame_confidence": "medium",
+   "label_source": "sonnet-proposal-D (needs human check)",
+   "review": {
+    "by": "sonnet-proposal-D",
+    "decision": "keep",
+    "reason": "added by agent D from q4_review group; checked against stills"
+   }
+  },
+  {
+   "id": "m3",
+   "sign": "P.131a",
+   "sign_frame": 3666,
+   "frame_start": 3690,
+   "start_before_clip": false,
+   "frame_end": null,
+   "end_open": false,
+   "end_reason": null,
+   "supplements": [],
+   "lane_scope": [
+    "ALL"
+   ],
+   "vehicle_scope": [
+    "all"
+   ],
+   "note": "[proposal-D] Nhóm q4 1568_d (not_ego_road), cột góc trái của giao lộ ở f3640-3688; âm tính quan trọng.",
+   "sign_frame_first_det": 3640,
+   "end": null,
+   "applies_to_ego_road": {
+    "value": "no",
+    "confidence": "medium",
+    "evidence": "Elip rất hẹp (mặt biển lệch ~70 độ so với hướng nhìn của xe ta) chồng cùng P.106 và biển phụ cao trên cột góc trái của giao lộ, nên hướng về đường cắt chứ không về đường ta đi; biển P.131a quay mặt đúng về xe ta là cột ở góc xa-phải (m2, f3700). Kết luận dựa trên hình dạng elip và vị trí cột, không đọc được nội dung biển phụ."
+   },
+   "pass_frame_confidence": "medium",
+   "label_source": "sonnet-proposal-D (needs human check)",
+   "review": {
+    "by": "sonnet-proposal-D",
+    "decision": "keep",
+    "reason": "added by agent D from q4_review group; checked against stills"
+   }
+  }
+ ],
+ "events": []
 }

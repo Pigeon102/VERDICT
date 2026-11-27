@@ -1,41 +1,79 @@
 {
-  "format": "verdict-annotations/2",
-  "ontology_version": "0.3",
-  "tool": "scripts/streetview_detect_draft.py (DRAFT - human review required)",
-  "video": {
-    "file": "MOVI1592.mp4",
-    "fps": 24.911,
-    "duration_s": 180.48,
-    "num_frames": 4496
+ "format": "verdict-annotations/2",
+ "ontology_version": "0.3",
+ "tool": "scripts/streetview_detect_draft.py (DRAFT - human review required)",
+ "video": {
+  "file": "MOVI1592.mp4",
+  "fps": 24.911,
+  "duration_s": 180.48,
+  "num_frames": 4496
+ },
+ "annotator": "sonnet-proposal-B",
+ "regulations": [
+  {
+   "id": "r1",
+   "sign": "P.102",
+   "sign_frame": 1530,
+   "frame_start": 1636,
+   "start_before_clip": false,
+   "frame_end": null,
+   "end_open": false,
+   "end_reason": null,
+   "supplements": [],
+   "lane_scope": [
+    "ALL"
+   ],
+   "vehicle_scope": [
+    "all"
+   ],
+   "note": "[streetview draft] detector 7 hits, first conf 0.54; đã xem crop: khớp | pass: cột biển trượt ra mép trái ảnh, f1615 còn ở x≈0.1, f1630 sát mép, f1645 hết; mốc ~f1636. Do xe di chuyển chậm trong ngã tư nên mốc có thể lệch ±15 frame.",
+   "sign_frame_first_det": 1470,
+   "pass_frame_confidence": "medium",
+   "applies_to_ego_road": {
+    "value": "no",
+    "confidence": "medium",
+    "evidence": "Biển cấm đi ngược chiều (P.102) trên cột bên trái ở góc nhà đỏ, kèm biển xanh hướng đi gắn cao (f1480-1645); biển nằm ở góc trái ngã tư mà xe đang băng qua, mặt biển hướng vào đường nhánh bên trái, không phải làn xe đi thẳng. Hint cũ ghi unsure."
+   },
+   "label_source": "sonnet-proposal (needs human check)"
   },
-  "annotator": "sonnet-proposal-B",
-  "regulations": [
-    {
-      "id": "r1",
-      "sign": "P.102",
-      "sign_frame": 1530,
-      "frame_start": 1636,
-      "start_before_clip": false,
-      "frame_end": null,
-      "end_open": false,
-      "end_reason": null,
-      "supplements": [],
-      "lane_scope": [
-        "ALL"
-      ],
-      "vehicle_scope": [
-        "all"
-      ],
-      "note": "[streetview draft] detector 7 hits, first conf 0.54; đã xem crop: khớp | pass: cột biển trượt ra mép trái ảnh, f1615 còn ở x≈0.1, f1630 sát mép, f1645 hết; mốc ~f1636. Do xe di chuyển chậm trong ngã tư nên mốc có thể lệch ±15 frame.",
-      "sign_frame_first_det": 1470,
-      "pass_frame_confidence": "medium",
-      "applies_to_ego_road": {
-        "value": "no",
-        "confidence": "medium",
-        "evidence": "Biển cấm đi ngược chiều (P.102) trên cột bên trái ở góc nhà đỏ, kèm biển xanh hướng đi gắn cao (f1480-1645); biển nằm ở góc trái ngã tư mà xe đang băng qua, mặt biển hướng vào đường nhánh bên trái, không phải làn xe đi thẳng. Hint cũ ghi unsure."
-      },
-      "label_source": "sonnet-proposal (needs human check)"
-    }
-  ],
-  "events": []
+  {
+   "id": "m1",
+   "sign": "P.131a",
+   "sign_frame": 2335,
+   "sign_frame_first_det": 2294,
+   "frame_start": 2355,
+   "start_before_clip": false,
+   "frame_end": null,
+   "end_open": true,
+   "end_reason": null,
+   "end": {
+    "clip": "MOVI1593",
+    "frame": 1772,
+    "reason": "same_family_sign",
+    "confidence": "low",
+    "evidence": "Long congested stretch behind a truck and a HOA MAI minibus (MOVI1592 f2540 to MOVI1593 f1200): no cross street could be identified (side openings at f3800-3900 and f4300-4490 look like alleys / unclear; the bus stands in a jam, not at a stop line). The zone is closed by the next family sign, labelled 1593|r3 (sign f1746, passes f1772)."
+   },
+   "supplements": [],
+   "lane_scope": [
+    "ALL"
+   ],
+   "vehicle_scope": [
+    "all"
+   ],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "confidence": "medium",
+    "evidence": "Right-curb pole at the building corner after the cross street at f2335: blue red-ring disc over a plate and a blue lane board, frontal to the ego, which continues straight."
+   },
+   "pass_frame_confidence": "medium",
+   "note": "[D2] end is uncertain (low): if the human reviewer finds a cross street in the jam (MOVI1592 f3100 to MOVI1593 f1100) the zone ends there instead. Sign leaves image at f~2355.",
+   "label_source": "sonnet-proposal-D (needs human check)",
+   "review": {
+    "by": "sonnet-proposal-D",
+    "decision": "keep",
+    "reason": "added from q4_review (ego_road_missed) after viewing frames"
+   }
+  }
+ ],
+ "events": []
 }

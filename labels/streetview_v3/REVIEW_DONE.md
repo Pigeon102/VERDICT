@@ -51,3 +51,32 @@ Kiểm lại 15 mục ngẫu nhiên ở trên, cùng với MOVI1544 và MOVI1555
 - **Ca âm cho Q4:** không có biển có vùng nào mà "không áp cho đường mình". Nguồn đang thử: track biển của detector E1 trên 61 clip mà không khớp nhãn nào (`results/streetview/tracks_vs_labels.json`).
 - **Biển phụ:** chỉ đọc chắc được 2 biển: "DỪNG XE KHÔNG QUÁ 3 PHÚT" (MOVI1577) và "6:00–24:00" (MOVI1594 r2, đọc trên frame gốc). Không đủ cho một bảng số.
 - **Quy định theo làn:** chỉ có các giàn biển ở MOVI1543/1544 và MOVI1555; dùng làm ví dụ minh họa.
+
+# Lượt 2 (27/11/2026): gán bổ sung từ detector
+
+**Cách làm:**
+1. Chạy detector E1 (YOLO26-M) trên cả 61 clip, lấy 1/2 số frame. Chạy trên Kaggle T4, ngưỡng thô 0,05, nối track offline (`scripts/streetview_detect.py`, `scripts/streetview_tracks_vs_labels.py`).
+2. Lấy 143 track biển có vùng, điểm tin cậy ≥ 0,6, mà không khớp nhãn nào. Một agent phân loại chúng (`results/streetview/q4_review.json`):
+
+| Phân loại | Số track |
+| --- | --- |
+| Biển áp cho đường mình nhưng chưa có nhãn | 79 (58 nhóm) |
+| Biển nhắc lại của vùng đã có | 35 |
+| Phát hiện sai | 18 |
+| Không chắc | 6 |
+| Biển áp cho đường khác | 5 |
+
+3. Claude tự kiểm 2 nhóm "chưa có nhãn" (MOVI1547 f1700–1770, MOVI1576 f1660); cả hai là biển thật.
+4. Hai agent gán bổ sung 46 quy định, id `m*`:
+   - các cột nhắc lại liên tiếp của cùng một vùng được gộp thành một quy định, frame của các cột nhắc lại ghi trong `note`;
+   - MOVI1577 m1 bị loại vì thuộc khu sân bay, cùng lý do với MOVI1577 r1.
+5. Claude kiểm ngẫu nhiên 5 vùng mới (seed 11): MOVI1586 m3, 1595 m2, 1587 m2, 1593 m1, 1596 m2. Không thấy lỗi ở mức xem frame.
+
+**Sau lượt 2:**
+- 85 vùng làm đáp án; 33 biển không có vùng (29 P.102 và 4 biển áp cho đường khác); 2 không chắc; 7 bị gộp hoặc loại.
+- Detector tìm thấy 108/120 quy định. Sai số điểm đi ngang biển (lấy frame cuối cùng còn thấy biển): trung vị 8 frame; 76/108 lệch trong vòng 1 giây.
+
+**Về câu hỏi "biển có áp cho đường mình không" (Q4):**
+- Drive này gần như không có biển có vùng nào đặt cho đường khác.
+- 4 ca âm đều thuộc dạng "biển ở góc nút giao, quay về đường cắt ngang hoặc về đường mà xe rời đi". Chỉ MOVI1568 m3 có độ tin cậy trung bình; 3 ca còn lại thấp.
+- Q4 trên streetview chỉ đủ làm ví dụ định tính, không đủ ra một bảng số.

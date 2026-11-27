@@ -57,7 +57,15 @@
       "new": 2490
      }
     ]
-   }
+   },
+   "supplements_observed": [
+    {
+     "present": true,
+     "text": "",
+     "readable": "yes",
+     "note": "agent B crop at sign_frame"
+    }
+   ]
   },
   {
    "id": "r2",
@@ -90,7 +98,15 @@
     "evidence": "Biển P.130 gắn cột bên phải mép đường, quay mặt về phía xe đang tới, trước giao lộ có đèn tín hiệu."
    },
    "pass_frame_confidence": "medium",
-   "label_source": "sonnet-proposal (needs human check)"
+   "label_source": "sonnet-proposal (needs human check)",
+   "supplements_observed": [
+    {
+     "present": true,
+     "text": "",
+     "readable": "no",
+     "note": "agent B crop at sign_frame"
+    }
+   ]
   },
   {
    "id": "r3",
@@ -134,7 +150,15 @@
       "new": 2490
      }
     ]
-   }
+   },
+   "supplements_observed": [
+    {
+     "present": true,
+     "text": "",
+     "readable": "no",
+     "note": "agent B crop at sign_frame"
+    }
+   ]
   }
  ],
  "events": []

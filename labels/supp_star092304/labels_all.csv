@@ -1,0 +1,2773 @@
+﻿id,batch,plate,text,readable,kind,lang,note
+00000,A,yes,CHÚ Ý / QUAN SÁT,yes,warning_text,vi,same plate as 00002
+00002,A,yes,CHÚ Ý / QUAN SÁT,yes,warning_text,vi,same plate as 00000
+00004,A,yes,6:00 - 2?:00,partly,time,vi,blurry; same as 00005/00006
+00005,A,yes,6:00 - 2?:00,partly,time,vi,blurry; same as 00004
+00006,A,yes,6:00 - 2?:00,partly,time,vi,blurry; same as 00004
+00009,A,yes,?:?? - ??:??,no,time,vi,very blurry time plate
+00011,A,yes,6:00 - 22:00,partly,time,vi,blurry
+00012,A,yes,CHÚ Ý / QUAN SÁT,yes,warning_text,vi,
+00014,A,yes,CHÚ Ý / QUAN SÁT,yes,warning_text,vi,
+00018,A,yes,6:00 - 22:00,yes,time,vi,
+00020,A,yes,6:00 - 22:00,partly,time,vi,blurry
+00023,A,yes,CHÚ Ý / QUAN SÁT,yes,warning_text,vi,
+00024,A,yes,CHÚ Ý / QUAN SÁT,yes,warning_text,vi,bottom slightly cut; second warning sign above
+00025,A,yes,CHÚ Ý / QUAN SÁT,yes,warning_text,vi,
+00027,A,yes,CHÚ Ý / QUAN SÁT,yes,warning_text,vi,
+00029,A,yes,CẤM ???,no,other,vi,small red plate; text unreadable
+00030,A,yes,CHÚ Ý QUAN SÁT,yes,warning_text,vi,plate wider than crop
+00031,600,yes,[xe con] 25T / [xe tải] 33T / [xe tải kéo rơ-moóc] 37T,partly,vehicle,vi,same plate type as 04270
+00032,A,yes,[xe tải] 25T / [xe tải] 33T / [xe tải] 37T,yes,vehicle,vi,3 rows of weight limits per truck type
+00033,A,yes,CHÚ Ý QUAN SÁT,yes,warning_text,vi,plate wider than crop
+00044,A,yes,CHÚ Ý QUAN SÁT,yes,warning_text,vi,plate wider than crop
+00045,600,yes,CHÚ Ý QUAN SÁT,yes,warning_text,vi,red plate under ĐI CHẬM sign
+00046,A,yes,CHÚ Ý QUAN SÁT,yes,warning_text,vi,plate wider than crop
+00047,A,yes,PHÍA TRƯỚC CÓ / MÔ GIẢM TỐC / CÁC PHƯƠNG TIỆN / GIẢM TỐC ĐỘ,partly,warning_text,vi,
+00050,A,cut,CẤM / XE 0? VÀ 0? BÁNH?,partly,vehicle,vi,bottom cut; same as 00053
+00053,A,yes,CẤM / XE 0? VÀ 0? BÁNH,partly,vehicle,vi,blurry
+00055,A,yes,[xe tải] / 6:00 - 22:00,yes,time,vi,truck pictogram + time
+00058,600,no,,,,vi,shop board CHO THUÊ MẶT BẰNG
+00060,600,no,,,,vi,shop board CHO THUÊ MẶT BẰNG under sign
+00061,600,yes,[xe tải] >5T / 6:00 - 22:00,yes,vehicle,vi,vehicle weight plus time window (vehicle/time combined)
+00062,A,cut,CHÚ Ý ...,no,warning_text,vi,plate covered by green shop board
+00063,A,cut,CHÚ Ý ...,no,warning_text,vi,plate covered by green shop board
+00064,A,yes,CHÚ Ý / QUAN SÁT,yes,warning_text,vi,
+00065,600,yes,CHÚ Ý QUAN SÁT,yes,warning_text,vi,red plate; sides clipped slightly
+00066,A,no,,,,vi,
+00067,A,yes,CHÚ Ý QUAN SÁT,partly,warning_text,vi,blurry; wider than crop
+00069,A,yes,6:00 - 22:00,yes,time,vi,
+00071,A,yes,CẤM / XE ? VÀ ? BÁNH,partly,vehicle,vi,small lower line blurry
+00072,A,yes,CHÚ Ý QUAN SÁT,yes,warning_text,vi,plate wider than crop
+00073,600,yes,CHÚ Ý / QUAN SÁT,yes,warning_text,vi,"red plate, blurry but legible"
+00074,A,yes,CHÚ Ý / QUAN SÁT,yes,warning_text,vi,
+00075,A,yes,CẤM / ???,no,vehicle,vi,tiny plate
+00076,A,yes,CẤM / ???,no,vehicle,vi,tiny plate
+00077,A,yes,CẤM / XE ? VÀ ? BÁNH,partly,vehicle,vi,
+00078,600,no,,,,vi,
+00082,A,no,,,,vi,yellow shop board below
+00083,A,no,,,,vi,"blue ĐÃ UỐNG RƯỢU KHÔNG LÁI XE campaign banner below, not a QCVN plate"
+00084,A,no,,,,vi,"blue ĐÃ UỐNG RƯỢU KHÔNG LÁI XE campaign banner below, not a QCVN plate"
+00085,A,no,,,,vi,"blue ĐÃ UỐNG RƯỢU KHÔNG LÁI XE campaign banner, not a QCVN plate"
+00086,A,no,,,,vi,
+00087,A,yes,"[xe tải] 2,5t? / 6:00 - 22:00 // [xe tải] >2,5t? / 6:00 - 9:00 / 16:00 - 20:00?",partly,vehicle,vi,"two plates side by side, blurry; same scene as 00088"
+00088,A,yes,"[xe tải] 2,5t? / 6:00 - 22:00 // [xe tải] >2,5t? / 6:00 - 9:00 / 16:00 - 20:00?",partly,vehicle,vi,"two plates side by side, blurry; same scene as 00087"
+00089,A,yes,"[xe tải] 2,5t? / 6:00 - 22:00 // [xe tải] >2,5t? / 6:00 - 9:00 / 16:00 - 20:00?",partly,vehicle,vi,"two plates side by side, blurry; same scene as 00087"
+00090,A,no,,,,vi,traffic light below
+00091,A,no,,,,vi,traffic light below
+00092,600,no,,,,vi,
+00093,A,no,,,,vi,traffic light below
+00096,A,yes,CẤM / XE ?? VÀ ?? BÁNH / ?:00 - ??:00 / ??:00 - ?:00,no,vehicle,vi,red plate with vehicle line and two time windows; blurry
+00097,600,yes,CHÚ Ý QUAN SÁT,partly,warning_text,vi,"red plate under ĐI CHẬM sign, blurry"
+00098,A,yes,CHÚ Ý QUAN SÁT,partly,warning_text,vi,blurry
+00099,A,yes,CHÚ Ý QUAN SÁT,partly,warning_text,vi,blurry
+00100,A,yes,CHÚ Ý QUAN SÁT,partly,warning_text,vi,blurry
+00101,600,yes,CHÚ Ý QUAN SÁT,yes,warning_text,vi,"red plate under ĐI CHẬM sign, sides clipped"
+00102,A,no,,,,vi,blue lane sign
+00103,A,no,,,,vi,blue lane sign
+00104,A,no,,,,vi,
+00105,A,yes,6:00 - 22:00,partly,time,vi,blurry
+00106,A,yes,6:00 - 22:00,partly,time,vi,blurry
+00107,A,yes,6:00 - 22:00,partly,time,vi,blurry; no-parking sign below
+00108,A,yes,6:00 - 22:00,partly,time,vi,blurry
+00110,A,no,,,,vi,dark
+00111,600,no,,,,vi,
+00112,600,no,,,,vi,
+00113,600,no,,,,vi,
+00114,600,no,,,,vi,
+00115,A,no,,,,vi,pixelated speed sign
+00116,600,no,,,,vi,
+00118,A,no,,,,foreign,shutterstock stock photo
+00119,A,no,,,,vi,pixelated
+00120,600,no,,,,vi,
+00121,600,no,,,,vi,
+00122,600,no,,,,vi,
+00123,600,no,,,,vi,
+00124,600,no,,,,vi,
+00125,A,no,,,,vi,pixelated
+00126,600,no,,,,vi,
+00127,600,no,,,,vi,
+00128,600,no,,,,vi,
+00129,600,no,,,,vi,
+00130,600,no,,,,vi,
+00131,600,no,,,,vi,
+00132,600,no,,,,vi,
+00133,600,no,,,,vi,
+00134,600,no,,,,vi,
+00135,600,no,,,,vi,
+00136,600,no,,,,vi,
+00137,600,no,,,,vi,
+00138,600,no,,,,vi,
+00139,A,no,,,,vi,
+00140,A,no,,,,foreign,alamy stock photo
+00142,600,no,,,,vi,
+00143,A,no,,,,foreign,"stock photo; brown tourist board below, not a plate"
+00144,600,no,,,,vi,
+00145,600,no,,,,vi,
+00146,A,no,,,,foreign,alamy stock photo
+00147,600,no,,,,vi,
+00148,A,no,,,,foreign,stock photo; brown board
+00150,A,no,,,,vi,
+00151,600,no,,,,vi,
+00153,A,no,,,,vi,
+00155,A,no,,,,foreign,CanStock photo
+00157,600,no,,,,vi,
+00158,A,no,,,,foreign,stock photo
+00159,A,no,,,,foreign,CanStock photo
+00160,600,yes,km/?,partly,other,foreign,alamy stock photo; plate reads like km/h in stylised font
+00161,A,no,,,,foreign,alamy stock photo
+00162,600,no,,,,vi,
+00163,600,no,,,,vi,
+00165,A,no,,,,foreign,shutterstock photo
+00166,A,no,,,,foreign,stock photo
+00167,A,no,,,,foreign,alamy stock photo
+00169,600,no,,,,vi,
+00170,A,cut,RAPPEL,partly,warning_text,foreign,plate cut off at bottom
+00171,A,cut,"3,5t",partly,vehicle,foreign,plate cut off at bottom
+00172,A,no,,,,foreign,alamy stock photo
+00173,A,cut,RAPPEL,partly,warning_text,foreign,plate cut at bottom
+00174,A,no,,,,foreign,
+00175,A,no,,,,foreign,CanStock photo
+00176,A,yes,RAPPEL,yes,warning_text,foreign,
+00178,A,no,,,,foreign,
+00179,A,cut,RAPPEL,partly,warning_text,foreign,"pixelated, cut at bottom"
+00180,A,yes,+ 3t5,partly,vehicle,foreign,blue plate cut at bottom; alamy stock photo
+00181,600,cut,+3t5,yes,vehicle,foreign,stock photo (alamy watermark); two signs 90/70 stacked; blue plate clipped at bottom
+00182,A,no,,,,foreign,
+00183,600,cut,RAPPEL,yes,other,foreign,plate clipped at bottom
+00186,A,no,,,,vi,
+00187,A,no,,,,foreign,
+00188,A,no,,,,foreign,
+00189,A,no,,,,foreign,
+00190,A,no,,,,foreign,
+00192,A,no,,,,vi,traffic light
+00193,A,no,,,,foreign,
+00194,600,no,,,,vi,
+00195,A,no,,,,foreign,
+00198,A,no,,,,vi,
+00199,A,no,,,,vi,
+00200,A,no,,,,vi,
+00201,A,cut,"CẤM / XE > 16 CHỖ / XE > 2,5t",yes,vehicle,vi,plate bottom edge at crop limit; same scene as 00202
+00202,A,cut,"CẤM / XE > 16 CHỖ / XE > 2,5t",yes,vehicle,vi,bottom edge at crop limit
+00204,A,cut,"CẤM / XE > 16 CHỖ / XE > 2,5t",yes,vehicle,vi,bottom edge at crop limit
+00205,A,cut,"CẤM / XE > 16 CHỖ / XE > 2,5t",yes,vehicle,vi,bottom edge at crop limit
+00206,A,cut,"CẤM / XE > 16 CHỖ / XE > 2,5t",yes,vehicle,vi,bottom edge at crop limit
+00207,600,no,,,,vi,
+00208,A,cut,"CẤM / XE > 1? CHỖ / XE > 2,5t",partly,vehicle,vi,bottom edge at crop limit; 16/18 ambiguous
+00209,A,cut,"CẤM / XE > 16 CHỖ / XE > 2,5t",yes,vehicle,vi,bottom edge at crop limit
+00210,A,cut,[xe khách] > 24 CHỖ,partly,vehicle,vi,bus pictogram + text; bottom cut; blurry
+00211,A,cut,[xe khách] > 24 CHỖ,partly,vehicle,vi,bus pictogram + text; bottom cut; blurry
+00212,A,cut,[xe khách] > ?? CHỖ,no,vehicle,vi,very blurry
+00213,A,cut,[xe khách] > 24 CHỖ,partly,vehicle,vi,bus pictogram + text; bottom cut; blurry
+00214,A,cut,[xe khách] > 24 CHỖ,partly,vehicle,vi,bus pictogram + text; bottom cut; blurry
+00215,A,cut,[xe khách] > 24 CHỖ,partly,vehicle,vi,bus pictogram + text; bottom cut; blurry
+00216,A,cut,[xe khách] > 24 CHỖ,partly,vehicle,vi,bus pictogram + text; bottom cut; blurry
+00218,A,no,,,,vi,
+00219,A,no,,,,vi,
+00220,A,cut,ĐỐI VỚI XE Ô TÔ > 16 CHỖ NGỒI / CẤM ĐỖ CẢ NGÀY CHẴN VÀ NGÀY LẺ,partly,vehicle,vi,blue plate cut at bottom; same scene as 00221-00223
+00221,A,cut,ĐỐI VỚI XE Ô TÔ > 16 CHỖ NGỒI / CẤM ĐỖ CẢ NGÀY CHẴN VÀ NGÀY LẺ,partly,vehicle,vi,blue plate cut at bottom
+00222,A,cut,ĐỐI VỚI XE Ô TÔ > 16 CHỖ NGỒI / CẤM ĐỖ CẢ NGÀY CHẴN VÀ NGÀY LẺ,partly,vehicle,vi,blue plate cut at bottom
+00223,A,cut,ĐỐI VỚI XE Ô TÔ > 16 CHỖ NGỒI / CẤM ĐỖ CẢ NGÀY CHẴN VÀ NGÀY LẺ,partly,vehicle,vi,blue plate cut at bottom
+00224,A,cut,ĐỐI VỚI XE Ô TÔ > 16 CHỖ NGỒI / CẤM ĐỖ CẢ NGÀY CHẴN VÀ NGÀY LẺ,partly,vehicle,vi,blue plate; same scene as 00220-00223; bottom edge at crop limit
+00225,A,cut,[xe khách] ≤7 CHỖ,partly,vehicle,vi,plate cut at right and bottom; same as 00226/00228
+00226,A,cut,[xe khách] ≤7 CHỖ,partly,vehicle,vi,plate cut at right and bottom
+00227,600,cut,[xe con] ≤7 CHỖ,partly,vehicle,vi,plate clipped at right and bottom; same type as 02341
+00228,A,cut,[xe khách] ≤7 CHỖ,partly,vehicle,vi,plate cut at right and bottom
+00229,600,yes,[xe buýt] 1? CHỖ,partly,vehicle,vi,small blurry plate
+00230,600,yes,?,no,other,vi,"small plate under sign, text unreadable"
+00234,A,yes,[xe khách] ≤7 CHỖ?,no,vehicle,vi,"small plate between two signs, very blurry; further small text below unreadable"
+00235,A,yes,[xe ô tô] / [xe tải] / [xe khách] ≤? CHỖ,no,vehicle,vi,right plate with 3 pictograms; left plate partially visible [xe khách]
+00236,A,yes,[xe khách] ≤7 CHỖ?,no,vehicle,vi,blurry plate under no-parking sign
+00238,A,yes,↑ 200m ↑,yes,distance,vi,
+00239,A,yes,↑ 200m ↑,yes,distance,vi,
+00242,A,yes,↑ 200m ↑,yes,distance,vi,
+00243,A,no,,,,vi,blue street-name board ĐƯỜNG NGÕ ĐẾN
+00244,A,no,,,,vi,street-name board
+00245,A,no,,,,vi,street-name board
+00246,A,no,,,,vi,street-name board
+00247,A,no,,,,vi,street-name board
+00248,A,no,,,,vi,street-name board
+00249,600,yes,↑ 200m ↑,yes,distance,vi,
+00250,A,no,,,,vi,street-name board
+00251,A,no,,,,vi,street-name board
+00252,A,no,,,,vi,street-name board
+00253,A,yes,"[xe khách] > 30 CHỖ // [xe tải] 1,5t",partly,vehicle,vi,"two stacked small plates, blurry"
+00254,A,yes,"[xe khách] > 30 CHỖ // [xe tải] 1,5t",partly,vehicle,vi,two stacked plates; small line above bus pictogram unreadable; same scene as 00253
+00255,A,no,,,,vi,
+00256,A,no,,,,vi,
+00258,A,no,,,,vi,
+00260,A,yes,06:00-07:30 / 11:30-13:30 / 16:30-19:00,yes,time,vi,same plate as 00261
+00261,A,yes,06:00-07:30 / 11:30-13:30 / 16:30-19:00,yes,time,vi,
+00263,A,yes,06:00-07:30 / 11:30-13:30 / 16:30-19:00,yes,time,vi,bottom edge at crop limit
+00266,A,yes,06:00-07:30 / 11:30-13:30 / 16:30-19:00,yes,time,vi,bottom edge at crop limit
+00267,A,no,,,,vi,
+00269,A,yes,↑ 200m ↑,yes,distance,vi,
+00273,A,no,,,,vi,blurry
+00274,A,no,,,,vi,blurry
+00275,600,no,,,,vi,
+00276,A,no,,,,vi,
+00277,A,no,,,,vi,
+00278,A,no,,,,vi,
+00279,A,no,,,,vi,
+00281,A,no,,,,vi,green shop board below
+00282,A,cut,CẤM XE / Ô TÔ > 16 CHỖ,partly,vehicle,vi,blue plate cut at bottom; blurry
+00284,A,no,,,,vi,green shop board below
+00285,A,no,,,,vi,green shop board below
+00286,A,yes,CẤM XE / Ô TÔ > 16 CHỖ,yes,vehicle,vi,blue plate
+00288,A,yes,↑ 200m ↑,yes,distance,vi,
+00289,A,no,,,,vi,green shop board below
+00290,A,yes,CẤM XE / Ô TÔ > 16 CHỖ,yes,vehicle,vi,blue plate
+00292,A,cut,? XE,no,vehicle,vi,blue plate mostly out of crop and occluded
+00294,A,no,,,,vi,green shop board below
+00295,A,yes,CẤM XE / Ô TÔ > 16 CHỖ,partly,vehicle,vi,"blue plate, blurry"
+00301,A,yes,6:00 - ??:00 / 16:00 - 2?:00,partly,time,vi,tiny
+00302,A,no,,,,vi,
+00303,A,no,,,,vi,
+00308,A,no,,,,vi,street-name board in background
+00310,A,yes,CHÚ Ý QUAN SÁT,yes,warning_text,vi,plate wider than crop
+00311,600,yes,[xe buýt] / NGOẠI LỆ / Except,yes,exception,vi,bilingual Vietnamese/English plate
+00319,A,no,,,,vi,
+00326,600,no,,,,vi,
+00327,A,yes,6:00-22:00,yes,time,vi,
+00329,A,yes,6:00-22:00,yes,time,vi,
+00332,A,yes,[camera] TUYẾN ĐƯỜNG CÓ / GIÁM SÁT XỬ PHẠT / BẰNG CAMERA,partly,warning_text,vi,blue plate under no-stopping sign
+00336,A,no,,,,vi,
+00345,A,yes,6:00 - 9:00 / 16:00 - 20:00,yes,time,vi,bottom edge at crop limit
+00348,A,cut,CẤM / XE 2 VÀ 3 BÁNH / 9:00 - 1?:00,partly,vehicle,vi,red plate cut at bottom; second sign (no-stopping) above
+00355,600,no,,,,vi,
+00356,600,no,,,,vi,
+00357,A,no,,,,vi,
+00358,A,no,,,,vi,blue lane sign
+00365,A,no,,,,vi,
+00366,A,no,,,,vi,
+00370,A,yes,6:00 - 22:00,yes,time,vi,bottom edge at crop limit
+00371,A,no,,,,vi,"blue lane-arrow sign, not a plate"
+00372,A,yes,6:00 - 22:00,yes,time,vi,
+00373,A,no,,,,vi,blue lane-arrow sign
+00380,A,no,,,,vi,
+00390,A,no,,,,vi,
+00391,A,no,,,,vi,
+00396,A,cut,"[xe tải] 2,5t / 6:00 - 22:00 // [xe tải] ≤2,5t / 6:00 - 9:00 / 16:00 - 20:00",partly,vehicle,vi,"two plates side by side, bottom cut; same scene as 00087"
+00400,600,yes,[xe máy] // [xe con],yes,vehicle,vi,two small stacked plates under blue U-turn sign
+00401,A,no,,,,vi,"priority-road diamond sign below, not a plate"
+00402,A,no,,,,vi,priority-road diamond sign below
+00403,A,no,,,,vi,shop board in background
+00404,A,yes,6:00 - 22:00,partly,time,vi,top and bottom edges cut
+00405,A,yes,6:00 - 22:00,partly,time,vi,bottom cut
+00408,600,yes,9:00 - 16:00 / 21:00 - 6:00,yes,time,vi,
+00410,A,yes,9:00 - 16:00 / 21:00 - 6:00,yes,time,vi,
+00412,600,cut,6:00 - 9:00 / 16:00 - 21:00,yes,time,vi,bottom clipped
+00417,600,no,,,,vi,blue street-name board
+00418,A,no,,,,vi,alley name board HẺM 38 below
+00420,A,cut,CẤM XE 0? BÁNH,partly,vehicle,vi,bottom cut; blurry
+00422,A,yes,CH? Ý QUAN SÁT // CH? Ý XE RẼ PHẢI,partly,warning_text,vi,two small red plates stacked; partly hidden by pole
+00428,A,cut,[xe tải] // [xe tải],no,vehicle,vi,"two stacked plates with truck pictograms only, bottom cut; text (if any) unseen"
+00431,A,cut,CHÚ Ý QU... // CHÚ Ý XE ...,no,warning_text,vi,red plates at right edge cut off; same scene as 00422
+00433,A,no,,,,vi,
+00435,A,no,,,,vi,
+00436,A,yes,CẤM XE 02 BÁNH,yes,vehicle,vi,bottom cut
+00437,A,no,,,,vi,blue hospital direction sign
+00444,600,yes,"[xe tải] 2,5t / ?:00 - 22:00 // [xe tải] ?2,5t / ?:00 - 9:00 / 16:00 - 20:00",partly,vehicle,vi,"two plates side by side, blurry; same layout as 03701"
+00447,A,cut,[xe tải] ??? // [xe tải] ???,no,vehicle,vi,"two plates at crop bottom, mostly cut"
+00456,A,yes,CẤM XE 02 BÁNH,yes,vehicle,vi,bottom cut
+00460,A,no,,,,vi,
+00461,A,yes,CẤM XE 02 BÁNH,yes,vehicle,vi,bottom cut
+00463,A,no,,,,vi,
+00464,A,yes,CHÚ Ý / QUAN SÁT,yes,warning_text,vi,
+00466,A,yes,CHÚ Ý / QUAN SÁT,yes,warning_text,vi,
+00472,A,cut,CHÚ Ý / ...,no,warning_text,vi,plate mostly below crop
+00476,A,no,,,,vi,
+00477,A,yes,[xe tải] 25T / [xe tải] 33T / [xe tải] 37T,yes,vehicle,vi,bottom edge at crop limit
+00480,A,yes,[xe tải] 25T / [xe tải] 33T / [xe tải] 37T,yes,vehicle,vi,same scene as 00032
+00481,A,yes,[xe tải] 25T / [xe tải] 33T / [xe tải] 37T,yes,vehicle,vi,same scene as 00032
+00482,A,yes,[xe tải] 25T / [xe tải] 33T / [xe tải] 37T,yes,vehicle,vi,same scene as 00032
+00483,A,yes,[xe tải] 25T / [xe tải] 33T / [xe tải] 37T,yes,vehicle,vi,same scene as 00032
+00484,A,yes,[xe tải] 25T / [xe tải] 33T / [xe tải] 37T,yes,vehicle,vi,same scene as 00032
+00488,A,no,,,,vi,
+00490,A,yes,↑ 150m ↑,yes,distance,vi,plate slightly cut at bottom/right; same as 00495
+00491,A,yes,↑ 1300M ↑,yes,distance,vi,
+00492,A,yes,↑ 1300M ↑,yes,distance,vi,another small sign + plate in background
+00493,A,yes,↑ 500M ↑,partly,distance,vi,blurry
+00494,A,no,,,,vi,
+00495,A,yes,↑ 150m ↑,yes,distance,vi,
+00496,A,no,,,,vi,
+00497,A,no,,,,vi,
+00498,A,no,,,,vi,dark
+00499,A,no,,,,vi,dark
+00500,A,no,,,,vi,
+00501,A,no,,,,vi,
+00502,A,no,,,,vi,
+00503,A,no,,,,vi,
+00506,A,yes,↑ 150m ↑,yes,distance,vi,bottom cut
+00507,A,yes,↑ 150m ↑,yes,distance,vi,bottom cut
+00508,A,no,,,,vi,
+00509,A,no,,,,vi,
+00510,A,no,,,,vi,
+00511,A,yes,↑ 150m ↑,yes,distance,vi,
+00512,A,no,,,,vi,
+00515,A,no,,,,vi,
+00516,A,no,,,,vi,
+00517,A,no,,,,vi,
+00526,A,no,,,,vi,
+00528,A,no,,,,vi,
+00530,A,no,,,,vi,
+00531,A,yes,↑ ???? ↑,no,distance,vi,pixelated distance plate (probably like 00491)
+00533,600,no,,,,vi,
+00534,A,no,,,,vi,shop banner below
+00535,A,no,,,,vi,shop banner below
+00536,A,yes,[xe tải] 25T / [xe tải] 33T / [xe tải] 37T,yes,vehicle,vi,same scene as 00032
+00539,A,yes,CHÚ Ý / QUAN SÁT,partly,warning_text,vi,blurry
+00541,A,yes,CHÚ Ý / QUAN SÁT,partly,warning_text,vi,blurry
+00543,A,yes,CHÚ Ý / QUAN SÁT,partly,warning_text,vi,blurry
+00544,A,yes,CHÚ Ý / QUAN SÁT,partly,warning_text,vi,blurry
+00547,A,yes,CHÚ Ý / QUAN SÁT,partly,warning_text,vi,blurry
+00548,A,yes,CHÚ Ý / QUAN SÁT,partly,warning_text,vi,blurry
+00551,A,yes,CHÚ Ý / QUAN SÁT,partly,warning_text,vi,blurry
+00553,A,yes,CHÚ Ý / QUAN SÁT,yes,warning_text,vi,
+00554,A,yes,CHÚ Ý / QUAN SÁT,yes,warning_text,vi,
+00555,A,yes,?:00 - 2?:00,partly,time,vi,blurry; same scene as 00004
+00556,A,yes,?:?? - ??:??,no,time,vi,very blurry
+00557,600,yes,?:?? - ??:??,partly,time,vi,very blurry time plate
+00558,A,no,,,,vi,
+00559,A,yes,?:00 - 2?:00,partly,time,vi,blurry
+00560,A,yes,?:00 - 2?:00,partly,time,vi,blurry
+00561,A,yes,?:00 - 2?:00,partly,time,vi,blurry
+00562,A,yes,?:00 - 2?:00,partly,time,vi,blurry
+00563,600,yes,6:00 - 22:00,partly,time,vi,very blurry
+00564,A,yes,?:00 - 2?:00,partly,time,vi,blurry
+00565,A,yes,?:00 - 2?:00,partly,time,vi,blurry
+00566,A,yes,?:00 - 2?:00,partly,time,vi,blurry
+00567,600,yes,6:00 - 22:00,partly,time,vi,very blurry
+00568,A,yes,?:00 - 2?:00,partly,time,vi,blurry; right edge cut
+00569,600,no,,,,vi,
+00570,A,yes,?:?? - 2?:??,no,time,vi,very blurry
+00571,A,yes,?:?? - 2?:??,no,time,vi,very blurry
+00576,A,no,,,,vi,
+00577,A,yes,?:?? - 2?:00,no,time,vi,blurry
+00578,A,yes,?:?? - 2?:00,no,time,vi,blurry
+00579,600,no,,,,vi,
+00582,600,no,,,,vi,
+00584,A,yes,6:00 - 22:00,partly,time,vi,blurry
+00585,A,yes,6:00 - 22:00,partly,time,vi,blurry
+00588,A,yes,6:00 - 22:00,partly,time,vi,blurry
+00590,A,yes,6:00 - 22:00,yes,time,vi,
+00591,600,yes,6:00 - 22:00,partly,time,vi,plate bottom touches crop edge
+00594,A,yes,6:00 - 22:00,yes,time,vi,
+00596,A,yes,6:00 - 22:00,yes,time,vi,
+00597,A,yes,6:00 - 22:00,yes,time,vi,
+00599,A,yes,6:00 - 22:00,yes,time,vi,
+00600,A,yes,CHÚ Ý / QUAN SÁT,yes,warning_text,vi,second warning sign above
+00601,A,yes,CHÚ Ý / QUAN SÁT,yes,warning_text,vi,second warning sign above
+00603,A,yes,CHÚ Ý / QUAN SÁT,yes,warning_text,vi,second warning sign above
+00605,A,yes,CHÚ Ý / QUAN SÁT,yes,warning_text,vi,second warning sign above
+00607,A,no,,,,vi,
+00609,A,no,,,,vi,
+00610,A,no,,,,vi,
+00617,A,no,,,,vi,
+00618,A,no,,,,vi,
+00619,600,no,,,,vi,
+00620,A,no,,,,vi,
+00621,A,no,,,,vi,
+00622,A,no,,,,vi,
+00623,A,no,,,,vi,
+00624,A,no,,,,vi,
+00626,A,no,,,,vi,
+00627,A,no,,,,vi,
+00628,A,no,,,,vi,
+00631,A,yes,6:00 - 22:00,partly,time,vi,blurry
+00633,A,yes,6:00 - 22:00,partly,time,vi,blurry
+00635,A,yes,6:00 - 22:00,partly,time,vi,blurry
+00637,600,yes,6:00 - 22:00,yes,time,vi,
+00639,A,yes,6:00 - 22:00,yes,time,vi,
+00640,A,yes,6:00 - 22:00,yes,time,vi,
+00641,A,yes,6:00 - 22:00,partly,time,vi,small; no-stopping sign above
+00643,600,yes,6:00 - 22:00,partly,time,vi,blurry
+00644,A,yes,6:00 - 22:00,partly,time,vi,blurry
+00647,A,yes,6:00 - 22:00,yes,time,vi,
+00648,A,no,,,,vi,
+00651,A,yes,CHÚ Ý / QUAN SÁT,yes,warning_text,vi,second warning sign above
+00652,A,yes,CHÚ Ý / QUAN SÁT,yes,warning_text,vi,second warning sign above
+00654,A,cut,CHÚ Ý / ...,partly,warning_text,vi,plate cut at bottom; second warning sign above
+00655,A,yes,CHÚ Ý / QUAN SÁT,yes,warning_text,vi,
+00660,A,yes,06:00-22:00 // XE PHỤC VỤ / KHU CÔNG NGHỆ CAO / ĐƯỢC PHÉP LƯU THÔNG,partly,time,vi,"time plate readable-ish, second blue plate below blurry"
+00661,A,no,,,,vi,another sign's time plate (...22:00) cut at left edge; blue board right
+00662,A,yes,06:00-22:00 // XE PHỤC VỤ / KHU CÔNG NGHỆ CAO / ĐƯỢC PHÉP LƯU THÔNG,partly,time,vi,"time plate + blue plate below, blurry"
+00663,A,yes,06:00-22:00 // XE PHỤC VỤ / KHU CÔNG NGHỆ CAO / ĐƯỢC PHÉP LƯU THÔNG,partly,time,vi,"time plate + blue plate below, blurry"
+00664,A,yes,06:00-22:00 // XE PHỤC VỤ / KHU CÔNG NGHỆ CAO / ĐƯỢC PHÉP LƯU THÔNG,partly,time,vi,two plates (time + blue exception plate); blue plate blurry
+00665,A,yes,[ô tô con] / [xe khách],yes,vehicle,vi,pictogram-only plate; same scene as 00669
+00666,A,yes,[ô tô con] / [xe khách],yes,vehicle,vi,pictogram-only plate
+00667,A,yes,[xe van] / [xe tải],partly,vehicle,vi,pictogram-only plate; bottom cut
+00668,A,yes,[xe van] / [xe tải],yes,vehicle,vi,pictogram-only plate
+00669,A,yes,[ô tô con] / [xe khách],yes,vehicle,vi,pictogram-only plate
+00670,A,yes,[xe van] / [xe tải],partly,vehicle,vi,pictogram-only plate; bottom cut
+00671,A,yes,[xe van] / [xe tải],partly,vehicle,vi,pictogram-only plate; bottom cut
+00672,A,yes,[ô tô con] / [xe khách],yes,vehicle,vi,pictogram-only plate
+00673,A,yes,[xe van] / [xe tải],yes,vehicle,vi,pictogram-only plate
+00674,A,yes,[xe van] / [xe tải],partly,vehicle,vi,pictogram-only plate; bottom cut
+00675,A,yes,[xe van] / [xe tải],partly,vehicle,vi,pictogram-only plate; bottom cut
+00676,A,yes,CẤM / XE 02 VÀ 03 BÁNH,partly,vehicle,vi,blurry
+00677,A,yes,CẤM / XE 02 VÀ 03 BÁNH,partly,vehicle,vi,blurry
+00678,A,yes,CẤM / XE 02 VÀ 03 BÁNH,partly,vehicle,vi,blurry
+00680,A,no,,,,vi,"second sign below (no-entry), not a plate"
+00681,A,yes,CẤM / XE 02 VÀ 03 BÁNH,partly,vehicle,vi,blurry
+00682,A,no,,,,vi,second sign below
+00683,A,no,,,,vi,second sign below
+00684,A,yes,CẤM / XE 02 VÀ 03 BÁNH,partly,vehicle,vi,blurry
+00685,A,no,,,,vi,second sign (no-entry) below
+00686,A,yes,CẤM / XE 02 VÀ 03 BÁNH,partly,vehicle,vi,bottom blurry/cut
+00687,A,no,,,,vi,second sign below
+00688,A,yes,CẤM / XE 02 VÀ 03 BÁNH,partly,vehicle,vi,bottom blurry/cut
+00689,A,no,,,,vi,second sign below
+00690,A,yes,CẤM / XE 02 VÀ 03 BÁNH,yes,vehicle,vi,bottom edge at crop limit
+00692,A,yes,CẤM / XE 02 VÀ 03 BÁNH,yes,vehicle,vi,bottom edge at crop limit
+00694,A,yes,CẤM / XE 02 VÀ 03 BÁNH,yes,vehicle,vi,
+00696,A,no,,,,vi,second sign below
+00697,A,yes,CẤM / XE 02 VÀ 03 BÁNH,yes,vehicle,vi,bottom edge at crop limit
+00699,A,yes,CẤM / XE 02 VÀ 03 BÁNH,yes,vehicle,vi,bottom edge at crop limit
+00700,600,cut,CẤM / XE 02 VÀ 03 BÁNH,yes,vehicle,vi,plate bottom edge clipped
+00701,A,yes,CẤM / XE 02 VÀ 03 BÁNH,yes,vehicle,vi,bottom edge at crop limit
+00702,A,yes,CẤM / XE 02 VÀ 03 BÁNH,yes,vehicle,vi,bottom edge at crop limit
+00703,A,yes,CẤM / XE 02 VÀ 03 BÁNH,yes,vehicle,vi,bottom edge at crop limit
+00704,A,yes,CẤM / XE 02 VÀ 03 BÁNH,yes,vehicle,vi,bottom edge at crop limit
+00705,A,yes,CẤM / XE 02 VÀ 03 BÁNH,yes,vehicle,vi,bottom edge at crop limit
+00711,A,no,,,,vi,
+00713,A,no,,,,vi,
+00714,A,no,,,,vi,
+00716,A,no,,,,vi,
+00718,A,no,,,,vi,
+00719,A,no,,,,vi,
+00720,A,no,,,,vi,
+00723,A,no,,,,vi,"training-school banner below, not a plate"
+00724,A,no,,,,vi,training-school banner below
+00725,A,no,,,,vi,training-school banner below
+00727,A,no,,,,vi,training-school banner below
+00728,600,no,,,,vi,
+00731,A,no,,,,vi,
+00732,A,yes,CHÚ Ý QUAN SÁT,yes,warning_text,vi,plate wider than crop
+00733,A,yes,CHÚ Ý QUAN SÁ?,partly,warning_text,vi,plate wider than crop; last letter cut
+00734,A,yes,CHÚ Ý QUAN SÁT,yes,warning_text,vi,plate wider than crop
+00735,A,yes,CHÚ Ý QUAN SÁ?,partly,warning_text,vi,plate wider than crop; last letter cut
+00736,A,yes,CHÚ Ý QUAN SÁT,yes,warning_text,vi,plate wider than crop
+00737,A,yes,CHÚ Ý QUAN SÁT,yes,warning_text,vi,plate wider than crop
+00738,A,yes,CHÚ Ý QUAN SÁT,yes,warning_text,vi,plate wider than crop
+00740,600,no,,,,vi,
+00741,A,yes,CHÚ Ý QUAN SÁT,yes,warning_text,vi,plate wider than crop
+00742,A,yes,CHÚ Ý QUAN SÁT,yes,warning_text,vi,plate wider than crop
+00743,A,yes,CHÚ Ý QUAN SÁT,yes,warning_text,vi,plate wider than crop
+00745,A,yes,CHÚ Ý QUAN SÁT,yes,warning_text,vi,plate wider than crop
+00747,A,yes,[xe tải] 25T / [xe tải] 33T / [xe tải] 37T,yes,vehicle,vi,same scene as 00032; bottom edge at crop limit
+00748,A,yes,↑ 1?00M ↑,partly,distance,vi,blurry; another small sign in background
+00749,A,yes,[xe tải] 25T / [xe tải] 33T / [xe tải] 37T,yes,vehicle,vi,same scene as 00032; bottom edge at crop limit
+00750,A,yes,[xe tải] 25T / [xe tải] 33T / [xe tải] 37T,yes,vehicle,vi,same scene as 00032
+00751,A,yes,[xe tải] 25T / [xe tải] 33T / [xe tải] 37T,yes,vehicle,vi,same scene as 00032
+00752,A,yes,[xe tải] 25T / [xe tải] 33T / [xe tải] 37T,yes,vehicle,vi,same scene as 00032
+00753,A,yes,[xe tải] 25T / [xe tải] 33T / [xe tải] 37T,partly,vehicle,vi,same scene as 00032; small
+00754,A,yes,[xe tải] 25T / [xe tải] 33T / [xe tải] 37T,yes,vehicle,vi,same scene as 00032; small
+00755,A,yes,[xe tải] 25T / [xe tải] 33T / [xe tải] 37T,partly,vehicle,vi,same scene as 00032; blurry
+00756,A,yes,[xe tải] 25T / [xe tải] 33T / [xe tải] 37T,partly,vehicle,vi,same scene as 00032; blurry
+00762,A,yes,CHÚ Ý QUAN SÁT,yes,warning_text,vi,plate wider than crop
+00771,A,yes,CHÚ Ý QUAN SÁT,yes,warning_text,vi,plate wider than crop
+00780,A,no,,,,vi,
+00781,A,yes,CHÚ Ý QUAN SÁT,yes,warning_text,vi,plate wider than crop
+00782,A,no,,,,vi,
+00783,A,no,,,,vi,
+00784,A,no,,,,vi,
+00787,A,no,,,,vi,
+00789,A,no,,,,vi,
+00790,A,yes,CHÚ Ý QUAN SÁT,yes,warning_text,vi,plate wider than crop
+00796,600,cut,CHÚ Ý QUAN SÁT,yes,warning_text,vi,plate clipped at both sides/bottom
+00799,A,no,,,,vi,
+00800,A,no,,,,vi,
+00801,A,no,,,,vi,
+00802,A,no,,,,vi,
+00803,A,no,,,,vi,
+00804,A,no,,,,vi,
+00805,A,no,,,,vi,
+00807,A,no,,,,vi,
+00809,A,no,,,,vi,
+00810,A,no,,,,vi,
+00811,A,no,,,,vi,
+00812,A,no,,,,vi,
+00813,A,no,,,,vi,
+00818,600,no,,,,vi,
+00845,A,yes,CẤM / XE 02 VÀ 03 BÁNH,partly,vehicle,vi,blurry
+00846,A,yes,CẤM / XE 02 VÀ 03 BÁNH,partly,vehicle,vi,blurry
+00849,A,yes,CẤM / XE 02 VÀ 03 BÁNH,partly,vehicle,vi,blurry
+00850,A,yes,CẤM / XE 02 VÀ 03 BÁNH,partly,vehicle,vi,blurry; bottom edge at crop limit
+00851,A,yes,CẤM / XE 02 VÀ 03 BÁNH,partly,vehicle,vi,blurry; bottom edge at crop limit
+00854,A,no,,,,vi,
+00855,A,no,,,,vi,
+00859,A,yes,PHÍA TRƯỚC CÓ / MÔ GIẢM TỐC / CÁC PHƯƠNG TIỆN / GIẢM TỐC ĐỘ,yes,warning_text,vi,same text as 00047
+00860,A,yes,PHÍA TRƯỚC CÓ / MÔ GIẢM TỐC / CÁC PHƯƠNG TIỆN / GIẢM TỐC ĐỘ,yes,warning_text,vi,
+00861,A,yes,PHÍA TRƯỚC CÓ / MÔ GIẢM TỐC / CÁC PHƯƠNG TIỆN / GIẢM TỐC ĐỘ,yes,warning_text,vi,
+00862,A,yes,PHÍA TRƯỚC CÓ / MÔ GIẢM TỐC / CÁC PHƯƠNG TIỆN / GIẢM TỐC ĐỘ,yes,warning_text,vi,
+00863,A,yes,CHÚ Ý QUAN SÁT,yes,warning_text,vi,plate wider than crop
+00864,A,yes,CHÚ Ý QUAN SÁT,yes,warning_text,vi,plate wider than crop
+00865,A,yes,CHÚ Ý QUAN SÁT,yes,warning_text,vi,plate wider than crop
+00866,A,yes,CHÚ Ý QUAN SÁT,yes,warning_text,vi,plate wider than crop
+00867,A,yes,CHÚ Ý QUAN SÁT,yes,warning_text,vi,plate wider than crop
+00868,A,yes,PHÍA TRƯỚC CÓ / MÔ GIẢM TỐC / CÁC PHƯƠNG TIỆN / GIẢM TỐC ĐỘ,partly,warning_text,vi,blurry
+00869,A,yes,PHÍA TRƯỚC CÓ / MÔ GIẢM TỐC / CÁC PHƯƠNG TIỆN / GIẢM TỐC ĐỘ,partly,warning_text,vi,blurry
+00870,A,yes,PHÍA TRƯỚC CÓ / MÔ GIẢM TỐC / CÁC PHƯƠNG TIỆN / GIẢM TỐC ĐỘ,partly,warning_text,vi,blurry
+00871,A,yes,PHÍA TRƯỚC CÓ / MÔ GIẢM TỐC / CÁC PHƯƠNG TIỆN / GIẢM TỐC ĐỘ,partly,warning_text,vi,blurry
+00873,A,yes,PHÍA TRƯỚC CÓ / MÔ GIẢM TỐC / CÁC PHƯƠNG TIỆN / GIẢM TỐC ĐỘ,partly,warning_text,vi,blurry
+00874,A,no,,,,vi,
+00875,A,yes,PHÍA TRƯỚC CÓ / MÔ GIẢM TỐC / CÁC PHƯƠNG TIỆN / GIẢM TỐC ĐỘ,yes,warning_text,vi,
+00876,A,yes,PHÍA TRƯỚC CÓ / MÔ GIẢM TỐC / CÁC PHƯƠNG TIỆN / GIẢM TỐC ĐỘ,yes,warning_text,vi,
+00877,A,yes,[xe tải] // TRỪ XE PHỤC VỤ / TRONG KHU C?C,partly,exception,vi,"two stacked plates (truck pictogram, then exception text); lower plate blurry and cut"
+00890,A,no,,,,vi,blue lane sign
+00891,600,no,,,,vi,
+00894,A,yes,CẤM / ???,no,vehicle,vi,"faint, low contrast"
+00895,A,yes,CẤM / ???,no,vehicle,vi,"faint, low contrast"
+00896,A,yes,CẤM / XE 02 VÀ 03 BÁNH,partly,vehicle,vi,blurry
+00897,A,yes,CẤM / XE 02 VÀ 03 BÁNH,partly,vehicle,vi,blurry
+00898,A,no,,,,vi,blue lane sign
+00900,A,cut,CẤM / XE 02 VÀ 03 BÁNH,partly,vehicle,vi,plate cut at bottom; blurry
+00901,600,cut,CẤM / XE 02 VÀ 03 BÁNH,partly,vehicle,vi,same plate as 00700 (possibly dup); bottom clipped
+00902,A,no,,,,vi,
+00903,600,no,,,,vi,
+00904,A,no,,,,vi,
+00906,A,yes,PHÍA TRƯỚC CÓ / MÔ GIẢM TỐC / CÁC PHƯƠNG TIỆN / GIẢM TỐC ĐỘ,partly,warning_text,vi,"blurry, dark"
+00907,A,yes,PHÍA TRƯỚC CÓ / MÔ GIẢM TỐC / CÁC PHƯƠNG TIỆN / GIẢM TỐC ĐỘ,partly,warning_text,vi,"blurry, dark"
+00908,A,yes,CẤM / XE 02 VÀ 03 BÁNH,partly,vehicle,vi,blurry
+00909,A,yes,PHÍA TRƯỚC CÓ / MÔ GIẢM TỐC / CÁC PHƯƠNG TIỆN / GIẢM TỐC ĐỘ,partly,warning_text,vi,"blurry, dark; right edge cut"
+00910,A,yes,CẤM / XE 02 VÀ 03 BÁNH,partly,vehicle,vi,blurry
+00912,A,cut,PHÍA TRƯỚC CÓ / MÔ GIẢM TỐ? / CÁC PHƯƠNG TIỆN / GIẢM TỐC Đ?,partly,warning_text,vi,plate cut at right; blurry
+00913,A,yes,CẤM / XE 02 VÀ 03 BÁNH,partly,vehicle,vi,blurry
+00914,A,yes,CẤM / XE 02 VÀ 03 BÁNH,partly,vehicle,vi,blurry
+00916,A,yes,CẤM / XE 02 VÀ 03 BÁNH,partly,vehicle,vi,blurry
+00918,A,yes,CẤM / XE 02 VÀ 03 BÁNH,partly,vehicle,vi,blurry; bottom edge at crop limit
+00920,A,yes,CẤM / XE 02 VÀ 03 BÁNH,partly,vehicle,vi,blurry; bottom edge at crop limit
+00921,A,yes,CẤM / XE 02 VÀ 03 BÁNH,partly,vehicle,vi,blurry; bottom edge at crop limit
+00922,600,cut,CẤM / XE 02 VÀ 03 BÁNH,yes,vehicle,vi,dup of 00700; bottom clipped
+00923,A,no,,,,vi,"blue direction board below, not a plate"
+00924,A,no,,,,vi,blue direction board below
+00925,A,no,,,,vi,"blue direction board below, not a plate"
+00926,A,no,,,,vi,blue direction board below
+00927,A,no,,,,vi,blue direction board below
+00928,A,no,,,,vi,blue direction board below
+00929,A,no,,,,vi,blue direction board below
+00931,A,no,,,,vi,standalone blue camera notice board TUYẾN ĐƯỜNG CÓ GIÁM SÁT XỬ PHẠT BẰNG CAMERA; no main sign above it
+00933,A,no,,,,vi,
+00934,A,no,,,,vi,standalone blue camera notice board; no main sign above it
+00938,A,no,,,,vi,
+00940,A,no,,,,vi,
+00941,A,yes,CẤM / XE 02 VÀ 03 BÁNH,yes,vehicle,vi,bottom edge at crop limit
+00943,A,yes,CẤM / XE 02 VÀ 03 BÁNH,yes,vehicle,vi,bottom edge at crop limit
+00944,A,yes,CẤM / XE 02 VÀ 03 BÁNH,yes,vehicle,vi,bottom edge at crop limit
+00945,A,yes,CẤM / XE 02 VÀ 03 BÁNH,yes,vehicle,vi,bottom edge at crop limit
+00946,A,yes,CẤM / XE 02 VÀ 03 BÁNH,yes,vehicle,vi,bottom edge at crop limit
+00947,A,yes,CẤM / XE 02 VÀ 03 BÁNH,yes,vehicle,vi,bottom edge at crop limit
+00948,A,yes,CHÚ Ý QUAN SÁT,yes,warning_text,vi,plate wider than crop
+00949,A,yes,CHÚ Ý QUAN SÁT,partly,warning_text,vi,plate mostly below crop; second warning sign below
+00950,A,yes,CHÚ Ý QUAN SÁT,yes,warning_text,vi,plate wider than crop
+00951,A,yes,CHÚ Ý QUAN SÁT,yes,warning_text,vi,plate wider than crop
+00952,A,yes,CHÚ Ý QUAN SÁT,yes,warning_text,vi,plate wider than crop
+00953,A,yes,CHÚ Ý QUAN SÁT,yes,warning_text,vi,plate wider than crop
+00954,A,yes,CHÚ Ý QUAN SÁT,yes,warning_text,vi,plate wider than crop
+00955,A,no,,,,vi,
+00956,A,no,,,,vi,
+00957,A,no,,,,vi,
+00958,A,no,,,,vi,
+00959,A,yes,CHÚ Ý / QUAN SÁT,yes,warning_text,vi,bottom cut
+00960,600,yes,CHÚ Ý / QUAN SÁT,yes,warning_text,vi,
+00961,A,yes,CHÚ Ý / QUAN SÁT,yes,warning_text,vi,bottom cut
+00962,A,yes,CHÚ Ý / QUAN SÁT,yes,warning_text,vi,
+00963,A,yes,CHÚ Ý / QUAN SÁT,yes,warning_text,vi,bottom cut
+00979,A,yes,[xe tải] >5T,partly,vehicle,vi,first plate; second plate below cut off; same scene as 01008
+00981,A,yes,[xe tải] >5T // ?:00 - ??:??,partly,vehicle,vi,two stacked plates: truck weight plate and time plate cut by crop and by awning
+00982,A,no,,,,vi,"small CHO THUÊ MẶT BẰNG notice, not a QCVN plate"
+00983,A,yes,[xe tải] >5T // 6:00 - 2?:??,partly,vehicle,vi,"two stacked plates, partly hidden by awning"
+00984,A,no,,,,vi,"small CHO THUÊ MẶT BẰNG notice, not a QCVN plate"
+00986,A,no,,,,vi,"small CHO THUÊ MẶT BẰNG notice, not a QCVN plate"
+00990,A,no,,,,vi,"small CHO THUÊ MẶT BẰNG notice, not a QCVN plate"
+00992,A,no,,,,vi,"small CHO THUÊ MẶT BẰNG notice, not a QCVN plate"
+00994,A,no,,,,vi,"small CHO THUÊ MẶT BẰNG notice, not a QCVN plate"
+00996,A,no,,,,vi,"small CHO THUÊ MẶT BẰNG notice, not a QCVN plate"
+00998,A,no,,,,vi,"small CHO THUÊ MẶT BẰNG notice, not a QCVN plate"
+00999,600,no,,,,vi,shop board CHO THUÊ MẶT BẰNG
+01002,A,no,,,,vi,"small CHO THUÊ MẶT BẰNG notice, not a QCVN plate"
+01004,A,no,,,,vi,"small CHO THUÊ MẶT BẰNG notice, not a QCVN plate"
+01008,A,yes,[xe tải] >5T / 6:00 - 22:00,yes,vehicle,vi,
+01009,A,no,,,,vi,"small CHO THUÊ MẶT BẰNG notice, not a QCVN plate"
+01010,A,yes,[xe tải] >5T / 6:00 - 22:00,yes,vehicle,vi,
+01011,A,no,,,,vi,"small CHO THUÊ MẶT BẰNG notice, not a QCVN plate"
+01012,A,no,,,,vi,"small CHO THUÊ MẶT BẰNG notice, not a QCVN plate"
+01013,A,yes,[xe tải] >5T / 6:00 - 22:00,yes,vehicle,vi,
+01014,A,yes,[xe tải] >5T / 6:00 - 22:00,yes,vehicle,vi,
+01015,A,no,,,,vi,"small CHO THUÊ MẶT BẰNG notice, not a QCVN plate"
+01016,A,yes,[xe tải] >5T / 6:00 - 22:00,yes,vehicle,vi,
+01017,A,no,,,,vi,"small CHO THUÊ MẶT BẰNG notice, not a QCVN plate"
+01018,A,yes,[xe tải] >5T / 6:00 - 22:00,yes,vehicle,vi,
+01020,A,yes,[xe tải] >5T / 6:00 - 22:00,yes,vehicle,vi,
+01021,A,yes,[xe tải] >5T / 6:00 - 22:00,yes,vehicle,vi,
+01022,A,cut,[xe tải] >5T,partly,vehicle,vi,plate mostly cut off (time line below crop)
+01025,A,cut,CHÚ Ý ...,no,warning_text,vi,red plate covered by green shop board
+01026,A,cut,CHÚ Ý ...,no,warning_text,vi,red plate covered by green shop board
+01027,A,cut,CHÚ Ý ...,no,warning_text,vi,red plate covered by green shop board
+01028,A,cut,CHÚ Ý ...,no,warning_text,vi,red plate covered by green shop board
+01029,A,cut,CHÚ Ý ...,no,warning_text,vi,red plate covered by green shop board
+01030,A,cut,CHÚ Ý ...,no,warning_text,vi,red plate covered by green shop board
+01031,A,yes,CHÚ Ý / QUAN SÁT,yes,warning_text,vi,
+01032,A,yes,CHÚ Ý / QUAN SÁT,yes,warning_text,vi,
+01033,A,yes,CHÚ Ý / QUAN SÁT,yes,warning_text,vi,
+01034,A,yes,CHÚ Ý / QUAN SÁT,yes,warning_text,vi,
+01035,A,yes,CHÚ Ý / QUAN SÁT,yes,warning_text,vi,
+01036,600,yes,CHÚ Ý / QUAN SÁT,yes,warning_text,vi,
+01039,600,yes,CHÚ Ý QUAN SÁT,yes,warning_text,vi,
+01040,A,yes,?HÚ Ý QUAN SÁ?,partly,warning_text,vi,plate wider than crop
+01041,A,no,,,,vi,"two warning signs stacked, no plate"
+01042,A,yes,CHÚ Ý QUAN SÁT,yes,warning_text,vi,plate wider than crop
+01043,A,yes,?HÚ Ý QUAN SÁT,partly,warning_text,vi,plate wider than crop
+01044,A,yes,?HÚ Ý QUAN S??,partly,warning_text,vi,plate wider than crop; right side cut
+01045,A,no,,,,vi,
+01046,A,no,,,,vi,
+01047,600,no,,,,vi,
+01049,A,yes,CHÚ Ý QUAN SÁ?,partly,warning_text,vi,blurry; plate wider than crop
+01050,A,yes,CHÚ Ý QUAN SÁ?,partly,warning_text,vi,blurry; plate wider than crop
+01051,A,yes,CHÚ Ý QUAN SÁ?,partly,warning_text,vi,blurry; plate wider than crop
+01052,A,yes,CHÚ Ý QUAN SÁT,yes,warning_text,vi,plate wider than crop
+01054,A,no,,,,vi,
+01055,A,yes,6:00 - 22:00,partly,time,vi,blurry
+01056,A,yes,6:00 - 22:00,partly,time,vi,blurry
+01057,A,yes,6:00 - 22:00,partly,time,vi,blurry
+01058,A,yes,6:00 - 22:00,partly,time,vi,blurry
+01059,A,yes,6:00 - 22:00,partly,time,vi,blurry
+01060,A,yes,6:00 - 22:00,partly,time,vi,blurry
+01061,A,yes,6:00 - 22:00,partly,time,vi,blurry
+01062,A,yes,6:00 - 22:00,partly,time,vi,blurry
+01063,A,yes,6:00 - 22:00,partly,time,vi,blurry
+01064,A,yes,6:00 - 22:00,partly,time,vi,blurry
+01065,600,yes,6:00 - 22:00,yes,time,vi,
+01066,A,yes,6:00 - 22:00,yes,time,vi,
+01067,A,yes,6:00 - 22:00,yes,time,vi,
+01068,A,yes,6:00 - 22:00,yes,time,vi,
+01069,A,yes,6:00 - 22:00,yes,time,vi,
+01070,A,yes,6:00 - 22:00,yes,time,vi,
+01071,A,yes,6:00 - 22:00,yes,time,vi,
+01072,A,yes,6:00 - 22:00,yes,time,vi,
+01073,A,yes,6:00 - 22:00,yes,time,vi,
+01074,A,yes,6:00 - 22:00,yes,time,vi,
+01075,A,yes,6:00 - 22:00,yes,time,vi,bottom edge at crop limit
+01076,600,yes,6:00 - 22:00,yes,time,vi,
+01077,A,yes,6:00 - 22:00,yes,time,vi,bottom edge at crop limit
+01078,A,yes,6:00 - 22:00,yes,time,vi,bottom edge at crop limit
+01079,A,yes,6:00 - 22:00,yes,time,vi,bottom edge at crop limit
+01080,A,yes,6:00 - 22:00,yes,time,vi,bottom edge at crop limit
+01081,A,cut,6:00 - ?,no,time,vi,plate cut at right and bottom
+01084,A,yes,CẤM / XE 2 VÀ 3 BÁNH,partly,vehicle,vi,"small, blurry"
+01090,A,yes,CẤM / XE 2 VÀ 3 BÁNH,yes,vehicle,vi,bottom edge at crop limit
+01092,A,yes,CẤM / XE 2 VÀ 3 BÁNH,yes,vehicle,vi,bottom edge at crop limit
+01093,A,yes,CẤM / XE 2 VÀ 3 BÁNH,yes,vehicle,vi,bottom edge at crop limit
+01094,A,yes,CẤM / XE 2 VÀ 3 BÁNH,yes,vehicle,vi,bottom edge at crop limit
+01096,600,yes,CẤM / XE 2 VÀ 3 BÁNH,partly,vehicle,vi,small red plate
+01097,A,yes,CẤM / XE 2 VÀ 3 BÁNH,yes,vehicle,vi,bottom edge at crop limit
+01098,A,yes,CẤM / XE 2 VÀ 3 BÁNH,partly,vehicle,vi,"small, blurry"
+01099,A,yes,CẤM / XE 2 VÀ 3 BÁNH,yes,vehicle,vi,bottom edge at crop limit
+01101,A,no,,,,vi,blue lane sign
+01102,A,yes,CẤM / XE 2 VÀ 3 BÁNH,yes,vehicle,vi,bottom edge at crop limit
+01103,A,yes,CẤM / XE 2 VÀ 3 BÁNH,yes,vehicle,vi,bottom edge at crop limit
+01104,A,yes,CẤM / XE 2 VÀ 3 BÁNH,yes,vehicle,vi,bottom edge at crop limit
+01105,A,yes,CHÚ Ý QUAN SÁT,yes,warning_text,vi,plate wider than crop
+01106,A,yes,CHÚ Ý QUAN SÁT,yes,warning_text,vi,plate wider than crop
+01107,A,yes,CHÚ Ý QUAN SÁT,yes,warning_text,vi,plate wider than crop
+01108,A,yes,CHÚ Ý QUAN SÁT,yes,warning_text,vi,plate wider than crop
+01109,A,yes,CHÚ Ý / QUAN SÁT,partly,warning_text,vi,blurry
+01110,A,yes,CHÚ Ý / QUAN SÁT,partly,warning_text,vi,blurry
+01111,A,yes,CHÚ Ý / QUAN SÁT,partly,warning_text,vi,blurry
+01112,A,yes,CHÚ Ý / QUAN SÁT,yes,warning_text,vi,
+01113,A,yes,CHÚ Ý / QUAN SÁT,yes,warning_text,vi,
+01114,600,yes,CHÚ Ý / QUAN SÁT,yes,warning_text,vi,bottom edge touches crop edge
+01115,A,yes,CHÚ Ý / QUAN SÁT,yes,warning_text,vi,
+01116,A,yes,CHÚ Ý / QUAN SÁT,yes,warning_text,vi,
+01118,A,no,,,,vi,
+01121,A,yes,CẤM / ???,no,vehicle,vi,"tiny plate, second line unreadable"
+01122,A,yes,??:?? - ??:?? / ??:?? - ??:??,no,time,vi,"two-line time plate, cut at right, blurry"
+01123,A,yes,CẤM / ???,no,vehicle,vi,"tiny plate, second line unreadable"
+01124,A,yes,CẤM / ???,no,vehicle,vi,blurry; plate cut at bottom
+01125,A,yes,CẤM / ???,no,vehicle,vi,"tiny plate, second line unreadable"
+01126,A,yes,CẤM / ???,no,vehicle,vi,"tiny plate, second line unreadable"
+01127,A,yes,CẤM / ???,no,vehicle,vi,"tiny plate, second line unreadable"
+01130,A,yes,CẤM / ???,no,vehicle,vi,"tiny plate, second line unreadable"
+01131,A,yes,CẤM / ???,no,vehicle,vi,"tiny plate, second line unreadable"
+01132,A,yes,CẤM / ???,no,vehicle,vi,"tiny plate, second line unreadable"
+01133,A,cut,CẤM / ...,no,vehicle,vi,plate cut at bottom; only CẤM visible
+01134,A,yes,CẤM / XE ?? ?? ????,no,vehicle,vi,blurry
+01135,A,cut,CẤM / ...,no,vehicle,vi,plate cut at bottom; only CẤM visible
+01138,A,no,,,,vi,
+01141,A,no,,,,vi,blue lane sign
+01154,A,yes,[xe van] / [xe tải],partly,vehicle,vi,"pictogram-only plate, blurry; same scene as 00667"
+01155,A,yes,CẤM / ???,no,vehicle,vi,"tiny plate, second line unreadable"
+01156,A,yes,[xe van] / [xe tải],partly,vehicle,vi,"pictogram-only plate, blurry; same scene as 00667"
+01157,A,yes,[ô tô con] / [xe khách],partly,vehicle,vi,"pictogram-only plate, blurry; same scene as 00665"
+01158,A,yes,[xe van] / [xe tải],partly,vehicle,vi,"pictogram-only plate, blurry; same scene as 00667"
+01159,A,yes,[ô tô con] / [xe khách],partly,vehicle,vi,"pictogram-only plate, blurry; same scene as 00665"
+01160,A,yes,CẤM / ???,no,vehicle,vi,"tiny plate, second line unreadable"
+01161,A,yes,CẤM / ???,no,vehicle,vi,"tiny plate, second line unreadable"
+01163,A,yes,CẤM / ???,no,vehicle,vi,"tiny plate, second line unreadable"
+01164,A,yes,CẤM / ???,no,vehicle,vi,"tiny plate, second line unreadable"
+01165,A,yes,CẤM / ???,no,vehicle,vi,"tiny plate, second line unreadable"
+01166,A,yes,CẤM / ???,no,vehicle,vi,"tiny plate, second line unreadable"
+01167,A,cut,CẤM / ...,no,vehicle,vi,plate cut at bottom; only CẤM visible
+01168,A,no,,,,vi,"blue road-name board below, not a plate"
+01169,A,yes,CẤM / ĐỔ RÁC,partly,other,vi,small red plate under blue arrow sign; same as 01171
+01171,A,yes,CẤM / ĐỔ RÁC,yes,other,vi,small red plate under blue arrow sign
+01184,A,no,,,,vi,yellow shop banner below
+01185,A,no,,,,vi,
+01186,A,no,,,,vi,yellow shop banner below
+01187,A,no,,,,vi,
+01188,A,no,,,,vi,yellow shop banner below
+01189,A,no,,,,vi,
+01191,A,no,,,,vi,
+01192,A,no,,,,vi,
+01194,A,no,,,,vi,
+01195,A,no,,,,vi,"blue ĐÃ UỐNG RƯỢU KHÔNG LÁI XE campaign banner, not a QCVN plate"
+01196,A,no,,,,vi,"blue ĐÃ UỐNG RƯỢU KHÔNG LÁI XE campaign banner, not a QCVN plate"
+01197,A,no,,,,vi,"blue ĐÃ UỐNG RƯỢU KHÔNG LÁI XE campaign banner, not a QCVN plate"
+01198,A,no,,,,vi,"blue ĐÃ UỐNG RƯỢU KHÔNG LÁI XE campaign banner, not a QCVN plate"
+01199,A,no,,,,vi,"blue ĐÃ UỐNG RƯỢU KHÔNG LÁI XE campaign banner, not a QCVN plate"
+01201,A,no,,,,vi,
+01203,A,no,,,,vi,
+01207,600,no,,,,vi,
+01209,600,no,,,,vi,
+01210,600,no,,,,vi,
+01211,600,yes,[xe tải] 2?T / ?:?? - 22:00 // [xe tải] ?2?T / ?:?? - 9:?? / 1?:?? - 2?:??,partly,vehicle,vi,"two plates side by side, very blurry; same layout as 04083/04050"
+01212,A,cut,[xe tải] ??? // [xe tải] ???,no,vehicle,vi,"two plates at crop bottom, mostly cut; same scene as 00087"
+01213,A,cut,"[xe tải] ?,?t / ?:00 - 22:00 // [xe tải] ?,?t / ?:00 - ?:00",no,vehicle,vi,"two plates side by side, cut at bottom and right; same scene as 00087"
+01214,A,no,,,,vi,blue lane sign
+01217,A,yes,CHÚ Ý / QUAN SÁT,yes,warning_text,vi,second warning sign above
+01218,A,yes,CHÚ Ý / QUAN SÁT,yes,warning_text,vi,second warning sign above
+01219,A,yes,CHÚ Ý / QUAN SÁT,yes,warning_text,vi,second warning sign above
+01220,A,yes,CHÚ Ý / QUAN SÁT,yes,warning_text,vi,second warning sign above
+01221,A,yes,CHÚ Ý / QUAN SÁT,yes,warning_text,vi,second warning sign above
+01222,A,yes,"[xe tải] ?,?t / ?:00 - ??:?? // [xe tải] ?,?t / ?:?? - ?:?? / ??:?? - ??:??",no,vehicle,vi,"two plates side by side, very blurry; same scene as 00087"
+01223,A,yes,"[xe tải] ?,?t / ?:00 - ??:?? // [xe tải] ?,?t / ?:?? - ?:?? / ??:?? - ??:??",no,vehicle,vi,"two plates side by side, very blurry; same scene as 00087"
+01224,A,yes,"[xe tải] 2,5t? / 6:00 - 22:00 // [xe tải] ≤2,5t? / 6:00 - 9:00 / 16:00 - 20:00",partly,vehicle,vi,"two plates side by side, blurry; same scene as 00087"
+01225,A,yes,"[xe tải] 2,5t? / 6:00 - 22:00 // [xe tải] ≤2,5t? / 6:00 - 9:00 / 16:00 - 20:00",partly,vehicle,vi,"two plates side by side, blurry; same scene as 00087"
+01226,A,yes,"[xe tải] 2,5t? / 6:00 - 22:00 // [xe tải] ≤2,5t? / 6:00 - 9:00 / 16:00 - 20:00",partly,vehicle,vi,"two plates side by side, blurry; same scene as 00087"
+01227,A,yes,"[xe tải] 2,5t? / 6:00 - 22:00 // [xe tải] ≤2,5t? / 6:00 - 9:00 / 16:00 - 20:00",partly,vehicle,vi,"two plates side by side, blurry; same scene as 00087"
+01228,A,yes,"[xe tải] 2,5t? / 6:00 - 22:00 // [xe tải] ≤2,5t? / 6:00 - 9:00 / 16:00 - 20:00",partly,vehicle,vi,"two plates side by side, blurry; same scene as 00087"
+01229,A,yes,"[xe tải] 2,5t / 6:00 - 22:00 // [xe tải] ≤2,5t / 6:00 - 9:00 / 16:00 - 20:00",partly,vehicle,vi,"two plates side by side; left plate may carry a sign before 2,5t that is not visible; same scene as 00087"
+01230,A,yes,"[xe tải] 2,5t / 6:00 - 22:00 // [xe tải] ≤2,5t / 6:00 - 9:00 / 16:00 - 20:00",partly,vehicle,vi,"two plates side by side; left plate may carry a sign before 2,5t that is not visible; same scene as 00087"
+01231,A,yes,"[xe tải] 2,5t / 6:00 - 22:00 // [xe tải] ≤2,5t / 6:00 - 9:00 / 16:00 - 20:00",partly,vehicle,vi,"two plates side by side; left plate may carry a sign before 2,5t that is not visible; same scene as 00087"
+01232,A,yes,"[xe tải] 2,5t / 6:00 - 22:00 // [xe tải] ≤2,5t / 6:00 - 9:00 / 16:00 - 20:00",partly,vehicle,vi,"two plates side by side; left plate may carry a sign before 2,5t that is not visible; same scene as 00087"
+01233,A,yes,"[xe tải] 2,5t / 6:00 - 22:00 // [xe tải] ≤2,5t / 6:00 - 9:00 / 16:00 - 20:00",partly,vehicle,vi,"two plates side by side; left plate may carry a sign before 2,5t that is not visible; same scene as 00087"
+01236,A,no,,,,vi,
+01237,A,no,,,,vi,
+01240,A,no,,,,vi,
+01241,A,no,,,,vi,
+01242,A,no,,,,vi,
+01246,A,yes,CẤM / XE ?? VÀ ?? BÁNH / ?:00 - ??:00 / ??:00 - ?:00,no,vehicle,vi,red plate with vehicle line and two time windows; blurry; same as 00096
+01247,A,yes,CHÚ Ý QUAN SÁT,no,warning_text,vi,very blurry; plate wider than crop
+01248,A,yes,CHÚ Ý QUAN SÁT,partly,warning_text,vi,blurry; plate wider than crop
+01249,A,yes,CHÚ Ý QUAN SÁT,partly,warning_text,vi,blurry; plate wider than crop
+01250,600,yes,CHÚ Ý QUAN SÁT,yes,warning_text,vi,red plate under ĐI CHẬM sign
+01251,A,yes,CHÚ Ý QUAN SÁT,partly,warning_text,vi,blurry; plate wider than crop
+01252,A,yes,CHÚ Ý QUAN SÁT,yes,warning_text,vi,plate wider than crop
+01253,A,yes,CHÚ Ý QUAN SÁT,yes,warning_text,vi,plate wider than crop
+01254,600,yes,CHÚ Ý QUAN SÁT,yes,warning_text,vi,"red plate under ĐI CHẬM sign, right side clipped"
+01255,A,yes,CHÚ Ý QUAN SÁT,yes,warning_text,vi,plate wider than crop
+01256,A,yes,CHÚ Ý QUAN SÁT,yes,warning_text,vi,plate wider than crop
+01257,600,yes,CHÚ Ý QUAN SÁT,yes,warning_text,vi,"red plate under ĐI CHẬM sign, right side clipped"
+01258,A,yes,CHÚ Ý QUAN SÁT,partly,warning_text,vi,blurry; plate wider than crop
+01259,A,yes,CHÚ Ý QUAN SÁT,partly,warning_text,vi,blurry; plate wider than crop
+01260,A,yes,CHÚ Ý QUAN SÁT,partly,warning_text,vi,blurry; plate wider than crop
+01261,A,yes,CHÚ Ý QUAN SÁT,partly,warning_text,vi,blurry; plate wider than crop
+01262,A,yes,CHÚ Ý QUAN SÁT,yes,warning_text,vi,plate wider than crop
+01263,A,yes,CHÚ Ý QUAN SÁT,yes,warning_text,vi,plate wider than crop
+01264,A,yes,CHÚ Ý QUAN SÁT,yes,warning_text,vi,plate wider than crop
+01265,A,yes,CHÚ Ý QUAN SÁT,yes,warning_text,vi,right edge slightly cut
+01266,A,yes,CHÚ Ý QUAN SÁT,yes,warning_text,vi,right edge slightly cut
+01267,A,yes,CHÚ Ý QUAN SÁT,yes,warning_text,vi,plate wider than crop
+01268,A,yes,??? Ý QUAN SÁT,partly,warning_text,vi,plate wider than crop; left part cut
+01269,A,yes,CHÚ Ý QUAN SÁT,partly,warning_text,vi,blurry; plate wider than crop
+01270,A,yes,CHÚ Ý QUAN SÁT,yes,warning_text,vi,plate wider than crop
+01271,600,yes,CHÚ Ý QUAN SÁT,yes,warning_text,vi,
+01272,A,yes,CHÚ Ý QUAN SÁT,yes,warning_text,vi,plate wider than crop
+01273,A,cut,CHÚ Ý QUAN ...,partly,warning_text,vi,plate cut at right
+01274,A,no,,,,vi,"blue lane sign with white guide panel (ĐƯỜNG HIỆP BÌNH 500M ...) as part of the board, not a QCVN plate"
+01275,A,no,,,,vi,"blue lane sign with white guide panel (ĐƯỜNG HIỆP BÌNH 500M ...) as part of the board, not a QCVN plate"
+01276,A,no,,,,vi,"blue lane sign with white guide panel (ĐƯỜNG HIỆP BÌNH 500M ...) as part of the board, not a QCVN plate"
+01277,A,no,,,,vi,"blue lane sign with white guide panel (ĐƯỜNG HIỆP BÌNH 500M ...) as part of the board, not a QCVN plate"
+01278,A,no,,,,vi,"blue lane sign with white guide panel (ĐƯỜNG HIỆP BÌNH 500M ...) as part of the board, not a QCVN plate"
+01279,A,no,,,,vi,"blue lane sign with white guide panel (ĐƯỜNG HIỆP BÌNH 500M ...) as part of the board, not a QCVN plate"
+01280,600,no,,,,vi,blue lane-allocation info sign (main sign)
+01282,A,no,,,,vi,"blue lane sign with white guide panel (ĐƯỜNG HIỆP BÌNH 500M ...) as part of the board, not a QCVN plate"
+01283,A,no,,,,vi,"blue lane sign with white guide panel (ĐƯỜNG HIỆP BÌNH 500M ...) as part of the board, not a QCVN plate"
+01284,A,no,,,,vi,"blue lane sign with white guide panel (ĐƯỜNG HIỆP BÌNH 500M ...) as part of the board, not a QCVN plate"
+01285,600,no,,,,vi,
+01286,A,no,,,,vi,"blue lane sign with white guide panel (ĐƯỜNG HIỆP BÌNH 500M ...) as part of the board, not a QCVN plate"
+01287,A,no,,,,vi,"blue lane sign with white guide panel (ĐƯỜNG HIỆP BÌNH 500M ...) as part of the board, not a QCVN plate"
+01288,A,no,,,,vi,"blue lane sign with white guide panel (ĐƯỜNG HIỆP BÌNH 500M ...) as part of the board, not a QCVN plate"
+01290,A,yes,CẤM / XE 02 VÀ 03 BÁNH / ?:00 - ??:00 / ??:00 - ?:00,partly,vehicle,vi,red plate with vehicle line and two time windows; time lines unreadable; same as 00096
+01291,A,yes,CẤM / XE 02 VÀ 03 BÁNH / ?:00 - ??:00 / ??:00 - ?:00,partly,vehicle,vi,red plate with vehicle line and two time windows; time lines unreadable; same as 00096
+01293,A,yes,CẤM / XE 02 VÀ 03 BÁNH / ?:00 - 15:00 / 20:00 - ?:00,partly,vehicle,vi,red plate with vehicle line and two time windows; blurry; same as 00096
+01295,A,yes,CẤM / XE 02 VÀ 03 BÁNH / ?:00 - 15:00 / 20:00 - ?:00,partly,vehicle,vi,red plate with vehicle line and two time windows; blurry; same as 00096
+01297,A,cut,CẤM / ?? VÀ 03 BÁNH / ?? - 15:00 / ?? - 6:00,no,vehicle,vi,plate cut at left; same as 01293
+01299,A,no,,,,vi,
+01300,A,yes,?:00 - ??:00,no,time,vi,blurry
+01301,A,yes,?:00 - ??:00,no,time,vi,blurry
+01302,A,yes,?:00 - ??:00,no,time,vi,blurry
+01303,A,yes,?:00 - ??:00,no,time,vi,blurry
+01304,A,yes,?:00 - ??:00,no,time,vi,blurry
+01305,A,yes,6:00 - 22:30?,partly,time,vi,small; no-parking sign below
+01306,A,cut,RYARSH? / Please reduce / ...,partly,warning_text,foreign,"English text board under 30 sign, cut at bottom"
+01307,600,no,,,,vi,
+01308,600,no,,,,vi,
+01309,600,no,,,,vi,
+01310,600,no,,,,vi,
+01311,600,no,,,,vi,
+01312,600,no,,,,vi,
+01313,600,no,,,,vi,
+01314,600,no,,,,vi,
+01315,600,no,,,,vi,
+01316,600,no,,,,vi,
+01317,600,no,,,,vi,
+01318,600,no,,,,vi,
+01319,600,no,,,,vi,
+01320,600,no,,,,vi,
+01321,600,no,,,,vi,
+01322,600,no,,,,vi,
+01323,600,no,,,,vi,
+01324,600,no,,,,vi,
+01325,600,no,,,,vi,
+01326,600,no,,,,vi,
+01327,600,no,,,,vi,
+01328,A,no,,,,vi,pixelated speed sign
+01329,600,no,,,,vi,
+01330,600,no,,,,vi,
+01331,600,no,,,,vi,
+01332,600,no,,,,vi,
+01333,600,no,,,,vi,
+01334,600,no,,,,vi,
+01335,600,no,,,,vi,
+01336,600,no,,,,vi,
+01337,600,no,,,,vi,
+01338,600,no,,,,vi,
+01339,600,no,,,,vi,
+01340,A,no,,,,vi,pixelated speed sign
+01341,600,no,,,,vi,
+01342,600,no,,,,vi,
+01343,600,no,,,,vi,
+01344,600,no,,,,vi,
+01345,600,no,,,,vi,
+01346,A,no,,,,vi,pixelated speed sign
+01347,A,no,,,,vi,pixelated speed sign
+01348,600,no,,,,vi,
+01349,A,no,,,,vi,pixelated speed sign
+01350,A,no,,,,vi,pixelated speed sign
+01351,600,no,,,,vi,
+01352,600,no,,,,vi,
+01353,600,no,,,,vi,
+01354,600,no,,,,vi,
+01355,600,no,,,,vi,
+01356,600,no,,,,vi,
+01357,600,no,,,,vi,
+01360,A,no,,,,foreign,shutterstock photo
+01361,A,no,,,,foreign,shutterstock photo
+01362,600,no,,,,vi,
+01363,600,no,,,,vi,
+01364,600,no,,,,vi,
+01365,A,no,,,,vi,pixelated speed sign
+01366,600,no,,,,vi,
+01367,600,no,,,,vi,
+01368,600,no,,,,vi,
+01369,600,no,,,,vi,
+01370,600,no,,,,vi,
+01371,600,no,,,,vi,
+01372,600,no,,,,vi,
+01373,600,no,,,,vi,
+01374,600,no,,,,vi,
+01376,A,no,,,,vi,dark/pixelated speed sign
+01377,A,no,,,,vi,dark/pixelated speed sign
+01378,A,no,,,,vi,dark/pixelated speed sign
+01379,600,no,,,,vi,
+01380,600,no,,,,vi,
+01381,600,no,,,,vi,
+01382,600,no,,,,vi,
+01383,600,no,,,,vi,
+01384,A,no,,,,vi,dark/pixelated speed sign
+01385,A,no,,,,vi,dark/pixelated speed sign
+01386,A,no,,,,vi,dark/pixelated speed sign
+01387,A,no,,,,vi,dark/pixelated speed sign
+01388,A,no,,,,vi,dark/pixelated speed sign
+01389,A,no,,,,vi,dark/pixelated speed sign
+01390,A,no,,,,vi,dark/pixelated speed sign
+01391,600,no,,,,vi,
+01392,600,no,,,,vi,
+01393,600,no,,,,vi,
+01394,A,no,,,,vi,dark/pixelated speed sign
+01395,600,no,,,,vi,
+01396,600,no,,,,vi,
+01397,600,no,,,,vi,
+01398,A,no,,,,vi,dark/pixelated speed sign
+01399,A,no,,,,vi,dark/pixelated speed sign
+01400,A,no,,,,vi,dark/pixelated speed sign
+01401,A,no,,,,vi,dark/pixelated speed sign
+01402,600,no,,,,vi,
+01403,600,no,,,,vi,
+01404,600,no,,,,vi,
+01405,600,no,,,,vi,
+01406,A,yes,???,no,other,vi,"faint dark rectangle below 120 sign, unreadable"
+01407,600,cut,,no,other,vi,only the top edge of a plate visible at bottom
+01408,A,no,,,,vi,dark/pixelated speed sign
+01409,600,no,,,,vi,
+01410,A,no,,,,vi,dark/pixelated speed sign
+01411,600,no,,,,vi,
+01412,A,no,,,,vi,dark/pixelated speed sign
+01413,A,no,,,,vi,dark/pixelated speed sign
+01414,B,no,,,,vi,
+01415,B,no,,,,vi,
+01417,600,no,,,,vi,
+01418,600,no,,,,vi,
+01419,B,no,,,,vi,
+01420,B,no,,,,vi,
+01421,600,no,,,,vi,
+01422,600,no,,,,vi,
+01423,600,no,,,,vi,
+01424,B,cut,?,no,other,vi,"blurry plate strip at bottom edge, cut off; unreadable"
+01425,600,no,,,,vi,
+01426,B,no,,,,vi,
+01427,B,no,,,,vi,
+01428,B,no,,,,vi,
+01429,B,no,,,,vi,
+01430,600,no,,,,vi,
+01431,B,no,,,,vi,
+01432,600,no,,,,vi,
+01433,600,no,,,,vi,
+01435,B,no,,,,vi,
+01436,600,no,,,,vi,
+01437,600,no,,,,vi,
+01438,600,no,,,,vi,
+01439,600,no,,,,vi,
+01440,600,no,,,,vi,
+01441,600,cut,,no,other,vi,only a blurred strip of a text line visible at bottom edge
+01442,600,no,,,,vi,
+01443,600,no,,,,vi,
+01444,600,no,,,,vi,
+01445,B,cut,?,no,other,vi,"blurry plate strip at bottom edge, cut off; unreadable; same scene as 01424"
+01446,600,no,,,,vi,
+01447,600,cut,,no,other,vi,only a blurred strip of a text line visible at bottom edge
+01448,B,no,,,,foreign,
+01450,B,yes,ZONE,yes,other,foreign,English zone plate
+01452,B,no,,,,foreign,
+01453,B,yes,[speed camera],yes,warning_text,foreign,camera pictogram plate
+01454,B,yes,RAPPEL,yes,warning_text,foreign,French reminder plate
+01455,B,no,,,,foreign,
+01456,B,yes,[speed camera],yes,warning_text,foreign,"camera pictogram plate, yellow background"
+01457,600,no,,,,vi,
+01461,600,no,,,,vi,
+01463,600,no,,,,vi,
+01465,600,cut,,no,other,vi,only a blurred strip of a text line visible at bottom edge
+01466,B,no,,,,foreign,
+01467,B,yes,SCHENGEN,yes,other,foreign,yellow plate; red 10 box below (other sign)
+01468,B,no,,,,foreign,
+01469,B,yes,[speed camera],yes,warning_text,foreign,"camera pictogram plate, yellow background"
+01470,B,no,,,,foreign,
+01471,B,no,,,,foreign,blue P parking sign below is a separate sign
+01472,B,yes,RAPPEL,yes,warning_text,foreign,same plate as 01454
+01473,600,cut,,no,other,vi,only a blurred strip of a text line visible at bottom edge
+01474,600,no,,,,vi,
+01477,B,yes,[speed camera],yes,warning_text,foreign,camera pictogram plate
+01478,B,no,,,,foreign,
+01479,600,no,,,,vi,
+01480,600,cut,,no,other,vi,only a blurred strip of a text line visible at bottom edge
+01481,600,no,,,,vi,
+01482,600,no,,,,vi,
+01483,600,no,,,,vi,
+01484,600,no,,,,vi,
+01485,B,no,,,,foreign,STOP sign
+01486,600,no,,,,vi,
+01487,600,no,,,,vi,
+01488,600,no,,,,vi,
+01489,600,no,,,,vi,
+01490,600,cut,,no,other,vi,only a blurred strip of a text line visible at bottom edge
+01491,600,no,,,,vi,
+01492,600,no,,,,vi,
+01493,600,no,,,,vi,
+01494,600,no,,,,vi,
+01495,600,no,,,,vi,
+01496,600,no,,,,vi,
+01497,600,no,,,,vi,
+01498,600,no,,,,vi,
+01499,600,no,,,,vi,
+01500,B,no,,,,foreign,STOP sign
+01501,600,no,,,,vi,
+01502,600,no,,,,vi,
+01503,B,no,,,,foreign,STOP sign
+01504,B,no,,,,foreign,STOP sign
+01505,600,no,,,,vi,
+01506,600,no,,,,vi,
+01507,600,cut,,no,other,vi,only a blurred strip of a text line visible at bottom edge
+01508,600,no,,,,vi,
+01509,600,no,,,,vi,
+01510,600,no,,,,vi,
+01511,600,no,,,,vi,
+01512,600,no,,,,vi,
+01513,600,no,,,,vi,
+01514,600,cut,,no,other,vi,only a blurred strip of a text line visible at bottom edge
+01515,600,no,,,,vi,
+01516,600,no,,,,vi,
+01517,600,no,,,,vi,
+01518,600,cut,,no,other,vi,only tops of letters of a plate visible at bottom edge
+01519,600,no,,,,vi,
+01520,600,no,,,,vi,
+01521,600,no,,,,vi,
+01522,600,no,,,,vi,
+01523,600,no,,,,vi,
+01524,600,no,,,,vi,
+01525,600,no,,,,vi,
+01526,600,no,,,,vi,
+01527,600,no,,,,vi,
+01528,600,no,,,,vi,
+01529,600,no,,,,vi,
+01530,600,no,,,,vi,
+01531,600,no,,,,vi,
+01532,600,no,,,,vi,
+01533,600,no,,,,vi,
+01534,600,no,,,,vi,
+01535,600,no,,,,vi,
+01536,600,no,,,,vi,
+01537,600,no,,,,vi,
+01538,600,no,,,,vi,
+01539,600,no,,,,vi,
+01540,600,no,,,,vi,
+01541,600,no,,,,vi,
+01542,600,no,,,,vi,
+01543,600,no,,,,vi,
+01544,600,no,,,,vi,
+01545,600,no,,,,vi,
+01546,600,no,,,,vi,
+01547,600,no,,,,vi,
+01548,600,no,,,,vi,
+01549,600,no,,,,vi,
+01550,600,no,,,,vi,
+01551,600,no,,,,vi,
+01552,600,no,,,,vi,
+01553,600,no,,,,vi,
+01554,600,no,,,,vi,
+01555,600,no,,,,vi,
+01556,600,no,,,,vi,
+01557,600,no,,,,vi,
+01558,600,no,,,,vi,
+01559,600,cut,,no,other,vi,only tops of letters of a plate visible at bottom edge
+01560,600,cut,,no,other,vi,only tops of letters of a plate visible at bottom edge
+01561,600,cut,,no,other,vi,only tops of letters of a plate visible at bottom edge
+01562,600,no,,,,vi,
+01563,600,no,,,,vi,
+01564,600,no,,,,vi,
+01565,600,no,,,,vi,
+01566,600,no,,,,vi,
+01567,600,no,,,,vi,
+01570,B,yes,SCHENGEN,yes,other,foreign,same scene as 01467; red 10 box below
+01571,B,no,,,,foreign,
+01572,B,no,,,,foreign,
+01573,B,no,,,,foreign,
+01574,600,no,,,,vi,
+01576,B,no,,,,foreign,
+01577,B,no,,,,foreign,
+01578,B,no,,,,foreign,
+01579,B,no,,,,foreign,
+01581,B,no,,,,foreign,
+01582,600,no,,,,vi,
+01583,B,no,,,,foreign,
+01584,B,no,,,,foreign,
+01585,B,no,,,,foreign,
+01586,600,no,,,,vi,
+01587,B,no,,,,foreign,
+01588,B,no,,,,foreign,
+01589,600,no,,,,vi,
+01590,B,no,,,,foreign,
+01591,B,no,,,,foreign,
+01592,600,no,,,,vi,
+01593,B,no,,,,foreign,
+01594,B,no,,,,foreign,
+01595,600,no,,,,vi,
+01596,B,no,,,,foreign,
+01597,600,no,,,,vi,
+01598,600,no,,,,foreign,ZONE reminder is text overlay on stock graphic
+01599,600,no,,,,vi,
+01600,B,yes,SOUTH HEIGHTON / Please drive / carefully,yes,warning_text,foreign,English text on white lower part of same board
+01601,B,yes,RED ROUTE / CLEARWAY,yes,other,foreign,
+01602,B,cut,?ls on Road / Moor Care,partly,warning_text,foreign,"brown board; first line cut at left, plate cut at bottom"
+01603,B,no,,,,foreign,
+01605,600,no,,,,vi,
+01606,600,no,,,,vi,
+01607,600,no,,,,vi,
+01608,B,no,,,,foreign,
+01609,B,no,,,,foreign,
+01610,B,no,,,,foreign,
+01611,B,cut,Please ?,partly,warning_text,foreign,plate cut by crop; only first word visible
+01613,B,cut,PLWMP?,partly,other,foreign,"plate cut at top/bottom, watermark overlay"
+01614,600,yes,RED ROUTE,yes,other,foreign,alamy stock image; plate clipped at bottom
+01615,B,yes,[speed camera],yes,warning_text,foreign,yellow background
+01616,B,cut,ZONE,partly,other,foreign,plate cut at right edge; sign nearly fills crop
+01617,B,cut,?e to / ?SGOW / Carefully,partly,warning_text,foreign,plate cut at left
+01618,B,no,,,,foreign,
+01619,B,yes,[speed camera],yes,warning_text,foreign,same plate as 01615
+01621,B,cut,?ls on Road / Moor Care,partly,warning_text,foreign,"same plate as 01602, brown board"
+01622,B,yes,Thank you for / driving / carefully,yes,warning_text,foreign,
+01623,B,no,,,,foreign,
+01627,B,no,,,,foreign,
+01629,B,no,,,,foreign,
+01630,B,no,,,,foreign,
+01631,600,no,,,,vi,
+01632,B,no,,,,foreign,
+01633,B,no,,,,foreign,
+01635,B,no,,,,foreign,
+01637,B,yes,[speed camera],yes,warning_text,foreign,
+01638,B,yes,[arrow left],yes,direction,foreign,left arrow plate
+01639,600,no,,,,vi,
+01640,B,cut,?CE SPEED,partly,warning_text,foreign,"red plate below, cut at bottom and left"
+01642,B,cut,PLEASE?!,partly,warning_text,foreign,plate cut at bottom
+01643,B,no,,,,foreign,
+01644,B,cut,Reduce / your spe?,partly,warning_text,foreign,"slanted, cut"
+01645,B,no,,,,foreign,
+01646,B,no,,,,foreign,
+01647,600,no,,,,vi,
+01650,B,no,,,,foreign,
+01651,B,cut,AREA,yes,other,foreign,plate cut at bottom; text likely continues above/below
+01652,B,no,,,,foreign,
+01655,600,no,,,,vi,
+01656,600,no,,,,vi,
+01657,B,no,,,,foreign,
+01658,B,no,,,,foreign,
+01659,B,no,,,,foreign,
+01660,600,cut,NEW / LIMIT,partly,other,foreign,yellow plate clipped at bottom
+01661,600,no,,,,vi,
+01662,B,cut,Speed limits in? / miles per hour,partly,other,foreign,right edge cut
+01665,B,no,,,,foreign,
+01666,600,no,,,,vi,
+01670,600,no,,,,vi,
+01671,B,no,,,,foreign,
+01673,600,no,,,,vi,
+01675,B,no,,,,foreign,
+01677,B,cut,ZONE / Reminder,partly,warning_text,foreign,cut at right and bottom
+01678,B,no,,,,foreign,Km/h is printed on the sign face
+01679,600,no,,,,vi,
+01680,B,no,,,,foreign,
+01681,B,no,,,,foreign,
+01682,B,no,,,,foreign,
+01683,B,no,,,,foreign,blue no-stopping sign below is a separate sign
+01684,600,no,,,,vi,
+01685,B,no,,,,foreign,
+01686,B,no,,,,foreign,
+01687,B,cut,SPEED / LIMIT,partly,other,foreign,cut at bottom and right
+01688,B,no,,,,foreign,
+01690,B,no,,,,foreign,
+01693,B,no,,,,foreign,
+01694,600,no,,,,vi,
+01695,B,cut,ZONE,partly,other,foreign,cut at bottom; first char cut
+01696,600,no,,,,vi,
+01697,B,no,,,,foreign,
+01700,B,no,,,,foreign,
+01701,B,cut,Keep Belfast clean / No littering / £80,partly,warning_text,foreign,"small yellow notice on same pole, partly occluded and cut"
+01703,B,no,,,,foreign,
+01705,600,no,,,,foreign,PLEASE DRIVE CAREFULLY is text overlay on stock graphic
+01706,B,no,,,,foreign,
+01707,B,cut,ZONE,partly,other,foreign,cut at left and bottom; same plate type as 01695
+01708,600,no,,,,vi,
+01709,600,no,,,,vi,
+01711,600,cut,P På skilted,partly,other,foreign,"blue parking-style plate, clipped at bottom; Scandinavian"
+01713,B,no,,,,foreign,
+01714,600,no,,,,foreign,stock graphic with SLOW DOWN printed under sign (not a plate)
+01715,B,no,,,,foreign,
+01716,600,no,,,,vi,
+01718,B,no,,,,foreign,
+01719,B,no,,,,foreign,
+01720,B,no,,,,foreign,
+01721,600,no,,,,vi,
+01722,600,cut,,no,other,vi,only the top edge of a white plate visible at bottom
+01723,600,cut,HOLIDAY / TRAFFIC,yes,other,foreign,plate clipped at bottom
+01724,600,no,,,,vi,
+01725,B,no,,,,foreign,
+01728,600,no,,,,vi,
+01729,B,cut,SPEED / LIMIT,partly,other,foreign,cut at bottom
+01730,600,no,,,,vi,
+01732,B,no,,,,foreign,
+01733,600,no,,,,vi,
+01735,600,no,,,,vi,
+01737,600,no,,,,vi,
+01738,600,no,,,,vi,
+01739,B,no,,,,foreign,
+01740,600,no,,,,vi,
+01741,B,no,,,,foreign,"Villejésus is a place-name board, not a supplementary plate"
+01742,B,no,,,,foreign,
+01743,600,no,,,,vi,
+01744,B,no,,,,foreign,
+01745,B,no,,,,foreign,
+01746,600,no,,,,vi,
+01748,600,no,,,,vi,
+01749,B,no,,,,foreign,
+01750,B,no,,,,foreign,
+01751,B,no,,,,foreign,
+01752,600,no,,,,vi,
+01753,600,no,,,,vi,
+01755,B,cut,km/h,yes,other,foreign,plate-like text cut at bottom of crop; may be part of plate
+01756,600,yes,[mũi tên chéo lên phải],yes,direction,vi,
+01757,600,no,,,,vi,
+01758,B,no,,,,foreign,
+01761,B,no,,,,foreign,
+01762,B,no,,,,foreign,
+01764,B,no,,,,foreign,
+01765,B,no,,,,foreign,
+01767,600,no,,,,vi,
+01769,B,cut,10-22h,yes,time,foreign,plate cut at bottom
+01770,B,no,,,,foreign,
+01772,B,cut,km/j / MULA?,partly,other,foreign,two plates: white km/j and orange plate below cut
+01773,B,no,,,,foreign,
+01774,B,cut,NEW / LIMIT,partly,warning_text,foreign,yellow plate cut at bottom
+01775,600,no,,,,vi,
+01776,B,no,,,,foreign,no-overtaking sign below is a separate sign
+01778,B,cut,国省道限速村?,partly,other,foreign,Chinese blue plate cut at bottom; second sign at right
+01779,B,cut,?限速 / 村镇限速,partly,other,foreign,"Chinese blue plates, two side by side, cut at bottom and left; same scene as 01778"
+01780,B,cut,km/j / MULA?,partly,other,foreign,same scene as 01772; white km/j plate and orange plate below cut
+01781,B,no,,,,foreign,another sign overlaps at bottom
+01782,B,no,,,,foreign,
+01783,B,no,,,,foreign,
+01784,B,no,,,,foreign,
+01785,B,no,,,,foreign,
+01786,600,no,,,,vi,
+01787,B,no,,,,foreign,
+01788,B,no,,,,foreign,
+01789,B,no,,,,foreign,another sign overlaps at bottom
+01790,B,cut,"3,5t",yes,vehicle,foreign,"weight plate, bottom edge slightly cut"
+01791,B,cut,RAPPEL,yes,warning_text,foreign,bottom of letters cut
+01792,B,yes,PAR TEMPS / DE PLUIE,yes,warning_text,foreign,French
+01793,B,yes,[X cross],yes,warning_text,foreign,"black cross on white plate, cut at bottom"
+01795,B,no,,,,foreign,
+01796,B,cut,RAPPEL,yes,warning_text,foreign,bottom of letters cut
+01798,B,cut,SPEED LIMIT / वेग मर्यादा?,partly,other,foreign,"Hindi/Marathi second line, cut at bottom"
+01799,B,no,,,,foreign,
+01801,600,no,,,,vi,
+01802,B,cut,RAPPEL,yes,warning_text,foreign,bottom of letters cut
+01803,B,no,,,,foreign,second round sign (80m) below is a separate sign
+01804,B,no,,,,foreign,
+01805,B,no,,,,foreign,
+01806,B,no,,,,foreign,
+01807,B,no,,,,foreign,
+01808,B,no,,,,foreign,
+01809,B,cut,NEW / LIMIT,partly,warning_text,foreign,yellow plate cut at bottom; same plate as 01774
+01810,B,no,,,,foreign,
+01811,B,cut,[speed camera on tripod],yes,warning_text,foreign,"pictogram plate, cut at bottom"
+01812,B,cut,RAPPEL,yes,warning_text,foreign,bottom of letters cut
+01813,B,no,,,,foreign,
+01816,B,cut,RAPPEL,yes,warning_text,foreign,bottom of letters cut
+01818,600,no,,,,vi,
+01819,600,cut,RAPPEL,yes,other,foreign,plate clipped at bottom
+01820,B,no,,,,foreign,
+01821,B,no,,,,foreign,
+01823,600,cut,RAPPEL,yes,other,foreign,plate clipped at bottom
+01824,B,cut,RAPPEL,partly,warning_text,foreign,"dark/blurry, cut at bottom"
+01825,B,yes,RAPPEL / Pour votre sécurité,partly,warning_text,foreign,"second strip below, partly legible, cut at bottom"
+01826,B,cut,RAPPEL,yes,warning_text,foreign,bottom of letters cut
+01827,B,no,,,,foreign,
+01828,B,no,,,,foreign,
+01829,600,no,,,,vi,
+01832,600,no,,,,vi,
+01833,B,cut,IG-L,partly,other,foreign,plate cut at bottom
+01835,600,no,,,,foreign,ROAD WORK is text overlay on stock graphic
+01836,B,no,,,,foreign,
+01837,B,cut,"IG-L / ↑ 1,6km",partly,distance,foreign,cut at bottom; same plate as 01833
+01838,B,cut,RAPPEL,yes,warning_text,foreign,bottom of letters cut
+01839,600,cut,He Tamariki / Kia tūpato / Parihaka,partly,warning_text,foreign,"Maori (NZ) green board with Parihaka below, clipped at bottom"
+01841,600,no,,,,vi,
+01842,B,cut,NEW / LIMIT,partly,warning_text,foreign,yellow plate cut at bottom
+01843,B,no,,,,foreign,
+01844,B,no,,,,foreign,
+01845,B,no,,,,foreign,
+01847,B,no,,,,foreign,
+01848,B,yes,[car],yes,vehicle,foreign,blue rectangular sign with white car pictogram; may be a separate sign
+01849,B,cut,17.3,partly,other,foreign,grey plate cut at bottom
+01850,B,cut,AIR POLLUÉ,partly,warning_text,foreign,yellow plate cut at bottom; accent unclear
+01851,B,cut,[car],partly,vehicle,foreign,"car pictogram plate cut at bottom/right, other text at right unreadable"
+01852,B,cut,RAPPEL,yes,warning_text,foreign,bottom of letters cut
+01853,B,cut,RAPPEL,yes,warning_text,foreign,bottom of letters cut
+01854,600,no,,,,vi,
+01855,B,no,,,,foreign,second round sign below is a separate sign
+01856,B,no,,,,foreign,"small ""1"" plate belongs to yellow priority diamond below, not the speed sign"
+01857,B,no,,,,foreign,
+01858,600,yes,RAPPEL,yes,other,foreign,photo of workers with RAPPEL board
+01859,B,no,,,,foreign,
+01860,B,cut,RAPPEL,yes,warning_text,foreign,bottom of letters cut
+01861,600,no,,,,vi,
+01862,B,cut,RAPPEL,yes,warning_text,foreign,bottom of letters cut
+01863,B,cut,300m,yes,distance,foreign,"blue plate cut at bottom, blurry"
+01864,B,cut,RAPPEL,yes,warning_text,foreign,bottom of letters cut
+01865,600,no,,,,vi,
+01866,B,cut,?,no,other,foreign,"narrow crop, plate with pictograms cut off"
+01867,B,cut,RAPPEL,yes,warning_text,foreign,bottom of letters cut
+01868,B,no,,,,foreign,yellow priority diamond below is a separate sign
+01869,B,no,,,,foreign,
+01870,B,cut,RAPPEL,yes,warning_text,foreign,bottom of letters cut
+01871,B,cut,RAPPEL,partly,warning_text,foreign,"dark, cut at bottom"
+01872,B,cut,"3,5t?",partly,vehicle,foreign,"blurry small plate, cut at bottom"
+01873,B,cut,RAPPEL,yes,warning_text,foreign,bottom of letters cut
+01874,B,cut,RAPPEL,yes,warning_text,foreign,bottom of letters cut
+01875,B,cut,?,no,other,foreign,"plate at bottom corner cut off, text not visible"
+01876,600,cut,RAPPEL,yes,other,foreign,plate clipped at bottom
+01877,B,cut,SMOG,yes,warning_text,foreign,blue plate cut at bottom/right
+01878,600,no,,,,vi,
+01879,B,cut,?,no,other,foreign,"blurry plate strip at bottom, unreadable"
+01880,B,no,,,,foreign,
+01882,B,no,,,,foreign,
+01883,B,cut,RAPPEL,partly,warning_text,foreign,"blurry, cut at bottom"
+01885,B,no,,,,foreign,"BERG... is a town-name board, not a plate"
+01886,B,no,,,,foreign,
+01887,B,cut,RAPPEL,yes,warning_text,foreign,bottom of letters cut
+01889,B,yes,D 13,yes,other,foreign,yellow route-number plate; town-name board MOUTIER D'AHUN below
+01890,B,yes,[pictogram] + small text,no,other,foreign,"blue square plate with pictogram, tiny text unreadable"
+01891,B,yes,[arrow down-right],yes,direction,foreign,grey plate with diagonal arrow
+01892,B,no,,,,foreign,
+01894,B,yes,"3,5t",yes,vehicle,foreign,bottom edge may be slightly cut
+01895,B,yes,[arrow up],yes,direction,foreign,white plate with up arrow
+01896,B,cut,km/j,partly,other,foreign,plate cut at bottom
+01897,B,yes,[arrow down-right],yes,direction,foreign,white plate with diagonal arrow
+01898,B,no,,,,foreign,
+01902,B,no,,,,vi,"traffic light, not a sign"
+01903,B,no,,,,vi,"traffic light, not a sign"
+01904,B,no,,,,vi,"traffic light, not a sign"
+01906,B,yes,20 is plenty / [snail] / PLEASE SLOW DOWN,yes,warning_text,foreign,
+01907,B,no,,,,vi,"traffic light, not a sign"
+01909,B,no,,,,vi,"traffic light, not a sign"
+01911,B,no,,,,vi,"traffic light, not a sign"
+01912,B,no,,,,vi,"traffic light, not a sign"
+01916,B,no,,,,vi,"traffic light, not a sign"
+01917,B,no,,,,vi,"traffic light, not a sign"
+01918,B,no,,,,vi,"traffic light, not a sign"
+01919,B,no,,,,vi,"traffic light, not a sign"
+01921,B,no,,,,vi,traffic light
+01923,B,no,,,,vi,traffic light
+01925,B,no,,,,vi,"traffic light with blue location board, not a plate"
+01926,600,no,,,,vi,
+01927,B,no,,,,foreign,
+01929,B,no,,,,foreign,
+01930,600,no,,,,vi,
+01932,600,no,,,,vi,
+01933,B,cut,[car] + tiny text,no,vehicle,foreign,"blurry teal plate at bottom, car pictogram, small text unreadable; cut"
+01934,B,no,,,,foreign,
+01935,B,no,,,,foreign,
+01936,600,no,,,,vi,km/h is printed on the sign itself
+01937,B,no,,,,foreign,
+01938,B,cut,SPEED / LIMITED,yes,other,foreign,cut at left/bottom
+01939,600,no,,,,vi,
+01940,B,no,,,,foreign,
+01942,600,no,,,,vi,
+01943,B,no,,,,foreign,
+01944,B,yes,START OF / FREEWAY,yes,other,foreign,green plate cut at bottom
+01945,600,no,,,,vi,
+01946,B,no,,,,foreign,
+01947,600,no,,,,vi,
+01948,B,no,,,,foreign,
+01950,B,no,,,,foreign,
+01953,600,no,,,,vi,
+01954,600,no,,,,vi,
+01955,B,no,,,,foreign,
+01958,B,yes,[car] / [motorcycle],yes,vehicle,foreign,"two stacked pictogram plates, lower cut"
+01959,600,no,,,,vi,
+01960,B,no,,,,foreign,
+01961,B,cut,RAPPEL,yes,warning_text,foreign,bottom of letters cut
+01962,B,no,,,,foreign,
+01963,B,no,,,,foreign,"overlaid web caption ""...storing speed li..."" is not a plate"
+01964,B,no,,,,foreign,
+01965,B,no,,,,foreign,
+01967,B,no,,,,foreign,
+01968,B,no,,,,foreign,
+01969,B,no,,,,foreign,
+01970,600,no,,,,vi,
+01971,B,no,,,,foreign,
+01972,B,cut,START OF / FREEWAY,yes,other,foreign,green plate cut at bottom
+01973,B,no,,,,foreign,
+01974,B,no,,,,foreign,
+01975,B,no,,,,foreign,
+01976,B,no,,,,foreign,
+01979,B,no,,,,vi,"traffic light, not a sign"
+01981,B,no,,,,vi,"traffic light, not a sign"
+01983,B,no,,,,vi,"traffic light, not a sign"
+01984,B,no,,,,vi,"traffic light, not a sign"
+01986,B,no,,,,vi,"traffic light, not a sign"
+01987,B,no,,,,vi,"traffic light, not a sign"
+01988,B,yes,?,no,other,foreign,"small grey plate with a row of CJK-like characters, too blurry; likely Chinese"
+01989,B,cut,最高速限,partly,other,foreign,Chinese grey plate cut at bottom
+01990,600,no,,,,vi,
+01991,B,cut,最高速限,partly,other,foreign,same scene as 01989
+01993,B,cut,最高速限,partly,other,foreign,Chinese plate cut at bottom
+01994,B,cut,匝道速限?,partly,other,foreign,first char uncertain; cut at bottom
+01996,B,cut,TEMPLE / GUITING,yes,other,foreign,"village-name board under sign, cut at bottom"
+01997,B,yes,HOPE / Please drive / carefully,yes,warning_text,foreign,two stacked plates
+01998,600,no,,,,vi,
+02000,600,no,,,,vi,
+02001,600,no,,,,vi,
+02002,600,no,,,,vi,
+02003,600,no,,,,vi,
+02004,600,no,,,,vi,
+02005,600,no,,,,vi,
+02006,600,no,,,,vi,
+02007,B,no,,,,vi,
+02008,B,no,,,,vi,
+02009,B,yes,↑ 200m ↑,yes,distance,vi,no-horn sign
+02010,B,yes,?,no,other,vi,"green info board under pedestrian-crossing sign, text blurry (possibly parking board, not a supplementary plate)"
+02011,B,yes,CẤM XE? / ?TÔ > 16 CHỖ?,partly,vehicle,vi,"blue plate, blurry"
+02012,B,yes,?,no,other,vi,"green info board under pedestrian-crossing sign, text blurry (possibly parking board, not a supplementary plate); same scene as 02010"
+02013,B,yes,?,no,other,vi,"green info board under pedestrian-crossing sign, text blurry (possibly parking board, not a supplementary plate); same scene as 02010"
+02014,B,yes,CẤM XE? / ?TÔ > 16 CHỖ?,partly,vehicle,vi,same scene as 02011
+02015,B,yes,?,no,other,vi,"green info board under pedestrian-crossing sign, text blurry (possibly parking board, not a supplementary plate); same scene as 02010"
+02016,600,no,,,,vi,
+02017,B,yes,CẤM XE? / ?TÔ > 16 CHỖ?,partly,vehicle,vi,same scene as 02011
+02019,B,yes,CẤM XE? / ?TÔ > 16 CHỖ?,partly,vehicle,vi,same scene as 02011
+02020,B,yes,?,no,other,vi,"green info board under pedestrian-crossing sign, text blurry (possibly parking board, not a supplementary plate); same scene as 02010"
+02021,B,yes,CẤM XE? / ?TÔ > 16 CHỖ?,partly,vehicle,vi,same scene as 02011
+02022,B,yes,?,no,other,vi,"green info board under pedestrian-crossing sign, text blurry (possibly parking board, not a supplementary plate); same scene as 02010"
+02028,B,no,,,,vi,
+02029,B,no,,,,vi,
+02030,B,no,,,,vi,
+02031,B,no,,,,vi,"sticker on pole, not a plate"
+02032,B,no,,,,vi,
+02034,B,no,,,,vi,
+02039,B,no,,,,vi,
+02040,B,no,,,,vi,
+02041,B,no,,,,vi,
+02043,B,no,,,,vi,
+02044,B,no,,,,vi,
+02045,B,no,,,,vi,
+02046,B,no,,,,vi,
+02047,B,no,,,,vi,
+02048,B,no,,,,vi,
+02049,B,no,,,,vi,
+02050,B,no,,,,vi,
+02051,B,no,,,,vi,"paper notice on pole, not a plate"
+02052,600,no,,,,vi,
+02053,B,no,,,,vi,"paper notice on pole, not a plate"
+02054,B,no,,,,vi,"paper notice on pole, not a plate"
+02055,B,no,,,,vi,
+02056,B,no,,,,vi,
+02057,B,no,,,,vi,
+02058,B,no,,,,vi,
+02059,B,no,,,,vi,"background shop board (not on pole), not a plate"
+02060,B,no,,,,vi,"background shop board (not on pole), not a plate"
+02061,B,no,,,,vi,"background shop board (not on pole), not a plate"
+02062,B,no,,,,vi,"background shop board (not on pole), not a plate"
+02063,B,no,,,,vi,"background shop board (not on pole), not a plate"
+02064,B,no,,,,vi,"background shop board (not on pole), not a plate"
+02066,B,no,,,,vi,"background shop board (not on pole), not a plate"
+02067,B,no,,,,vi,"background shop board (not on pole), not a plate"
+02068,B,no,,,,vi,"background shop board (not on pole), not a plate"
+02069,B,no,,,,vi,"background shop board (not on pole), not a plate"
+02071,B,no,,,,vi,"background shop board (not on pole), not a plate"
+02072,B,no,,,,vi,"background shop board (not on pole), not a plate"
+02074,B,no,,,,vi,"background shop board (not on pole), not a plate"
+02075,B,no,,,,vi,"background shop board (not on pole), not a plate"
+02076,B,no,,,,vi,"background shop board (not on pole), not a plate"
+02078,B,no,,,,vi,"background shop board (not on pole), not a plate"
+02079,B,no,,,,vi,"background shop board, not a plate"
+02081,B,cut,"CẤM / XE > 16 CHỖ / XE > 2,5t",yes,vehicle,vi,no-right-turn/no-U-turn sign; plate bottom cut
+02082,B,cut,"CẤM / XE > 16 CHỖ / XE > 2,5t",yes,vehicle,vi,no-right-turn/no-U-turn sign; plate bottom cut
+02083,B,cut,"CẤM / XE > 16 CHỖ / XE > 2,5t",yes,vehicle,vi,no-right-turn/no-U-turn sign; plate bottom cut
+02084,B,no,,,,vi,
+02085,B,cut,"CẤM / XE > 16 CHỖ / XE > 2,5t",yes,vehicle,vi,no-right-turn/no-U-turn sign; plate bottom cut
+02086,B,cut,"CẤM / XE > 16 CHỖ / XE > 2,5t",yes,vehicle,vi,no-right-turn/no-U-turn sign; plate bottom cut
+02088,B,cut,"CẤM / XE > 16 CHỖ / XE > 2,5t",yes,vehicle,vi,no-right-turn/no-U-turn sign; plate bottom cut
+02089,B,cut,"CẤM / XE > 16 CHỖ / XE > 2,5t",yes,vehicle,vi,no-right-turn/no-U-turn sign; plate bottom cut
+02091,B,cut,"CẤM / XE > 16 CHỖ / XE > 2,5t",yes,vehicle,vi,no-right-turn/no-U-turn sign; plate bottom cut
+02093,B,cut,"CẤM / XE > 16 CHỖ / XE > 2,5t",yes,vehicle,vi,no-right-turn/no-U-turn sign; plate bottom cut
+02095,B,cut,"CẤM / XE > 16 CHỖ / XE > 2,5t",yes,vehicle,vi,no-right-turn/no-U-turn sign; plate bottom cut
+02096,B,cut,"CẤM / XE > 16 CHỖ / XE > 2,5t",yes,vehicle,vi,no-right-turn/no-U-turn sign; plate bottom cut
+02097,B,cut,"CẤM / XE > 16 CHỖ / XE > 2,5t",yes,vehicle,vi,no-right-turn/no-U-turn sign; plate bottom cut
+02098,600,yes,"CẤM / XE > 16 CHỖ / XE > 2,5t",yes,vehicle,vi,same plate as 02116 (possibly same photo)
+02100,B,cut,"CẤM / XE > 16 CHỖ / XE > 2,5t",partly,vehicle,vi,no-right-turn/no-U-turn sign; plate bottom cut; last line blurry/cut
+02101,B,cut,"CẤM / XE > 16 CHỖ / XE > 2,5t",partly,vehicle,vi,no-right-turn/no-U-turn sign; plate bottom cut; last line blurry/cut
+02102,B,cut,"CẤM / XE > 16 CHỖ / XE > 2,5t",partly,vehicle,vi,no-right-turn/no-U-turn sign; plate bottom cut; last line blurry/cut
+02103,B,cut,"CẤM / XE > 16 CHỖ / XE > 2,5t",partly,vehicle,vi,no-right-turn/no-U-turn sign; plate bottom cut; last line blurry/cut
+02104,B,cut,"CẤM / XE > 16 CHỖ / XE > 2,5t",partly,vehicle,vi,no-right-turn/no-U-turn sign; plate bottom cut; last line blurry/cut
+02105,B,cut,"CẤM / XE > 16 CHỖ / XE > 2,5t",yes,vehicle,vi,no-right-turn/no-U-turn sign; plate bottom cut
+02107,600,yes,"CẤM / XE > 16 CHỖ / XE > 2,5t",yes,vehicle,vi,same plate as 02116 (possibly same photo)
+02108,B,cut,"CẤM / XE > 16 CHỖ / XE > 2,5t",yes,vehicle,vi,no-right-turn/no-U-turn sign; plate bottom cut
+02109,B,cut,"CẤM / XE > 16 CHỖ / XE > 2,5t",yes,vehicle,vi,no-right-turn/no-U-turn sign; plate bottom cut
+02111,B,cut,"CẤM / XE > 16 CHỖ / XE > 2,5t",yes,vehicle,vi,no-right-turn/no-U-turn sign; plate bottom cut
+02114,B,cut,"CẤM / XE > 16 CHỖ / XE > 2,5t",yes,vehicle,vi,no-right-turn/no-U-turn sign; plate bottom cut
+02115,B,cut,"CẤM / XE > 16 CHỖ / XE > 2,5t",yes,vehicle,vi,no-right-turn/no-U-turn sign; plate bottom cut
+02116,600,yes,"CẤM / XE > 16 CHỖ / XE > 2,5t",yes,vehicle,vi,bottom edge touches crop edge
+02120,B,cut,"CẤM / XE > 16 CHỖ / XE > 2,5t",yes,vehicle,vi,no-right-turn/no-U-turn sign; plate bottom cut
+02121,B,cut,"CẤM / XE > 16 CHỖ / XE > 2,5t",yes,vehicle,vi,no-right-turn/no-U-turn sign; plate bottom cut
+02122,B,cut,"CẤM / XE > 16 CHỖ / XE > 2,5t",yes,vehicle,vi,no-right-turn/no-U-turn sign; plate bottom cut
+02124,B,cut,"CẤM / XE > 16 CHỖ / XE > 2,5t",yes,vehicle,vi,no-right-turn/no-U-turn sign; plate bottom cut
+02126,B,cut,"CẤM / XE > 16 CHỖ / XE > 2,5t",yes,vehicle,vi,no-right-turn/no-U-turn sign; plate bottom cut
+02128,B,cut,"CẤM / XE > 16 CHỖ / XE > 2,5t",yes,vehicle,vi,no-right-turn/no-U-turn sign; plate bottom cut
+02129,B,cut,"CẤM / XE > 16 CHỖ / XE > 2,5t",yes,vehicle,vi,no-right-turn/no-U-turn sign; plate bottom cut
+02130,B,cut,"CẤM / XE > 16 CHỖ / XE > 2,5t",yes,vehicle,vi,no-right-turn/no-U-turn sign; plate bottom cut
+02134,B,cut,"CẤM / XE > 16 CHỖ / XE > 2,5t",yes,vehicle,vi,no-right-turn/no-U-turn sign; plate bottom cut
+02137,B,no,,,,vi,"merging-traffic warning sign, shop boards in background"
+02138,B,cut,"CẤM / XE > 16 CHỖ / XE > 2,5t",partly,vehicle,vi,no-right-turn/no-U-turn sign; plate bottom cut; last line blurry
+02139,600,yes,"CẤM / XE > 16 CHỖ / XE > 2,5t",yes,vehicle,vi,same plate as 02116 (possibly same photo)
+02140,600,yes,"CẤM / XE > 16 CHỖ / XE > 2,5t",yes,vehicle,vi,same plate as 02116/02145 (possibly same photo)
+02141,B,cut,"CẤM / XE > 16 CHỖ / XE > 2,5t",partly,vehicle,vi,no-right-turn/no-U-turn sign; plate bottom cut; last line blurry
+02142,B,cut,"CẤM / XE > 16 CHỖ / XE > 2,5t",yes,vehicle,vi,no-right-turn/no-U-turn sign; plate bottom cut
+02143,B,cut,"CẤM / XE > 16 CHỖ / XE > 2,5t",partly,vehicle,vi,no-right-turn/no-U-turn sign; plate bottom cut; last line blurry
+02144,B,cut,"CẤM / XE > 16 CHỖ / XE > 2,5t",yes,vehicle,vi,no-right-turn/no-U-turn sign; plate bottom cut
+02145,600,yes,"CẤM / XE > 16 CHỖ / XE > 2,5t",yes,vehicle,vi,dup of 02116; bottom touches crop edge
+02147,B,cut,"CẤM / XE > 16 CHỖ / XE > 2,5t",yes,vehicle,vi,no-right-turn/no-U-turn sign; plate bottom cut
+02148,B,cut,"CẤM / XE > 16 CHỖ / XE > 2,5t",yes,vehicle,vi,no-right-turn/no-U-turn sign; plate bottom cut
+02149,B,cut,"CẤM / XE > 16 CHỖ / XE > 2,5t",yes,vehicle,vi,no-right-turn/no-U-turn sign; plate bottom cut
+02150,B,cut,"CẤM / XE > 16 CHỖ / XE > 2,5t",yes,vehicle,vi,no-right-turn/no-U-turn sign; plate bottom cut
+02152,B,cut,"CẤM / XE > 16 CHỖ / XE > 2,5t",yes,vehicle,vi,no-right-turn/no-U-turn sign; plate bottom cut
+02153,B,cut,"CẤM / XE > 16 CHỖ / XE > 2,5t",yes,vehicle,vi,no-right-turn/no-U-turn sign; plate bottom cut
+02154,B,cut,"CẤM / XE > 16 CHỖ / XE > 2,5t",yes,vehicle,vi,no-right-turn/no-U-turn sign; plate bottom cut
+02155,B,yes,[xe buýt] > 24 CHỖ,yes,vehicle,vi,no-left/right-turn T sign; plate with bus pictogram
+02156,B,yes,[xe buýt] > 24 CHỖ,yes,vehicle,vi,no-left/right-turn T sign; plate with bus pictogram
+02157,B,no,,,,vi,blue P BÃI ĐỖ XE direction sign is itself the main sign; no plate
+02158,B,yes,[xe buýt] > 24 CHỖ?,partly,vehicle,vi,plate very blurry; same plate as 02155
+02159,B,yes,[xe buýt] > 24 CHỖ?,partly,vehicle,vi,plate very blurry; same plate as 02155
+02160,B,yes,[xe buýt] > 24 CHỖ?,partly,vehicle,vi,plate very blurry; same plate as 02155
+02161,B,yes,[xe buýt] > 24 CHỖ?,partly,vehicle,vi,plate very blurry; same plate as 02155
+02162,B,yes,[xe buýt] > 24 CHỖ?,partly,vehicle,vi,plate very blurry; same plate as 02155
+02163,B,yes,[xe buýt] > 24 CHỖ?,partly,vehicle,vi,plate very blurry; same plate as 02155
+02164,B,yes,[xe buýt] > 24 CHỖ,yes,vehicle,vi,no-left/right-turn T sign; plate with bus pictogram
+02165,B,yes,[xe buýt] > 24 CHỖ,yes,vehicle,vi,no-left/right-turn T sign; plate with bus pictogram
+02166,B,yes,[xe buýt] > 24 CHỖ,yes,vehicle,vi,no-left/right-turn T sign; plate with bus pictogram
+02167,B,yes,[xe buýt] > 24 CHỖ,yes,vehicle,vi,no-left/right-turn T sign; plate with bus pictogram
+02168,B,yes,[xe buýt] > 24 CHỖ,yes,vehicle,vi,no-left/right-turn T sign
+02169,B,cut,[xe buýt] > 24 CHỖ,yes,vehicle,vi,no-left/right-turn T sign; plate bottom cut
+02170,B,cut,[xe buýt] > 24 CHỖ,yes,vehicle,vi,no-left/right-turn T sign; plate bottom cut
+02171,B,cut,[xe buýt] > 24 CHỖ,yes,vehicle,vi,no-left/right-turn T sign; plate bottom cut
+02172,B,cut,[xe buýt] > 24 CHỖ,yes,vehicle,vi,no-left/right-turn T sign; plate bottom cut
+02173,B,yes,[xe buýt] > 24 CHỖ,yes,vehicle,vi,no-left/right-turn T sign
+02174,B,yes,[xe buýt] > 24 CHỖ,yes,vehicle,vi,no-left/right-turn T sign
+02175,B,yes,[xe buýt] > 24 CHỖ?,partly,vehicle,vi,faded/washed-out image
+02176,600,yes,[xe buýt?] > 24 CHỖ,partly,vehicle,vi,same plate type as 02202
+02177,B,yes,[xe buýt] > 24 CHỖ,yes,vehicle,vi,no-left/right-turn T sign
+02178,B,yes,[xe buýt] > 24 CHỖ,yes,vehicle,vi,no-left/right-turn T sign
+02179,B,yes,[xe buýt] > 24 CHỖ,yes,vehicle,vi,no-left/right-turn T sign
+02180,B,cut,[xe buýt] > 24 CHỖ,yes,vehicle,vi,no-left/right-turn T sign; plate bottom cut
+02181,B,cut,[xe buýt] > 24 CHỖ,yes,vehicle,vi,no-left/right-turn T sign; plate bottom cut
+02182,B,cut,[xe buýt] > 24 CHỖ,yes,vehicle,vi,no-left/right-turn T sign; plate bottom cut
+02183,B,cut,[xe buýt] > 24 CHỖ,yes,vehicle,vi,no-left/right-turn T sign; plate bottom cut
+02184,B,cut,[xe buýt] > 24 CHỖ,yes,vehicle,vi,no-left/right-turn T sign; plate bottom cut
+02185,B,cut,[xe buýt] > 24 CHỖ,yes,vehicle,vi,no-left/right-turn T sign; plate bottom cut
+02186,600,yes,[xe buýt?] > 24 CHỖ,partly,vehicle,vi,same plate type as 02202
+02188,B,cut,[xe buýt] > 24 CHỖ,yes,vehicle,vi,no-left/right-turn T sign; plate bottom cut
+02191,B,cut,[xe buýt] > 24 CHỖ,yes,vehicle,vi,no-left/right-turn T sign; plate bottom cut
+02193,B,cut,[xe buýt] > 24 CHỖ,yes,vehicle,vi,no-left/right-turn T sign; plate bottom cut
+02196,600,cut,[xe buýt?] > 24 CHỖ,partly,vehicle,vi,same plate type as 02202/02176; clipped at bottom
+02197,600,yes,[xe buýt?] > 24 CHỖ,partly,vehicle,vi,same plate type as 02202
+02198,B,cut,[xe buýt] > 24 CHỖ,yes,vehicle,vi,no-left/right-turn T sign; plate bottom cut
+02199,B,cut,[xe buýt] > 24 CHỖ,yes,vehicle,vi,no-left/right-turn T sign; plate bottom cut
+02200,B,cut,[xe buýt] > 24 CHỖ,yes,vehicle,vi,no-left/right-turn T sign; plate bottom cut
+02201,B,cut,[xe buýt] > 24 CHỖ,yes,vehicle,vi,no-left/right-turn T sign; plate bottom cut
+02202,600,yes,[xe buýt?] > 24 CHỖ,partly,vehicle,vi,tiny plate; pictogram unsure
+02203,B,cut,[xe buýt] > 24 CHỖ,yes,vehicle,vi,no-left/right-turn T sign; plate bottom cut
+02206,600,yes,[xe buýt?] > 24 CHỖ,partly,vehicle,vi,same plate type as 02202
+02207,B,yes,[xe buýt] > 24 CHỖ,partly,vehicle,vi,"no-left/right-turn T sign; small, low-res"
+02209,B,yes,[xe buýt] > 24 CHỖ,yes,vehicle,vi,no-left/right-turn T sign
+02210,B,yes,[xe buýt] > 24 CHỖ,yes,vehicle,vi,no-left/right-turn T sign
+02211,B,yes,[xe buýt] > 24 CHỖ,yes,vehicle,vi,no-left/right-turn T sign
+02212,B,yes,[xe buýt] > 24 CHỖ,yes,vehicle,vi,no-left/right-turn T sign
+02214,B,cut,[xe buýt] > 24 CHỖ,yes,vehicle,vi,no-left/right-turn T sign; plate bottom cut
+02216,B,yes,[xe buýt] > 24 CHỖ,partly,vehicle,vi,"no-left/right-turn T sign; small, low-res"
+02218,B,cut,[xe buýt] > 24 CHỖ,yes,vehicle,vi,no-left/right-turn T sign; plate bottom cut
+02219,B,yes,[xe buýt] > 24 CHỖ,yes,vehicle,vi,no-left/right-turn T sign
+02220,B,yes,[xe buýt] > 24 CHỖ,yes,vehicle,vi,no-left/right-turn T sign
+02221,B,yes,[xe buýt] > 24 CHỖ,partly,vehicle,vi,"no-left/right-turn T sign; small, low-res"
+02222,B,cut,[xe buýt] > 24 CHỖ,yes,vehicle,vi,no-left/right-turn T sign; plate bottom cut
+02223,B,cut,[xe buýt] > 24 CHỖ,yes,vehicle,vi,no-left/right-turn T sign; plate bottom cut
+02224,B,yes,[xe buýt] > 24 CHỖ,yes,vehicle,vi,no-left/right-turn T sign
+02229,600,no,,,,vi,
+02231,B,no,,,,vi,"no-U-turn sign on pole with crossbar, no plate"
+02232,B,no,,,,vi,"no-U-turn sign on pole with crossbars, no plate"
+02233,B,no,,,,vi,"no-U-turn sign on pole with crossbars, no plate"
+02234,B,no,,,,vi,"no-U-turn sign on pole with crossbars, no plate"
+02235,B,no,,,,vi,"no-U-turn sign on pole with crossbars, no plate"
+02236,B,no,,,,vi,"no-U-turn sign on pole with crossbars, no plate"
+02237,B,no,,,,vi,"no-U-turn sign on pole with crossbars, no plate"
+02238,B,no,,,,vi,"no-U-turn sign on pole with crossbars, no plate"
+02239,B,no,,,,vi,"no-U-turn sign on pole with crossbars, no plate"
+02240,B,no,,,,vi,"no-U-turn sign on pole with crossbars, no plate"
+02241,B,no,,,,vi,"no-U-turn sign on pole with crossbars, no plate"
+02242,B,no,,,,vi,"no-U-turn sign on pole with crossbars, no plate"
+02243,B,no,,,,vi,"no-U-turn sign on pole with crossbars, no plate"
+02244,B,no,,,,vi,"no-U-turn sign on pole with crossbars, no plate"
+02245,B,no,,,,vi,"no-U-turn sign on pole with crossbars, no plate"
+02246,B,no,,,,vi,"no-U-turn sign on pole with crossbars, no plate"
+02247,B,no,,,,vi,"no-U-turn sign on pole with crossbars, no plate"
+02248,B,no,,,,vi,"no-U-turn sign on pole with crossbars, no plate"
+02249,B,no,,,,vi,"no-U-turn sign on pole with crossbars, no plate"
+02250,B,no,,,,vi,"no-U-turn sign on pole with crossbars, no plate"
+02251,B,no,,,,vi,"no-U-turn sign on pole with crossbars, no plate"
+02252,B,no,,,,vi,"no-U-turn sign on pole with crossbars, no plate"
+02253,B,no,,,,vi,"no-U-turn sign on pole with crossbars, no plate"
+02254,B,no,,,,vi,"no-U-turn sign on pole with crossbars, no plate"
+02255,B,no,,,,vi,"no-U-turn sign on pole with crossbars, no plate"
+02256,B,no,,,,vi,"no-U-turn sign on pole with crossbars, no plate"
+02258,B,no,,,,vi,"no-U-turn sign on pole with crossbars, no plate"
+02259,B,no,,,,vi,"no-U-turn sign on pole with crossbars, no plate"
+02260,B,no,,,,vi,"no-U-turn sign on pole with crossbars, no plate"
+02261,B,no,,,,vi,"no-U-turn sign on pole with crossbars, no plate"
+02262,B,no,,,,vi,"no-U-turn sign on pole with crossbars, no plate"
+02263,B,no,,,,vi,"no-U-turn sign on pole with crossbars, no plate"
+02264,B,no,,,,vi,"no-U-turn sign on pole with crossbars, no plate"
+02265,B,no,,,,vi,"no-U-turn sign on pole with crossbars, no plate"
+02266,B,no,,,,vi,"no-U-turn sign on pole with crossbars, no plate"
+02267,B,no,,,,vi,"no-U-turn sign on pole with crossbars, no plate"
+02268,B,no,,,,vi,"no-U-turn sign on pole with crossbars, no plate"
+02269,600,no,,,,vi,
+02270,B,no,,,,vi,"no-U-turn sign on pole with crossbars, no plate"
+02271,B,no,,,,vi,"no-U-turn sign on pole with crossbars, no plate"
+02272,B,cut,ĐỐI? VỚI XE Ô TÔ > 16 CHỖ NGỒI? / CẤM ĐỖ? CẢ NGÀY CHẴN? VÀ NGÀY LẺ?,partly,time,vi,even-day parking ban sign (P with stripes); blue plate cut at bottom
+02275,B,cut,ĐỐI? VỚI XE Ô TÔ > 16 CHỖ NGỒI? / CẤM ĐỖ? CẢ NGÀY CHẴN? VÀ NGÀY LẺ?,partly,time,vi,same plate/scene as 02272; plate cut at bottom
+02276,B,cut,ĐỐI? VỚI XE Ô TÔ > 16 CHỖ NGỒI? / CẤM ĐỖ? CẢ NGÀY CHẴN? VÀ NGÀY LẺ?,partly,time,vi,even-day parking ban sign; same plate as 02272; plate cut at bottom
+02277,B,cut,ĐỐI? VỚI XE Ô TÔ > 16 CHỖ NGỒI? / CẤM ĐỖ? CẢ NGÀY CHẴN? VÀ NGÀY LẺ?,partly,time,vi,even-day parking ban sign; same plate as 02272; plate cut at bottom
+02278,B,cut,ĐỐI? VỚI XE Ô TÔ > 16 CHỖ NGỒI? / CẤM ĐỖ? CẢ NGÀY CHẴN? VÀ NGÀY LẺ?,partly,time,vi,even-day parking ban sign; same plate as 02272; plate cut at bottom
+02280,B,cut,ĐỐI? VỚI XE Ô TÔ > 16 CHỖ NGỒI?,partly,time,vi,dark image; only first line visible; plate cut at bottom
+02281,B,cut,ĐỐI? VỚI XE Ô TÔ > 16 CHỖ NGỒI? / CẤM ĐỖ? CẢ NGÀY CHẴN? VÀ NGÀY LẺ?,partly,time,vi,even-day parking ban sign; same plate as 02272; plate cut at bottom
+02282,B,cut,ĐỐI? VỚI XE Ô TÔ > 16 CHỖ NGỒI? / CẤM ĐỖ? CẢ NGÀY CHẴN? VÀ NGÀY LẺ?,partly,time,vi,even-day parking ban sign; same plate as 02272; plate cut at bottom
+02283,B,cut,ĐỐI? VỚI XE Ô TÔ > 16 CHỖ NGỒI? / CẤM ĐỖ? CẢ NGÀY CHẴN? VÀ NGÀY LẺ?,partly,time,vi,even-day parking ban sign; same plate as 02272; plate cut at bottom
+02284,B,cut,ĐỐI? VỚI XE Ô TÔ > 16 CHỖ NGỒI? / CẤM ĐỖ? CẢ NGÀY CHẴN? VÀ NGÀY LẺ?,partly,time,vi,even-day parking ban sign; same plate as 02272; plate cut at bottom
+02287,B,cut,ĐỐI? VỚI XE Ô TÔ > 16 CHỖ NGỒI? / CẤM ĐỖ? CẢ NGÀY CHẴN? VÀ NGÀY LẺ?,partly,time,vi,even-day parking ban sign; same plate as 02272; plate cut at bottom
+02288,B,cut,ĐỐI? VỚI XE Ô TÔ > 16 CHỖ NGỒI? / CẤM ĐỖ? CẢ NGÀY CHẴN? VÀ NGÀY LẺ?,partly,time,vi,even-day parking ban sign; same plate as 02272; plate cut at bottom
+02289,B,cut,ĐỐI? VỚI XE Ô TÔ > 16 CHỖ NGỒI? / CẤM ĐỖ? CẢ NGÀY CHẴN? VÀ NGÀY LẺ?,partly,time,vi,even-day parking ban sign; same plate as 02272; plate cut at bottom
+02290,B,cut,ĐỐI? VỚI XE Ô TÔ > 16 CHỖ NGỒI? / CẤM ĐỖ? CẢ NGÀY CHẴN? VÀ NGÀY LẺ?,partly,time,vi,even-day parking ban sign; same plate as 02272; plate cut at bottom
+02291,B,cut,ĐỐI? VỚI XE Ô TÔ > 16 CHỖ NGỒI? / CẤM ĐỖ? CẢ NGÀY CHẴN? VÀ NGÀY LẺ?,partly,time,vi,even-day parking ban sign; same plate as 02272; plate cut at bottom
+02292,B,cut,ĐỐI? VỚI XE Ô TÔ > 16 CHỖ NGỒI? / CẤM ĐỖ? CẢ NGÀY CHẴN? VÀ NGÀY LẺ?,partly,time,vi,even-day parking ban sign; same plate as 02272; plate cut at bottom
+02293,B,cut,ĐỐI? VỚI XE Ô TÔ > 16 CHỖ NGỒI? / CẤM ĐỖ? CẢ NGÀY CHẴN? VÀ NGÀY LẺ?,partly,time,vi,even-day parking ban sign; same plate as 02272; plate cut at bottom
+02294,B,cut,ĐỐI? VỚI XE Ô TÔ > 16 CHỖ NGỒI? / CẤM ĐỖ? CẢ NGÀY CHẴN? VÀ NGÀY LẺ?,partly,time,vi,even-day parking ban sign; same plate as 02272; plate cut at bottom
+02295,B,cut,ĐỐI? VỚI XE Ô TÔ > 16 CHỖ NGỒI? / CẤM ĐỖ? CẢ NGÀY CHẴN? VÀ NGÀY LẺ?,partly,time,vi,even-day parking ban sign; same plate as 02272; plate cut at bottom
+02297,600,cut,ĐỐI VỚI XE Ô TÔ > 16 CHỖ NGỒI / CẤM ĐỖ CẢ NGÀY CHẴN VÀ NGÀY LẺ,partly,vehicle,vi,blue plate; bottom line clipped; same plate type as 04984
+02299,B,cut,ĐỐI? VỚI XE Ô TÔ > 16 CHỖ NGỒI? / CẤM ĐỖ? CẢ NGÀY CHẴN? VÀ NGÀY LẺ?,partly,time,vi,even-day parking ban sign; same plate as 02272; plate cut at bottom
+02301,B,cut,ĐỐI? VỚI XE Ô TÔ > 16 CHỖ NGỒI? / CẤM ĐỖ? CẢ NGÀY CHẴN? VÀ NGÀY LẺ?,partly,time,vi,even-day parking ban sign; same plate as 02272; plate cut at bottom
+02303,B,cut,ĐỐI? VỚI XE Ô TÔ > 16 CHỖ NGỒI? / CẤM ĐỖ? CẢ NGÀY CHẴN? VÀ NGÀY LẺ?,partly,time,vi,even-day parking ban sign; same plate as 02272; plate cut at bottom
+02305,B,cut,ĐỐI? VỚI XE Ô TÔ > 16 CHỖ NGỒI? / CẤM ĐỖ? CẢ NGÀY CHẴN? VÀ NGÀY LẺ?,partly,time,vi,even-day parking ban sign; same plate as 02272; plate cut at bottom
+02307,B,cut,ĐỐI? VỚI XE Ô TÔ > 16 CHỖ NGỒI? / CẤM ĐỖ? CẢ NGÀY CHẴN? VÀ NGÀY LẺ?,partly,time,vi,even-day parking ban sign; same plate as 02272; plate cut at bottom
+02309,600,yes,ĐỐI VỚI XE Ô TÔ > 16 CHỖ NGỒI / CẤM ĐỖ CẢ NGÀY CHẴN VÀ NGÀY LẺ,partly,vehicle,vi,blue plate; same photo as 04984/02297/02321/02313 (dup)
+02310,B,cut,ĐỐI? VỚI XE Ô TÔ > 16 CHỖ NGỒI? / CẤM ĐỖ? CẢ NGÀY CHẴN? VÀ NGÀY LẺ?,partly,time,vi,even-day parking ban sign; same plate as 02272; plate cut at bottom
+02311,B,cut,ĐỐI? VỚI XE Ô TÔ > 16 CHỖ NGỒI? / CẤM ĐỖ? CẢ NGÀY CHẴN? VÀ NGÀY LẺ?,partly,time,vi,even-day parking ban sign; same plate as 02272; plate cut at bottom
+02313,600,yes,ĐỐI VỚI XE Ô TÔ > 16 CHỖ NGỒI / CẤM ĐỖ CẢ NGÀY CHẴN VÀ NGÀY LẺ,partly,vehicle,vi,blue plate; same photo as 04984/02297/02321 (dup)
+02314,B,cut,ĐỐI? VỚI XE Ô TÔ > 16 CHỖ NGỒI? / CẤM ĐỖ? CẢ NGÀY CHẴN? VÀ NGÀY LẺ?,partly,time,vi,even-day parking ban sign; same plate as 02272; plate cut at bottom
+02315,B,cut,ĐỐI? VỚI XE Ô TÔ > 16 CHỖ NGỒI? / CẤM ĐỖ? CẢ NGÀY CHẴN? VÀ NGÀY LẺ?,partly,time,vi,even-day parking ban sign; same plate as 02272; plate cut at bottom
+02319,B,cut,ĐỐI? VỚI XE Ô TÔ > 16 CHỖ NGỒI? / CẤM ĐỖ? CẢ NGÀY CHẴN? VÀ NGÀY LẺ?,partly,time,vi,even-day parking ban sign; same plate as 02272; plate cut at bottom
+02320,B,cut,ĐỐI? VỚI XE Ô TÔ > 16 CHỖ NGỒI? / CẤM ĐỖ? CẢ NGÀY CHẴN? VÀ NGÀY LẺ?,partly,time,vi,even-day parking ban sign; same plate as 02272; plate cut at bottom
+02321,600,cut,ĐỐI VỚI XE Ô TÔ > 16 CHỖ NGỒI / CẤM ĐỖ CẢ NGÀY CHẴN VÀ NGÀY LẺ,partly,vehicle,vi,blue plate; bottom line clipped; same photo as 04984/02297 (probably dup)
+02324,B,cut,ĐỐI? VỚI XE Ô TÔ > 16 CHỖ NGỒI? / CẤM ĐỖ? CẢ NGÀY CHẴN? VÀ NGÀY LẺ?,partly,time,vi,even-day parking ban sign; same plate as 02272; plate cut at bottom
+02325,B,cut,ĐỐI? VỚI XE Ô TÔ > 16 CHỖ NGỒI? / CẤM ĐỖ? CẢ NGÀY CHẴN? VÀ NGÀY LẺ?,partly,time,vi,even-day parking ban sign; same plate as 02272; plate cut at bottom
+02326,B,cut,ĐỐI? VỚI XE Ô TÔ > 16 CHỖ NGỒI? / CẤM ĐỖ? CẢ NGÀY CHẴN? VÀ NGÀY LẺ?,partly,time,vi,even-day parking ban sign; same plate as 02272; plate cut at bottom
+02327,B,cut,[xe] ≤ 7 CH?,partly,vehicle,vi,"odd-day parking ban sign; plate cut at right (CHỖ), blue sign beside it"
+02328,B,cut,[xe] ≤ 7 CH?,partly,vehicle,vi,"odd-day parking ban sign; plate cut at right (CHỖ), blue sign beside it"
+02329,600,cut,[xe con] ≤7 CHỖ,partly,vehicle,vi,same plate type as 02341; clipped at right and bottom
+02330,B,cut,[xe] ≤ 7 CH?,partly,vehicle,vi,"odd-day parking ban sign; plate cut at right (CHỖ), blue sign beside it"
+02331,B,cut,[xe] ≤ 7 CH?,partly,vehicle,vi,"odd-day parking ban sign; plate cut at right (CHỖ), blue sign beside it"
+02332,B,cut,[xe] ≤ 7 CH?,partly,vehicle,vi,"odd-day parking ban sign; plate cut at right (CHỖ), blue sign beside it"
+02333,B,cut,[xe] ≤ 7 CH?,partly,vehicle,vi,"odd-day parking ban sign; plate cut at right (CHỖ), blue sign beside it"
+02334,B,cut,[xe] ≤ 7 CH?,partly,vehicle,vi,"odd-day parking ban sign; plate cut at right (CHỖ), blue sign beside it"
+02335,B,cut,[xe] ≤ 7 CH?,partly,vehicle,vi,"odd-day parking ban sign; plate cut at right (CHỖ), blue sign beside it"
+02337,B,cut,[xe] ≤ 7 CH?,partly,vehicle,vi,"odd-day parking ban sign; plate cut at right (CHỖ), blue sign beside it"
+02338,600,cut,[xe con] ≤7 CHỖ,partly,vehicle,vi,probably same photo as 02341; plate clipped at right and bottom
+02339,B,cut,[xe] ≤ 7 CH?,partly,vehicle,vi,"odd-day parking ban sign; plate cut at right, blue sign beside it"
+02340,B,cut,[xe] ≤ 7 CH?,partly,vehicle,vi,same plate/scene as 02339
+02341,600,cut,[xe con] ≤7 CHỖ,partly,vehicle,vi,plate clipped at right and bottom
+02342,B,yes,[xe] ?7 CHỖ?,partly,vehicle,vi,blurry; comparator (≤/>) unclear; several signs side by side
+02343,B,yes,[xe] ?7 CHỖ?,partly,vehicle,vi,blurry; comparator (≤/>) unclear; several signs side by side
+02344,B,yes,[xe] ?7 CHỖ?,partly,vehicle,vi,blurry; comparator (≤/>) unclear; several signs side by side
+02345,B,yes,[xe] ?7 CHỖ?,partly,vehicle,vi,blurry; comparator (≤/>) unclear; several signs side by side
+02346,B,yes,[xe] ?7 CHỖ?,partly,vehicle,vi,blurry; comparator (≤/>) unclear; several signs side by side
+02347,B,yes,[xe] ?7 CHỖ?,partly,vehicle,vi,blurry; comparator (≤/>) unclear; several signs side by side
+02348,B,yes,[xe] ?7 CHỖ?,partly,vehicle,vi,blurry; comparator (≤/>) unclear; several signs side by side
+02351,B,no,,,,vi,"school-children warning sign, no plate"
+02376,B,no,,,,vi,"traffic-light warning sign, no plate"
+02377,B,no,,,,vi,"traffic-light warning sign, no plate"
+02379,B,yes,[xe] ≤? 7 CHỖ?,partly,vehicle,vi,two-stripe parking ban sign; blurry plate with bus pictogram
+02380,B,yes,[xe] ≤? 7 CHỖ?,partly,vehicle,vi,two-stripe parking ban sign; blurry plate with bus pictogram
+02382,B,yes,[xe] ≤7 CHỖ? / 6:30? - 9:00? / 16:30? - 19:30?,partly,vehicle,vi,"two plates: bus ≤7 CHỖ plate overlapping a red round sign, and a time plate below (6:30-9:00/16:30-19:30 blurry, may belong to lower sign)"
+02384,B,cut,[xe] ≤? 7 CHỖ?,partly,vehicle,vi,two-stripe parking ban sign; blurry plate cut at bottom
+02385,B,cut,[taxi] / [xe tải] / [xe] ≤? 7 CHỖ?,partly,vehicle,vi,"no-stopping sign; white plate with car/taxi, truck and bus pictograms; tiny text at bottom unreadable; second sign at left"
+02386,B,cut,[xe] ≤? 7 CHỖ?,partly,vehicle,vi,two-stripe parking ban sign; blurry plate cut at bottom
+02387,B,cut,[xe] ≤? 7 CHỖ?,partly,vehicle,vi,two-stripe parking ban sign; blurry plate cut at bottom
+02388,B,cut,?,no,other,vi,no-stopping sign; plate below is a blank/dark blurry rectangle cut off
+02390,B,yes,[xe] ≤? 7 CHỖ?,partly,vehicle,vi,two-stripe parking ban sign; blurry plate with bus pictogram
+02392,B,yes,[xe] ≤? 7 CHỖ?,partly,vehicle,vi,two-stripe parking ban sign; blurry plate with bus pictogram
+02393,B,yes,[xe] ≤? 7 CHỖ?,partly,vehicle,vi,two-stripe parking ban sign; blurry plate with bus pictogram
+02395,600,yes,[xe buýt] 1? CHỖ,partly,vehicle,vi,small blurry plate; same type as 00229/02401
+02396,600,yes,[xe buýt] 1? CHỖ,partly,vehicle,vi,small blurry plate; same type as 00229
+02398,B,cut,[taxi] / [xe tải] / [xe] ≤? 7 CHỖ?,partly,vehicle,vi,"no-stopping sign; white plate with car/taxi, truck and bus pictograms; same as 02385; second sign at left"
+02399,B,yes,[xe] ≤? 7 CHỖ?,partly,vehicle,vi,two-stripe parking ban sign; blurry plate with bus pictogram
+02400,B,cut,[xe] ≤? 7 CHỖ?,partly,vehicle,vi,two-stripe parking ban sign; blurry plate with bus pictogram; cut at bottom
+02401,600,yes,[xe buýt] 1? CHỖ,partly,vehicle,vi,small blurry plate; same type as 00229
+02403,B,cut,[xe] ≤? 7 CHỖ?,partly,vehicle,vi,two-stripe parking ban sign; blurry plate with bus pictogram; cut at bottom
+02404,B,yes,[xe] ≤7 CHỖ? / 6:30? - 9:00? / 16:30? - 19:30?,partly,vehicle,vi,"two plates: bus ≤7 CHỖ plate overlapping a red round sign, and a time plate below (blurry, may belong to lower sign); same scene as 02382"
+02405,B,yes,[xe] ≤7 CHỖ? / 6:30? - 9:00? / 16:30? - 19:30?,partly,vehicle,vi,"two plates: bus ≤7 CHỖ plate overlapping a red round sign, and a time plate below (blurry, may belong to lower sign); same scene as 02382"
+02406,B,yes,[xe] ≤7 CHỖ? / 6:30? - 9:00? / 16:30? - 19:30?,partly,vehicle,vi,"two plates: bus ≤7 CHỖ plate overlapping a red round sign, and a time plate below (blurry, may belong to lower sign); same scene as 02382"
+02407,B,yes,[xe] ≤7 CHỖ? / 6:30? - 9:00? / 16:30? - 19:30?,partly,vehicle,vi,"two plates: bus ≤7 CHỖ plate overlapping a red round sign, and a time plate below (blurry, may belong to lower sign); same scene as 02382"
+02408,B,yes,[xe] ≤7 CHỖ? / 6:30? - 9:00? / 16:30? - 19:30?,partly,vehicle,vi,"two plates: bus ≤7 CHỖ plate overlapping a red round sign, and a time plate below (blurry, may belong to lower sign); same scene as 02382"
+02409,B,cut,[xe] ≤? 7 CHỖ?,partly,vehicle,vi,two-stripe parking ban sign; blurry plate with bus pictogram; cut at bottom
+02410,B,cut,↑ 200m ↑,yes,distance,vi,no-horn sign; plate cut at bottom
+02411,B,yes,↑ 200m ↑,yes,distance,vi,no-horn sign
+02412,600,yes,↑ 200m ↑,yes,distance,vi,
+02413,B,cut,↑ 200m ↑,yes,distance,vi,no-horn sign; plate cut at bottom
+02414,B,cut,↑ 200m ↑,yes,distance,vi,no-horn sign; plate cut at bottom
+02415,B,cut,↑ 200m ↑,yes,distance,vi,no-horn sign; plate cut at bottom
+02416,B,cut,↑ 200m ↑,yes,distance,vi,no-horn sign; plate cut at bottom
+02418,B,cut,↑ 200m ↑,yes,distance,vi,no-horn sign; plate cut at bottom
+02419,B,yes,↑ 200m ↑,yes,distance,vi,no-horn sign
+02421,600,yes,↑ 200m ↑,yes,distance,vi,
+02422,B,yes,↑ 200m ↑,yes,distance,vi,no-horn sign
+02423,B,cut,↑ 200m ↑,yes,distance,vi,no-horn sign; plate cut at bottom
+02424,B,cut,↑ 200m ↑,yes,distance,vi,no-horn sign; plate cut at bottom
+02425,B,cut,↑ 200m ↑,yes,distance,vi,no-horn sign; plate cut at bottom
+02426,B,cut,↑ 200m ↑,yes,distance,vi,no-horn sign; plate cut at bottom
+02427,B,cut,↑ 200m ↑,yes,distance,vi,no-horn sign; plate cut at bottom
+02428,B,yes,↑ 200m ↑,yes,distance,vi,no-horn sign
+02429,B,cut,↑ 200m ↑,yes,distance,vi,no-horn sign; plate cut at bottom
+02430,B,cut,↑ 200m ↑,yes,distance,vi,no-horn sign; plate cut at bottom
+02432,B,no,,,,vi,"winding-road warning sign, no plate"
+02433,B,no,,,,vi,"winding-road warning sign, no plate"
+02435,600,no,,,,vi,
+02436,B,no,,,,vi,"yield sign, no plate"
+02437,B,cut,↑ 200m ↑,partly,distance,vi,no-horn sign; plate cut at bottom; blurry
+02438,B,cut,↑ 200m ↑,partly,distance,vi,no-horn sign; plate cut at bottom; blurry
+02439,B,cut,↑ 20?m ↑,partly,distance,vi,no-horn sign; plate cut at bottom; blurry
+02440,B,cut,↑ 200m ↑,yes,distance,vi,no-horn sign; plate cut at bottom
+02441,B,cut,↑ 200m ↑,yes,distance,vi,no-horn sign; plate cut at bottom
+02442,B,cut,↑ 200m ↑,yes,distance,vi,no-horn sign; plate cut at bottom
+02443,B,cut,↑ 200m ↑,yes,distance,vi,no-horn sign; plate cut at bottom
+02444,B,cut,↑ 200m ↑,yes,distance,vi,no-horn sign; plate cut at bottom
+02445,B,cut,↑ 200m ↑,yes,distance,vi,no-horn sign; plate cut at bottom
+02446,B,yes,↑ 200m ↑,yes,distance,vi,no-horn sign
+02448,B,yes,↑ 200m ↑,yes,distance,vi,no-horn sign
+02449,B,cut,↑ 200m ↑,yes,distance,vi,no-horn sign; plate cut at bottom
+02451,B,cut,↑ 200m ↑,yes,distance,vi,no-horn sign; plate cut at bottom
+02453,B,cut,↑ 200m ↑,yes,distance,vi,no-horn sign; plate cut at bottom
+02454,B,cut,↑ 200m ↑,yes,distance,vi,no-horn sign; plate cut at bottom
+02456,B,cut,↑ 200m ↑,yes,distance,vi,no-horn sign; plate cut at bottom
+02458,600,yes,↑ 200m ↑,yes,distance,vi,bottom slightly clipped
+02459,B,cut,↑ 200m ↑,yes,distance,vi,no-horn sign; plate cut at bottom
+02461,B,no,,,,vi,"blue street-name board (NGÕ ĐẾN) is a street board, not a supplementary plate"
+02462,B,no,,,,vi,"blue street-name board (NGÕ ĐẾN) is a street board, not a supplementary plate"
+02463,B,no,,,,vi,"blue street-name board (NGÕ ĐẾN) is a street board, not a supplementary plate"
+02464,600,no,,,,vi,
+02466,B,no,,,,vi,"blue street-name board (NGÕ ĐẾN) is a street board, not a supplementary plate"
+02468,B,no,,,,vi,"blue street-name board (NGÕ ĐẾN) is a street board, not a supplementary plate"
+02469,B,no,,,,vi,"blue street-name board (NGÕ ĐẾN) is a street board, not a supplementary plate"
+02470,B,no,,,,vi,"blue street-name board (NGÕ ĐẾN) is a street board, not a supplementary plate"
+02472,B,no,,,,vi,"blue street-name board (NGÕ ĐẾN) is a street board, not a supplementary plate"
+02473,B,no,,,,vi,"blue street-name board (NGÕ ĐẾN) is a street board, not a supplementary plate"
+02474,B,no,,,,vi,"blue street-name board (NGÕ ĐẾN) is a street board, not a supplementary plate"
+02475,B,no,,,,vi,"blue street-name board (NGÕ ĐẾN) is a street board, not a supplementary plate"
+02476,B,no,,,,vi,"blue street-name board (NGÕ ĐẾN) is a street board, not a supplementary plate"
+02478,B,no,,,,vi,"blue street-name board (NGÕ ĐẾN) is a street board, not a supplementary plate"
+02479,B,no,,,,vi,"blue street-name board (NGÕ ĐẾN) is a street board, not a supplementary plate"
+02481,B,no,,,,vi,"blue street-name board (NGÕ ĐẾN) is a street board, not a supplementary plate"
+02483,B,no,,,,vi,"blue street-name board (NGÕ ĐẾN) is a street board, not a supplementary plate"
+02485,B,no,,,,vi,"blue street-name board (NGÕ ĐẾN) is a street board, not a supplementary plate"
+02486,B,no,,,,vi,"blue street-name board (NGÕ ĐẾN) is a street board, not a supplementary plate"
+02487,600,no,,,,vi,
+02489,B,no,,,,vi,"blue street-name board (NGÕ ĐẾN) is a street board, not a supplementary plate"
+02491,B,no,,,,vi,"blue street-name board (NGÕ ĐẾN) is a street board, not a supplementary plate"
+02494,B,no,,,,vi,"blue street-name board (NGÕ ĐẾN) is a street board, not a supplementary plate"
+02495,B,no,,,,vi,"blue street-name board (NGÕ ĐẾN) is a street board, not a supplementary plate"
+02496,B,no,,,,vi,"blue street-name board (NGÕ ĐẾN) is a street board, not a supplementary plate"
+02497,B,no,,,,vi,"blue street-name board (NGÕ ĐẾN) is a street board, not a supplementary plate"
+02498,B,no,,,,vi,"blue street-name board (NGÕ ĐẾN) is a street board, not a supplementary plate"
+02499,B,no,,,,vi,"blue street-name board (NGÕ ĐẾN) is a street board, not a supplementary plate"
+02500,600,no,,,,vi,blue street-name board
+02501,B,no,,,,vi,"blue street-name board (NGÕ ĐẾN) is a street board, not a supplementary plate"
+02502,600,no,,,,vi,blue street-name board (ĐƯỜNG NGÔ ĐẾN)
+02503,B,no,,,,vi,"blue street-name board (NGÕ ĐẾN) is a street board, not a supplementary plate"
+02504,B,no,,,,vi,"blue street-name board (NGÕ ĐẾN) is a street board, not a supplementary plate"
+02505,B,no,,,,vi,"blue street-name board (NGÕ ĐẾN) is a street board, not a supplementary plate"
+02506,B,no,,,,vi,"blue street-name board (NGÕ ĐẾN) is a street board, not a supplementary plate"
+02509,B,no,,,,vi,"blue street-name board (NGÕ ĐẾN) is a street board, not a supplementary plate"
+02510,B,no,,,,vi,"blue street-name board (NGÕ ĐẾN) is a street board, not a supplementary plate"
+02513,B,cut,↑ 200m ↑,yes,distance,vi,no-horn sign; plate cut at bottom
+02514,B,no,,,,vi,"blue street-name board (NGÕ ĐẾN) is a street board, not a supplementary plate"
+02515,B,no,,,,vi,"blue street-name board (NGÕ ĐẾN) is a street board, not a supplementary plate"
+02516,600,no,,,,vi,blue street-name board
+02517,B,no,,,,vi,"blue street-name board (NGÕ ĐẾN) is a street board, not a supplementary plate"
+02518,B,no,,,,vi,"blue street-name board (NGÕ ĐẾN) is a street board, not a supplementary plate"
+02520,B,no,,,,vi,"blue street-name board (NGÕ ĐẾN) is a street board, not a supplementary plate"
+02523,B,no,,,,vi,"blue street-name board (NGÕ ĐẾN) is a street board, not a supplementary plate"
+02524,B,no,,,,vi,"blue street-name board (NGÕ ĐẾN) is a street board, not a supplementary plate"
+02525,B,cut,↑ 200m ↑,yes,distance,vi,no-horn sign; plate cut at bottom
+02526,B,no,,,,vi,"blue street-name board (NGÕ ĐẾN) is a street board, not a supplementary plate"
+02527,B,no,,,,vi,"blue street-name board (NGÕ ĐẾN) is a street board, not a supplementary plate"
+02528,B,no,,,,vi,"blue street-name board (NGÕ ĐẾN) is a street board, not a supplementary plate"
+02529,B,no,,,,vi,"blue street-name board (NGÕ ĐẾN) is a street board, not a supplementary plate"
+02530,B,no,,,,vi,"blue street-name board (NGÕ ĐẾN) is a street board, not a supplementary plate"
+02531,B,no,,,,vi,"blue street-name board (NGÕ ĐẾN) is a street board, not a supplementary plate"
+02532,B,no,,,,vi,"blue street-name board (NGÕ ĐẾN) is a street board, not a supplementary plate"
+02533,B,no,,,,vi,"blue street-name board (NGÕ ĐẾN) is a street board, not a supplementary plate"
+02534,B,no,,,,vi,"blue street-name board (NGÕ ĐẾN) is a street board, not a supplementary plate"
+02535,B,no,,,,vi,"blue street-name board (NGÕ ĐẾN) is a street board, not a supplementary plate"
+02536,B,no,,,,vi,"blue street-name board (NGÕ ĐẾN) is a street board, not a supplementary plate"
+02537,B,no,,,,vi,"blue street-name board (NGÕ ĐẾN) is a street board, not a supplementary plate"
+02538,B,no,,,,vi,"blue street-name board (NGÕ ĐẾN) is a street board, not a supplementary plate"
+02540,B,cut,↑ 200m ↑,yes,distance,vi,no-horn sign; plate cut at bottom
+02541,B,no,,,,vi,"blue street-name board (NGÕ ĐẾN) is a street board, not a supplementary plate"
+02542,B,no,,,,vi,"blue street-name board (NGÕ ĐẾN) is a street board, not a supplementary plate"
+02543,B,no,,,,vi,"blue street-name board (NGÕ ĐẾN) is a street board, not a supplementary plate"
+02545,B,no,,,,vi,"blue street-name board (NGÕ ĐẾN) is a street board, not a supplementary plate"
+02546,B,no,,,,vi,"blue street-name board (NGÕ ĐẾN) is a street board, not a supplementary plate"
+02547,B,no,,,,vi,"blue street-name board (NGÕ ĐẾN) is a street board, not a supplementary plate"
+02548,B,no,,,,vi,"blue street-name board (NGÕ ĐẾN) is a street board, not a supplementary plate"
+02549,B,no,,,,vi,"blue street-name board (NGÕ ĐẾN) is a street board, not a supplementary plate"
+02550,B,no,,,,vi,"blue street-name board (NGÕ ĐẾN) is a street board, not a supplementary plate"
+02551,B,no,,,,vi,"blue street-name board (NGÕ ĐẾN) is a street board, not a supplementary plate"
+02552,B,no,,,,vi,"blue street-name board (NGÕ ĐẾN) is a street board, not a supplementary plate"
+02553,B,no,,,,vi,"blue street-name board (NGÕ ĐẾN) is a street board, not a supplementary plate"
+02554,B,no,,,,vi,"blue street-name board (NGÕ ĐẾN) is a street board, not a supplementary plate"
+02555,B,no,,,,vi,"blue street-name board (NGÕ ĐẾN) is a street board, not a supplementary plate"
+02556,600,no,,,,vi,blue street-name board
+02557,B,no,,,,vi,"blue street-name board (NGÕ ĐẾN) is a street board, not a supplementary plate"
+02558,B,no,,,,vi,"blue street-name board (NGÕ ĐẾN) is a street board, not a supplementary plate"
+02559,B,no,,,,vi,"blue street-name board (NGÕ ĐẾN) is a street board, not a supplementary plate"
+02560,B,no,,,,vi,"blue street-name board (NGÕ ĐẾN) is a street board, not a supplementary plate"
+02561,B,no,,,,vi,"blue street-name board (NGÕ ĐẾN) is a street board, not a supplementary plate"
+02562,B,no,,,,vi,"blue street-name board (NGÕ ĐẾN) is a street board, not a supplementary plate"
+02563,B,no,,,,vi,"blue street-name board (NGÕ ĐẾN) is a street board, not a supplementary plate"
+02564,B,no,,,,vi,"blue street-name board (NGÕ ĐẾN) is a street board, not a supplementary plate"
+02565,B,no,,,,vi,"blue street-name board (NGÕ ĐẾN) is a street board, not a supplementary plate"
+02566,B,no,,,,vi,"blue street-name board (NGÕ ĐẾN) is a street board, not a supplementary plate"
+02567,B,no,,,,vi,"blue street-name board (NGÕ ĐẾN) is a street board, not a supplementary plate"
+02568,B,no,,,,vi,"blue street-name board (NGÕ ĐẾN) is a street board, not a supplementary plate"
+02569,B,no,,,,vi,"blue street-name board (NGÕ ĐẾN) is a street board, not a supplementary plate"
+02571,B,cut,↑ 200m ↑,yes,distance,vi,no-horn sign; plate cut at bottom
+02572,B,no,,,,vi,"blue street-name board (NGÕ ĐẾN) is a street board, not a supplementary plate"
+02573,B,no,,,,vi,"blue street-name board (NGÕ ĐẾN) is a street board, not a supplementary plate"
+02574,B,no,,,,vi,"blue street-name board (NGÕ ĐẾN) is a street board, not a supplementary plate"
+02575,B,no,,,,vi,"blue street-name board (NGÕ ĐẾN) is a street board, not a supplementary plate"
+02576,600,no,,,,vi,blue street-name board
+02577,B,no,,,,vi,"blue street-name board (NGÕ ĐẾN) is a street board, not a supplementary plate"
+02578,600,no,,,,vi,
+02579,B,no,,,,vi,"blue street-name board (NGÕ ĐẾN) is a street board, not a supplementary plate"
+02580,B,no,,,,vi,street-name board at bottom is not a plate
+02581,B,cut,↑ 200m ↑,yes,distance,vi,no-horn sign; plate cut at bottom
+02584,B,no,,,,vi,"blue direction-arrow sign, no plate"
+02585,B,cut,↑ 200m ↑,yes,distance,vi,no-horn sign; plate cut at bottom
+02586,B,cut,↑ 200m ↑,yes,distance,vi,no-horn sign; plate cut at bottom
+02587,B,cut,"[xe buýt] > 30 CHỖ / [xe tải] 1,5t",partly,vehicle,vi,"speed-limit 40 sign; plate with two rows (bus, truck); bottom cut; digits of 30 slightly blurry"
+02588,B,cut,"[xe buýt] > 30 CHỖ / [xe tải] 1,5t",partly,vehicle,vi,"speed-limit 40 sign; plate with two rows (bus, truck); bottom cut; digits of 30 slightly blurry"
+02590,B,cut,"[xe buýt] > 30 CHỖ / [xe tải] 1,5t",partly,vehicle,vi,"speed-limit 40 sign; plate with two rows (bus, truck); bottom cut; digits of 30 slightly blurry"
+02591,B,cut,"[xe buýt] > 30 CHỖ / [xe tải] 1,5t",partly,vehicle,vi,"speed-limit 40 sign; plate with two rows (bus, truck); bottom cut; digits of 30 slightly blurry"
+02592,B,cut,"[xe buýt] > 30 CHỖ / [xe tải] 1,5t",partly,vehicle,vi,"speed-limit 40 sign; plate with two rows (bus, truck); bottom cut; digits of 30 slightly blurry"
+02594,B,cut,"[xe buýt] > 30 CHỖ / [xe tải] 1,5t",partly,vehicle,vi,"speed-limit 40 sign; plate with two rows (bus, truck); bottom cut; digits of 30 slightly blurry"
+02595,B,cut,"[xe buýt] > 30 CHỖ / [xe tải] 1,5t",partly,vehicle,vi,"speed-limit 40 sign; plate with two rows (bus, truck); bottom cut; digits of 30 slightly blurry"
+02596,B,cut,↑ 200m ↑,yes,distance,vi,no-horn sign; plate cut at bottom
+02597,600,cut,"[xe buýt] > 30 CHỖ / [xe tải] 1,5t",yes,vehicle,vi,"plate clipped at bottom, may have more rows"
+02598,B,cut,"[xe buýt] > 30 CHỖ / [xe tải] 1,5t",partly,vehicle,vi,"speed-limit 40 sign; plate with two rows (bus, truck); bottom cut; digits of 30 slightly blurry"
+02599,B,no,,,,vi,"railway-crossing warning sign, no plate"
+02601,600,no,,,,vi,
+02602,B,no,,,,vi,"railway-crossing warning sign, no plate"
+02603,B,cut,↑ 200m ↑,yes,distance,vi,no-horn sign; plate cut at bottom
+02604,B,no,,,,vi,"railway-crossing warning sign, no plate"
+02605,B,no,,,,vi,"railway-crossing warning sign, no plate"
+02606,B,no,,,,vi,"railway-crossing warning sign, no plate"
+02607,B,no,,,,vi,"railway-crossing warning sign, no plate"
+02608,B,no,,,,vi,"railway-crossing warning sign, no plate"
+02609,B,cut,"[xe buýt] > 30 CHỖ / [xe tải] 1,5t",partly,vehicle,vi,speed-limit 40 sign; plate with two rows; bottom cut; same plate as 02587
+02610,600,yes,↑ 200m ↑,yes,distance,vi,
+02611,B,no,,,,vi,"railway-crossing warning sign, no plate"
+02612,B,no,,,,vi,"railway-crossing warning sign, no plate"
+02613,B,no,,,,vi,"railway-crossing warning sign, no plate"
+02614,B,no,,,,vi,"railway-crossing warning sign, no plate"
+02619,B,no,,,,vi,"pedestrian-crossing warning sign, no plate"
+02622,B,no,,,,vi,"pedestrian-crossing warning sign, no plate"
+02623,B,cut,↑ 200m ↑,yes,distance,vi,no-horn sign; plate cut at bottom
+02625,B,no,,,,vi,"pedestrian-crossing warning sign, no plate"
+02626,B,no,,,,vi,"pedestrian-crossing warning sign, no plate"
+02628,B,no,,,,vi,"pedestrian-crossing warning sign, no plate"
+02631,B,yes,06:00 - 07:30 / 1?:30 - 13:30 / 16:30 - 19:00,partly,time,vi,"no-truck >2,5t sign with time-window plate; second line first digit damaged/unclear"
+02632,600,yes,06:00 - 07:30 / 11:30 - 13:30 / 16:30 - 19:00,partly,time,vi,"3 time windows; main sign is no-truck with 2,5T inside; second line first digit blurry"
+02633,B,yes,06:00 - 07:30 / 1?:30 - 13:30 / 16:30 - 19:00,partly,time,vi,"no-truck >2,5t sign with time-window plate; second line first digit damaged/unclear"
+02634,B,cut,06:00 - 07:30 / 1?:30 - 13:30 / 16:30 - 19:00,partly,time,vi,"no-truck >2,5t sign with time-window plate; second line first digit damaged/unclear; plate bottom cut"
+02636,B,cut,06:00 - 07:30 / 1?:30 - 13:30 / 16:30 - 19:00,partly,time,vi,"no-truck >2,5t sign with time-window plate; second line first digit damaged/unclear; plate bottom cut"
+02638,B,cut,06:00 - 07:30 / 1?:30 - 13:30 / 16:30 - 19:00,partly,time,vi,"no-truck >2,5t sign with time-window plate; second line first digit damaged/unclear; plate bottom cut"
+02640,B,yes,06:00 - 07:30 / 1?:30 - 13:30 / 16:30 - 19:00,partly,time,vi,"no-truck >2,5t sign with time-window plate; second line first digit damaged/unclear"
+02641,B,cut,↑ 200m ↑,yes,distance,vi,no-horn sign; plate cut at bottom
+02643,C,yes,06:00 - 07:30 / 11:30 - 13:30 / 16:30 - 19:00,yes,time,vi,"scene A (2,5t truck ban + school warning sign)"
+02644,C,yes,06:00 - 07:30 / 11:30 - 13:30 / 16:30 - 19:00,yes,time,vi,same plate as 02643
+02646,C,yes,06:00 - 07:30 / 11:30 - 13:30 / 16:30 - 19:00,yes,time,vi,same plate as 02643
+02648,C,yes,06:00 - 07:30 / 11:30 - 13:30 / 16:30 - 19:00,yes,time,vi,same plate as 02643
+02650,C,yes,06:00 - 07:30 / 11:30 - 13:30 / 16:30 - 19:00,yes,time,vi,same plate as 02643
+02652,C,yes,06:00 - 07:30 / 11:30 - 13:30 / 16:30 - 19:00,yes,time,vi,same plate as 02643
+02654,C,yes,06:00 - 07:30 / 11:30 - 13:30 / 16:30 - 19:00,yes,time,vi,same plate as 02643
+02656,C,yes,06:00 - 07:30 / 11:30 - 13:30 / 16:30 - 19:00,yes,time,vi,same plate as 02643
+02658,C,yes,↑ 200m ↑,yes,distance,vi,horn ban; plate bottom edge touches crop edge
+02659,C,yes,06:00 - 07:30 / 11:30 - 13:30 / 16:30 - 19:00,yes,time,vi,same plate as 02643
+02662,C,yes,06:00 - 07:30 / 11:30 - 13:30 / 16:30 - 19:00,yes,time,vi,same plate as 02643
+02664,C,yes,06:00 - 07:30 / 11:30 - 13:30 / 16:30 - 19:00,yes,time,vi,same plate as 02643
+02666,C,yes,06:00 - 07:30 / 11:30 - 13:30 / 16:30 - 19:00,yes,time,vi,same plate as 02643
+02668,C,yes,06:00 - 07:30 / 11:30 - 13:30 / 16:30 - 19:00,yes,time,vi,same plate as 02643
+02670,C,yes,06:00 - 07:30 / 11:30 - 13:30 / 16:30 - 19:00,yes,time,vi,same plate as 02643
+02672,C,yes,06:00 - 07:30 / 11:30 - 13:30 / 16:30 - 19:00,yes,time,vi,same plate as 02643
+02673,C,yes,↑ 200m ↑,yes,distance,vi,horn ban; same plate as 02658
+02675,C,yes,06:00 - 07:30 / 11:30 - 13:30 / 16:30 - 19:00,yes,time,vi,same plate as 02643
+02678,C,no,,,,vi,
+02679,C,no,,,,vi,
+02680,C,no,,,,vi,
+02681,C,yes,↑ 200m ↑,yes,distance,vi,horn ban; same plate as 02658
+02682,C,no,,,,vi,
+02683,600,no,,,,vi,
+02684,600,no,,,,vi,
+02686,600,no,,,,vi,
+02691,600,no,,,,vi,
+02695,C,no,,,,vi,
+02700,C,yes,↑ 200m ↑,yes,distance,vi,horn ban; same plate as 02658
+02709,600,no,,,,vi,
+02710,C,yes,↑ 200m ↑,yes,distance,vi,horn ban; same plate as 02658
+02711,C,no,,,,vi,
+02712,C,no,,,,vi,
+02713,C,no,,,,vi,
+02714,C,no,,,,vi,
+02715,600,no,,,,vi,
+02716,C,no,,,,vi,
+02717,C,yes,↑ 200m ↑,yes,distance,vi,horn ban; same plate as 02658
+02718,C,no,,,,vi,
+02719,C,no,,,,vi,
+02722,600,no,,,,vi,
+02723,C,yes,↑ 200m ↑,yes,distance,vi,horn ban; same plate as 02658
+02724,C,no,,,,vi,
+02725,C,no,,,,vi,
+02726,C,no,,,,vi,
+02727,600,no,,,,vi,
+02728,C,no,,,,vi,
+02730,C,no,,,,vi,
+02731,C,yes,↑ 200m ↑,yes,distance,vi,horn ban; same plate as 02658
+02732,C,no,,,,vi,
+02733,C,no,,,,vi,
+02734,C,no,,,,vi,
+02735,C,no,,,,vi,
+02736,C,no,,,,vi,
+02737,C,no,,,,vi,
+02738,C,no,,,,vi,
+02739,C,no,,,,vi,
+02740,C,yes,↑ 200m ↑,yes,distance,vi,horn ban; same plate as 02658
+02741,C,no,,,,vi,
+02742,C,no,,,,vi,
+02743,C,no,,,,vi,
+02744,C,no,,,,vi,
+02745,C,no,,,,vi,
+02746,C,no,,,,vi,
+02747,C,no,,,,vi,
+02751,C,no,,,,vi,
+02752,C,yes,CẤM XE / Ô TÔ > 16 CH?,partly,vehicle,vi,blue plate under bus ban; blurry (low-res crop); last word diacritic uncertain
+02755,C,no,,,,vi,
+02756,C,yes,CẤM XE / Ô TÔ > 16 CH?,partly,vehicle,vi,same plate/scene as 02752; blurry
+02758,C,no,,,,vi,
+02759,C,yes,CẤM XE / Ô TÔ > 16 CH?,partly,vehicle,vi,same plate/scene as 02752; blurry
+02760,C,yes,↑ 200m ↑,yes,distance,vi,horn ban; same plate as 02658
+02761,C,no,,,,vi,
+02763,C,yes,CẤM XE / Ô TÔ > 16 CH?,partly,vehicle,vi,same plate/scene as 02752; blurry
+02765,C,no,,,,vi,
+02766,C,yes,CẤM XE / Ô TÔ > 16 CH?,partly,vehicle,vi,same plate/scene as 02752; blurry
+02768,C,no,,,,vi,
+02769,C,yes,CẤM XE / Ô TÔ > 16 CH?,partly,vehicle,vi,same plate/scene as 02752; blurry
+02771,600,no,,,,vi,
+02772,C,yes,CẤM XE / Ô TÔ > 16 CH?,partly,vehicle,vi,same plate/scene as 02752; blurry
+02774,C,no,,,,vi,
+02775,C,yes,CẤM XE / Ô TÔ > 16 CH?,partly,vehicle,vi,same plate/scene as 02752; blurry
+02776,C,no,,,,vi,
+02780,600,yes,CẤM XE / Ô TÔ > 16 CHỖ,partly,vehicle,vi,"blue plate, blurry"
+02782,C,yes,CẤM XE / Ô TÔ > 16 CH?,partly,vehicle,vi,same plate/scene as 02752; blurry
+02784,C,no,,,,vi,
+02785,C,yes,CẤM XE / Ô TÔ > 16 CH?,partly,vehicle,vi,same plate/scene as 02752; blurry
+02787,C,no,,,,vi,
+02788,C,yes,CẤM XE / Ô TÔ > 16 CH?,partly,vehicle,vi,same plate/scene as 02752; blurry; bottom slightly clipped
+02790,C,no,,,,vi,
+02791,C,yes,CẤM XE / Ô TÔ > 16 CH?,partly,vehicle,vi,same plate/scene as 02752; blurry
+02794,C,yes,CẤM XE / Ô TÔ > 16 CH?,partly,vehicle,vi,same plate/scene as 02752; blurry
+02796,C,no,,,,vi,
+02797,C,yes,CẤM XE / Ô TÔ > 16 CH?,partly,vehicle,vi,same plate/scene as 02752; blurry
+02799,C,no,,,,vi,
+02800,C,yes,CẤM XE / Ô TÔ > 16 CH?,partly,vehicle,vi,same plate/scene as 02752; blurry
+02802,C,yes,CẤM XE / Ô TÔ > 16 CHỖ,yes,vehicle,vi,"same plate/scene as 02752; larger view, slightly blurry; bottom edge at crop edge"
+02804,600,yes,↑ 200m ↑,yes,distance,vi,bottom touches crop edge
+02806,C,no,,,,vi,
+02807,C,yes,CẤM XE / Ô TÔ > 16 CHỖ,yes,vehicle,vi,"same plate/scene as 02752; larger view, slightly blurry; bottom edge at crop edge"
+02808,C,no,,,,vi,
+02810,C,yes,CẤM XE / Ô TÔ > 16 CHỖ,yes,vehicle,vi,"same plate/scene as 02752; larger view, slightly blurry; bottom edge at crop edge"
+02812,C,yes,CẤM XE / Ô TÔ > 16 CHỖ,yes,vehicle,vi,"same plate/scene as 02752; larger view, slightly blurry; bottom edge at crop edge"
+02813,C,no,,,,vi,
+02818,C,yes,CẤM XE / Ô TÔ > 16 CHỖ,yes,vehicle,vi,"same plate/scene as 02752; larger view, slightly blurry; bottom edge at crop edge"
+02821,C,yes,CẤM XE / Ô TÔ > 16 CHỖ,yes,vehicle,vi,"same plate/scene as 02752; larger view, slightly blurry; bottom edge at crop edge"
+02822,C,no,,,,vi,
+02823,C,yes,CẤM XE / Ô TÔ > 16 CHỖ,yes,vehicle,vi,"same plate/scene as 02752; larger view, slightly blurry; bottom edge at crop edge"
+02825,C,no,,,,vi,
+02826,C,yes,CẤM XE / Ô TÔ > 16 CHỖ,yes,vehicle,vi,"same plate/scene as 02752; larger view, slightly blurry; bottom edge at crop edge"
+02828,C,no,,,,vi,
+02829,C,yes,CẤM XE / Ô TÔ > 16 CHỖ,yes,vehicle,vi,"same plate/scene as 02752; larger view, slightly blurry; bottom edge at crop edge"
+02831,C,no,,,,vi,
+02832,C,yes,CẤM XE / Ô TÔ > 16 CHỖ,yes,vehicle,vi,"same plate/scene as 02752; larger view, slightly blurry; bottom edge at crop edge"
+02834,C,yes,↑ 200m ↑,yes,distance,vi,horn ban; same plate as 02658
+02838,C,no,,,,vi,
+02839,C,yes,CẤM XE / Ô TÔ > 16 CHỖ,yes,vehicle,vi,"same plate/scene as 02752; larger view, slightly blurry; bottom edge at crop edge"
+02841,C,no,,,,vi,
+02842,C,yes,CẤM XE / Ô TÔ > 16 CHỖ,yes,vehicle,vi,"same plate/scene as 02752; larger view, slightly blurry; bottom edge at crop edge"
+02844,600,no,,,,vi,
+02845,C,yes,CẤM XE / Ô TÔ > 16 CHỖ,yes,vehicle,vi,"same plate/scene as 02752; larger view, slightly blurry; bottom edge at crop edge"
+02847,C,no,,,,vi,
+02848,C,yes,CẤM XE / Ô TÔ > 16 CHỖ,yes,vehicle,vi,"same plate/scene as 02752; larger view, slightly blurry; bottom edge at crop edge"
+02850,C,no,,,,vi,
+02851,C,yes,CẤM XE / Ô TÔ > 16 CHỖ,yes,vehicle,vi,"same plate/scene as 02752; larger view, slightly blurry; bottom edge at crop edge"
+02853,C,no,,,,vi,
+02854,C,yes,CẤM XE / Ô TÔ > 16 CHỖ,yes,vehicle,vi,"same plate/scene as 02752; larger view, slightly blurry; bottom edge at crop edge"
+02856,C,no,,,,vi,
+02857,C,yes,CẤM XE / Ô TÔ > 16 CHỖ,yes,vehicle,vi,"same plate/scene as 02752; larger view, slightly blurry; bottom edge at crop edge"
+02859,C,yes,↑ 200m ↑,yes,distance,vi,horn ban; same plate as 02658
+02860,C,no,,,,vi,
+02861,C,yes,CẤM XE / Ô TÔ > 16 CHỖ,yes,vehicle,vi,"same plate/scene as 02752; larger view, slightly blurry; bottom edge at crop edge"
+02863,C,no,,,,vi,
+02864,C,yes,CẤM XE / Ô TÔ > 16 CHỖ,yes,vehicle,vi,"same plate/scene as 02752; larger view, slightly blurry; bottom edge at crop edge"
+02866,C,no,,,,vi,
+02867,C,cut,CẤM XE / ?,partly,vehicle,vi,"same scene as 02752; plate cut off by crop bottom, only first line CẤM XE visible"
+02869,C,no,,,,vi,
+02870,C,cut,CẤM XE / ?,partly,vehicle,vi,"same scene as 02752; plate cut off by crop bottom, only first line CẤM XE visible"
+02872,C,no,,,,vi,
+02874,600,no,,,,vi,
+02875,C,no,,,,vi,
+02876,C,yes,CẤM XE / Ô TÔ > 16 CHỖ,yes,vehicle,vi,"same plate/scene as 02752; larger view, slightly blurry; bottom edge at crop edge"
+02878,C,no,,,,vi,
+02879,C,yes,CẤM XE / Ô TÔ > 16 CH?,partly,vehicle,vi,same plate/scene as 02752; very blurry
+02882,C,no,,,,vi,
+02885,C,no,,,,vi,
+02919,600,cut,6:00 - 9:?? / 1?:?? - 20:00,partly,time,vi,"blurry, clipped at bottom"
+02948,600,no,,,,vi,
+02951,C,no,,,,vi,
+02952,C,no,,,,vi,
+02955,C,cut,6:00 - 22:00,yes,time,vi,plate bottom cut off by crop; possibly more lines below; parking ban sign
+02962,C,yes,6:00 - 22:00,partly,time,vi,small/blurry; first time digits uncertain
+02969,600,cut,6:00 - 22:00,yes,time,vi,bottom clipped
+02970,C,cut,6:00 - 22:00,yes,time,vi,truck ban sign; plate bottom edge cut
+02973,C,no,,,,vi,
+02993,C,no,,,,vi,"blue street-name board (ĐƯỜNG ...) under no-entry sign, not a supplementary plate"
+03003,C,no,,,,vi,
+03015,C,cut,6:00 - 20:00,yes,time,vi,plate cut off at bottom of crop; no-stopping sign
+03016,C,no,,,,vi,"blue board TRẠM SƠ CẤP CỨU QUẬN 12 under warning sign is an information board, not a supplementary plate"
+03019,600,yes,CHÚ Ý QUAN SÁT,yes,warning_text,vi,red plate under ĐI CHẬM sign
+03023,C,yes,CHÚ Ý QUAN SÁT,yes,warning_text,vi,red plate under ĐI CHẬM triangle; bottom edge cut off by crop
+03027,C,yes,CHÚ Ý QUAN SÁT,yes,warning_text,vi,red plate under ĐI CHẬM triangle; bottom edge cut off by crop
+03032,C,yes,CHÚ Ý QUAN SÁT,yes,warning_text,vi,red plate under ĐI CHẬM triangle; bottom edge cut off by crop
+03039,C,no,,,,vi,
+03054,C,no,,,,vi,
+03092,C,no,,,,vi,
+03104,C,no,,,,vi,
+03105,600,no,,,,vi,
+03109,C,no,,,,vi,
+03118,C,yes,6:00 - 22:00,yes,time,vi,truck ban sign; small
+03124,600,cut,6:00 - 22:00,partly,time,vi,bottom clipped
+03125,600,cut,6:00 - 22:00,yes,time,vi,bottom clipped
+03135,C,cut,6:00 - 22:00,yes,time,vi,plate bottom slightly cut off by crop
+03136,C,cut,6:00 - 22:00,yes,time,vi,plate bottom slightly cut off by crop; same plate as 03135
+03140,C,yes,[camera] / TUYẾN ĐƯỜNG CÓ / GIÁM SÁT XỬ PHẠT / BẰNG CAMERA,partly,warning_text,vi,"no-stopping sign above; blurry, diacritics uncertain"
+03146,600,cut,"TUYẾN ĐƯỜNG CÓ / GIÁM SÁT, XỬ PHẠT / BẰNG CAMERA",partly,other,vi,blue camera-enforcement plate with camera icon; clipped at bottom; tiny
+03148,C,yes,[camera] / TUYẾN ĐƯỜNG CÓ / GIÁM SÁT XỬ PHẠT / BẰNG CAMERA,partly,warning_text,vi,"no-stopping sign above; blurry, diacritics uncertain; same plate as 03140"
+03153,600,cut,[xe máy],yes,vehicle,vi,"plate under blue U-turn sign, clipped at bottom"
+03160,C,no,,,,vi,
+03162,C,no,,,,vi,
+03164,600,no,,,,vi,
+03165,600,no,,,,vi,
+03166,C,yes,[ô tô con] / [xe buýt],yes,vehicle,vi,"speed limit 80; two stacked plates, lower touches crop bottom"
+03167,C,yes,[xe tải] / [xe tải?],partly,vehicle,vi,"speed limit 60; two stacked plates; second truck pictogram shape differs (unsure), touches crop bottom"
+03171,C,no,,,,vi,
+03175,C,no,,,,vi,
+03193,C,no,,,,vi,"bus-stop sign itself (ĐIỂM DỪNG XE BUÝT / BUS STOP), not a supplementary plate"
+03199,600,no,,,,vi,
+03208,C,yes,6:00 - ?:00 / 16:00 - 20:00,partly,time,vi,hanging bottle covers part of the first line; small
+03221,C,cut,6:00 - 9:?? / 16:00 - 20:??,partly,time,vi,hanging bottle covers digits; bottom of plate cut off; same plate as 03208
+03226,600,yes,6:00 - 9:?? / 16:00 - 20:00,partly,time,vi,object hanging in front of plate; bottom clipped
+03236,C,yes,6:00 - 9:00 / 16:00 - 20:00,partly,time,vi,"blurry, small; format as in 03270"
+03245,C,yes,6:00 - 9:00 / 16:00 - 20:00,partly,time,vi,"blurry, small; format as in 03270"
+03251,600,yes,6:00 - 9:00 / 16:00 - 20:00,yes,time,vi,
+03253,600,yes,6:00 - 9:00 / 16:00 - 20:00,yes,time,vi,
+03255,C,yes,6:00 - 9:00 / 16:00 - 20:00,yes,time,vi,small
+03261,600,yes,6:00 - 9:00 / 16:00 - 20:00,yes,time,vi,bottom touches crop edge
+03262,600,yes,6:00 - 9:00 / 16:00 - 20:00,yes,time,vi,bottom touches crop edge
+03264,600,yes,6:00 - 9:00 / 16:00 - 20:00,yes,time,vi,bottom touches crop edge
+03270,C,yes,6:00 - 9:00 / 16:00 - 20:00,yes,time,vi,bottom slightly clipped
+03275,600,cut,6:00 - 9:00 / 16:00 - 20:00,partly,time,vi,bottom clipped
+03276,600,cut,6:00 - 9:00 / 16:00 - 20:00,yes,time,vi,bottom clipped
+03279,600,cut,6:00 - 9:00 / 16:00 - 20:00,yes,time,vi,bottom clipped
+03280,600,cut,6:00 - 9:00,partly,time,vi,plate cut at bottom; further line(s) probably below
+03282,C,cut,6:00 - 9:00 / ?,partly,time,vi,plate cut off: second line missing; digit bottoms slightly clipped
+03283,600,cut,6:00 - 9:00,partly,time,vi,"plate clipped at bottom, further line(s) probably below"
+03285,C,cut,6:00 - 9:00 / ?,partly,time,vi,plate cut off: second line missing; same plate as 03282
+03286,600,cut,6:00 - 9:00,partly,time,vi,"bottom clipped, second line probably below"
+03287,C,cut,6:?? - 9:?? / ?,partly,time,vi,plate cut off: only upper halves of the first line visible
+03288,C,cut,6:?? - 9:?? / ?,partly,time,vi,plate cut off: only upper halves of the first line visible
+03332,600,cut,CẤM / XE ?? ?? BÁNH,partly,vehicle,vi,"small red plate under 2nd sign, clipped at bottom"
+03348,600,no,,,,vi,
+03351,C,no,,,,vi,
+03357,C,no,,,,vi,
+03363,600,no,,,,vi,
+03370,C,no,,,,vi,
+03373,C,no,,,,vi,
+03375,C,cut,CẤM ?,no,warning_text,vi,"red board under the lower prohibition sign (stacked signs), cut off by crop; text unreadable beyond CẤM"
+03398,C,no,,,,vi,
+03399,C,no,,,,vi,
+03401,C,no,,,,vi,"lane sign, not a supplementary plate"
+03412,C,no,,,,vi,"blue one-way arrow sign below, separate sign"
+03413,600,no,,,,vi,
+03415,C,no,,,,vi,"blue arrow sign below, separate sign"
+03418,600,no,,,,vi,
+03429,600,no,,,,vi,
+03443,C,no,,,,vi,
+03453,600,no,,,,vi,
+03465,600,cut,6:00 - 22:00,partly,time,vi,bottom clipped
+03469,600,yes,6:00 - 22:00,yes,time,vi,bottom touches crop edge
+03475,600,cut,6:00 - 22:00,yes,time,vi,bottom touches crop edge
+03484,C,no,,,,vi,
+03491,600,no,,,,vi,
+03497,C,yes,6:?0 - 22:?0,partly,time,vi,blurry/dark; shop text in background
+03505,600,yes,6:00 - 12:00 / 15:00 - 21:00,yes,time,vi,
+03507,600,yes,?:?? - 22:00,partly,time,vi,"tiny blurry plate, probably 6:00 - 22:00"
+03522,C,no,,,,vi,
+03523,600,yes,6:00 - 22:00,yes,time,vi,
+03526,600,no,,,,vi,
+03531,C,yes,6:00 - 22:00,partly,time,vi,blurry; truck ban sign
+03538,600,no,,,,vi,"blue lane-arrow sign, not a supplementary plate"
+03540,C,no,,,,vi,"blue lane-direction sign below, not a supplementary plate"
+03547,600,cut,6:00 - 22:00,yes,time,vi,bottom clipped
+03551,600,no,,,,vi,
+03553,600,no,,,,vi,"blue lane-arrow sign under no-parking sign, not a supplementary plate"
+03555,600,no,,,,vi,"blue lane-arrow sign, not a supplementary plate"
+03558,600,yes,6:00 - 22:00,yes,time,vi,
+03569,600,cut,6:00 - 22:00,yes,time,vi,bottom clipped
+03588,C,no,,,,vi,
+03604,600,no,,,,vi,
+03612,C,no,,,,vi,
+03617,C,no,,,,vi,
+03622,C,no,,,,vi,
+03626,C,no,,,,vi,
+03631,C,no,,,,vi,
+03634,C,no,,,,vi,
+03642,600,no,,,,vi,
+03649,600,no,,,,vi,
+03672,C,yes,"6:00 - 22:00 / [camera] TUYẾN ĐƯỜNG CÓ / GIÁM SÁT, XỬ PHẠT / BẰNG CAMERA",partly,time,vi,two plates: time plate and blue camera-enforcement plate; second plate bottom near crop edge
+03673,C,no,,,,vi,bus-stop sign
+03684,C,no,,,,vi,
+03689,C,yes,"[camera] TUYẾN ĐƯỜNG CÓ / GIÁM SÁT, XỬ PHẠT / BẰNG CAMERA",partly,warning_text,vi,no-stopping sign above; bottom slightly cut; blurry
+03699,600,no,,,,vi,
+03701,600,yes,"[xe tải] 2,5t / 6:00 - 22:00 // [xe tải] ?2,5t / 6:00 - 9:00 / 16:00 - 20:00",partly,vehicle,vi,two plates side by side; same layout as 04083/04050; comparison symbol on right plate unclear
+03703,600,yes,"[xe tải] 2,5t / 6:00 - 22:00 // [xe tải] ?2,5t / 6:00 - 9:00 / 16:00 - 20:00",partly,vehicle,vi,dup of 03701
+03707,600,yes,"[xe tải] 2,5t / 6:00 - 22:00 // [xe tải] ?2,5t / 6:00 - 9:00 / 16:00 - 20:00",partly,vehicle,vi,dup of 03701/03703
+03717,C,cut,"[xe tải] 2,5t / 6:00 - 22:00 + [xe tải] ≤2,5t / 6:00 - 9:00",partly,vehicle,vi,"two plates side by side under turn-ban sign; cut off at crop bottom, left edge of first plate clipped; plates mix vehicle pictogram + time"
+03738,600,no,,,,vi,
+03741,C,yes,6:00 - 22:00,yes,time,vi,small
+03744,600,no,,,,vi,
+03760,C,no,,,,vi,
+03766,600,cut,KHU VỰC / TRƯỜNG HỌC // 100m,yes,warning_text,vi,two plates (blue school-zone plate + white distance plate clipped at bottom)
+03769,C,cut,6:00 - 9:00 / 16:00 - 21:00,partly,time,vi,blurry; plate bottom cut off by crop
+03775,600,cut,9:00 - 16:00 / 21:00 - 6:0?,partly,time,vi,bottom clipped
+03791,600,yes,6:00 - 9:00 / 16:00 - 21:00,yes,time,vi,bottom edge slightly clipped
+03795,600,cut,6:00 - 9:00 / 16:00 - 21:00,yes,time,vi,bottom clipped
+03808,C,cut,6:00 - 9:00 / 16:00 - 21:00,yes,time,vi,plate bottom cut off by crop
+03810,C,cut,6:00 - 9:00 / 16:00 - 21:00,yes,time,vi,plate bottom cut off by crop
+03811,C,no,,,,vi,bus-stop sign
+03812,C,no,,,,vi,bus-stop sign
+03815,C,no,,,,vi,
+03816,600,yes,KHU VỰC / TRƯỜNG HỌC,yes,warning_text,vi,blue plate under school warning sign
+03822,600,yes,KHU VỰC / TRƯỜNG HỌC,partly,warning_text,vi,narrow blue plate under school warning sign
+03824,C,no,,,,vi,
+03855,600,no,,,,vi,
+03857,C,no,,,,vi,
+03858,600,no,,,,vi,
+03898,C,yes,[ô tô con] / [xe buýt],yes,vehicle,vi,speed limit 80; two stacked plates; same as 03166
+03911,C,cut,CẤM XE 02 BÁNH,partly,vehicle,vi,bottom of plate cut off by crop; blurry; possibly further lines below
+03918,C,no,,,,vi,
+03919,C,no,,,,vi,
+03924,600,no,,,,vi,
+03925,C,no,,,,vi,
+03927,C,no,,,,vi,
+03941,C,no,,,,vi,
+03946,C,no,,,,vi,
+03954,C,no,,,,vi,
+03955,C,no,,,,vi,
+03958,C,no,,,,vi,
+03965,C,no,,,,vi,
+03970,C,no,,,,vi,
+03978,600,no,,,,vi,
+03984,C,no,,,,vi,
+03988,C,no,,,,vi,
+03998,C,no,,,,vi,
+04000,C,no,,,,vi,hospital information sign itself
+04007,C,no,,,,vi,hospital information sign itself
+04010,C,no,,,,vi,
+04011,C,no,,,,vi,
+04013,C,no,,,,vi,
+04014,C,no,,,,vi,
+04017,600,cut,CẤM XE 02 BÁNH,partly,vehicle,vi,"bottom clipped, small"
+04018,C,yes,"[xe tải] 2,5t / 6:?? - 22:?? + [xe tải] ≤2,5t / 6:?? - 9:?? / 16:?? - 20:??",partly,vehicle,vi,two plates side by side under turn-ban sign; very blurry/small; same plates as 03717 but with extra line on right plate
+04030,C,yes,"[xe tải] 2,5t / 6:?? - 22:?? + [xe tải] ≤2,5t / 6:?? - 9:?? / 16:?? - 20:??",partly,vehicle,vi,same plates as 04018; very blurry
+04050,600,cut,"[xe tải] 2,5T / 6:00 - 22:00 // [xe tải] ?2,5T / 6:00 - 9:00 / 16:00 - 20:00",partly,vehicle,vi,two plates side by side; same location as 04083; clipped at right/bottom
+04056,600,cut,CẤM XE 02 BÁNH,yes,vehicle,vi,plate clipped at bottom; same type as 04127
+04059,C,cut,CẤM XE 02 BÁNH,yes,vehicle,vi,bottom of plate at crop edge; same plate as 03911
+04060,C,no,,,,vi,
+04066,C,cut,"[xe tải] 2,5t + [xe tải] ≤2,5t / ?",partly,vehicle,vi,"two plates side by side, only the top parts visible (time lines cut off); same plates as 03717"
+04083,600,cut,"[xe tải] 2,5T / 6:00 - 22:00 // [xe tải] ?2,5T / 6:00 - 9:00 / 16:00 - 2?:00",partly,vehicle,vi,two plates side by side; right plate clipped at edge; also time
+04088,C,no,,,,vi,
+04089,C,no,,,,vi,
+04108,600,cut,CẤM XE 02 BÁNH,partly,vehicle,vi,"bottom clipped, small"
+04127,600,cut,CẤM XE 02 BÁNH,partly,vehicle,vi,bottom clipped
+04129,600,yes,CHÚ Ý / QUAN SÁT,yes,warning_text,vi,red plate under cross-road warning sign
+04131,C,yes,CHÚ Ý / QUAN SÁT,yes,warning_text,vi,red plate under crossroad warning sign; small cyan ad label below is not a plate
+04133,C,yes,CHÚ Ý / QUAN SÁT,yes,warning_text,vi,same plate as 04131
+04140,600,yes,CHÚ Ý / QUAN SÁT,yes,warning_text,vi,red plate under cross-road warning sign; small advert board below
+04144,600,no,,,,vi,
+04145,C,no,,,,vi,
+04146,C,no,,,,vi,
+04148,600,no,,,,vi,
+04149,C,no,,,,vi,
+04150,C,no,,,,vi,
+04151,C,no,,,,vi,
+04163,600,no,,,,vi,
+04177,600,cut,CHÚ Ý / QUAN SÁT,yes,warning_text,vi,red plate clipped at bottom
+04186,C,no,,,,vi,
+04189,600,no,,,,vi,
+04191,C,no,,,,vi,
+04195,600,no,,,,vi,
+04199,C,yes,↑ ???m ↑,no,distance,vi,steep-slope warning; digits pixelated/unreadable
+04200,C,yes,[xe tải] 25T / [xe đầu kéo sơ mi rơ moóc] 33T / [xe đầu kéo rơ moóc] 37T,yes,vehicle,vi,weight-by-vehicle table under truck ban; scene B; small
+04201,C,cut,[xe tải] 25T / [xe đầu kéo sơ mi rơ moóc] 33T / [xe đầu kéo rơ moóc] 37T,yes,vehicle,vi,same plate as 04200; bottom edge cut off by crop (possibly more rows below)
+04203,600,yes,[xe con] 25T / [xe tải] 33T / [xe tải kéo rơ-moóc] 37T,partly,vehicle,vi,same plate type as 04270; bottom clipped
+04204,C,yes,[xe tải] 25T / [xe đầu kéo sơ mi rơ moóc] 33T / [xe đầu kéo rơ moóc] 37T,yes,vehicle,vi,same plate as 04200; small
+04205,C,cut,[xe tải] 25T / [xe đầu kéo sơ mi rơ moóc] 33T / [xe đầu kéo rơ moóc] 37T,yes,vehicle,vi,same plate as 04200; bottom edge cut off by crop
+04207,C,cut,[xe tải] 25T / [xe đầu kéo sơ mi rơ moóc] 33T / [xe đầu kéo rơ moóc] 37T,yes,vehicle,vi,same plate as 04200; bottom edge cut off by crop
+04208,C,cut,[xe tải] 25T / [xe đầu kéo sơ mi rơ moóc] 33T / [xe đầu kéo rơ moóc] 37T,yes,vehicle,vi,same plate as 04200; bottom edge cut off by crop
+04210,C,cut,[xe tải] 25T / [xe đầu kéo sơ mi rơ moóc] 33T / [xe đầu kéo rơ moóc] 37T,yes,vehicle,vi,same plate as 04200; bottom edge cut off by crop
+04211,C,yes,↑ ???m ↑,no,distance,vi,steep-slope warning; same plate as 04199; pixelated
+04213,C,cut,[xe tải] 25T / [xe đầu kéo sơ mi rơ moóc] 33T / [xe đầu kéo rơ moóc] 37T,yes,vehicle,vi,same plate as 04200; bottom edge cut off by crop
+04214,C,cut,[xe tải] 25T / [xe đầu kéo sơ mi rơ moóc] 33T / [xe đầu kéo rơ moóc] 37T,yes,vehicle,vi,same plate as 04200; bottom edge cut off by crop
+04215,C,cut,[xe tải] 25T / [xe đầu kéo sơ mi rơ moóc] 33T / [xe đầu kéo rơ moóc] 37T,yes,vehicle,vi,same plate as 04200; bottom edge cut off by crop
+04231,C,yes,↑ ???M ↑,no,distance,vi,"6% slope warning; pixelated, same scene as 04241"
+04238,C,yes,[xe tải] 25T / [xe đầu kéo sơ mi rơ moóc] 33T / [xe đầu kéo rơ moóc] 37T,yes,vehicle,vi,same plate as 04200; small
+04239,C,yes,[xe tải] 25T / [xe đầu kéo sơ mi rơ moóc] 33T / [xe đầu kéo rơ moóc] 37T,yes,vehicle,vi,same plate as 04200; small
+04240,C,yes,[xe tải] 25T / [xe đầu kéo sơ mi rơ moóc] 33T / [xe đầu kéo rơ moóc] 37T,yes,vehicle,vi,same plate as 04200; small
+04241,C,yes,↑ 1300M ↑,yes,distance,vi,6% slope warning; bottom slightly clipped
+04242,C,yes,↑ ???M ↑,no,distance,vi,S-curve warning; blurry; plate bottom at crop edge
+04243,C,yes,[xe tải] 25T / [xe đầu kéo sơ mi rơ moóc] 33T / [xe đầu kéo rơ moóc] 37T,partly,vehicle,vi,"same plate as 04200; small, blurry"
+04244,C,yes,[xe tải] 25T / [xe đầu kéo sơ mi rơ moóc] 33T / [xe đầu kéo rơ moóc] 37T,yes,vehicle,vi,same plate as 04200; small
+04245,C,yes,[xe tải] 25T / [xe đầu kéo sơ mi rơ moóc] 33T / [xe đầu kéo rơ moóc] 37T,yes,vehicle,vi,same plate as 04200; small
+04246,C,yes,[xe tải] 25T / [xe đầu kéo sơ mi rơ moóc] 33T / [xe đầu kéo rơ moóc] 37T,yes,vehicle,vi,same plate as 04200; small
+04247,C,yes,[xe tải] 25T / [xe đầu kéo sơ mi rơ moóc] 33T / [xe đầu kéo rơ moóc] 37T,yes,vehicle,vi,same plate as 04200; small
+04248,C,yes,[xe tải] 25T / [xe đầu kéo sơ mi rơ moóc] 33T / [xe đầu kéo rơ moóc] 37T,partly,vehicle,vi,"same plate as 04200; small, blurry"
+04249,C,yes,[xe tải] 25T / [xe đầu kéo sơ mi rơ moóc] 33T / [xe đầu kéo rơ moóc] 37T,partly,vehicle,vi,"same plate as 04200; small, blurry"
+04250,C,yes,[xe tải] 25T / [xe đầu kéo sơ mi rơ moóc] 33T / [xe đầu kéo rơ moóc] 37T,partly,vehicle,vi,"same plate as 04200; small, blurry"
+04251,C,yes,[xe tải] 25T / [xe đầu kéo sơ mi rơ moóc] 33T / [xe đầu kéo rơ moóc] 37T,partly,vehicle,vi,"same plate as 04200; small, blurry"
+04252,C,yes,↑ ???M ↑,no,distance,vi,S-curve warning; blurry; same plate as 04242
+04253,C,yes,↑ 1300M ↑,yes,distance,vi,6% slope warning; same plate as 04241
+04254,C,yes,[xe tải] 25T / [xe đầu kéo sơ mi rơ moóc] 33T / [xe đầu kéo rơ moóc] 37T,partly,vehicle,vi,"same plate as 04200; small, blurry"
+04255,C,yes,[xe tải] 25T / [xe đầu kéo sơ mi rơ moóc] 33T / [xe đầu kéo rơ moóc] 37T,yes,vehicle,vi,same plate as 04200; small
+04256,C,yes,[xe tải] 25T / [xe đầu kéo sơ mi rơ moóc] 33T / [xe đầu kéo rơ moóc] 37T,yes,vehicle,vi,same plate as 04200
+04257,C,yes,[xe tải] 25T / [xe đầu kéo sơ mi rơ moóc] 33T / [xe đầu kéo rơ moóc] 37T,yes,vehicle,vi,same plate as 04200
+04258,C,yes,[xe tải] 25T / [xe đầu kéo sơ mi rơ moóc] 33T / [xe đầu kéo rơ moóc] 37T,partly,vehicle,vi,"same plate as 04200; small, blurry"
+04259,C,yes,[xe tải] 25T / [xe đầu kéo sơ mi rơ moóc] 33T / [xe đầu kéo rơ moóc] 37T,partly,vehicle,vi,"same plate as 04200; small, blurry"
+04260,C,yes,[xe tải] 25T / [xe đầu kéo sơ mi rơ moóc] 33T / [xe đầu kéo rơ moóc] 37T,partly,vehicle,vi,"same plate as 04200; small, blurry"
+04261,C,yes,[xe tải] 25T / [xe đầu kéo sơ mi rơ moóc] 33T / [xe đầu kéo rơ moóc] 37T,partly,vehicle,vi,"same plate as 04200; small, blurry"
+04262,600,yes,[xe con] 25T / [xe tải] 33T / [xe tải kéo rơ-moóc] 37T,partly,vehicle,vi,same plate type as 04270
+04263,C,yes,↑ 1300M ↑,yes,distance,vi,6% slope warning; same plate as 04241
+04264,C,yes,[xe tải] 25T / [xe đầu kéo sơ mi rơ moóc] 33T / [xe đầu kéo rơ moóc] 37T,partly,vehicle,vi,"same plate as 04200; small, blurry"
+04265,C,yes,[xe tải] 25T / [xe đầu kéo sơ mi rơ moóc] 33T / [xe đầu kéo rơ moóc] 37T,partly,vehicle,vi,"same plate as 04200; small, blurry"
+04266,C,yes,[xe tải] 25T / [xe đầu kéo sơ mi rơ moóc] 33T / [xe đầu kéo rơ moóc] 37T,partly,vehicle,vi,"same plate as 04200; small, blurry"
+04267,C,cut,[xe tải] 25T / [xe đầu kéo sơ mi rơ moóc] 33T / [xe đầu kéo rơ moóc] 37T,yes,vehicle,vi,same plate as 04200; bottom edge cut off by crop
+04268,C,cut,[xe tải] 25T / [xe đầu kéo sơ mi rơ moóc] 33T / [xe đầu kéo rơ moóc] 37T,yes,vehicle,vi,same plate as 04200; bottom edge cut off by crop
+04269,C,cut,[xe tải] 25T / [xe đầu kéo sơ mi rơ moóc] 33T / [xe đầu kéo rơ moóc] 37T,partly,vehicle,vi,"same plate as 04200; bottom edge cut off by crop; small, blurry"
+04270,600,yes,[xe con] 25T / [xe tải] 33T / [xe tải kéo rơ-moóc] 37T,partly,vehicle,vi,three-row weight plate; decimal comma not visible; bottom clipped
+04271,600,yes,[xe con] 25T / [xe tải] 33T / [xe tải kéo rơ-moóc] 37T,partly,vehicle,vi,same plate type as 04270 (maybe same location)
+04272,C,yes,[xe tải] 25T / [xe đầu kéo sơ mi rơ moóc] 33T / [xe đầu kéo rơ moóc] 37T,partly,vehicle,vi,"same plate as 04200; small, blurry"
+04273,C,yes,↑ 1300M ↑,yes,distance,vi,6% slope warning; same plate as 04241
+04274,C,yes,↑ ???M ↑,no,distance,vi,S-curve warning; blurry; same plate as 04242
+04277,C,cut,[xe tải] 25T / [xe đầu kéo sơ mi rơ moóc] 33T / [xe đầu kéo rơ moóc] 37T,yes,vehicle,vi,same plate as 04200; bottom edge cut off by crop
+04278,C,cut,[xe tải] 25T / [xe đầu kéo sơ mi rơ moóc] 33T / [xe đầu kéo rơ moóc] 37T,yes,vehicle,vi,same plate as 04200; bottom edge cut off by crop
+04279,C,cut,[xe tải] 25T / [xe đầu kéo sơ mi rơ moóc] 33T / [xe đầu kéo rơ moóc] 37T,yes,vehicle,vi,same plate as 04200; bottom edge cut off by crop
+04280,C,cut,[xe tải] 25T / [xe đầu kéo sơ mi rơ moóc] 33T / [xe đầu kéo rơ moóc] 37T,yes,vehicle,vi,same plate as 04200; bottom edge cut off by crop
+04293,C,yes,↑ 150m ↑,yes,distance,vi,warning triangle (not clear); plate bottom clipped
+04294,600,yes,↑ 1300M ↑,yes,distance,vi,second warning sign with plate visible far below
+04302,C,yes,↑ 1300M ↑,yes,distance,vi,6% slope warning; bottom edge at crop edge
+04303,C,yes,↑ ???M ↑,no,distance,vi,S-curve warning; blurry
+04306,C,no,,,,vi,
+04309,C,yes,↑ 1300M ↑,yes,distance,vi,"6% slope warning; a second small sign+plate (S-curve, distance) further down in background"
+04310,C,yes,↑ 5?0M ↑,partly,distance,vi,S-curve warning; blurry
+04312,C,no,,,,vi,
+04315,C,no,,,,vi,
+04318,C,no,,,,vi,
+04319,C,no,,,,vi,
+04320,C,yes,↑ 5?0M ↑,partly,distance,vi,S-curve warning; blurry
+04321,C,yes,↑ 1300M ↑,yes,distance,vi,6% slope warning; bottom edge at crop edge
+04324,C,no,,,,vi,
+04326,C,no,,,,vi,
+04328,600,no,,,,vi,
+04330,C,no,,,,vi,
+04334,C,yes,↑ 5?0M ↑,partly,distance,vi,"S-curve warning; small, blurry"
+04335,600,yes,↑ 1300M ↑,yes,distance,vi,same plate type as 04385
+04336,C,no,,,,vi,
+04338,C,no,,,,vi,
+04340,C,no,,,,vi,
+04344,C,yes,↑ 1300M ↑,yes,distance,vi,6% slope warning; small second sign in background
+04345,C,yes,↑ 5?0M ↑,partly,distance,vi,S-curve warning; blurry
+04346,C,yes,↑ 1300M ↑,yes,distance,vi,6% slope warning; same plate as 04241
+04347,600,yes,↑ 500M ↑,partly,distance,vi,blurry
+04348,C,yes,↑ 1300M ↑,yes,distance,vi,6% slope warning; same plate as 04241
+04349,C,yes,↑ 1300M ↑,yes,distance,vi,6% slope warning; same plate as 04241
+04350,C,yes,↑ 500M ↑,partly,distance,vi,"S-curve warning; very blurry (zoomed), digits not sharp"
+04351,C,yes,↑ 1300M ↑,yes,distance,vi,6% slope warning; same plate as 04241
+04352,C,cut,↑ ??? ↑,no,distance,vi,"S-curve warning; plate almost entirely cut off, only tops of arrows visible"
+04353,600,yes,↑ 1300M ↑,yes,distance,vi,
+04354,C,yes,↑ 1300M ↑,yes,distance,vi,6% slope warning; same plate as 04241
+04355,600,yes,↑ 500M ↑,partly,distance,vi,blurry
+04356,C,yes,↑ 1300M ↑,yes,distance,vi,6% slope warning; same plate as 04241
+04357,C,yes,↑ 500M ↑,partly,distance,vi,"S-curve warning; very blurry (zoomed), digits not sharp"
+04358,C,yes,↑ 1300M ↑,yes,distance,vi,6% slope warning; same plate as 04241
+04359,C,yes,↑ 1300M ↑,yes,distance,vi,6% slope warning; same plate as 04241
+04360,C,yes,↑ 500M ↑,partly,distance,vi,"S-curve warning; very blurry (zoomed), digits not sharp"
+04362,C,yes,↑ 1300M ↑,yes,distance,vi,6% slope warning; same plate as 04241
+04363,C,cut,↑ 5??M ↑,partly,distance,vi,S-curve warning; plate bottom cut off by crop; blurry
+04364,C,cut,↑ 5??M ↑,partly,distance,vi,S-curve warning; plate bottom cut off by crop; blurry
+04365,C,yes,↑ 1300M ↑,yes,distance,vi,6% slope warning; same plate as 04241
+04366,C,yes,↑ 1300M ↑,yes,distance,vi,6% slope warning; same plate as 04241
+04367,C,yes,↑ 500M ↑,partly,distance,vi,"S-curve warning; very blurry (zoomed), digits not sharp"
+04368,C,yes,↑ 1300M ↑,yes,distance,vi,6% slope warning; same plate as 04241
+04369,C,cut,↑ 500M ↑,partly,distance,vi,S-curve warning; plate bottom cut off by crop; very blurry
+04370,C,yes,↑ 1300M ↑,yes,distance,vi,6% slope warning; same plate as 04241
+04371,C,cut,↑ 500M ↑,partly,distance,vi,S-curve warning; plate bottom cut off by crop; very blurry
+04372,C,yes,↑ 1300M ↑,yes,distance,vi,6% slope warning; same plate as 04241
+04373,C,yes,↑ 1300M ↑,yes,distance,vi,6% slope warning; same plate as 04241
+04374,C,yes,↑ 500M ↑,partly,distance,vi,"S-curve warning; blurry, digits not sharp"
+04375,C,yes,↑ 1300M ↑,yes,distance,vi,6% slope warning; same plate as 04241
+04376,C,yes,↑ 500M ↑,partly,distance,vi,"S-curve warning; blurry, digits not sharp"
+04377,C,yes,↑ 1300M ↑,yes,distance,vi,6% slope warning; same plate as 04241
+04378,C,yes,↑ 1300M ↑,yes,distance,vi,6% slope warning; same plate as 04241
+04379,C,yes,↑ 150m ↑,yes,distance,vi,warning sign (vehicle on slippery/tow pictogram); plate bottom edge at crop edge
+04380,600,yes,↑ 1300M ↑,yes,distance,vi,
+04381,C,yes,↑ 1300M ↑,yes,distance,vi,6% slope warning; same plate as 04241
+04382,C,yes,↑ 500M ↑,partly,distance,vi,"S-curve warning; blurry, digits not sharp"
+04383,C,yes,↑ 1300M ↑,yes,distance,vi,6% slope warning; same plate as 04241
+04384,C,yes,↑ 1300M ↑,yes,distance,vi,6% slope warning; same plate as 04241
+04385,600,yes,↑ 1300M ↑,yes,distance,vi,
+04386,C,yes,↑ 1300M ↑,yes,distance,vi,6% slope warning; same plate as 04241
+04387,C,cut,↑ 500M ↑,partly,distance,vi,S-curve warning; plate bottom cut off by crop; very blurry
+04388,C,yes,↑ 1300M ↑,yes,distance,vi,6% slope warning; same plate as 04241
+04389,C,yes,↑ 150m ↑,yes,distance,vi,warning sign (vehicle on slippery/tow pictogram); plate bottom edge at crop edge
+04390,C,no,,,,vi,
+04391,C,yes,↑ 150m ↑,yes,distance,vi,warning sign (vehicle/tow pictogram); plate bottom edge at crop edge
+04392,C,yes,↑ 150m ↑,yes,distance,vi,warning sign (vehicle/tow pictogram); plate bottom edge at crop edge
+04393,C,no,,,,vi,
+04394,600,no,,,,vi,
+04395,C,no,,,,vi,
+04396,C,no,,,,vi,
+04397,C,no,,,,vi,
+04398,C,no,,,,vi,
+04399,C,no,,,,vi,
+04400,C,yes,↑ 150m ↑,yes,distance,vi,warning sign (vehicle/tow pictogram); plate bottom edge at crop edge
+04401,C,no,,,,vi,
+04402,C,no,,,,vi,
+04403,C,no,,,,vi,
+04404,C,no,,,,vi,
+04405,C,no,,,,vi,
+04406,C,yes,↑ 150m ↑,yes,distance,vi,warning sign (vehicle/tow pictogram); plate bottom edge at crop edge
+04407,C,no,,,,vi,
+04408,C,no,,,,vi,
+04409,C,no,,,,vi,
+04410,C,no,,,,vi,
+04411,C,no,,,,vi,
+04412,C,no,,,,vi,
+04413,C,no,,,,vi,
+04414,C,yes,↑ 150m ↑,yes,distance,vi,warning sign (vehicle/tow pictogram); plate bottom edge at crop edge
+04415,C,no,,,,vi,
+04416,C,no,,,,vi,
+04417,C,no,,,,vi,
+04418,C,yes,↑ 150m ↑,yes,distance,vi,warning sign (vehicle/tow pictogram); plate bottom edge at crop edge
+04419,600,no,,,,vi,
+04420,C,yes,↑ 150m ↑,yes,distance,vi,warning sign (vehicle/tow pictogram); plate bottom edge at crop edge
+04421,C,no,,,,vi,
+04422,C,no,,,,vi,
+04423,C,yes,↑ 150m ↑,yes,distance,vi,warning sign (vehicle/tow pictogram); plate bottom edge at crop edge
+04424,C,no,,,,vi,
+04425,C,no,,,,vi,
+04426,C,yes,↑ 150m ↑,yes,distance,vi,warning sign (vehicle/tow pictogram); plate bottom edge at crop edge
+04427,C,no,,,,vi,
+04428,600,no,,,,vi,
+04429,C,yes,↑ 150m ↑,yes,distance,vi,warning sign (vehicle/tow pictogram); plate bottom edge at crop edge
+04430,C,no,,,,vi,
+04431,C,no,,,,vi,
+04432,600,no,,,,vi,
+04433,600,no,,,,vi,
+04434,C,no,,,,vi,
+04435,600,no,,,,vi,
+04436,C,yes,↑ 150m ↑,yes,distance,vi,warning sign (vehicle/tow pictogram); plate bottom edge at crop edge
+04437,C,no,,,,vi,
+04438,C,no,,,,vi,
+04439,C,yes,↑ 150m ↑,yes,distance,vi,warning sign (vehicle/tow pictogram); plate bottom edge at crop edge
+04446,C,yes,↑ 150m ↑,yes,distance,vi,warning sign (vehicle/tow pictogram); plate bottom edge at crop edge
+04452,C,no,,,,vi,
+04453,600,no,,,,vi,
+04455,C,no,,,,vi,
+04457,C,yes,↑ 150m ↑,yes,distance,vi,warning sign (vehicle/tow pictogram); plate bottom edge at crop edge
+04461,C,yes,↑ 150m ↑,yes,distance,vi,warning sign (vehicle/tow pictogram); plate bottom edge at crop edge
+04462,C,yes,↑ 150m ↑,yes,distance,vi,warning sign (vehicle/tow pictogram); plate bottom edge at crop edge
+04463,C,yes,↑ 150m ↑,yes,distance,vi,warning sign (vehicle/tow pictogram); plate bottom edge at crop edge
+04465,600,yes,↑ 150m ↑,yes,distance,vi,
+04471,C,yes,↑ 150m ↑,yes,distance,vi,warning sign (vehicle/tow pictogram); plate bottom edge at crop edge
+04474,C,yes,↑ 150m ↑,yes,distance,vi,warning sign (vehicle/tow pictogram); plate bottom edge at crop edge
+04478,600,yes,↑ 150m ↑,yes,distance,vi,
+04481,C,yes,↑ 150m ↑,yes,distance,vi,warning sign (vehicle/tow pictogram); plate bottom edge at crop edge
+04487,C,yes,↑ 150m ↑,yes,distance,vi,warning sign (vehicle/tow pictogram); plate bottom edge at crop edge
+04488,C,yes,↑ 150m ↑,yes,distance,vi,warning sign (vehicle/tow pictogram); plate bottom edge at crop edge
+04491,C,yes,↑ 150m ↑,yes,distance,vi,warning sign (vehicle/tow pictogram); plate bottom edge at crop edge
+04492,C,yes,↑ 150m ↑,yes,distance,vi,warning sign (vehicle/tow pictogram); plate bottom edge at crop edge
+04494,C,yes,↑ 150m ↑,yes,distance,vi,warning sign (vehicle/tow pictogram); plate bottom edge at crop edge
+04495,C,yes,↑ 150m ↑,yes,distance,vi,warning sign (vehicle/tow pictogram); plate bottom edge at crop edge
+04496,C,yes,↑ 150m ↑,yes,distance,vi,warning sign (vehicle/tow pictogram); plate bottom edge at crop edge
+04497,C,yes,↑ 150m ↑,yes,distance,vi,warning sign (vehicle/tow pictogram); plate bottom edge at crop edge
+04498,C,yes,↑ 150m ↑,yes,distance,vi,warning sign (vehicle/tow pictogram); plate bottom edge at crop edge
+04499,C,yes,↑ 150m ↑,yes,distance,vi,warning sign (vehicle/tow pictogram); plate bottom edge at crop edge
+04501,600,yes,↑ 150m ↑,yes,distance,vi,dup of 05232
+04502,C,yes,↑ 150m ↑,yes,distance,vi,warning sign (vehicle/tow pictogram); plate bottom edge at crop edge
+04503,C,yes,↑ 150m ↑,yes,distance,vi,warning sign (vehicle/tow pictogram); plate bottom edge at crop edge
+04504,600,yes,↑ 150m ↑,yes,distance,vi,same scene as 05232 (possibly same photo)
+04507,600,no,,,,vi,
+04508,C,no,,,,vi,
+04509,C,no,,,,vi,
+04510,C,no,,,,vi,
+04511,C,no,,,,vi,
+04512,C,no,,,,vi,
+04513,C,no,,,,vi,
+04514,C,no,,,,vi,
+04515,C,no,,,,vi,
+04516,600,no,,,,vi,
+04517,C,yes,↑ 150m ↑,yes,distance,vi,warning sign (vehicle/tow pictogram); plate bottom edge at crop edge
+04518,C,no,,,,vi,
+04519,C,no,,,,vi,
+04528,C,no,,,,vi,
+04533,600,no,,,,vi,
+04535,C,no,,,,vi,
+04536,C,no,,,,vi,
+04538,C,no,,,,vi,
+04540,C,no,,,,vi,
+04541,C,no,,,,vi,
+04543,C,no,,,,vi,
+04546,C,yes,↑ 150m ↑,yes,distance,vi,warning sign (vehicle/tow pictogram); small
+04549,C,no,,,,vi,
+04550,C,no,,,,vi,
+04551,C,no,,,,vi,
+04553,C,no,,,,vi,
+04557,C,no,,,,vi,
+04558,C,no,,,,vi,
+04560,C,no,,,,vi,
+04561,C,no,,,,vi,
+04564,C,no,,,,vi,
+04565,C,no,,,,vi,
+04566,C,no,,,,vi,
+04578,C,no,,,,vi,
+04579,C,no,,,,vi,
+04609,C,no,,,,vi,
+04610,C,no,,,,vi,
+04611,C,no,,,,vi,
+04613,C,no,,,,vi,
+04614,C,yes,↑ 150m ↑,yes,distance,vi,warning sign (vehicle/tow pictogram)
+04615,C,no,,,,vi,
+04625,C,no,,,,vi,"built-up area sign; kilometre post (Km 1397, CHÍ THANH 95 Km) at bottom is not a supplementary plate"
+04634,C,no,,,,vi,"built-up area sign; kilometre post (Km 1397, CHÍ THANH 95 Km) at bottom is not a supplementary plate"
+04638,C,no,,,,vi,"built-up area sign; kilometre post (Km 1397, CHÍ THANH 95 Km) at bottom is not a supplementary plate"
+04640,600,no,,,,vi,"kilometre marker post under blue sign (Km 139? / CHÍ THÀNH 95 Km), not a supplementary plate"
+04641,C,no,,,,vi,"built-up area sign; kilometre post (Km 1397, CHÍ THANH 95 Km) at bottom is not a supplementary plate"
+04644,C,no,,,,vi,"built-up area sign; kilometre post (Km 1397, CHÍ THANH 95 Km) at bottom is not a supplementary plate"
+04645,C,no,,,,vi,"built-up area sign; kilometre post (Km 1397, CHÍ THANH 95 Km) at bottom is not a supplementary plate"
+04646,C,no,,,,vi,"built-up area sign; kilometre post (Km 1397, CHÍ THANH 95 Km) at bottom is not a supplementary plate"
+04647,C,no,,,,vi,"built-up area sign; kilometre post (Km 1397, CHÍ THANH 95 Km) at bottom is not a supplementary plate"
+04648,C,no,,,,vi,"built-up area sign; kilometre post (Km 1397, CHÍ THANH 95 Km) at bottom is not a supplementary plate"
+04649,C,no,,,,vi,"built-up area sign; kilometre post (Km 1397, CHÍ THANH 95 Km) at bottom is not a supplementary plate"
+04650,C,no,,,,vi,"built-up area sign; kilometre post (Km 1397, CHÍ THANH 95 Km) at bottom is not a supplementary plate"
+04651,C,no,,,,vi,"built-up area sign; kilometre post (Km 1397, CHÍ THANH 95 Km) at bottom is not a supplementary plate"
+04656,C,no,,,,vi,"built-up area sign; kilometre post (Km 1397, CHÍ THANH 95 Km) at bottom is not a supplementary plate"
+04657,C,no,,,,vi,"built-up area sign; kilometre post (Km 1397, CHÍ THANH 95 Km) at bottom is not a supplementary plate"
+04658,C,no,,,,vi,"built-up area sign; kilometre post (Km 1397, CHÍ THANH 95 Km) at bottom is not a supplementary plate"
+04659,C,no,,,,vi,"built-up area sign; kilometre post (Km 1397, CHÍ THANH 95 Km) at bottom is not a supplementary plate"
+04660,C,no,,,,vi,"built-up area sign; kilometre post (Km 1397, CHÍ THANH 95 Km) at bottom is not a supplementary plate"
+04661,C,no,,,,vi,
+04662,C,no,,,,vi,
+04663,C,no,,,,vi,
+04665,C,no,,,,vi,
+04666,C,no,,,,vi,
+04667,C,no,,,,vi,
+04668,C,no,,,,vi,
+04669,C,no,,,,vi,
+04670,C,no,,,,vi,
+04672,C,no,,,,vi,
+04673,C,no,,,,vi,
+04674,C,no,,,,vi,
+04676,C,no,,,,vi,
+04677,C,no,,,,vi,
+04679,C,no,,,,vi,
+04682,C,no,,,,vi,
+04683,C,no,,,,vi,
+04684,600,no,,,,vi,
+04685,C,no,,,,vi,
+04686,C,no,,,,vi,
+04700,C,no,,,,vi,
+04706,C,no,,,,vi,
+04707,C,no,,,,vi,
+04708,C,no,,,,vi,
+04709,C,no,,,,vi,
+04713,C,no,,,,vi,
+04715,C,no,,,,vi,
+04716,C,no,,,,vi,
+04717,C,no,,,,vi,
+04718,600,no,,,,vi,
+04719,C,no,,,,vi,
+04720,C,no,,,,vi,
+04722,600,yes,↑ 150m ↑,yes,distance,vi,"same scene as 05232 (possibly same photo, different crop)"
+04725,C,yes,↑ ???M ↑,no,distance,vi,"steep-slope warning; pixelated, same scene as 04231"
+04730,600,yes,↑ 1?00M ↑,partly,distance,vi,very small and blurry
+04733,C,no,,,,vi,
+04734,C,no,,,,vi,
+04735,C,no,,,,vi,
+04736,C,yes,↑ ???M ↑,no,distance,vi,"steep-slope warning; pixelated, same scene as 04231"
+04737,C,no,,,,vi,
+04738,C,no,,,,vi,
+04739,C,no,,,,vi,
+04740,C,no,,,,vi,
+04741,C,no,,,,vi,
+04742,C,no,,,,vi,
+04743,C,no,,,,vi,
+04744,600,yes,↑ 1?00M ↑,partly,distance,vi,very small and blurry; same scene as 04730
+04745,C,no,,,,vi,
+04746,C,no,,,,vi,
+04747,C,no,,,,vi,
+04748,C,no,,,,vi,
+04749,C,no,,,,vi,
+04750,C,no,,,,vi,
+04751,C,no,,,,vi,
+04752,C,no,,,,vi,
+04753,C,no,,,,vi,
+04754,C,yes,↑ ???M ↑,no,distance,vi,"steep-slope warning; pixelated, same scene as 04231"
+04755,C,no,,,,vi,
+04756,C,no,,,,vi,
+04757,C,no,,,,vi,
+04758,C,no,,,,vi,
+04759,C,no,,,,vi,
+04760,C,no,,,,vi,
+04761,C,cut,[xe tải] 25T / [xe đầu kéo sơ mi rơ moóc] 33T / [xe đầu kéo rơ moóc] 37T,partly,vehicle,vi,"same plate as 04200; bottom edge at crop edge; small, pixelated"
+04762,C,yes,?:?? - ??:??,no,time,vi,"turn-ban sign; plate very blurry, digits unreadable; bottom edge at crop edge"
+04763,C,yes,6:?0 - 2?:00,partly,time,vi,turn-ban sign; blurry; bottom at crop edge
+04765,C,yes,6:?0 - 2?:?0,partly,time,vi,turn-ban sign; very blurry
+04766,C,yes,CHÚ Ý / QUAN SÁT,yes,warning_text,vi,red plate under ĐI CHẬM triangle; bottom at crop edge
+04768,C,yes,CHÚ Ý / QUAN SÁT,yes,warning_text,vi,red plate under ĐI CHẬM triangle; bottom at crop edge; large
+04772,C,no,,,,vi,
+04773,C,no,,,,vi,
+04775,C,yes,6:00 - 22:00,partly,time,vi,truck ban sign; slightly blurry
+04777,C,yes,6:00 - 22:00,yes,time,vi,truck ban sign
+04780,C,yes,CHÚ Ý / QUAN SÁT,yes,warning_text,vi,red plate under ĐI CHẬM triangle
+04781,C,yes,[ô tô con] / [xe khách],partly,vehicle,vi,"speed limit 60; two stacked plates, grey/blurry pictograms"
+04782,C,yes,[ô tô con] / [xe khách],partly,vehicle,vi,"speed limit 60; two stacked plates, grey/blurry pictograms; same as 04781"
+04783,600,cut,CẤM / XE 02 VÀ 03 BÁNH,yes,vehicle,vi,dup of 00700; plate bottom clipped
+04787,C,no,,,,vi,
+04789,C,no,,,,vi,
+04795,600,no,,,,vi,
+04796,C,cut,CHÚ Ý QUAN SÁT,yes,warning_text,vi,red plate under triangle; wider than crop (edges clipped); single line
+04797,C,no,,,,vi,
+04798,C,no,,,,vi,
+04799,C,no,,,,vi,
+04813,600,no,,,,vi,
+04814,C,no,,,,vi,"lane sign (XE 2 BÁNH VÀ 3 BÁNH), not a supplementary plate"
+04815,C,cut,CẤM / ??? ?À 03 BÁNH,partly,vehicle,vi,"no-motorcycle sign; red plate clipped on left and bottom, blurry"
+04817,C,yes,CẤM / ?E 02 VÀ 03 BÁNH,partly,vehicle,vi,"no-motorcycle sign; red plate, second line very blurry"
+04818,C,cut,CHÚ Ý QUAN ?,partly,warning_text,vi,"red plate under pedestrian warning; single line, right part clipped by crop"
+04819,C,no,,,,vi,
+04825,C,yes,[xe tải] >5T / ?,partly,vehicle,vi,"turn-ban sign; plate partly hidden by awning, time line unreadable (likely same as 04828)"
+04826,C,no,,,,vi,"only a tiny white paper notice under warning sign, not a supplementary plate"
+04828,C,yes,[xe tải] >5T / 6:00 - 22:00,yes,vehicle,vi,turn-ban sign; bottom at crop edge
+04829,C,yes,[xe tải] >5T / 6:00 - 22:00,yes,vehicle,vi,turn-ban sign; bottom at crop edge; same plate as 04828
+04830,C,cut,CHÚ Ý ?,partly,warning_text,vi,"red plate under ĐI CHẬM triangle, mostly hidden behind green banner"
+04831,C,yes,CHÚ Ý / QUAN SÁT,yes,warning_text,vi,red plate under ĐI CHẬM triangle; right edge slightly clipped
+04832,C,yes,CHÚ Ý QUAN SÁT,yes,warning_text,vi,red plate under pedestrian warning; single line
+04833,C,yes,CẤM / XE ?2 VÀ ?3 BÁNH,partly,vehicle,vi,"no motorcycle/3-wheeler sign; red plate, second line blurry"
+04834,C,yes,CẤM / XE ?2 VÀ ?3 BÁNH,partly,vehicle,vi,same plate as 04833; large; second line blurry
+04835,C,yes,CHÚ Ý QUAN SÁT,yes,warning_text,vi,red plate under pedestrian warning; single line; bottom at crop edge
+04836,C,yes,CHÚ Ý QUAN SÁT,yes,warning_text,vi,red plate under pedestrian warning; single line; bottom at crop edge
+04837,600,yes,CHÚ Ý / QUAN SÁT,yes,warning_text,vi,
+04838,600,yes,CẤM / ?? ?? ? ?? ????,partly,vehicle,vi,"tiny blurry red plate, probably XE 02 VÀ 03 BÁNH type"
+04839,C,yes,CẤM / ?,no,vehicle,vi,"no motorcycle sign; red plate very small/blurry, second line unreadable"
+04840,600,no,,,,vi,
+04845,C,yes,CẤM / ĐỔ RÁC,partly,warning_text,vi,red plate under blue one-way arrow sign; blurry
+04848,C,no,,,,vi,"blue road-safety campaign boards (ĐÃ UỐNG RƯỢU ... KHÔNG LÁI XE), not a supplementary plate"
+04852,C,no,,,,vi,
+04853,C,cut,"[xe tải] 2,5t / 6:?? - ??:?? + [xe tải] ? / 6:?? - ??:?? / 16:?? - ??:??",no,vehicle,vi,"two plates side by side under turn-ban sign; bottom cut off at crop edge; same plates as 03717/04018; very blurry, digits unreadable"
+04854,C,cut,[xe tải] ? / ?:?? - ??:?? + [xe tải] ? / ?:?? - ??:?? / ??:?? - ??:??,no,vehicle,vi,two plates side by side under turn-ban sign; bottom cut off at crop edge; same plates as 03717/04018; very blurry
+04855,600,yes,[xe tải] 2?T / ?:?? - ??:?? // [xe tải] ?2?T / ?:?? - 9:?? / ??:?? - ??:??,partly,vehicle,vi,"two plates, very blurry; same layout as 04083"
+04856,C,cut,[xe tải] ? / ?:?? - ??:?? + [xe tải] ? / ?:?? - ??:?? / ??:?? - ??:??,no,vehicle,vi,two plates side by side under turn-ban sign; bottom cut off at crop edge; same plates as 03717/04018; very blurry
+04857,C,yes,"[xe tải] 2,5t / 6:00 - 22:00 + [xe tải] ≤2,5t / 6:00 - 9:00 / 16:00 - 20:00",partly,vehicle,vi,two plates side by side under turn-ban sign (same as 04859); blurry
+04858,C,yes,"[xe tải] 2,5t / 6:00 - 22:00 + [xe tải] ≤2,5t / 6:00 - 9:00 / 16:00 - 20:00",partly,vehicle,vi,two plates under turn-ban sign (same as 04859); slightly blurry
+04859,C,yes,"[xe tải] 2,5t / 6:00 - 22:00 + [xe tải] ≤2,5t / 6:00 - 9:00 / 16:00 - 20:00",yes,vehicle,vi,two plates side by side under turn-ban sign; small but clear (also kind time)
+04862,C,no,,,,vi,
+04863,C,yes,CHÚ Ý QUAN SÁT,yes,warning_text,vi,red plate under ĐI CHẬM triangle; single line; edges clipped
+04864,C,yes,CHÚ Ý QUAN SÁT,yes,warning_text,vi,red plate under ĐI CHẬM triangle; single line; edges clipped
+04865,C,yes,CHÚ Ý QUAN SÁT,yes,warning_text,vi,red plate under ĐI CHẬM triangle; single line; edges clipped
+04866,C,yes,CHÚ Ý QUAN SÁT,yes,warning_text,vi,red plate under ĐI CHẬM triangle; single line; edges clipped
+04867,C,yes,CHÚ Ý QUAN SÁT,yes,warning_text,vi,red plate under ĐI CHẬM triangle; single line; edges clipped
+04868,C,no,,,,vi,lane sign board with an integral white text panel at the bottom (not a separate supplementary plate)
+04869,C,no,,,,vi,lane sign board with an integral white text panel at the bottom (not a separate supplementary plate)
+04870,C,no,,,,vi,lane sign board with an integral white text panel at the bottom (not a separate supplementary plate)
+04871,600,no,,,,vi,"blue lane-allocation info sign (main sign), no supplementary plate"
+04872,C,yes,6:00 - 22:00,partly,time,vi,truck ban sign; blurry
+04873,C,yes,6:00 - 22:00,partly,time,vi,truck ban sign; blurry
+04874,C,yes,6:00 - 22:00,partly,time,vi,"truck ban sign; small, blurry; a no-stopping sign below on same pole"
+04875,C,no,,,,vi,
+04876,600,no,,,,vi,
+04877,600,no,,,,vi,
+04878,600,no,,,,vi,
+04879,600,no,,,,vi,
+04880,600,no,,,,vi,
+04881,C,no,,,,vi,
+04882,C,no,,,,vi,
+04883,600,no,,,,vi,
+04884,C,no,,,,vi,
+04885,600,no,,,,vi,
+04886,600,no,,,,vi,
+04887,C,no,,,,vi,
+04888,600,no,,,,vi,
+04889,C,no,,,,vi,
+04890,600,no,,,,vi,
+04891,600,no,,,,vi,
+04892,600,cut,,no,other,vi,only a blurred strip of a text line visible at bottom edge
+04893,600,no,,,,vi,
+04896,C,no,,,,foreign,stock photo / foreign sign
+04897,600,no,,,,vi,
+04898,600,no,,,,vi,
+04899,600,no,,,,vi,
+04900,600,cut,,no,other,vi,only a blurred strip of a text line visible at bottom edge
+04901,600,no,,,,vi,
+04902,600,no,,,,vi,
+04903,600,no,,,,vi,
+04904,600,no,,,,vi,
+04905,600,cut,,no,other,vi,only a blurred strip of a text line visible at bottom edge
+04906,600,no,,,,vi,
+04907,C,no,,,,foreign,stock photo / foreign sign
+04908,600,no,,,,vi,
+04910,C,no,,,,foreign,stock photo / foreign sign
+04911,600,no,,,,vi,
+04913,C,yes,[speed camera],yes,other,foreign,stock photo (alamy); camera pictogram plate under 40 sign
+04915,C,no,,,,foreign,stock photo / foreign sign
+04916,C,no,,,,foreign,stock photo / foreign sign
+04918,600,no,,,,vi,
+04919,C,cut,NEW / LIMIT,yes,warning_text,foreign,stock photo; yellow plate cut off by crop bottom
+04920,C,no,,,,foreign,stock photo / foreign sign
+04924,600,no,,,,vi,
+04926,C,no,,,,foreign,stock photo / foreign sign
+04927,600,no,,,,vi,
+04930,C,no,,,,foreign,stock photo / foreign sign
+04931,600,no,,,,vi,
+04932,C,no,,,,foreign,stock photo / foreign sign
+04933,600,no,,,,vi,
+04935,C,cut,RADAR / ENFORCED,yes,warning_text,foreign,stock photo; yellow plate cut off by crop bottom
+04936,600,yes,RAPPEL,yes,warning_text,foreign,French stock image
+04937,C,no,,,,foreign,stock photo / foreign sign
+04939,600,no,,,,vi,
+04946,C,no,,,,vi,
+04947,C,no,,,,vi,
+04949,C,no,,,,foreign,stock photo / foreign sign
+04950,C,no,,,,foreign,stock photo / foreign sign
+04951,C,no,,,,foreign,stock photo / foreign sign
+04952,600,no,,,,foreign,km/h is text overlay on stock graphic (no plate outline)
+04953,C,yes,[Chinese characters] ????,no,other,foreign,"plate under 40 sign with Chinese characters, unreadable at this resolution"
+04954,C,no,,,,vi,
+04955,C,cut,CẤM XE / Ô TÔ > 16 CH?,partly,vehicle,vi,"same plate/scene as 02752; blurry, bottom cut off"
+04956,C,no,,,,vi,
+04958,C,no,,,,vi,
+04959,C,no,,,,vi,
+04960,C,no,,,,vi,
+04961,C,no,,,,vi,
+04962,C,no,,,,vi,
+04963,600,yes,"CẤM / XE > 16 CHỖ / XE > 2,5t",yes,vehicle,vi,same plate as 02116 (possibly same photo)
+04964,C,yes,"CẤM / XE > 16 CHỖ / XE > 2,5t",yes,vehicle,vi,"turn-ban sign; grey plate, bottom line at crop edge"
+04965,C,yes,"CẤM / XE > 16 CHỖ / XE > 2,5t",yes,vehicle,vi,"turn-ban sign; grey plate, bottom line at crop edge"
+04966,C,yes,"CẤM / XE > 16 CHỖ / XE > 2,5t",yes,vehicle,vi,"turn-ban sign; grey plate, bottom line at crop edge"
+04967,C,yes,"CẤM / XE > 16 CHỖ / XE > 2,5t",yes,vehicle,vi,"turn-ban sign; grey plate, bottom line at crop edge"
+04968,C,yes,[xe buýt] > 24 CHỖ,yes,vehicle,vi,black plate with bus pictogram under no-turn sign
+04969,C,yes,[xe buýt] > 2? CH?,partly,vehicle,vi,black plate with bus pictogram; blurry; same as 04968
+04970,600,yes,[xe buýt?] >?4 CHỖ,partly,vehicle,vi,"small blurry plate, likely same type as 02202"
+04971,C,yes,[xe buýt] > 24 CHỖ,yes,vehicle,vi,black plate with bus pictogram; same as 04968
+04972,C,cut,[xe buýt] > 24 CHỖ,yes,vehicle,vi,black plate with bus pictogram; bottom/top slightly cut by crop; same as 04968
+04974,C,no,,,,vi,
+04975,600,no,,,,vi,
+04976,C,no,,,,vi,
+04977,C,no,,,,vi,
+04978,C,no,,,,vi,
+04979,C,no,,,,vi,
+04980,C,no,,,,vi,
+04981,C,cut,ĐỐI VỚI XE Ô TÔ > 16 CHỖ NGỒI / CẤM ĐỖ CẢ NGÀY CHẴN VÀ NGÀY LẺ,partly,vehicle,vi,"alternate-day parking ban; blue plate, bottom cut off and text blurry (kind also time/exception)"
+04984,600,cut,ĐỐI VỚI XE Ô TÔ > 16 CHỖ NGỒI / CẤM ĐỖ CẢ NGÀY CHẴN VÀ NGÀY LẺ,partly,vehicle,vi,blue plate; bottom line clipped
+04985,C,yes,[xe buýt],partly,vehicle,vi,white plate with bus pictogram under alternate-day parking sign; small
+04989,C,yes,[xe buýt],partly,vehicle,vi,white plate with bus pictogram under alternate-day parking sign; blurry; same as 04985
+04990,C,yes,↑ 200m ↑,yes,distance,vi,horn ban; same plate as 02658
+04991,C,yes,↑ 200m ↑,yes,distance,vi,horn ban; same plate as 02658
+04992,C,yes,↑ 200m ↑,yes,distance,vi,horn ban; same plate as 02658
+04993,600,yes,↑ 200m ↑,yes,distance,vi,
+04994,C,yes,↑ 200m ↑,yes,distance,vi,horn ban; same plate as 02658
+04995,C,yes,↑ 200m ↑,yes,distance,vi,horn ban; same plate as 02658
+04996,600,yes,↑ 200m ↑,yes,distance,vi,
+04997,C,yes,↑ 200m ↑,yes,distance,vi,horn ban; same plate as 02658
+04998,C,yes,↑ 200m ↑,yes,distance,vi,horn ban; same plate as 02658
+05001,C,no,,,,vi,"blue street-name board (ĐƯỜNG NGÔ ĐẾN) is a street sign, not a supplementary plate"
+05002,C,no,,,,vi,"blue street-name board (ĐƯỜNG NGÔ ĐẾN) is a street sign, not a supplementary plate"
+05004,C,no,,,,vi,"blue street-name board (ĐƯỜNG NGÔ ĐẾN) is a street sign, not a supplementary plate"
+05005,C,no,,,,vi,"blue street-name board (ĐƯỜNG NGÔ ĐẾN) is a street sign, not a supplementary plate"
+05009,C,no,,,,vi,"blue street-name board (ĐƯỜNG NGÔ ĐẾN) is a street sign, not a supplementary plate"
+05010,C,no,,,,vi,"blue street-name board (ĐƯỜNG NGÔ ĐẾN) is a street sign, not a supplementary plate"
+05011,C,no,,,,vi,"blue street-name board (ĐƯỜNG NGÔ ĐẾN) is a street sign, not a supplementary plate"
+05013,C,no,,,,vi,"blue street-name board (ĐƯỜNG NGÔ ĐẾN) is a street sign, not a supplementary plate"
+05014,C,no,,,,vi,"blue street-name board (ĐƯỜNG NGÔ ĐẾN) is a street sign, not a supplementary plate"
+05017,C,no,,,,vi,"blue street-name board (ĐƯỜNG NGÔ ĐẾN) is a street sign, not a supplementary plate"
+05018,C,no,,,,vi,"blue street-name board (ĐƯỜNG NGÔ ĐẾN) is a street sign, not a supplementary plate"
+05019,C,no,,,,vi,"blue street-name board (ĐƯỜNG NGÔ ĐẾN) is a street sign, not a supplementary plate"
+05020,C,no,,,,vi,"blue street-name board (ĐƯỜNG NGÔ ĐẾN) is a street sign, not a supplementary plate"
+05022,C,no,,,,vi,"blue street-name board (ĐƯỜNG NGÔ ĐẾN) is a street sign, not a supplementary plate"
+05025,C,cut,"[xe buýt] > 30 CHỖ / [xe tải] 1,5t",partly,vehicle,vi,"speed limit 40; two stacked plates, lower plate cut off at crop bottom and partly covered by a sticker; blurry"
+05026,C,cut,"[xe buýt] > 30 CHỖ / [xe tải] 1,5t",partly,vehicle,vi,"speed limit 40; two stacked plates, lower plate cut off at crop bottom and partly covered by a sticker; blurry"
+05027,C,no,,,,vi,
+05030,C,yes,↑ 200m ↑,yes,distance,vi,horn ban; same plate as 02658
+05031,C,yes,06:00 - 07:30 / 11:30 - 13:30 / 16:30 - 19:00,partly,time,vi,same plate as 02643; blurry
+05033,C,yes,06:00 - 07:30 / 11:30 - 13:30 / 16:30 - 19:00,yes,time,vi,same plate as 02643; small
+05035,C,yes,06:00 - 07:30 / 11:30 - 13:30 / 16:30 - 19:00,yes,time,vi,same plate as 02643; small
+05037,C,yes,06:00 - 07:30 / 11:30 - 13:30 / 16:30 - 19:00,yes,time,vi,same plate as 02643
+05040,600,no,,,,vi,
+05042,C,no,,,,vi,
+05043,C,no,,,,vi,
+05044,C,yes,↑ 200m ↑,yes,distance,vi,horn ban; same plate as 02658
+05045,C,yes,CẤM XE / Ô TÔ > 16 CH?,partly,vehicle,vi,same plate/scene as 02752; blurry; bottom at crop edge
+05047,C,no,,,,vi,
+05048,C,yes,CẤM XE / Ô TÔ > 16 CH?,partly,vehicle,vi,same plate/scene as 02752; blurry; bottom at crop edge
+05050,C,yes,CẤM XE / Ô TÔ > 16 CH?,partly,vehicle,vi,same plate/scene as 02752; blurry
+05051,C,no,,,,vi,
+05056,C,no,,,,vi,
+05057,C,yes,CẤM XE / Ô TÔ > 16 CH?,partly,vehicle,vi,same plate/scene as 02752; blurry; very blurry
+05093,600,yes,6:00 - 9:00 / 16:00 - 20:00,partly,time,vi,small
+05097,C,cut,6:00 - 9:00 / ?,partly,time,vi,"turn-ban sign; plate cut off at bottom, only first line visible"
+05101,600,cut,CHÚ Ý QUAN SÁT,partly,warning_text,vi,plate clipped at sides/bottom
+05114,600,no,,,,vi,
+05117,600,cut,6:00 - 22:00,yes,time,vi,bottom touches crop edge
+05184,C,no,,,,vi,
+05192,600,no,,,,vi,
+05200,C,yes,[xe tải] 25T / [xe đầu kéo sơ mi rơ moóc] 33T / [xe đầu kéo rơ moóc] 37T,yes,vehicle,vi,same plate as 04200; small
+05203,C,yes,↑ 1300M ↑,yes,distance,vi,6% slope warning; same plate as 04241
+05204,C,yes,↑ 1300M ↑,yes,distance,vi,6% slope warning; same plate as 04241
+05205,C,yes,↑ 5?0M ↑,partly,distance,vi,S-curve warning; blurry
+05207,C,no,,,,vi,
+05208,C,no,,,,vi,
+05209,C,yes,↑ 1300M ↑,yes,distance,vi,6% slope warning; same plate as 04241
+05213,600,no,,,,vi,
+05215,C,yes,↑ 1300M ↑,yes,distance,vi,6% slope warning; same plate as 04241
+05216,C,yes,↑ 1300M ↑,yes,distance,vi,6% slope warning; same plate as 04241
+05217,C,yes,↑ 5?0M ↑,partly,distance,vi,S-curve warning; blurry
+05218,600,yes,↑ 150m ↑,yes,distance,vi,"same scene as 05232 (possibly same photo, different crop)"
+05220,C,no,,,,vi,
+05221,C,no,,,,vi,
+05222,C,no,,,,vi,
+05224,C,no,,,,vi,
+05225,C,no,,,,vi,
+05227,C,no,,,,vi,
+05232,600,yes,↑ 150m ↑,yes,distance,vi,
+05239,600,no,,,,vi,
+05243,C,no,,,,vi,
+05249,C,no,,,,vi,
+05250,C,no,,,,vi,
+05261,C,no,,,,vi,
+05262,C,no,,,,vi,
+05263,C,no,,,,vi,
+05264,C,no,,,,vi,
+05269,C,no,,,,vi,
+05270,C,no,,,,vi,
+05271,C,no,,,,vi,

@@ -1,48 +1,94 @@
 {
-  "format": "verdict-annotations/2",
-  "ontology_version": "0.3",
-  "tool": "scripts/streetview_detect_draft.py (DRAFT - human review required)",
-  "video": {
-    "file": "MOVI1580.mp4",
-    "fps": 24.934,
-    "duration_s": 180.56,
-    "num_frames": 4502
-  },
-  "annotator": "sonnet-proposal-B",
-  "regulations": [
+ "format": "verdict-annotations/2",
+ "ontology_version": "0.3",
+ "tool": "scripts/streetview_detect_draft.py (DRAFT - human review required)",
+ "video": {
+  "file": "MOVI1580.mp4",
+  "fps": 24.934,
+  "duration_s": 180.56,
+  "num_frames": 4502
+ },
+ "annotator": "sonnet-proposal-B",
+ "regulations": [
+  {
+   "id": "r1",
+   "sign": "P.130",
+   "sign_frame": 2856,
+   "frame_start": 2858,
+   "start_before_clip": false,
+   "frame_end": 3158,
+   "end_open": false,
+   "end_reason": "intersection",
+   "supplements": [],
+   "lane_scope": [
+    "ALL"
+   ],
+   "vehicle_scope": [
+    "all"
+   ],
+   "note": "[streetview draft] detector 31 hits, first conf 0.81; đã xem crop: khớp | pass: biển nằm sát mép trên-phải ảnh ở f2850 và ra khỏi ảnh ~f2858. Vùng cấm ~12 s, kết thúc tại ngã tư f~3158; ngay sau đó có biển P.130 khác ở bên phải (f3180).",
+   "sign_frame_first_det": 2802,
+   "pass_frame_confidence": "high",
+   "applies_to_ego_road": {
+    "value": "yes",
+    "confidence": "high",
+    "evidence": "Biển P.130 trên cột bên phải vỉa hè, ngay sau nút giao (f2825-2850), xe đi thẳng cùng phía; không có biển hướng dẫn nào kèm theo trên dải phân cách."
+   },
+   "end": {
+    "clip": "MOVI1580",
+    "frame": 3158,
+    "reason": "intersection",
+    "confidence": "high",
+    "evidence": "Ngã tư thật với đường cắt ngang rộng, vạch qua đường dưới đầu xe ở f3150 (đường ngang nhìn thấy ở f3090-3150). Sau đó có biển P.130 mới bên phải (f3180) nên đó là vùng cấm mới."
+   },
+   "label_source": "sonnet-proposal (needs human check)",
+   "supplements_observed": [
     {
-      "id": "r1",
-      "sign": "P.130",
-      "sign_frame": 2856,
-      "frame_start": 2858,
-      "start_before_clip": false,
-      "frame_end": 3158,
-      "end_open": false,
-      "end_reason": "intersection",
-      "supplements": [],
-      "lane_scope": [
-        "ALL"
-      ],
-      "vehicle_scope": [
-        "all"
-      ],
-      "note": "[streetview draft] detector 31 hits, first conf 0.81; đã xem crop: khớp | pass: biển nằm sát mép trên-phải ảnh ở f2850 và ra khỏi ảnh ~f2858. Vùng cấm ~12 s, kết thúc tại ngã tư f~3158; ngay sau đó có biển P.130 khác ở bên phải (f3180).",
-      "sign_frame_first_det": 2802,
-      "pass_frame_confidence": "high",
-      "applies_to_ego_road": {
-        "value": "yes",
-        "confidence": "high",
-        "evidence": "Biển P.130 trên cột bên phải vỉa hè, ngay sau nút giao (f2825-2850), xe đi thẳng cùng phía; không có biển hướng dẫn nào kèm theo trên dải phân cách."
-      },
-      "end": {
-        "clip": "MOVI1580",
-        "frame": 3158,
-        "reason": "intersection",
-        "confidence": "high",
-        "evidence": "Ngã tư thật với đường cắt ngang rộng, vạch qua đường dưới đầu xe ở f3150 (đường ngang nhìn thấy ở f3090-3150). Sau đó có biển P.130 mới bên phải (f3180) nên đó là vùng cấm mới."
-      },
-      "label_source": "sonnet-proposal (needs human check)"
+     "present": true,
+     "text": "khung giờ dạng 'số - số / số - số' (không đọc được chữ số)",
+     "readable": "partly",
+     "note": "agent B crop at sign_frame"
     }
-  ],
-  "events": []
+   ]
+  },
+  {
+   "id": "m1",
+   "sign": "P.130",
+   "sign_frame": 3745,
+   "sign_frame_first_det": 3598,
+   "frame_start": 3838,
+   "start_before_clip": false,
+   "frame_end": null,
+   "end_open": true,
+   "end_reason": null,
+   "end": {
+    "clip": "MOVI1581",
+    "frame": 615,
+    "reason": "intersection",
+    "confidence": "medium",
+    "evidence": "Ego crawls behind a car in a narrow shopping street (13:50:21-13:50:57); first junction after the pole is the signalised crossing with a zebra and right cross street at MOVI1581 f600-640; ego reaches the crosswalk at f~615."
+   },
+   "supplements": [],
+   "lane_scope": [
+    "ALL"
+   ],
+   "vehicle_scope": [
+    "all"
+   ],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "confidence": "medium",
+    "evidence": "Right-curb pole with a white board carrying two blue red-ring discs (P.130 / P.131a pair, strokes not readable), square-on to the ego; one pole tracked in three fragments (review groups 1580_c/d/e = f3598-3818)."
+   },
+   "pass_frame_confidence": "medium",
+   "note": "[D2] review groups 1580_c, 1580_d, 1580_e are ONE pole seen on a slow approach (position in frame changes smoothly f3598-3830); sign leaves image at f~3838. Disc code ambiguous: P.130 per review, upper/lower disc could be P.131a family.",
+   "label_source": "sonnet-proposal-D (needs human check)",
+   "review": {
+    "by": "sonnet-proposal-D",
+    "decision": "keep",
+    "reason": "added from q4_review (ego_road_missed) after viewing frames"
+   }
+  }
+ ],
+ "events": []
 }

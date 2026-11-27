@@ -1,48 +1,202 @@
 {
-  "format": "verdict-annotations/2",
-  "ontology_version": "0.3",
-  "tool": "scripts/streetview_detect_draft.py (DRAFT - human review required)",
-  "video": {
-    "file": "MOVI1585.mp4",
-    "fps": 24.939,
-    "duration_s": 180.52,
-    "num_frames": 4502
-  },
-  "annotator": "sonnet-proposal-B",
-  "regulations": [
+ "format": "verdict-annotations/2",
+ "ontology_version": "0.3",
+ "tool": "scripts/streetview_detect_draft.py (DRAFT - human review required)",
+ "video": {
+  "file": "MOVI1585.mp4",
+  "fps": 24.939,
+  "duration_s": 180.52,
+  "num_frames": 4502
+ },
+ "annotator": "sonnet-proposal-B",
+ "regulations": [
+  {
+   "id": "r2",
+   "sign": "P.131a",
+   "sign_frame": 672,
+   "frame_start": 700,
+   "start_before_clip": false,
+   "frame_end": 1255,
+   "end_open": false,
+   "end_reason": "intersection",
+   "supplements": [],
+   "lane_scope": [
+    "ALL"
+   ],
+   "vehicle_scope": [
+    "all"
+   ],
+   "note": "[streetview draft] detector 23 hits, first conf 0.36; đã xem crop: khớp | pass: biển phải rời mép phải ảnh ở f~700; confidence low vì có hai cột biển trong cùng cảnh (trái và phải) và sign_frame 672 gần cột trái. Điểm end sai số ±20 frame.",
+   "sign_frame_first_det": 654,
+   "pass_frame_confidence": "low",
+   "applies_to_ego_road": {
+    "value": "yes",
+    "confidence": "medium",
+    "evidence": "Tại ngã tư này có hai cột biển: cột góc trái (f610-670, biển tròn xanh-đỏ nhỏ trên cột sát nhà) và cột bên phải ở góc xa kèm biển phụ xanh có mũi tên (f646-694). Biển bên phải cùng phía với làn xe, nhìn rõ nhất ở f~682-694 nên chọn làm biển chính; hint cũ ghi unsure vì không biết biển nào là sign_frame."
+   },
+   "end": {
+    "clip": "MOVI1585",
+    "frame": 1255,
+    "reason": "intersection",
+    "confidence": "medium",
+    "evidence": "Ngã tư có đèn tín hiệu và vạch qua đường rộng (f1240-1300); mép góc vỉa hè trái chạm đường cắt ngang ~f1255. Vạch qua đường xanh giữa đoạn ở f1120-1160 là lối cắt đường cho người đi bộ/làn xe đạp, không có đường cắt ngang rõ nên không tính. Sau ngã tư còn một cặp biển mới ở f1340-1420."
+   },
+   "label_source": "sonnet-proposal (needs human check)",
+   "supplements_observed": [
     {
-      "id": "r2",
-      "sign": "P.131a",
-      "sign_frame": 672,
-      "frame_start": 700,
-      "start_before_clip": false,
-      "frame_end": 1255,
-      "end_open": false,
-      "end_reason": "intersection",
-      "supplements": [],
-      "lane_scope": [
-        "ALL"
-      ],
-      "vehicle_scope": [
-        "all"
-      ],
-      "note": "[streetview draft] detector 23 hits, first conf 0.36; đã xem crop: khớp | pass: biển phải rời mép phải ảnh ở f~700; confidence low vì có hai cột biển trong cùng cảnh (trái và phải) và sign_frame 672 gần cột trái. Điểm end sai số ±20 frame.",
-      "sign_frame_first_det": 654,
-      "pass_frame_confidence": "low",
-      "applies_to_ego_road": {
-        "value": "yes",
-        "confidence": "medium",
-        "evidence": "Tại ngã tư này có hai cột biển: cột góc trái (f610-670, biển tròn xanh-đỏ nhỏ trên cột sát nhà) và cột bên phải ở góc xa kèm biển phụ xanh có mũi tên (f646-694). Biển bên phải cùng phía với làn xe, nhìn rõ nhất ở f~682-694 nên chọn làm biển chính; hint cũ ghi unsure vì không biết biển nào là sign_frame."
-      },
-      "end": {
-        "clip": "MOVI1585",
-        "frame": 1255,
-        "reason": "intersection",
-        "confidence": "medium",
-        "evidence": "Ngã tư có đèn tín hiệu và vạch qua đường rộng (f1240-1300); mép góc vỉa hè trái chạm đường cắt ngang ~f1255. Vạch qua đường xanh giữa đoạn ở f1120-1160 là lối cắt đường cho người đi bộ/làn xe đạp, không có đường cắt ngang rõ nên không tính. Sau ngã tư còn một cặp biển mới ở f1340-1420."
-      },
-      "label_source": "sonnet-proposal (needs human check)"
+     "present": true,
+     "text": "",
+     "readable": "no",
+     "note": "agent B crop at sign_frame"
     }
-  ],
-  "events": []
+   ]
+  },
+  {
+   "id": "m1",
+   "sign": "P.131a",
+   "sign_frame": 1410,
+   "sign_frame_first_det": 1368,
+   "frame_start": 1432,
+   "start_before_clip": false,
+   "frame_end": null,
+   "end_open": true,
+   "end_reason": null,
+   "end": {
+    "clip": "MOVI1585",
+    "frame": 1730,
+    "reason": "intersection",
+    "confidence": "medium",
+    "evidence": "Zebra crossing and cross street with crossing traffic at f1700-1745; ego (14:04:05-14:04:07) crosses the crosswalk at f~1730."
+   },
+   "supplements": [],
+   "lane_scope": [
+    "ALL"
+   ],
+   "vehicle_scope": [
+    "all"
+   ],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "confidence": "medium",
+    "evidence": "Right far-corner pole after the wide junction (f1240-1360, exit crosswalk f1410-1440): blue red-ring disc with slash over a plate and a blue lane board, frontal to the ego."
+   },
+   "pass_frame_confidence": "medium",
+   "note": "[D2] review groups 1585_b (left far-corner pole, f~1398, face slightly angled, low) and 1585_c (right pole, this one) are a pair at the same junction exit; the right pole is used as the sign. Sign leaves image at f~1432.",
+   "label_source": "sonnet-proposal-D (needs human check)",
+   "review": {
+    "by": "sonnet-proposal-D",
+    "decision": "keep",
+    "reason": "added from q4_review (ego_road_missed) after viewing frames"
+   }
+  },
+  {
+   "id": "m2",
+   "sign": "P.131a",
+   "sign_frame": 1880,
+   "sign_frame_first_det": 1844,
+   "frame_start": 1895,
+   "start_before_clip": false,
+   "frame_end": null,
+   "end_open": true,
+   "end_reason": null,
+   "end": {
+    "clip": "MOVI1585",
+    "frame": 2225,
+    "reason": "intersection",
+    "confidence": "medium",
+    "evidence": "No junction f1900-2200 except alleys; signalised junction with stop line at f2215 (green light, arrows on road); ego crosses the stop line at f~2225."
+   },
+   "supplements": [],
+   "lane_scope": [
+    "ALL"
+   ],
+   "vehicle_scope": [
+    "all"
+   ],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "confidence": "medium",
+    "evidence": "Right-curb pole under trees: blue disc with slash over a plate and a blue lane board, frontal; ego continues straight."
+   },
+   "pass_frame_confidence": "medium",
+   "note": "[D2] sign leaves image at f~1895.",
+   "label_source": "sonnet-proposal-D (needs human check)",
+   "review": {
+    "by": "sonnet-proposal-D",
+    "decision": "keep",
+    "reason": "added from q4_review (ego_road_missed) after viewing frames"
+   }
+  },
+  {
+   "id": "m3",
+   "sign": "P.131a",
+   "sign_frame": 2296,
+   "sign_frame_first_det": 2228,
+   "frame_start": 2325,
+   "start_before_clip": false,
+   "frame_end": null,
+   "end_open": true,
+   "end_reason": null,
+   "end": {
+    "clip": "MOVI1585",
+    "frame": 3185,
+    "reason": "intersection",
+    "confidence": "medium",
+    "evidence": "No cross street between f2335 and f3130 (tree-lined road with median and shops); at f3150-3200 the junction with crosswalk and cross street opens on the right; ego reaches the crosswalk at f~3185 and then turns right (f3254+)."
+   },
+   "supplements": [],
+   "lane_scope": [
+    "ALL"
+   ],
+   "vehicle_scope": [
+    "all"
+   ],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "confidence": "medium",
+    "evidence": "Right-corner pole at the corner of a walled compound after the signalised junction (f2215-2330): blue disc with slash, frontal; ego goes straight over the crossing."
+   },
+   "pass_frame_confidence": "medium",
+   "note": "[D2] sign leaves image at f~2325. Review pole 1585_e.",
+   "label_source": "sonnet-proposal-D (needs human check)",
+   "review": {
+    "by": "sonnet-proposal-D",
+    "decision": "keep",
+    "reason": "added from q4_review (ego_road_missed) after viewing frames"
+   }
+  },
+  {
+   "id": "m4",
+   "sign": "P.131a",
+   "sign_frame": 3256,
+   "sign_frame_first_det": 3254,
+   "frame_start": 3268,
+   "start_before_clip": false,
+   "frame_end": null,
+   "end_open": false,
+   "end_reason": null,
+   "end": null,
+   "supplements": [],
+   "lane_scope": [
+    "ALL"
+   ],
+   "vehicle_scope": [
+    "all"
+   ],
+   "applies_to_ego_road": {
+    "value": "no",
+    "confidence": "low",
+    "evidence": "Small blue red-ring disc with slash on a pole at the far-LEFT corner of the junction at f3230-3268, facing the approach road; the ego turns right into the cross street at f~3254-3340 (shop MAT KINH TAN BINH passes on the left), so the sign governs the road ahead that the ego leaves. Low-res, orientation not certain."
+   },
+   "pass_frame_confidence": "low",
+   "note": "[D2] not_ego_road case, agreed after viewing f3200-3340. Low confidence on both sign orientation and code.",
+   "label_source": "sonnet-proposal-D (needs human check)",
+   "review": {
+    "by": "sonnet-proposal-D",
+    "decision": "keep",
+    "reason": "added from q4_review (not_ego_road / negative) after viewing frames"
+   }
+  }
+ ],
+ "events": []
 }

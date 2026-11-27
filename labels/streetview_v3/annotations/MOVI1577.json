@@ -46,6 +46,52 @@
     "by": "claude-review-1 (2026-11-27)",
     "decision": "exclude",
     "reason": "end_undefined: airport terminal forecourt; two plausible ends (ramp merge f4300, toll gate MOVI1578); kept as a qualitative example"
+   },
+   "supplements_observed": [
+    {
+     "present": true,
+     "text": "DỪNG XE / KHÔNG QUÁ 3 PHÚT",
+     "readable": "yes",
+     "note": "two lines, read on several frames"
+    }
+   ]
+  },
+  {
+   "id": "m1",
+   "sign": "P.130",
+   "sign_frame": 4352,
+   "sign_frame_first_det": 4346,
+   "frame_start": 4366,
+   "start_before_clip": false,
+   "frame_end": null,
+   "end_open": true,
+   "end_reason": "open_chain_end",
+   "end": {
+    "clip": "MOVI1577",
+    "frame": 4498,
+    "reason": "open_chain_end",
+    "confidence": "low",
+    "evidence": "No junction between the sign and the clip end (f4498, 13:41:57); there is no MOVI1578 and MOVI1579 starts at 13:44:57 (3 min gap), so the chain is broken here and the zone end cannot be observed (treated as open)."
+   },
+   "supplements": [],
+   "lane_scope": [
+    "ALL"
+   ],
+   "vehicle_scope": [
+    "all"
+   ],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "confidence": "low",
+    "evidence": "Round blue disc with red ring and red cross (faint) on a red-white pole at the right road edge, facing the ego on the main airport road after the terminal; no zone active."
+   },
+   "pass_frame_confidence": "medium",
+   "note": "[D2] sign passes the right image edge at f~4366 (pole set back behind a grass verge). Code read from a small blurry disc (red cross on blue = P.130), code confidence medium-low. Zone not closed in clip.",
+   "label_source": "sonnet-proposal-D (needs human check)",
+   "review": {
+    "by": "claude-review-1 (2026-11-27)",
+    "decision": "exclude",
+    "reason": "airport area (same scope decision as MOVI1577 r1); end lies in MOVI1578 (nosign clip), not checked"
    }
   }
  ],

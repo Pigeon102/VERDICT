@@ -87,6 +87,84 @@
     "merged": [
      "r1"
     ]
+   },
+   "supplements_observed": [
+    {
+     "present": true,
+     "text": "",
+     "readable": "no",
+     "note": "agent B crop at sign_frame"
+    }
+   ]
+  },
+  {
+   "id": "m1",
+   "sign": "P.131a",
+   "sign_frame": 1950,
+   "sign_frame_first_det": 1916,
+   "frame_start": 1975,
+   "start_before_clip": false,
+   "frame_end": null,
+   "end_open": true,
+   "end_reason": null,
+   "end": {
+    "clip": "MOVI1588",
+    "frame": 3000,
+    "reason": "intersection",
+    "confidence": "medium",
+    "evidence": "No cross street between f1975 and the signalised junction with median island and Petrolimex station (red/green lights f2600-3060; the ego queues f2700-2990 and crosses the stop line at f~3000). The raised red zebra at f2110-2160 sits between two compound gates (mid-block crossing, not a cross street) and is not counted."
+   },
+   "supplements": [],
+   "lane_scope": [
+    "ALL"
+   ],
+   "vehicle_scope": [
+    "all"
+   ],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "confidence": "medium",
+    "evidence": "Right far-corner pole after the junction at f1900-1940: P.106 no-trucks disc above a blue red-ring disc over a blue lane board, frontal to the ego, which continues straight."
+   },
+   "pass_frame_confidence": "medium",
+   "note": "[D2] reminders of the same family in the same zone: poles at f2050 (group 1588_b, right curb under trees, pass f2075) and f2285 (group 1588_c, pass f2305). Disc glyph (slash P.131a vs cross P.130) not resolvable in the blurred crops; code kept as P.131a per review. Sign leaves image at f~1975.",
+   "label_source": "sonnet-proposal-D (needs human check)",
+   "review": {
+    "by": "sonnet-proposal-D",
+    "decision": "keep",
+    "reason": "added from q4_review (ego_road_missed) after viewing frames"
+   }
+  },
+  {
+   "id": "m2",
+   "sign": "P.131a",
+   "sign_frame": 3130,
+   "sign_frame_first_det": 3050,
+   "frame_start": 3165,
+   "start_before_clip": false,
+   "frame_end": null,
+   "end_open": false,
+   "end_reason": null,
+   "end": null,
+   "supplements": [],
+   "lane_scope": [
+    "ALL"
+   ],
+   "vehicle_scope": [
+    "all"
+   ],
+   "applies_to_ego_road": {
+    "value": "no",
+    "confidence": "medium",
+    "evidence": "Pole at the far corner of the signalised junction (f3060-3150) with a P.106/P.131a-type disc over a plate and a blue lane board, facing the approach road. Between f3060 and f3180 the ego TURNS RIGHT at this junction (camera yaws ~60 degrees, f3165 looks along a wall with a crosswalk on the left), so the sign governs the road ahead that the ego leaves, not the road it ends up on."
+   },
+   "pass_frame_confidence": "low",
+   "note": "[D2] review group 1588_d (ego_road_missed, 'ego continues straight') does not match the video: the ego turns right here. Added as 'no' (same pattern as the not_ego_road negatives). Please re-check the turn at f3100-3180.",
+   "label_source": "sonnet-proposal-D (needs human check)",
+   "review": {
+    "by": "sonnet-proposal-D",
+    "decision": "keep",
+    "reason": "added from q4_review (not_ego_road / negative) after viewing frames"
    }
   }
  ],

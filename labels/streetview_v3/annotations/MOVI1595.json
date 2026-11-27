@@ -1,107 +1,191 @@
 {
-  "format": "verdict-annotations/2",
-  "ontology_version": "0.3",
-  "tool": "scripts/streetview_detect_draft.py (DRAFT - human review required)",
-  "video": {
-    "file": "MOVI1595.mp4",
-    "fps": 24.945,
-    "duration_s": 180.52,
-    "num_frames": 4503
+ "format": "verdict-annotations/2",
+ "ontology_version": "0.3",
+ "tool": "scripts/streetview_detect_draft.py (DRAFT - human review required)",
+ "video": {
+  "file": "MOVI1595.mp4",
+  "fps": 24.945,
+  "duration_s": 180.52,
+  "num_frames": 4503
+ },
+ "annotator": "sonnet-proposal-B",
+ "regulations": [
+  {
+   "id": "r1",
+   "sign": "P.102",
+   "sign_frame": 666,
+   "frame_start": 892,
+   "start_before_clip": false,
+   "frame_end": null,
+   "end_open": false,
+   "end_reason": null,
+   "supplements": [],
+   "lane_scope": [
+    "ALL"
+   ],
+   "vehicle_scope": [
+    "all"
+   ],
+   "note": "[streetview draft] detector 150 hits, first conf 0.63; đã xem crop: khớp | pass: cột biển rời mép trái ảnh ở f~892 (biển cao khuất sớm hơn, f~880); hint cũ 786 là quá sớm (lúc đó xe còn trước chân dải phân cách).",
+   "sign_frame_first_det": 594,
+   "pass_frame_confidence": "medium",
+   "applies_to_ego_road": {
+    "value": "no",
+    "confidence": "high",
+    "evidence": "Biển cấm đi ngược chiều kèm biển xanh hướng đi trên cột cam-trắng ở mũi dải phân cách bên trái, sau nút giao (f740-880); chiều ngược lại, không áp dụng cho làn xe đi thẳng. Hint cũ ghi unsure."
+   },
+   "label_source": "sonnet-proposal (needs human check)"
   },
-  "annotator": "sonnet-proposal-B",
-  "regulations": [
+  {
+   "id": "r2",
+   "sign": "P.131a",
+   "sign_frame": 1776,
+   "frame_start": 1782,
+   "start_before_clip": false,
+   "frame_end": 2028,
+   "end_open": false,
+   "end_reason": "intersection",
+   "supplements": [],
+   "lane_scope": [
+    "ALL"
+   ],
+   "vehicle_scope": [
+    "all"
+   ],
+   "note": "[streetview draft] detector 4 hits, first conf 0.75; đã xem crop: đã pick tay | mã đổi P.130->P.131a (pick tay) | pass: biển phải sát mép phải ảnh ở f1774, hết ở f~1782. Zone ngắn (~10 s).",
+   "sign_frame_first_det": 1740,
+   "pass_frame_confidence": "medium",
+   "applies_to_ego_road": {
+    "value": "yes",
+    "confidence": "medium",
+    "evidence": "Biển P.131a kèm biển phụ nhỏ trên cột ở góc đường bên phải, sau nút giao (f1746-1774), cùng phía làn xe."
+   },
+   "end": {
+    "clip": "MOVI1595",
+    "frame": 2028,
+    "reason": "intersection",
+    "confidence": "medium",
+    "evidence": "Ngã tư có vạch qua đường, dải phân cách mở và xe taxi chạy ngang từ bên trái (f2008-2044); hint cũ ghi 2026."
+   },
+   "label_source": "sonnet-proposal (needs human check)",
+   "supplements_observed": [
     {
-      "id": "r1",
-      "sign": "P.102",
-      "sign_frame": 666,
-      "frame_start": 892,
-      "start_before_clip": false,
-      "frame_end": null,
-      "end_open": false,
-      "end_reason": null,
-      "supplements": [],
-      "lane_scope": [
-        "ALL"
-      ],
-      "vehicle_scope": [
-        "all"
-      ],
-      "note": "[streetview draft] detector 150 hits, first conf 0.63; đã xem crop: khớp | pass: cột biển rời mép trái ảnh ở f~892 (biển cao khuất sớm hơn, f~880); hint cũ 786 là quá sớm (lúc đó xe còn trước chân dải phân cách).",
-      "sign_frame_first_det": 594,
-      "pass_frame_confidence": "medium",
-      "applies_to_ego_road": {
-        "value": "no",
-        "confidence": "high",
-        "evidence": "Biển cấm đi ngược chiều kèm biển xanh hướng đi trên cột cam-trắng ở mũi dải phân cách bên trái, sau nút giao (f740-880); chiều ngược lại, không áp dụng cho làn xe đi thẳng. Hint cũ ghi unsure."
-      },
-      "label_source": "sonnet-proposal (needs human check)"
-    },
-    {
-      "id": "r2",
-      "sign": "P.131a",
-      "sign_frame": 1776,
-      "frame_start": 1782,
-      "start_before_clip": false,
-      "frame_end": 2028,
-      "end_open": false,
-      "end_reason": "intersection",
-      "supplements": [],
-      "lane_scope": [
-        "ALL"
-      ],
-      "vehicle_scope": [
-        "all"
-      ],
-      "note": "[streetview draft] detector 4 hits, first conf 0.75; đã xem crop: đã pick tay | mã đổi P.130->P.131a (pick tay) | pass: biển phải sát mép phải ảnh ở f1774, hết ở f~1782. Zone ngắn (~10 s).",
-      "sign_frame_first_det": 1740,
-      "pass_frame_confidence": "medium",
-      "applies_to_ego_road": {
-        "value": "yes",
-        "confidence": "medium",
-        "evidence": "Biển P.131a kèm biển phụ nhỏ trên cột ở góc đường bên phải, sau nút giao (f1746-1774), cùng phía làn xe."
-      },
-      "end": {
-        "clip": "MOVI1595",
-        "frame": 2028,
-        "reason": "intersection",
-        "confidence": "medium",
-        "evidence": "Ngã tư có vạch qua đường, dải phân cách mở và xe taxi chạy ngang từ bên trái (f2008-2044); hint cũ ghi 2026."
-      },
-      "label_source": "sonnet-proposal (needs human check)"
-    },
-    {
-      "id": "r3",
-      "sign": "P.131a",
-      "sign_frame": 582,
-      "frame_start": 712,
-      "start_before_clip": false,
-      "frame_end": 1696,
-      "end_open": false,
-      "end_reason": "intersection",
-      "supplements": [],
-      "lane_scope": [
-        "ALL"
-      ],
-      "vehicle_scope": [
-        "all"
-      ],
-      "note": "[streetview draft] detector 41 hits, first conf 0.40; đã xem crop: đã pick tay | pass: biển rời mép phải ảnh ở f~712 (f700 còn ở mép phải). Hint cũ ghi pass 582 / end 732 là sai (xe đang trước nút giao).",
-      "sign_frame_first_det": 582,
-      "pass_frame_confidence": "medium",
-      "applies_to_ego_road": {
-        "value": "yes",
-        "confidence": "medium",
-        "evidence": "Biển P.131a kèm biển phụ xanh nằm ở góc xa-phải của ngã tư đèn lớn (f560-700, nhìn từ xa phía bên kia nút giao), cùng phía làn xe sau khi qua nút giao. sign_frame 582 là lần thấy từ xa; xe còn phải qua nút giao rồi mới tới biển."
-      },
-      "end": {
-        "clip": "MOVI1595",
-        "frame": 1696,
-        "reason": "intersection",
-        "confidence": "low",
-        "evidence": "Đoạn f900-1650 là đại lộ có dải phân cách sắt, chỉ có một chỗ trống bên phải ở cuối cầu (f1250-1300) có thể là đường nhánh nhưng không rõ; ngã tư rõ ràng đầu tiên có vạch qua đường và xe cắt ngang là ở f~1696 (cùng nút giao có cặp biển ở f1690-1750). Chưa loại trừ nút giao sớm hơn ở f~1280."
-      },
-      "label_source": "sonnet-proposal (needs human check)"
+     "present": true,
+     "text": "",
+     "readable": "no",
+     "note": "agent B crop at sign_frame"
     }
-  ],
-  "events": []
+   ]
+  },
+  {
+   "id": "r3",
+   "sign": "P.131a",
+   "sign_frame": 582,
+   "frame_start": 712,
+   "start_before_clip": false,
+   "frame_end": 1696,
+   "end_open": false,
+   "end_reason": "intersection",
+   "supplements": [],
+   "lane_scope": [
+    "ALL"
+   ],
+   "vehicle_scope": [
+    "all"
+   ],
+   "note": "[streetview draft] detector 41 hits, first conf 0.40; đã xem crop: đã pick tay | pass: biển rời mép phải ảnh ở f~712 (f700 còn ở mép phải). Hint cũ ghi pass 582 / end 732 là sai (xe đang trước nút giao).",
+   "sign_frame_first_det": 582,
+   "pass_frame_confidence": "medium",
+   "applies_to_ego_road": {
+    "value": "yes",
+    "confidence": "medium",
+    "evidence": "Biển P.131a kèm biển phụ xanh nằm ở góc xa-phải của ngã tư đèn lớn (f560-700, nhìn từ xa phía bên kia nút giao), cùng phía làn xe sau khi qua nút giao. sign_frame 582 là lần thấy từ xa; xe còn phải qua nút giao rồi mới tới biển."
+   },
+   "end": {
+    "clip": "MOVI1595",
+    "frame": 1696,
+    "reason": "intersection",
+    "confidence": "low",
+    "evidence": "Đoạn f900-1650 là đại lộ có dải phân cách sắt, chỉ có một chỗ trống bên phải ở cuối cầu (f1250-1300) có thể là đường nhánh nhưng không rõ; ngã tư rõ ràng đầu tiên có vạch qua đường và xe cắt ngang là ở f~1696 (cùng nút giao có cặp biển ở f1690-1750). Chưa loại trừ nút giao sớm hơn ở f~1280."
+   },
+   "label_source": "sonnet-proposal (needs human check)"
+  },
+  {
+   "id": "m1",
+   "sign": "P.131a",
+   "sign_frame": 2310,
+   "sign_frame_first_det": 2270,
+   "frame_start": 2322,
+   "start_before_clip": false,
+   "frame_end": null,
+   "end_open": true,
+   "end_reason": null,
+   "end": {
+    "clip": "MOVI1595",
+    "frame": 2455,
+    "reason": "intersection",
+    "confidence": "medium",
+    "evidence": "Zebra crossing with cross street and traffic light at f2380-2460 (crossing traffic from the left at f2430, no-entry / keep-right poles on the median head ahead); ego crosses at f~2455."
+   },
+   "supplements": [],
+   "lane_scope": [
+    "ALL"
+   ],
+   "vehicle_scope": [
+    "all"
+   ],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "confidence": "medium",
+    "evidence": "Right pole in front of the hospital forecourt: blue red-ring disc over a plate, frontal."
+   },
+   "pass_frame_confidence": "medium",
+   "note": "[D2] sign leaves image at f~2322 (disc at right edge f2315).",
+   "label_source": "sonnet-proposal-D (needs human check)",
+   "review": {
+    "by": "sonnet-proposal-D",
+    "decision": "keep",
+    "reason": "added from q4_review (ego_road_missed) after viewing frames"
+   }
+  },
+  {
+   "id": "m2",
+   "sign": "P.131a",
+   "sign_frame": 3390,
+   "sign_frame_first_det": 3316,
+   "frame_start": 3412,
+   "start_before_clip": false,
+   "frame_end": null,
+   "end_open": true,
+   "end_reason": null,
+   "end": {
+    "clip": "MOVI1596",
+    "frame": 1030,
+    "reason": "intersection",
+    "confidence": "medium",
+    "evidence": "Straight tree-lined road with median fence and bus stop f3415-3700, then a slow queue behind a white car through MOVI1596 f0-900; signalised junction with zebra at MOVI1596 f900-1060, ego crosses the crosswalk at f~1030. Clips continuous (14:35:57)."
+   },
+   "supplements": [],
+   "lane_scope": [
+    "ALL"
+   ],
+   "vehicle_scope": [
+    "all"
+   ],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "confidence": "medium",
+    "evidence": "Right pole beside a banner and a parasol: blue red-ring disc with slash over a plate, frontal."
+   },
+   "pass_frame_confidence": "medium",
+   "note": "[D2] sign leaves image at f~3412.",
+   "label_source": "sonnet-proposal-D (needs human check)",
+   "review": {
+    "by": "sonnet-proposal-D",
+    "decision": "keep",
+    "reason": "added from q4_review (ego_road_missed) after viewing frames"
+   }
+  }
+ ],
+ "events": []
 }

@@ -1,48 +1,56 @@
 {
-  "format": "verdict-annotations/2",
-  "ontology_version": "0.3",
-  "tool": "scripts/streetview_detect_draft.py (DRAFT - human review required)",
-  "video": {
-    "file": "MOVI1589.mp4",
-    "fps": 24.928,
-    "duration_s": 181.12,
-    "num_frames": 4515
-  },
-  "annotator": "sonnet-proposal-B",
-  "regulations": [
+ "format": "verdict-annotations/2",
+ "ontology_version": "0.3",
+ "tool": "scripts/streetview_detect_draft.py (DRAFT - human review required)",
+ "video": {
+  "file": "MOVI1589.mp4",
+  "fps": 24.928,
+  "duration_s": 181.12,
+  "num_frames": 4515
+ },
+ "annotator": "sonnet-proposal-B",
+ "regulations": [
+  {
+   "id": "r1",
+   "sign": "P.131a",
+   "sign_frame": 1284,
+   "frame_start": 1332,
+   "start_before_clip": false,
+   "frame_end": 1580,
+   "end_open": false,
+   "end_reason": "intersection",
+   "supplements": [],
+   "lane_scope": [
+    "ALL"
+   ],
+   "vehicle_scope": [
+    "all"
+   ],
+   "note": "[streetview draft] detector 8 hits, first conf 0.51; đã xem crop: đã pick tay | pass: biển rời mép phải ảnh ở f~1332 (f1320 còn ở mép phải). Điểm end là vạch qua đường f~1580.",
+   "sign_frame_first_det": 1230,
+   "pass_frame_confidence": "medium",
+   "applies_to_ego_road": {
+    "value": "yes",
+    "confidence": "medium",
+    "evidence": "Biển P.131a kèm biển xanh mũi tên trên cột ở góc vỉa hè phải sau ngã tư (f1260-1320), cùng phía làn xe; biển ở mép phải ảnh. Hint cũ ghi unsure."
+   },
+   "end": {
+    "clip": "MOVI1589",
+    "frame": 1580,
+    "reason": "intersection",
+    "confidence": "medium",
+    "evidence": "Vạch qua đường rộng với dòng xe máy từ bên phải đổ vào (f1554-1596) cho thấy đường cắt ngang; hint cũ ghi 1584. Mức tin cậy trung bình vì chỉ thấy vạch qua đường, đường ngang bị xe che."
+   },
+   "label_source": "sonnet-proposal (needs human check)",
+   "supplements_observed": [
     {
-      "id": "r1",
-      "sign": "P.131a",
-      "sign_frame": 1284,
-      "frame_start": 1332,
-      "start_before_clip": false,
-      "frame_end": 1580,
-      "end_open": false,
-      "end_reason": "intersection",
-      "supplements": [],
-      "lane_scope": [
-        "ALL"
-      ],
-      "vehicle_scope": [
-        "all"
-      ],
-      "note": "[streetview draft] detector 8 hits, first conf 0.51; đã xem crop: đã pick tay | pass: biển rời mép phải ảnh ở f~1332 (f1320 còn ở mép phải). Điểm end là vạch qua đường f~1580.",
-      "sign_frame_first_det": 1230,
-      "pass_frame_confidence": "medium",
-      "applies_to_ego_road": {
-        "value": "yes",
-        "confidence": "medium",
-        "evidence": "Biển P.131a kèm biển xanh mũi tên trên cột ở góc vỉa hè phải sau ngã tư (f1260-1320), cùng phía làn xe; biển ở mép phải ảnh. Hint cũ ghi unsure."
-      },
-      "end": {
-        "clip": "MOVI1589",
-        "frame": 1580,
-        "reason": "intersection",
-        "confidence": "medium",
-        "evidence": "Vạch qua đường rộng với dòng xe máy từ bên phải đổ vào (f1554-1596) cho thấy đường cắt ngang; hint cũ ghi 1584. Mức tin cậy trung bình vì chỉ thấy vạch qua đường, đường ngang bị xe che."
-      },
-      "label_source": "sonnet-proposal (needs human check)"
+     "present": true,
+     "text": "",
+     "readable": "no",
+     "note": "agent B crop at sign_frame"
     }
-  ],
-  "events": []
+   ]
+  }
+ ],
+ "events": []
 }

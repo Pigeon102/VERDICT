@@ -119,7 +119,7 @@ def sheet(video, t, path):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dets", default="results/streetview/dets")
-    ap.add_argument("--labels", default="data/streetview_labels_v3_proposal/annotations")
+    ap.add_argument("--labels", default="labels/streetview_v3/annotations")
     ap.add_argument("--out", default="results/streetview/tracks_vs_labels.json")
     ap.add_argument("--min_conf", type=float, default=0.05)
     ap.add_argument("--slack", type=int, default=50, help="frames of slack around [first sighting, pass]")

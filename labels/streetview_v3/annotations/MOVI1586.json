@@ -1,74 +1,196 @@
 {
-  "format": "verdict-annotations/2",
-  "ontology_version": "0.3",
-  "tool": "scripts/streetview_detect_draft.py (DRAFT - human review required)",
-  "video": {
-    "file": "MOVI1586.mp4",
-    "fps": 24.906,
-    "duration_s": 181.08,
-    "num_frames": 4510
+ "format": "verdict-annotations/2",
+ "ontology_version": "0.3",
+ "tool": "scripts/streetview_detect_draft.py (DRAFT - human review required)",
+ "video": {
+  "file": "MOVI1586.mp4",
+  "fps": 24.906,
+  "duration_s": 181.08,
+  "num_frames": 4510
+ },
+ "annotator": "sonnet-proposal-B",
+ "regulations": [
+  {
+   "id": "r1",
+   "sign": "P.102",
+   "sign_frame": 2424,
+   "frame_start": 3122,
+   "start_before_clip": false,
+   "frame_end": null,
+   "end_open": false,
+   "end_reason": null,
+   "supplements": [],
+   "lane_scope": [
+    "ALL"
+   ],
+   "vehicle_scope": [
+    "all"
+   ],
+   "note": "[streetview draft] detector 131 hits, first conf 0.50; đã xem crop: khớp | pass: biển rời mép trên-trái ảnh ở f~3122 (f3116 còn ở mép, f3128 hết); hint cũ ghi 3114 là gần đúng, ước lượng ±10 frame.",
+   "sign_frame_first_det": 2358,
+   "pass_frame_confidence": "medium",
+   "applies_to_ego_road": {
+    "value": "no",
+    "confidence": "high",
+    "evidence": "Biển cấm đi ngược chiều kèm biển xanh hướng đi trên cột ở đầu dải phân cách bên trái ngay trước nút giao đèn (f3080-3116); chiều ngược lại, không áp dụng cho làn xe đi thẳng. sign_frame 2424 là lần thấy biển từ rất xa."
+   },
+   "label_source": "sonnet-proposal (needs human check)"
   },
-  "annotator": "sonnet-proposal-B",
-  "regulations": [
+  {
+   "id": "r3",
+   "sign": "P.131a",
+   "sign_frame": 504,
+   "frame_start": 1538,
+   "start_before_clip": false,
+   "frame_end": 1750,
+   "end_open": false,
+   "end_reason": "intersection",
+   "supplements": [],
+   "lane_scope": [
+    "ALL"
+   ],
+   "vehicle_scope": [
+    "all"
+   ],
+   "note": "[streetview draft] detector 108 hits, first conf 0.63; đã xem crop: đã pick tay | pass: biển rời mép phải ảnh ở f~1538 (f1532 còn ở mép, f1540 hết). Biển được nhắc lại lần nữa ở f1900 sau ngã tư (không thuộc regulation này).",
+   "sign_frame_first_det": 498,
+   "pass_frame_confidence": "medium",
+   "applies_to_ego_road": {
+    "value": "yes",
+    "confidence": "medium",
+    "evidence": "Biển P.131a trên cột sát tường cửa hàng bên phải (f1500-1540), mặt biển hướng về phía xe, cùng phía làn đi; xe bị tắc/dừng từ f400 đến f900 nên sign_frame 504 là lần phát hiện từ xa (biển nằm ở xa, góc đường phía trước). Biển tròn xanh-đỏ nằm trên cột vỉa hè phải."
+   },
+   "end": {
+    "clip": "MOVI1586",
+    "frame": 1750,
+    "reason": "intersection",
+    "confidence": "high",
+    "evidence": "Ngã tư rõ với đường cắt ngang hai chiều và vạch qua đường (f1724-1794, góc Highlands Coffee); xe vào vạch qua đường ~f1750. Hint cũ ghi 1804 là giữa vạch qua đường."
+   },
+   "label_source": "sonnet-proposal (needs human check)",
+   "supplements_observed": [
     {
-      "id": "r1",
-      "sign": "P.102",
-      "sign_frame": 2424,
-      "frame_start": 3122,
-      "start_before_clip": false,
-      "frame_end": null,
-      "end_open": false,
-      "end_reason": null,
-      "supplements": [],
-      "lane_scope": [
-        "ALL"
-      ],
-      "vehicle_scope": [
-        "all"
-      ],
-      "note": "[streetview draft] detector 131 hits, first conf 0.50; đã xem crop: khớp | pass: biển rời mép trên-trái ảnh ở f~3122 (f3116 còn ở mép, f3128 hết); hint cũ ghi 3114 là gần đúng, ước lượng ±10 frame.",
-      "sign_frame_first_det": 2358,
-      "pass_frame_confidence": "medium",
-      "applies_to_ego_road": {
-        "value": "no",
-        "confidence": "high",
-        "evidence": "Biển cấm đi ngược chiều kèm biển xanh hướng đi trên cột ở đầu dải phân cách bên trái ngay trước nút giao đèn (f3080-3116); chiều ngược lại, không áp dụng cho làn xe đi thẳng. sign_frame 2424 là lần thấy biển từ rất xa."
-      },
-      "label_source": "sonnet-proposal (needs human check)"
-    },
-    {
-      "id": "r3",
-      "sign": "P.131a",
-      "sign_frame": 504,
-      "frame_start": 1538,
-      "start_before_clip": false,
-      "frame_end": 1750,
-      "end_open": false,
-      "end_reason": "intersection",
-      "supplements": [],
-      "lane_scope": [
-        "ALL"
-      ],
-      "vehicle_scope": [
-        "all"
-      ],
-      "note": "[streetview draft] detector 108 hits, first conf 0.63; đã xem crop: đã pick tay | pass: biển rời mép phải ảnh ở f~1538 (f1532 còn ở mép, f1540 hết). Biển được nhắc lại lần nữa ở f1900 sau ngã tư (không thuộc regulation này).",
-      "sign_frame_first_det": 498,
-      "pass_frame_confidence": "medium",
-      "applies_to_ego_road": {
-        "value": "yes",
-        "confidence": "medium",
-        "evidence": "Biển P.131a trên cột sát tường cửa hàng bên phải (f1500-1540), mặt biển hướng về phía xe, cùng phía làn đi; xe bị tắc/dừng từ f400 đến f900 nên sign_frame 504 là lần phát hiện từ xa (biển nằm ở xa, góc đường phía trước). Biển tròn xanh-đỏ nằm trên cột vỉa hè phải."
-      },
-      "end": {
-        "clip": "MOVI1586",
-        "frame": 1750,
-        "reason": "intersection",
-        "confidence": "high",
-        "evidence": "Ngã tư rõ với đường cắt ngang hai chiều và vạch qua đường (f1724-1794, góc Highlands Coffee); xe vào vạch qua đường ~f1750. Hint cũ ghi 1804 là giữa vạch qua đường."
-      },
-      "label_source": "sonnet-proposal (needs human check)"
+     "present": true,
+     "text": "",
+     "readable": "no",
+     "note": "agent B crop at sign_frame"
     }
-  ],
-  "events": []
+   ]
+  },
+  {
+   "id": "m1",
+   "sign": "P.131a",
+   "sign_frame": 1884,
+   "sign_frame_first_det": 1750,
+   "frame_start": 1925,
+   "start_before_clip": false,
+   "frame_end": null,
+   "end_open": true,
+   "end_reason": null,
+   "end": {
+    "clip": "MOVI1586",
+    "frame": 2383,
+    "reason": "same_family_sign",
+    "confidence": "low",
+    "evidence": "Next sign of the P.130/P.131 family on the same road (pole at the 3T restaurant, f2335-2385, disc with cross -> P.130); no junction between f1925 and f2385."
+   },
+   "supplements": [],
+   "lane_scope": [
+    "ALL"
+   ],
+   "vehicle_scope": [
+    "all"
+   ],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "confidence": "medium",
+    "evidence": "Right far-corner pole at the Mat Kinh Nam Viet shop after the junction (zebra f1800-1940): blue red-ring disc with a single diagonal slash over a small blue plate, frontal; ego continues straight."
+   },
+   "pass_frame_confidence": "medium",
+   "note": "[D2] review calls this pole P.130; the zoomed disc (f1905-1915) shows one diagonal slash, i.e. P.131a (code confidence medium). Sign leaves image at f~1925.",
+   "label_source": "sonnet-proposal-D (needs human check)",
+   "review": {
+    "by": "sonnet-proposal-D",
+    "decision": "keep",
+    "reason": "added from q4_review (ego_road_missed) after viewing frames"
+   }
+  },
+  {
+   "id": "m2",
+   "sign": "P.130",
+   "sign_frame": 2350,
+   "sign_frame_first_det": 2284,
+   "frame_start": 2383,
+   "start_before_clip": false,
+   "frame_end": null,
+   "end_open": true,
+   "end_reason": null,
+   "end": {
+    "clip": "MOVI1586",
+    "frame": 3335,
+    "reason": "intersection",
+    "confidence": "medium",
+    "evidence": "Road with double yellow line and a yellow-hatched kerb zone f2400-3100 without cross streets; signalised junction with fence median and zebra at f3280-3345; ego crosses the stop line at f~3335."
+   },
+   "supplements": [],
+   "lane_scope": [
+    "ALL"
+   ],
+   "vehicle_scope": [
+    "all"
+   ],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "confidence": "medium",
+    "evidence": "Right-curb pole at the 3T's restaurant: blue red-ring disc (cross) over a red 'cam' plate, frontal; ego continues straight."
+   },
+   "pass_frame_confidence": "medium",
+   "note": "[D2] sign leaves image at f~2383. Disc code P.130 per review and zoom (cross on blue); plate text not readable.",
+   "label_source": "sonnet-proposal-D (needs human check)",
+   "review": {
+    "by": "sonnet-proposal-D",
+    "decision": "keep",
+    "reason": "added from q4_review (ego_road_missed) after viewing frames"
+   }
+  },
+  {
+   "id": "m3",
+   "sign": "P.131a",
+   "sign_frame": 3398,
+   "sign_frame_first_det": 3308,
+   "frame_start": 3440,
+   "start_before_clip": false,
+   "frame_end": null,
+   "end_open": true,
+   "end_reason": null,
+   "end": {
+    "clip": "MOVI1586",
+    "frame": 3985,
+    "reason": "intersection",
+    "confidence": "low",
+    "evidence": "Next junction: cross street on the right with zebra at f3925-4040 (ego in a queue, crossing traffic); ego passes the crosswalk at f~3985. No other junction f3470-3900 (side driveways only)."
+   },
+   "supplements": [],
+   "lane_scope": [
+    "ALL"
+   ],
+   "vehicle_scope": [
+    "all"
+   ],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "confidence": "medium",
+    "evidence": "Right pole at the petrol station: P.106 no-trucks disc above a blue red-ring disc with slash (P.131a), frontal; ego continues straight."
+   },
+   "pass_frame_confidence": "medium",
+   "note": "[D2] sign leaves image at f~3440; ego waits in the junction area f3345-3440.",
+   "label_source": "sonnet-proposal-D (needs human check)",
+   "review": {
+    "by": "sonnet-proposal-D",
+    "decision": "keep",
+    "reason": "added from q4_review (ego_road_missed) after viewing frames"
+   }
+  }
+ ],
+ "events": []
 }

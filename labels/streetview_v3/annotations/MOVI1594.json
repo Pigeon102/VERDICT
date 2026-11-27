@@ -1,74 +1,120 @@
 {
-  "format": "verdict-annotations/2",
-  "ontology_version": "0.3",
-  "tool": "scripts/streetview_detect_draft.py (DRAFT - human review required)",
-  "video": {
-    "file": "MOVI1594.mp4",
-    "fps": 24.934,
-    "duration_s": 181.08,
-    "num_frames": 4515
+ "format": "verdict-annotations/2",
+ "ontology_version": "0.3",
+ "tool": "scripts/streetview_detect_draft.py (DRAFT - human review required)",
+ "video": {
+  "file": "MOVI1594.mp4",
+  "fps": 24.934,
+  "duration_s": 181.08,
+  "num_frames": 4515
+ },
+ "annotator": "sonnet-proposal-B",
+ "regulations": [
+  {
+   "id": "r1",
+   "sign": "P.102",
+   "sign_frame": 372,
+   "frame_start": 592,
+   "start_before_clip": false,
+   "frame_end": null,
+   "end_open": false,
+   "end_reason": null,
+   "supplements": [],
+   "lane_scope": [
+    "ALL"
+   ],
+   "vehicle_scope": [
+    "all"
+   ],
+   "note": "[streetview draft] detector 55 hits, first conf 0.63; đã xem crop: khớp | pass: biển ở mép trên-trái ảnh ở f580, khuất sau f~592 (biển cao); hint cũ 576 gần đúng.",
+   "sign_frame_first_det": 300,
+   "pass_frame_confidence": "medium",
+   "applies_to_ego_road": {
+    "value": "no",
+    "confidence": "high",
+    "evidence": "Biển cấm đi ngược chiều kèm biển xanh hướng đi trên cột cam-trắng ở mũi dải phân cách (có rào sắt) bên trái, ngay sau ngã tư (f480-605); thuộc chiều ngược lại, không áp dụng cho làn xe đi thẳng."
+   },
+   "label_source": "sonnet-proposal (needs human check)"
   },
-  "annotator": "sonnet-proposal-B",
-  "regulations": [
+  {
+   "id": "r2",
+   "sign": "P.131a",
+   "sign_frame": 384,
+   "frame_start": 566,
+   "start_before_clip": false,
+   "frame_end": 3244,
+   "end_open": false,
+   "end_reason": "intersection",
+   "supplements": [],
+   "lane_scope": [
+    "ALL"
+   ],
+   "vehicle_scope": [
+    "all"
+   ],
+   "note": "[streetview draft] detector 112 hits, first conf 0.70; đã xem crop: đã pick tay | pass: biển phải sát mép phải ảnh ở f555, hết ở f~566. Hint cũ ghi pass 570 và end 534 mâu thuẫn. End: chọn thời điểm xe vượt vạch qua đường (f3244); xe đã đứng chờ đèn đỏ trước vạch từ f~2300, nên nếu người duyệt tính theo lúc tới nút giao thì f~2300.",
+   "sign_frame_first_det": 312,
+   "pass_frame_confidence": "medium",
+   "applies_to_ego_road": {
+    "value": "yes",
+    "confidence": "high",
+    "evidence": "Biển P.131a trên cột sát vỉa hè bên phải đường, kèm biển phụ chữ nhật nhỏ, ngay sau vạch qua đường của ngã tư (f505-555); cùng phía làn xe."
+   },
+   "end": {
+    "clip": "MOVI1594",
+    "frame": 3244,
+    "reason": "intersection",
+    "confidence": "medium",
+    "evidence": "Đoạn đường dài ~4.5 phút chỉ có hẻm nhỏ và đường liền (f600-2060). Nút giao đèn tín hiệu đầu tiên có đường cắt ngang: xe dừng chờ đèn từ f~2300 đến f~3200, qua vạch qua đường ở f~3244. Hint cũ ghi 534 là sai (trước cả điểm pass)."
+   },
+   "label_source": "sonnet-proposal (needs human check)",
+   "supplements_observed": [
     {
-      "id": "r1",
-      "sign": "P.102",
-      "sign_frame": 372,
-      "frame_start": 592,
-      "start_before_clip": false,
-      "frame_end": null,
-      "end_open": false,
-      "end_reason": null,
-      "supplements": [],
-      "lane_scope": [
-        "ALL"
-      ],
-      "vehicle_scope": [
-        "all"
-      ],
-      "note": "[streetview draft] detector 55 hits, first conf 0.63; đã xem crop: khớp | pass: biển ở mép trên-trái ảnh ở f580, khuất sau f~592 (biển cao); hint cũ 576 gần đúng.",
-      "sign_frame_first_det": 300,
-      "pass_frame_confidence": "medium",
-      "applies_to_ego_road": {
-        "value": "no",
-        "confidence": "high",
-        "evidence": "Biển cấm đi ngược chiều kèm biển xanh hướng đi trên cột cam-trắng ở mũi dải phân cách (có rào sắt) bên trái, ngay sau ngã tư (f480-605); thuộc chiều ngược lại, không áp dụng cho làn xe đi thẳng."
-      },
-      "label_source": "sonnet-proposal (needs human check)"
-    },
-    {
-      "id": "r2",
-      "sign": "P.131a",
-      "sign_frame": 384,
-      "frame_start": 566,
-      "start_before_clip": false,
-      "frame_end": 3244,
-      "end_open": false,
-      "end_reason": "intersection",
-      "supplements": [],
-      "lane_scope": [
-        "ALL"
-      ],
-      "vehicle_scope": [
-        "all"
-      ],
-      "note": "[streetview draft] detector 112 hits, first conf 0.70; đã xem crop: đã pick tay | pass: biển phải sát mép phải ảnh ở f555, hết ở f~566. Hint cũ ghi pass 570 và end 534 mâu thuẫn. End: chọn thời điểm xe vượt vạch qua đường (f3244); xe đã đứng chờ đèn đỏ trước vạch từ f~2300, nên nếu người duyệt tính theo lúc tới nút giao thì f~2300.",
-      "sign_frame_first_det": 312,
-      "pass_frame_confidence": "medium",
-      "applies_to_ego_road": {
-        "value": "yes",
-        "confidence": "high",
-        "evidence": "Biển P.131a trên cột sát vỉa hè bên phải đường, kèm biển phụ chữ nhật nhỏ, ngay sau vạch qua đường của ngã tư (f505-555); cùng phía làn xe."
-      },
-      "end": {
-        "clip": "MOVI1594",
-        "frame": 3244,
-        "reason": "intersection",
-        "confidence": "medium",
-        "evidence": "Đoạn đường dài ~4.5 phút chỉ có hẻm nhỏ và đường liền (f600-2060). Nút giao đèn tín hiệu đầu tiên có đường cắt ngang: xe dừng chờ đèn từ f~2300 đến f~3200, qua vạch qua đường ở f~3244. Hint cũ ghi 534 là sai (trước cả điểm pass)."
-      },
-      "label_source": "sonnet-proposal (needs human check)"
+     "present": true,
+     "text": "6:00 - 24:00",
+     "readable": "partly",
+     "note": "full frame f566 (earlier review); digits not certain"
     }
-  ],
-  "events": []
+   ]
+  },
+  {
+   "id": "m1",
+   "sign": "P.131a",
+   "sign_frame": 3380,
+   "sign_frame_first_det": 2178,
+   "frame_start": 3400,
+   "start_before_clip": false,
+   "frame_end": null,
+   "end_open": true,
+   "end_reason": null,
+   "end": {
+    "clip": "MOVI1595",
+    "frame": 545,
+    "reason": "intersection",
+    "confidence": "medium",
+    "evidence": "No clear cross street f3410-4514 (wide shopping street, tricycle/tanker traffic); signalised junction reached at the end of MOVI1594 / start of MOVI1595; the ego queues from MOVI1595 f42 and crosses the stop line / crosswalk at f~545 (green light, queue moves f500-560)."
+   },
+   "supplements": [],
+   "lane_scope": [
+    "ALL"
+   ],
+   "vehicle_scope": [
+    "all"
+   ],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "confidence": "medium",
+    "evidence": "Right-curb pole at the Noroo shop: blue red-ring disc with slash over a plate '6:00-24:00', square-on to the ego (f3380-3395), first sign after the junction crossed at f3244."
+   },
+   "pass_frame_confidence": "medium",
+   "note": "[D2] review tracks 1594_a begin at f2178/f2300 (far-range detections of the same pole while the ego waits at the junction); sign_frame taken where the pole is clearly legible. Sign leaves image at f~3400. Hours plate 6:00-24:00 partly legible.",
+   "label_source": "sonnet-proposal-D (needs human check)",
+   "review": {
+    "by": "sonnet-proposal-D",
+    "decision": "keep",
+    "reason": "added from q4_review (ego_road_missed) after viewing frames"
+   }
+  }
+ ],
+ "events": []
 }
