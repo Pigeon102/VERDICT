@@ -1,0 +1,42 @@
+{
+  "format": "verdict-annotations/2",
+  "ontology_version": "0.3",
+  "tool": "scripts/streetview_detect_draft.py (DRAFT - human review required)",
+  "video": {
+    "file": "MOVI1546.mp4",
+    "fps": 24.934,
+    "duration_s": 180.52,
+    "num_frames": 4501
+  },
+  "annotator": "sonnet-proposal-A",
+  "regulations": [
+    {
+      "id": "r1",
+      "sign": "P.102",
+      "sign_frame": 462,
+      "frame_start": 470,
+      "start_before_clip": false,
+      "frame_end": null,
+      "end_open": false,
+      "end_reason": null,
+      "supplements": [],
+      "lane_scope": [
+        "ALL"
+      ],
+      "vehicle_scope": [
+        "all"
+      ],
+      "note": "[streetview draft] detector 41 hits, first conf 0.42; đã xem crop: khớp | [proposal-A] Biển P.102 + biển xanh trên cột ở đầu dải phân cách sau giao lộ có vạch qua đường (f460-480); cột rời khung bên trái quanh f465-475.",
+      "sign_frame_first_det": 390,
+      "end": null,
+      "applies_to_ego_road": {
+        "value": "no",
+        "confidence": "medium",
+        "evidence": "Biển P.102 gắn trên đầu dải phân cách cứng bên trái làn xe, đi kèm biển xanh hướng dẫn đi vòng bên phải; biển này chặn xe từ đường ngang/làn ngược chiều đi vào phần đường bên kia dải phân cách, không điều chỉnh xe đang đi thẳng trên làn của ta."
+      },
+      "pass_frame_confidence": "medium",
+      "label_source": "sonnet-proposal (needs human check)"
+    }
+  ],
+  "events": []
+}

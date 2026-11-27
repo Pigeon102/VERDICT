@@ -1,0 +1,141 @@
+{
+ "format": "verdict-annotations/2",
+ "ontology_version": "0.3",
+ "tool": "scripts/streetview_detect_draft.py (DRAFT - human review required)",
+ "video": {
+  "file": "MOVI1544.mp4",
+  "fps": 24.906,
+  "duration_s": 180.56,
+  "num_frames": 4497
+ },
+ "annotator": "sonnet-proposal-A",
+ "regulations": [
+  {
+   "id": "r1",
+   "sign": "P.127",
+   "sign_frame": 504,
+   "frame_start": 515,
+   "start_before_clip": false,
+   "frame_end": null,
+   "end_open": true,
+   "end_reason": null,
+   "supplements": [],
+   "lane_scope": [
+    "ALL"
+   ],
+   "vehicle_scope": [
+    "all"
+   ],
+   "note": "[streetview draft] detector 8 hits, first conf 0.74; đã xem crop: khớp | [proposal-A] Gợi ý cũ (end 1754) không khớp: ở f1754 vẫn là đường cầu, chỉ có chỗ hết hàng rào làn xe máy. Pass dựa vào giàn cổng rời mép trên quanh f515.",
+   "sign_frame_first_det": 492,
+   "end": {
+    "clip": "MOVI1544",
+    "frame": 2490,
+    "reason": "intersection",
+    "confidence": "medium",
+    "evidence": "Ramp from the bridge reaches a fork at f2420-2500 (traffic island, left branch under the flyover, ego bears right); first junction after the sign. The yellow strips at f2840-2920 are rumble strips, not a junction; the slip road merges into a surface road at ~f2780 (alternative end)."
+   },
+   "applies_to_ego_road": {
+    "value": "yes",
+    "confidence": "medium",
+    "evidence": "Biển tốc độ nằm trên giàn cổng bắc ngang đường, ta đi bên dưới (giàn đi qua quanh f510-515); biển làn có hình xe, không đọc được số km/h."
+   },
+   "pass_frame_confidence": "medium",
+   "label_source": "sonnet-proposal (needs human check)",
+   "review": {
+    "by": "claude-review-1 (2026-11-27)",
+    "decision": "keep",
+    "reason": "lane-specific gantry: two P.127 panels with different values over different lanes (left panel reads ~80, right panel ~60; digits not certain at 1280x720). The zone extent is scored, the speed value is not (speed out of scope).",
+    "speed_values": {
+     "left_panel": "80?",
+     "right_panel": "60?"
+    },
+    "changed": [
+     {
+      "field": "end",
+      "old": 2860,
+      "new": 2490
+     }
+    ]
+   }
+  },
+  {
+   "id": "r2",
+   "sign": "P.130",
+   "sign_frame": 150,
+   "frame_start": 175,
+   "start_before_clip": false,
+   "frame_end": null,
+   "end_open": true,
+   "end_reason": null,
+   "supplements": [],
+   "lane_scope": [
+    "ALL"
+   ],
+   "vehicle_scope": [
+    "all"
+   ],
+   "note": "[streetview draft] detector 23 hits, first conf 0.50; đã xem crop: đã pick tay | [proposal-A] Cột biển ở mép phải rời khung quanh f175 (f130-160 thấy cột có 2-3 biển chồng). Gợi ý cũ end 225 chưa tới vạch dừng.",
+   "sign_frame_first_det": 120,
+   "end": {
+    "clip": "MOVI1544",
+    "frame": 262,
+    "reason": "intersection",
+    "confidence": "medium",
+    "evidence": "Vạch dừng/vạch qua đường của giao lộ có đèn tín hiệu xuất hiện f252-276; ta vượt vạch dừng khoảng f262."
+   },
+   "applies_to_ego_road": {
+    "value": "yes",
+    "confidence": "medium",
+    "evidence": "Biển P.130 gắn cột bên phải mép đường, quay mặt về phía xe đang tới, trước giao lộ có đèn tín hiệu."
+   },
+   "pass_frame_confidence": "medium",
+   "label_source": "sonnet-proposal (needs human check)"
+  },
+  {
+   "id": "r3",
+   "sign": "P.130",
+   "sign_frame": 468,
+   "frame_start": 490,
+   "start_before_clip": false,
+   "frame_end": null,
+   "end_open": true,
+   "end_reason": null,
+   "supplements": [],
+   "lane_scope": [
+    "ALL"
+   ],
+   "vehicle_scope": [
+    "all"
+   ],
+   "note": "[streetview draft] detector 3 hits, first conf 0.66; đã xem crop: đã pick tay | mã đổi P.131a->P.130 (pick tay) | [proposal-A] Cột rời khung bên phải quanh f485-495.",
+   "sign_frame_first_det": 420,
+   "end": {
+    "clip": "MOVI1544",
+    "frame": 2490,
+    "reason": "intersection",
+    "confidence": "medium",
+    "evidence": "Ramp from the bridge reaches a fork at f2420-2500 (traffic island, left branch under the flyover, ego bears right); first junction after the sign. The yellow strips at f2840-2920 are rumble strips, not a junction; the slip road merges into a surface road at ~f2780 (alternative end)."
+   },
+   "applies_to_ego_road": {
+    "value": "yes",
+    "confidence": "low",
+    "evidence": "Biển P.130 (+ biển xanh) ở cột bên phải, ngay đầu dải phân cách bên phải làn xe ô tô; quay mặt về phía xe tới nên có hiệu lực cho làn của ta, nhưng vị trí sát dải chia làn xe máy nên chưa chắc chắn."
+   },
+   "pass_frame_confidence": "medium",
+   "label_source": "sonnet-proposal (needs human check)",
+   "review": {
+    "by": "claude-review-1 (2026-11-27)",
+    "decision": "keep",
+    "changed": [
+     {
+      "field": "end",
+      "old": 2860,
+      "new": 2490
+     }
+    ]
+   }
+  }
+ ],
+ "events": []
+}

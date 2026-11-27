@@ -57,6 +57,22 @@ def test_labels_cross_clip_end_censoring_and_gold_split(tmp_path):
     assert [u["key"] for u in unsure] == ["MOVI1|r4"]
 
 
+def test_review_merges_and_exclusions_are_dropped(tmp_path):
+    idx, total = sv.build_index(CFG, META)
+    _write(tmp_path, "MOVI1", [
+        {"id": "r1", "sign": "P.130", "sign_frame": 100, "frame_start": 120, "frame_end": 400,
+         "applies_to_ego_road": "yes", "review": {"decision": "keep"}},
+        {"id": "r2", "sign": "P.130", "sign_frame": 100, "frame_start": 120, "frame_end": 400,
+         "applies_to_ego_road": "yes", "review": {"decision": "merged", "reason": "dup", "into": "r1"}},
+        {"id": "r3", "sign": "P.102", "sign_frame": 900, "frame_start": 950, "applies_to_ego_road": "no",
+         "review": {"decision": "exclude", "reason": "alley"}},
+    ])
+    labels = sv.load_labels(str(tmp_path), idx, KIND)
+    zone, nozone, unsure = sv.gold_rows(labels, total)
+    assert [g["key"] for g in zone] == ["MOVI1|r1"] and nozone == [] and unsure == []
+    assert {e["key"]: e["decision"] for e in sv.excluded(labels)} == {"MOVI1|r2": "merged", "MOVI1|r3": "exclude"}
+
+
 def test_scoring_on_the_chain_axis_and_false_zones(tmp_path):
     idx, total = sv.build_index(CFG, META)
     _write(tmp_path, "MOVI1", [

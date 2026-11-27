@@ -1,0 +1,53 @@
+{
+ "format": "verdict-annotations/2",
+ "ontology_version": "0.3",
+ "tool": "scripts/streetview_detect_draft.py (DRAFT - human review required)",
+ "video": {
+  "file": "MOVI1598.mp4",
+  "fps": 24.9,
+  "duration_s": 180.56,
+  "num_frames": 4496
+ },
+ "annotator": "sonnet-proposal-B",
+ "regulations": [
+  {
+   "id": "r2",
+   "sign": "P.131a",
+   "sign_frame": 684,
+   "frame_start": 3340,
+   "start_before_clip": false,
+   "frame_end": null,
+   "end_open": true,
+   "end_reason": "open_chain_end",
+   "supplements": [],
+   "lane_scope": [
+    "ALL"
+   ],
+   "vehicle_scope": [
+    "all"
+   ],
+   "note": "[streetview draft] detector 217 hits, first conf 0.89; đã xem crop: khớp | pass: xe không bao giờ đi ngang qua biển trong ảnh: biển còn thấy ở bên phải đến f~3340 rồi xe rẽ trái vào gara. Mốc 3340 là khung cuối cùng thấy biển cùng lúc xe rẽ, độ tin cậy thấp. Đây là hẻm nên cần người duyệt quyết định có giữ nhãn hay không.",
+   "sign_frame_first_det": 612,
+   "pass_frame_confidence": "low",
+   "applies_to_ego_road": {
+    "value": "unsure",
+    "confidence": "low",
+    "evidence": "Biển P.131a (cấm đỗ, hình tròn xanh-gạch đỏ, không thấy biển phụ) gắn trên cột điện ở mặt tiền nhà bên phải một con hẻm hẹp; xe đi chậm vào hẻm rồi rẽ trái vào gara (f3060-4495). Biển nằm ở hẻm, không phải đường chính; nằm ngoài phạm vi nhãn (hẻm/ngõ). Hint cũ ghi pass 1218."
+   },
+   "end": {
+    "clip": "MOVI1598",
+    "frame": 4495,
+    "reason": "open_chain_end",
+    "confidence": "low",
+    "evidence": "Xe không đi hết hẻm mà vào gara bên trái từ f~3060 (xe đỗ trong gara đến hết clip f4495); không có nút giao nào sau biển. Vùng cấm còn mở khi chuỗi kết thúc."
+   },
+   "label_source": "sonnet-proposal (needs human check)",
+   "review": {
+    "by": "claude-review-1 (2026-11-27)",
+    "decision": "exclude",
+    "reason": "out_of_scope_alley: sign inside a narrow alley, ego turns into a garage; alleys are future work"
+   }
+  }
+ ],
+ "events": []
+}

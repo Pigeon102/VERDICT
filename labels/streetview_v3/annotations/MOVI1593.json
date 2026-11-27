@@ -1,0 +1,48 @@
+{
+  "format": "verdict-annotations/2",
+  "ontology_version": "0.3",
+  "tool": "scripts/streetview_detect_draft.py (DRAFT - human review required)",
+  "video": {
+    "file": "MOVI1593.mp4",
+    "fps": 24.884,
+    "duration_s": 180.6,
+    "num_frames": 4494
+  },
+  "annotator": "sonnet-proposal-B",
+  "regulations": [
+    {
+      "id": "r3",
+      "sign": "P.131a",
+      "sign_frame": 1746,
+      "frame_start": 1772,
+      "start_before_clip": false,
+      "frame_end": 3040,
+      "end_open": false,
+      "end_reason": "intersection",
+      "supplements": [],
+      "lane_scope": [
+        "ALL"
+      ],
+      "vehicle_scope": [
+        "all"
+      ],
+      "note": "[streetview draft] detector 40 hits, first conf 0.76; đã xem crop: khớp | pass: biển phải sát mép phải ảnh ở f1760, hết ở f~1775. Hint cũ ghi 1674 là sớm do biển còn xa. End: vạch dừng nút giao đèn f~3040 (xe đang chờ đèn từ f2540, nên chọn thời điểm xe vượt vạch dừng); nếu chọn theo vị trí vạch dừng nhìn thấy thì f~2540.",
+      "sign_frame_first_det": 1674,
+      "pass_frame_confidence": "medium",
+      "applies_to_ego_road": {
+        "value": "yes",
+        "confidence": "medium",
+        "evidence": "Biển P.131a trên cột vàng-cam sát vỉa hè phải, ngay sau ngã tư (f1720-1760), cùng phía làn xe; không nằm trên dải phân cách. Có thêm biển trên cột trong dải phân cách bên trái (f1720) nhưng đó là biển khác."
+      },
+      "end": {
+        "clip": "MOVI1593",
+        "frame": 3040,
+        "reason": "intersection",
+        "confidence": "medium",
+        "evidence": "Nút giao đèn tín hiệu lớn: xe dừng chờ đèn đỏ sau xe ba gác từ f~2540 đến f~2950 (đèn chuyển xanh f2950), vào nút giao ~f3040, đường cắt ngang rõ ở f3050-3150. Hint cũ ghi 2496 là điểm bắt đầu chờ đèn, không phải điểm vào nút giao. Cũng có vạch qua đường giữa đoạn ở f2120-2160 có thể là đường nhánh bên trái nhưng không rõ nên không dùng."
+      },
+      "label_source": "sonnet-proposal (needs human check)"
+    }
+  ],
+  "events": []
+}

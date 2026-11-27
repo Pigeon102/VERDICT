@@ -1,0 +1,53 @@
+{
+ "format": "verdict-annotations/2",
+ "ontology_version": "0.3",
+ "tool": "scripts/streetview_detect_draft.py (DRAFT - human review required)",
+ "video": {
+  "file": "MOVI1554.mp4",
+  "fps": 24.901,
+  "duration_s": 181.08,
+  "num_frames": 4509
+ },
+ "annotator": "sonnet-proposal-A",
+ "regulations": [
+  {
+   "id": "r1",
+   "sign": "P.127",
+   "sign_frame": 3180,
+   "frame_start": 3198,
+   "start_before_clip": false,
+   "frame_end": null,
+   "end_open": true,
+   "end_reason": null,
+   "supplements": [],
+   "lane_scope": [
+    "ALL"
+   ],
+   "vehicle_scope": [
+    "all"
+   ],
+   "note": "[streetview draft] detector 1 hits, first conf 0.37; đã xem crop: khớp | [proposal-A] Biển dùng chân đế sắt, đặt ở rìa trái lối ra; vật thể lọt khỏi khung dưới-trái quanh f3198-3205. Phát hiện P.127 là biển 5 km/h (đúng loại), không phải nhầm lẫn.",
+   "sign_frame_first_det": 3180,
+   "end": {
+    "clip": "MOVI1554",
+    "frame": 3240,
+    "reason": "intersection",
+    "confidence": "low",
+    "evidence": "Xe ra khỏi lối ra bãi, nhập vào đường công cộng (vòng qua dải phân cách đỏ-trắng) khoảng f3200-3340; đây thực chất là rời khuôn viên (lối vào/ra), không phải giao lộ theo định nghĩa của ontology, mốc chỉ là ước lượng để người duyệt quyết định."
+   },
+   "applies_to_ego_road": {
+    "value": "unsure",
+    "confidence": "medium",
+    "evidence": "Biển 5 km/h (P.127 tròn có chữ \"5km/h\") đặt trên chân đế di động ở lối ra bãi đỗ xe/khuôn viên, ta đang đi ra khỏi bãi; nó điều chỉnh tốc độ trong khuôn viên/lối ra chứ không phải đường công cộng phía sau - nên \"unsure\" cho tuyến đường chính."
+   },
+   "pass_frame_confidence": "medium",
+   "label_source": "sonnet-proposal (needs human check)",
+   "review": {
+    "by": "claude-review-1 (2026-11-27)",
+    "decision": "exclude",
+    "reason": "out_of_scope_private: 5 km/h sign on a movable stand at a parking-lot exit, not a fixed public-road sign"
+   }
+  }
+ ],
+ "events": []
+}

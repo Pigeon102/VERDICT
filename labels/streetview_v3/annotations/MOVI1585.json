@@ -1,0 +1,48 @@
+{
+  "format": "verdict-annotations/2",
+  "ontology_version": "0.3",
+  "tool": "scripts/streetview_detect_draft.py (DRAFT - human review required)",
+  "video": {
+    "file": "MOVI1585.mp4",
+    "fps": 24.939,
+    "duration_s": 180.52,
+    "num_frames": 4502
+  },
+  "annotator": "sonnet-proposal-B",
+  "regulations": [
+    {
+      "id": "r2",
+      "sign": "P.131a",
+      "sign_frame": 672,
+      "frame_start": 700,
+      "start_before_clip": false,
+      "frame_end": 1255,
+      "end_open": false,
+      "end_reason": "intersection",
+      "supplements": [],
+      "lane_scope": [
+        "ALL"
+      ],
+      "vehicle_scope": [
+        "all"
+      ],
+      "note": "[streetview draft] detector 23 hits, first conf 0.36; đã xem crop: khớp | pass: biển phải rời mép phải ảnh ở f~700; confidence low vì có hai cột biển trong cùng cảnh (trái và phải) và sign_frame 672 gần cột trái. Điểm end sai số ±20 frame.",
+      "sign_frame_first_det": 654,
+      "pass_frame_confidence": "low",
+      "applies_to_ego_road": {
+        "value": "yes",
+        "confidence": "medium",
+        "evidence": "Tại ngã tư này có hai cột biển: cột góc trái (f610-670, biển tròn xanh-đỏ nhỏ trên cột sát nhà) và cột bên phải ở góc xa kèm biển phụ xanh có mũi tên (f646-694). Biển bên phải cùng phía với làn xe, nhìn rõ nhất ở f~682-694 nên chọn làm biển chính; hint cũ ghi unsure vì không biết biển nào là sign_frame."
+      },
+      "end": {
+        "clip": "MOVI1585",
+        "frame": 1255,
+        "reason": "intersection",
+        "confidence": "medium",
+        "evidence": "Ngã tư có đèn tín hiệu và vạch qua đường rộng (f1240-1300); mép góc vỉa hè trái chạm đường cắt ngang ~f1255. Vạch qua đường xanh giữa đoạn ở f1120-1160 là lối cắt đường cho người đi bộ/làn xe đạp, không có đường cắt ngang rõ nên không tính. Sau ngã tư còn một cặp biển mới ở f1340-1420."
+      },
+      "label_source": "sonnet-proposal (needs human check)"
+    }
+  ],
+  "events": []
+}

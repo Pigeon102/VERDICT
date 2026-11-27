@@ -1,0 +1,288 @@
+{
+ "format": "verdict-annotations/2",
+ "ontology_version": "0.3",
+ "tool": "scripts/streetview_detect_draft.py (DRAFT - human review required)",
+ "video": {
+  "file": "MOVI1555.mp4",
+  "fps": 24.922,
+  "duration_s": 180.56,
+  "num_frames": 4500
+ },
+ "annotator": "sonnet-proposal-A",
+ "regulations": [
+  {
+   "id": "r1",
+   "sign": "P.102",
+   "sign_frame": 3522,
+   "frame_start": 3548,
+   "start_before_clip": false,
+   "frame_end": null,
+   "end_open": false,
+   "end_reason": null,
+   "supplements": [],
+   "lane_scope": [
+    "ALL"
+   ],
+   "vehicle_scope": [
+    "all"
+   ],
+   "note": "[streetview draft] detector 3 hits, first conf 0.70; đã xem crop: đã pick tay | [proposal-A] Cột P.102 + biển xanh bên trái rời khung quanh f3545-3550 (thấy rõ f3480-3540). Không có biển phụ.",
+   "sign_frame_first_det": 3510,
+   "end": null,
+   "applies_to_ego_road": {
+    "value": "no",
+    "confidence": "medium",
+    "evidence": "Biển P.102 gắn trên đầu dải phân cách cứng bên trái làn xe, đi kèm biển xanh hướng dẫn đi vòng bên phải; biển này chặn xe từ đường ngang/làn ngược chiều đi vào phần đường bên kia dải phân cách, không điều chỉnh xe đang đi thẳng trên làn của ta. Cột ở đầu dải phân cách bên trái sau giao lộ lớn, cạnh cột đèn tín hiệu."
+   },
+   "pass_frame_confidence": "medium",
+   "label_source": "sonnet-proposal (needs human check)"
+  },
+  {
+   "id": "r2",
+   "sign": "P.127",
+   "sign_frame": 1692,
+   "frame_start": 1715,
+   "start_before_clip": false,
+   "frame_end": null,
+   "end_open": true,
+   "end_reason": null,
+   "supplements": [],
+   "lane_scope": [
+    "ALL"
+   ],
+   "vehicle_scope": [
+    "all"
+   ],
+   "note": "[streetview draft] detector 8 hits, first conf 0.36; đã xem crop: khớp | [proposal-A] Cột rời khung bên phải quanh f1712-1718; đây là cột gộp 3 biển (70 km/h, biển tròn xanh, cấm đỗ). Số 70 đọc được ở f1660-1690. Sau giao lộ có số 70 kẻ trên mặt đường (f3540-3620) và biển tốc độ trên giàn đèn ~f3480-3510 (nhắc lại biển, chưa có trong nhãn v2).",
+   "sign_frame_first_det": 1644,
+   "end": {
+    "clip": "MOVI1555",
+    "frame": 2290,
+    "reason": "intersection",
+    "confidence": "medium",
+    "evidence": "Giao lộ lớn có đèn tín hiệu, vạch qua đường rộng; xe tới vạch dừng khoảng f2290 và dừng chờ đèn đến hết f3300. Từ f1715 đến đó không thấy giao lộ khác (đường có dải phân cách đỏ-trắng bên phải)."
+   },
+   "applies_to_ego_road": {
+    "value": "yes",
+    "confidence": "low",
+    "evidence": "Biển 70 km/h gắn trên cột ở đầu dải chia (đảo) bên phải, cùng cột với biển P.130 và cần vươn mang biển xanh chỉ làn; quay mặt về phía xe tới. Vị trí ở đầu dải chia làn ô tô/xe máy nên chưa chắc biển gắn riêng cho phần đường bên phải."
+   },
+   "pass_frame_confidence": "medium",
+   "label_source": "sonnet-proposal (needs human check)"
+  },
+  {
+   "id": "r3",
+   "sign": "P.130",
+   "sign_frame": 1698,
+   "frame_start": 1715,
+   "start_before_clip": false,
+   "frame_end": null,
+   "end_open": true,
+   "end_reason": null,
+   "supplements": [],
+   "lane_scope": [
+    "ALL"
+   ],
+   "vehicle_scope": [
+    "all"
+   ],
+   "note": "[streetview draft] detector 18 hits, first conf 0.46; đã xem crop: khớp | [proposal-A] Cột rời khung bên phải quanh f1712-1718; biển có biển phụ ghi chữ đỏ (không đọc rõ), nên kiểm tra lại có phải P.130 hay P.131a/S.5xx.",
+   "sign_frame_first_det": 1662,
+   "end": {
+    "clip": "MOVI1555",
+    "frame": 2290,
+    "reason": "intersection",
+    "confidence": "medium",
+    "evidence": "Giao lộ lớn có đèn tín hiệu, vạch qua đường rộng; xe tới vạch dừng khoảng f2290 và dừng chờ đèn đến hết f3300. Từ f1715 đến đó không thấy giao lộ khác (đường có dải phân cách đỏ-trắng bên phải)."
+   },
+   "applies_to_ego_road": {
+    "value": "yes",
+    "confidence": "low",
+    "evidence": "Biển cấm (đỗ/dừng) cùng cột với biển 70 km/h ở đầu dải chia bên phải, kèm biển phụ chữ đỏ \"CẤM ĐỖ XE...\"; quay mặt về phía xe tới nhưng đặt ở đầu dải chia nên chưa chắc cho phần đường của ta (gợi ý cũ nói \"no\")."
+   },
+   "pass_frame_confidence": "medium",
+   "label_source": "sonnet-proposal (needs human check)"
+  },
+  {
+   "id": "r4",
+   "sign": "P.131a",
+   "sign_frame": 204,
+   "frame_start": 222,
+   "start_before_clip": false,
+   "frame_end": null,
+   "end_open": true,
+   "end_reason": null,
+   "supplements": [],
+   "lane_scope": [
+    "ALL"
+   ],
+   "vehicle_scope": [
+    "all"
+   ],
+   "note": "[streetview draft] detector 25 hits, first conf 0.36; đã xem crop: đã pick tay | [proposal-A] Cột rời khung bên phải quanh f222-228; sau cặp biển P.102/biển xanh ở dải chia bên trái (f150-190, không có trong nhãn).",
+   "sign_frame_first_det": 132,
+   "end": {
+    "clip": "MOVI1555",
+    "frame": 640,
+    "reason": "intersection",
+    "confidence": "medium",
+    "evidence": "Giao lộ với đường ngang rộng có vạch qua đường tại f600-700 (cầu vượt phía sau); f650 vạch qua đường ngay trước mũi xe. Từ f222 đến đó chỉ thấy ngõ nhỏ."
+   },
+   "applies_to_ego_road": {
+    "value": "yes",
+    "confidence": "medium",
+    "evidence": "Biển P.131a (tròn xanh viền đỏ gạch chéo) gắn cột bên phải mép đường, quay mặt về phía xe tới trên chính tuyến ta đi."
+   },
+   "pass_frame_confidence": "medium",
+   "label_source": "sonnet-proposal (needs human check)"
+  },
+  {
+   "id": "n1",
+   "sign": "P.102",
+   "sign_frame": 130,
+   "frame_start": 175,
+   "start_before_clip": false,
+   "frame_end": null,
+   "end_open": false,
+   "end_reason": null,
+   "supplements": [],
+   "lane_scope": [
+    "ALL"
+   ],
+   "vehicle_scope": [
+    "all"
+   ],
+   "note": "[proposal-C] Cột P.102 + biển xanh (đi vòng) thứ hai ở góc đường chính, thấy rõ f110-150, rời khung bên trái quanh f170-175 (ego đang quẹo phải nên mốc 'đi qua' rất ước lượng). Không phải vùng (P.102 không có vùng). Cột thứ hai ở góc đường nhánh: n2.",
+   "sign_frame_first_det": 100,
+   "end": null,
+   "applies_to_ego_road": {
+    "value": "no",
+    "confidence": "low",
+    "evidence": "Biển P.102 (+ biển xanh tròn + biển vuông xanh nhỏ) trên cột bên lề phải đường chính, cạnh cầu vượt bộ hành, phía bên kia giao lộ; xe ta quẹo phải vào đường nhánh (có vạch qua đường đỏ-trắng) quanh f150-190 nên biển này không điều chỉnh đoạn đường xe ta đi sau đó. Không rõ biển quay mặt về nhánh nào, nên độ tin cậy thấp."
+   },
+   "pass_frame_confidence": "low",
+   "label_source": "sonnet-proposal-C (needs human check)",
+   "review": {
+    "by": "claude-review-1 (2026-11-27)",
+    "decision": "keep",
+    "reason": "added by agent C; checked against its stills"
+   }
+  },
+  {
+   "id": "n2",
+   "sign": "P.102",
+   "sign_frame": 180,
+   "frame_start": 222,
+   "start_before_clip": false,
+   "frame_end": null,
+   "end_open": false,
+   "end_reason": null,
+   "supplements": [],
+   "lane_scope": [
+    "ALL"
+   ],
+   "vehicle_scope": [
+    "all"
+   ],
+   "note": "[proposal-C] Cột P.102 + biển xanh tròn ở đầu dải phân cách bên trái đường nhánh, thấy rõ f150-200, cột rời khung bên trái quanh f215-225. Khung hình có thêm biển xanh vuông nhỏ trên cột P.102 khác (xem n1).",
+   "sign_frame_first_det": 140,
+   "end": null,
+   "applies_to_ego_road": {
+    "value": "no",
+    "confidence": "medium",
+    "evidence": "Biển P.102 trên đầu dải phân cách bên trái đường nhánh mà xe ta vừa quẹo phải vào (thùng cam + trụ tiêu ở chân cột, biển xanh đi vòng bên dưới); chặn xe đi vào phần đường bên kia dải phân cách, không điều chỉnh làn xe ta đang chạy. Cùng kiểu với r1 (f3522)."
+   },
+   "pass_frame_confidence": "medium",
+   "label_source": "sonnet-proposal-C (needs human check)",
+   "review": {
+    "by": "claude-review-1 (2026-11-27)",
+    "decision": "keep",
+    "reason": "added by agent C; checked against its stills"
+   }
+  },
+  {
+   "id": "n3",
+   "sign": "P.127",
+   "sign_frame": 3490,
+   "frame_start": 3535,
+   "start_before_clip": false,
+   "frame_end": null,
+   "end_open": true,
+   "end_reason": null,
+   "supplements": [],
+   "lane_scope": [
+    "ALL"
+   ],
+   "vehicle_scope": [
+    "all"
+   ],
+   "note": "[proposal-C] Giàn trên cột đèn tín hiệu sau giao lộ có đèn (xe ta dừng chờ đèn f2290-3300): số '70' đọc được rõ ở f3480-3490 (vòng đỏ). Khoảng f3535 xe đi qua dưới giàn (giàn khuất khỏi khung từ ~f3510 do góc camera) -> mốc 'đi qua' là ước lượng. Nhắc lại biển 70 của r2 (f1692, cột bên phải) sau giao lộ. Cột bên phải cùng khu vực (f3520-3546) có biển xanh tròn viền đỏ + biển trắng viền đỏ gạch chéo có biển phụ chữ đỏ 'CẤM...' (không đọc rõ chữ): biển trắng không thuộc phạm vi (có thể P.125 cấm vượt hay tương tự). Biển trên cùng cột bị cắt khỏi khung nên không xác nhận được có thêm biển 70 ở cột.",
+   "sign_frame_first_det": 3470,
+   "end": {
+    "clip": "MOVI1555",
+    "frame": 3920,
+    "reason": "intersection",
+    "confidence": "medium",
+    "evidence": "Ramp merges from the right at f3900-3990; rule used across the dataset: a ramp merge or fork is a junction (same as MOVI1544 f2490). Alternative end: new 50 km/h sign at f4090 (same_family_sign)."
+   },
+   "applies_to_ego_road": {
+    "value": "yes",
+    "confidence": "high",
+    "evidence": "Biển 70 km/h gắn trên giàn khung chữ T bắc ngang đường phía trên các làn của xe ta, cùng giàn với các biển xanh chỉ làn mũi tên thẳng; sau đó có vạch '70' kẻ trên mặt đường ở hai làn (f3545-3620)."
+   },
+   "pass_frame_confidence": "medium",
+   "label_source": "sonnet-proposal-C (needs human check)",
+   "review": {
+    "by": "claude-review-1 (2026-11-27)",
+    "decision": "keep",
+    "reason": "end set by the ramp-merge rule",
+    "changed": [
+     {
+      "field": "end",
+      "old": 4090,
+      "new": 3920
+     }
+    ]
+   }
+  },
+  {
+   "id": "n4",
+   "sign": "P.130",
+   "sign_frame": 3536,
+   "frame_start": 3548,
+   "start_before_clip": false,
+   "frame_end": null,
+   "end_open": true,
+   "end_reason": null,
+   "supplements": [],
+   "lane_scope": [
+    "ALL"
+   ],
+   "vehicle_scope": [
+    "all"
+   ],
+   "note": "[proposal-C] Cột bên phải, thấy rõ f3520-3546, rời khung quanh f3546-3550. Biển tròn xanh viền đỏ: không thấy rõ dấu gạch bên trong (lóa/mờ) nên P.130 (X) so với P.131a (một gạch) là suy luận từ cột cùng kiểu r3 (đã được gắn P.130) và biển ở MOVI1558 f1562 (X đỏ rõ) - độ tin cậy mã: thấp-vừa. Bên dưới là biển trắng viền đỏ gạch chéo + biển phụ chữ đỏ 'CẤM...' (ngoài phạm vi, không thêm).",
+   "sign_frame_first_det": 3515,
+   "end": {
+    "clip": "MOVI1555",
+    "frame": 3920,
+    "reason": "intersection",
+    "confidence": "low",
+    "evidence": "Chỗ nhập làn từ nhánh bên phải quanh f3900-3990: dải phân cách đỏ-trắng bên phải kết thúc ~f3900, vạch mũi tên chéo trên mặt đường (f3920), xe từ nhánh nhập vào làn ta. Không có giao lộ cắt ngang nào trước đó từ f3548. Có thể coi là nhập làn chứ chưa phải giao lộ -> nếu vậy vùng tiếp tục đến f4090 (biển 50 km/h mới không phải biển P.130)."
+   },
+   "applies_to_ego_road": {
+    "value": "yes",
+    "confidence": "low",
+    "evidence": "Biển tròn xanh viền đỏ trên cột bên phải ở đầu dải phân cách đỏ-trắng, quay mặt về xe tới, cùng loại cột với r2/r3 (f1698-1715). Vị trí đầu dải chia nên chưa chắc chỉ áp dụng cho làn ta."
+   },
+   "pass_frame_confidence": "medium",
+   "label_source": "sonnet-proposal-C (needs human check)",
+   "review": {
+    "by": "claude-review-1 (2026-11-27)",
+    "decision": "keep",
+    "reason": "added by agent C; checked against its stills; P.130 vs P.131a inferred, disk washed out"
+   }
+  }
+ ],
+ "events": []
+}

@@ -1,0 +1,107 @@
+{
+  "format": "verdict-annotations/2",
+  "ontology_version": "0.3",
+  "tool": "scripts/streetview_detect_draft.py (DRAFT - human review required)",
+  "video": {
+    "file": "MOVI1571.mp4",
+    "fps": 24.934,
+    "duration_s": 181.08,
+    "num_frames": 4515
+  },
+  "annotator": "sonnet-proposal-B",
+  "regulations": [
+    {
+      "id": "r1",
+      "sign": "P.102",
+      "sign_frame": 3402,
+      "frame_start": 3440,
+      "start_before_clip": false,
+      "frame_end": null,
+      "end_open": false,
+      "end_reason": null,
+      "supplements": [],
+      "lane_scope": [
+        "ALL"
+      ],
+      "vehicle_scope": [
+        "all"
+      ],
+      "note": "[streetview draft] detector 14 hits, first conf 0.69; đã xem crop: khớp | pass: cột biển trên đầu dải phân cách ra khỏi mép trái ảnh ở f~3440 (biển cao nên rời đỉnh ảnh sớm hơn, f~3416); ước lượng.",
+      "sign_frame_first_det": 3330,
+      "pass_frame_confidence": "medium",
+      "applies_to_ego_road": {
+        "value": "no",
+        "confidence": "high",
+        "evidence": "Biển cấm đi ngược chiều (P.102) kèm biển xanh hướng đi gắn trên cột ở mũi dải phân cách bên trái (f3384-3432); biển quay về phía đường nhánh/chiều ngược lại, không phải làn xe đang chạy."
+      },
+      "label_source": "sonnet-proposal (needs human check)"
+    },
+    {
+      "id": "r3",
+      "sign": "P.130",
+      "sign_frame": 3372,
+      "frame_start": 3405,
+      "start_before_clip": false,
+      "frame_end": null,
+      "end_open": true,
+      "end_reason": null,
+      "supplements": [],
+      "lane_scope": [
+        "ALL"
+      ],
+      "vehicle_scope": [
+        "all"
+      ],
+      "note": "[streetview draft] detector 1 hits, first conf 0.43; đã xem crop: đã pick tay | pass: biển phải rời mép phải ảnh ở f~3405 (f3400 còn ở mép, f3408 hết). Vùng cấm kết thúc tại nút giao đèn tín hiệu ở đầu MOVI1572 (f~600).",
+      "sign_frame_first_det": 3372,
+      "pass_frame_confidence": "medium",
+      "applies_to_ego_road": {
+        "value": "yes",
+        "confidence": "medium",
+        "evidence": "Cột biển bên phải vỉa hè, ngay sau vạch qua đường (f3384-3400), biển P.130 kèm biển chữ nhật xanh; nằm cùng bên đường xe đang chạy, không phải trên dải phân cách."
+      },
+      "end": {
+        "clip": "MOVI1572",
+        "frame": 600,
+        "reason": "intersection",
+        "confidence": "medium",
+        "evidence": "Xe đi hết đoạn đường có dải phân cách sắt, dừng chờ đèn đỏ ở nút giao có giàn biển (MOVI1571 f4190 đến MOVI1572 f~480); vạch dừng ở MOVI1572 f~588, vạch qua đường f~620; ước lượng f600. Không thấy ngã tư thật nào khác giữa f3405 (MOVI1571) và đó."
+      },
+      "label_source": "sonnet-proposal (needs human check)"
+    },
+    {
+      "id": "r4",
+      "sign": "P.131a",
+      "sign_frame": 2184,
+      "frame_start": 2276,
+      "start_before_clip": false,
+      "frame_end": 2780,
+      "end_open": false,
+      "end_reason": "intersection",
+      "supplements": [],
+      "lane_scope": [
+        "ALL"
+      ],
+      "vehicle_scope": [
+        "all"
+      ],
+      "note": "[streetview draft] detector 1 hits, first conf 0.38; đã xem crop: khớp | pass: biển rời mép phải ảnh ở f~2276 (f2270 còn ở x≈0.9 chiều rộng, f2280 hết). Sai số ±15 frame.",
+      "sign_frame_first_det": 2184,
+      "pass_frame_confidence": "medium",
+      "applies_to_ego_road": {
+        "value": "yes",
+        "confidence": "medium",
+        "evidence": "Biển P.131a kèm biển phụ xanh trên cột bên phải đường, ngay sau nút giao đèn (f2240-2265), cùng bên đường xe đang chạy."
+      },
+      "end": {
+        "clip": "MOVI1571",
+        "frame": 2780,
+        "reason": "intersection",
+        "confidence": "medium",
+        "evidence": "Nút giao đèn tín hiệu có vạch qua đường rộng, dải phân cách đầu nút ở f2730-2790; vạch dừng/vạch qua đường ~f2775. Đoạn f2520-2610 (lối vào sân bên phải, chỗ mở dải phân cách) không tính là nút giao."
+      },
+      "label_source": "sonnet-proposal (needs human check)"
+    }
+  ],
+  "events": []
+}

@@ -1,0 +1,84 @@
+{
+ "format": "verdict-annotations/2",
+ "ontology_version": "0.3",
+ "tool": "scripts/streetview_detect_draft.py (DRAFT - human review required)",
+ "video": {
+  "file": "MOVI1543.mp4",
+  "fps": 24.934,
+  "duration_s": 180.52,
+  "num_frames": 4501
+ },
+ "annotator": "sonnet-proposal-A",
+ "regulations": [
+  {
+   "id": "r1",
+   "sign": "P.102",
+   "sign_frame": 3150,
+   "frame_start": 3195,
+   "start_before_clip": false,
+   "frame_end": null,
+   "end_open": false,
+   "end_reason": null,
+   "supplements": [],
+   "lane_scope": [
+    "ALL"
+   ],
+   "vehicle_scope": [
+    "all"
+   ],
+   "note": "[streetview draft] detector 7 hits, first conf 0.50; đã xem crop: khớp | [proposal-A] Cột mang biển (P.102 + biển xanh) rời khung hình bên trái quanh f3190-3200, ngay trước vạch qua đường.",
+   "sign_frame_first_det": 3108,
+   "end": null,
+   "applies_to_ego_road": {
+    "value": "no",
+    "confidence": "medium",
+    "evidence": "Biển P.102 gắn trên đầu dải phân cách cứng bên trái làn xe, đi kèm biển xanh hướng dẫn đi vòng bên phải; biển này chặn xe từ đường ngang/làn ngược chiều đi vào phần đường bên kia dải phân cách, không điều chỉnh xe đang đi thẳng trên làn của ta. Cột đèn tín hiệu/biển ở góc trước giao lộ, cạnh đầu dải phân cách có thùng cam."
+   },
+   "pass_frame_confidence": "medium",
+   "label_source": "sonnet-proposal (needs human check)"
+  },
+  {
+   "id": "r2",
+   "sign": "P.127",
+   "sign_frame": 3378,
+   "frame_start": 3392,
+   "start_before_clip": false,
+   "frame_end": null,
+   "end_open": true,
+   "end_reason": null,
+   "supplements": [],
+   "lane_scope": [
+    "ALL"
+   ],
+   "vehicle_scope": [
+    "all"
+   ],
+   "note": "[streetview draft] detector 1 hits, first conf 0.83; đã xem crop: khớp | [proposal-A] Giàn cổng đi qua quanh f3392 (giàn ra khỏi mép trên từ f3395). Biển ở giàn trên cao nên pass là ước lượng; vùng hiệu lực kéo sang MOVI1544 cho đến giao lộ có đèn.",
+   "sign_frame_first_det": 3378,
+   "end": {
+    "clip": "MOVI1544",
+    "frame": 262,
+    "reason": "intersection",
+    "confidence": "medium",
+    "evidence": "Sau giàn cổng đường thẳng 1 km, vùng giao lộ có đèn tín hiệu ở MOVI1544 f225-440; ta qua vạch dừng khoảng f262 (đã theo dõi hết MOVI1543 và đầu MOVI1544, không có biển DP.134/DP.135 hoặc biển tốc độ khác trước đó)."
+   },
+   "applies_to_ego_road": {
+    "value": "yes",
+    "confidence": "medium",
+    "evidence": "Biển tốc độ nằm trên giàn cổng (gantry) bắc ngang đường, ta đi bên dưới; biển theo làn có hình xe nên với ô tô con áp dụng cho làn bên dưới (không đọc được số km/h ở độ phân giải này)."
+   },
+   "pass_frame_confidence": "medium",
+   "label_source": "sonnet-proposal (needs human check)",
+   "review": {
+    "by": "claude-review-1 (2026-11-27)",
+    "decision": "keep",
+    "reason": "lane-specific gantry: two P.127 panels with different values over different lanes (left panel reads ~80, right panel ~60; digits not certain at 1280x720). The zone extent is scored, the speed value is not (speed out of scope).",
+    "speed_values": {
+     "left_panel": "80?",
+     "right_panel": "60?"
+    }
+   }
+  }
+ ],
+ "events": []
+}

@@ -1,0 +1,107 @@
+{
+  "format": "verdict-annotations/2",
+  "ontology_version": "0.3",
+  "tool": "scripts/streetview_detect_draft.py (DRAFT - human review required)",
+  "video": {
+    "file": "MOVI1595.mp4",
+    "fps": 24.945,
+    "duration_s": 180.52,
+    "num_frames": 4503
+  },
+  "annotator": "sonnet-proposal-B",
+  "regulations": [
+    {
+      "id": "r1",
+      "sign": "P.102",
+      "sign_frame": 666,
+      "frame_start": 892,
+      "start_before_clip": false,
+      "frame_end": null,
+      "end_open": false,
+      "end_reason": null,
+      "supplements": [],
+      "lane_scope": [
+        "ALL"
+      ],
+      "vehicle_scope": [
+        "all"
+      ],
+      "note": "[streetview draft] detector 150 hits, first conf 0.63; đã xem crop: khớp | pass: cột biển rời mép trái ảnh ở f~892 (biển cao khuất sớm hơn, f~880); hint cũ 786 là quá sớm (lúc đó xe còn trước chân dải phân cách).",
+      "sign_frame_first_det": 594,
+      "pass_frame_confidence": "medium",
+      "applies_to_ego_road": {
+        "value": "no",
+        "confidence": "high",
+        "evidence": "Biển cấm đi ngược chiều kèm biển xanh hướng đi trên cột cam-trắng ở mũi dải phân cách bên trái, sau nút giao (f740-880); chiều ngược lại, không áp dụng cho làn xe đi thẳng. Hint cũ ghi unsure."
+      },
+      "label_source": "sonnet-proposal (needs human check)"
+    },
+    {
+      "id": "r2",
+      "sign": "P.131a",
+      "sign_frame": 1776,
+      "frame_start": 1782,
+      "start_before_clip": false,
+      "frame_end": 2028,
+      "end_open": false,
+      "end_reason": "intersection",
+      "supplements": [],
+      "lane_scope": [
+        "ALL"
+      ],
+      "vehicle_scope": [
+        "all"
+      ],
+      "note": "[streetview draft] detector 4 hits, first conf 0.75; đã xem crop: đã pick tay | mã đổi P.130->P.131a (pick tay) | pass: biển phải sát mép phải ảnh ở f1774, hết ở f~1782. Zone ngắn (~10 s).",
+      "sign_frame_first_det": 1740,
+      "pass_frame_confidence": "medium",
+      "applies_to_ego_road": {
+        "value": "yes",
+        "confidence": "medium",
+        "evidence": "Biển P.131a kèm biển phụ nhỏ trên cột ở góc đường bên phải, sau nút giao (f1746-1774), cùng phía làn xe."
+      },
+      "end": {
+        "clip": "MOVI1595",
+        "frame": 2028,
+        "reason": "intersection",
+        "confidence": "medium",
+        "evidence": "Ngã tư có vạch qua đường, dải phân cách mở và xe taxi chạy ngang từ bên trái (f2008-2044); hint cũ ghi 2026."
+      },
+      "label_source": "sonnet-proposal (needs human check)"
+    },
+    {
+      "id": "r3",
+      "sign": "P.131a",
+      "sign_frame": 582,
+      "frame_start": 712,
+      "start_before_clip": false,
+      "frame_end": 1696,
+      "end_open": false,
+      "end_reason": "intersection",
+      "supplements": [],
+      "lane_scope": [
+        "ALL"
+      ],
+      "vehicle_scope": [
+        "all"
+      ],
+      "note": "[streetview draft] detector 41 hits, first conf 0.40; đã xem crop: đã pick tay | pass: biển rời mép phải ảnh ở f~712 (f700 còn ở mép phải). Hint cũ ghi pass 582 / end 732 là sai (xe đang trước nút giao).",
+      "sign_frame_first_det": 582,
+      "pass_frame_confidence": "medium",
+      "applies_to_ego_road": {
+        "value": "yes",
+        "confidence": "medium",
+        "evidence": "Biển P.131a kèm biển phụ xanh nằm ở góc xa-phải của ngã tư đèn lớn (f560-700, nhìn từ xa phía bên kia nút giao), cùng phía làn xe sau khi qua nút giao. sign_frame 582 là lần thấy từ xa; xe còn phải qua nút giao rồi mới tới biển."
+      },
+      "end": {
+        "clip": "MOVI1595",
+        "frame": 1696,
+        "reason": "intersection",
+        "confidence": "low",
+        "evidence": "Đoạn f900-1650 là đại lộ có dải phân cách sắt, chỉ có một chỗ trống bên phải ở cuối cầu (f1250-1300) có thể là đường nhánh nhưng không rõ; ngã tư rõ ràng đầu tiên có vạch qua đường và xe cắt ngang là ở f~1696 (cùng nút giao có cặp biển ở f1690-1750). Chưa loại trừ nút giao sớm hơn ở f~1280."
+      },
+      "label_source": "sonnet-proposal (needs human check)"
+    }
+  ],
+  "events": []
+}

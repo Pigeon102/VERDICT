@@ -1,0 +1,95 @@
+{
+ "format": "verdict-annotations/2",
+ "ontology_version": "0.3",
+ "tool": "scripts/streetview_detect_draft.py (DRAFT - human review required)",
+ "video": {
+  "file": "MOVI1545.mp4",
+  "fps": 24.895,
+  "duration_s": 181.12,
+  "num_frames": 4509
+ },
+ "annotator": "sonnet-proposal-A",
+ "regulations": [
+  {
+   "id": "r3",
+   "sign": "P.130",
+   "sign_frame": 114,
+   "frame_start": 118,
+   "start_before_clip": false,
+   "frame_end": null,
+   "end_open": true,
+   "end_reason": null,
+   "supplements": [],
+   "lane_scope": [
+    "ALL"
+   ],
+   "vehicle_scope": [
+    "all"
+   ],
+   "note": "[streetview draft] detector 5 hits, first conf 0.46; đã xem crop: đã pick tay | [proposal-A] Biển r3 và r4 thực chất là cùng một biển (cùng sign_frame 114) - phát hiện trùng; cột rời khung bên phải quanh f115-120.",
+   "sign_frame_first_det": 78,
+   "end": {
+    "clip": "MOVI1545",
+    "frame": 365,
+    "reason": "intersection",
+    "confidence": "low",
+    "evidence": "Xe vào vùng giao lộ rộng rồi rẽ phải sang đường khác (f350-560); mốc ~f365 là lúc xe rời hướng đi thẳng. Có thể muộn/sớm vài chục frame vì giao lộ này rộng và không có vạch dừng rõ."
+   },
+   "applies_to_ego_road": {
+    "value": "yes",
+    "confidence": "medium",
+    "evidence": "Biển P.130 (tròn xanh-đỏ, kèm biển xanh nhỏ bên dưới) gắn cột bên phải vỉa hè, quay mặt về hướng xe tới trên đường ta đang đi."
+   },
+   "pass_frame_confidence": "medium",
+   "label_source": "sonnet-proposal (needs human check)",
+   "review": {
+    "by": "claude-review-1 (2026-11-27)",
+    "decision": "keep",
+    "reason": "duplicate of the same physical sign merged here",
+    "merged": [
+     "r4"
+    ]
+   }
+  },
+  {
+   "id": "r4",
+   "sign": "P.130",
+   "sign_frame": 114,
+   "frame_start": 118,
+   "start_before_clip": false,
+   "frame_end": null,
+   "end_open": true,
+   "end_reason": null,
+   "supplements": [],
+   "lane_scope": [
+    "ALL"
+   ],
+   "vehicle_scope": [
+    "all"
+   ],
+   "note": "[streetview draft] detector 1 hits, first conf 0.54; đã xem crop: đã pick tay | mã đổi P.131a->P.130 (pick tay) | [proposal-A] Trùng với r3 (cùng một biển vật lý); nên gộp một nhãn khi duyệt. Cột rời khung quanh f115-120.",
+   "sign_frame_first_det": 96,
+   "end": {
+    "clip": "MOVI1545",
+    "frame": 365,
+    "reason": "intersection",
+    "confidence": "low",
+    "evidence": "Xe vào vùng giao lộ rộng rồi rẽ phải sang đường khác (f350-560); mốc ~f365 là lúc xe rời hướng đi thẳng. Có thể muộn/sớm vài chục frame vì giao lộ này rộng và không có vạch dừng rõ."
+   },
+   "applies_to_ego_road": {
+    "value": "yes",
+    "confidence": "medium",
+    "evidence": "Biển P.130 (tròn xanh-đỏ, kèm biển xanh nhỏ bên dưới) gắn cột bên phải vỉa hè, quay mặt về hướng xe tới trên đường ta đang đi."
+   },
+   "pass_frame_confidence": "medium",
+   "label_source": "sonnet-proposal (needs human check)",
+   "review": {
+    "by": "claude-review-1 (2026-11-27)",
+    "decision": "merged",
+    "reason": "same physical sign as r3 (same pole, same pass and end)",
+    "into": "r3"
+   }
+  }
+ ],
+ "events": []
+}

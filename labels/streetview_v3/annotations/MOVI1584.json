@@ -1,0 +1,81 @@
+{
+  "format": "verdict-annotations/2",
+  "ontology_version": "0.3",
+  "tool": "scripts/streetview_detect_draft.py (DRAFT - human review required)",
+  "video": {
+    "file": "MOVI1584.mp4",
+    "fps": 24.939,
+    "duration_s": 181.08,
+    "num_frames": 4516
+  },
+  "annotator": "sonnet-proposal-B",
+  "regulations": [
+    {
+      "id": "r1",
+      "sign": "P.131a",
+      "sign_frame": 2862,
+      "frame_start": 2858,
+      "start_before_clip": false,
+      "frame_end": 3240,
+      "end_open": false,
+      "end_reason": "intersection",
+      "supplements": [],
+      "lane_scope": [
+        "ALL"
+      ],
+      "vehicle_scope": [
+        "all"
+      ],
+      "note": "[streetview draft] detector 6 hits, first conf 0.54; đã xem crop: đã pick tay | mã đổi P.130->P.131a (pick tay) | pass: biển rời mép phải/trên ảnh ở f~2858 (f2850 còn ở x≈0.97). Điểm end là mép đường cắt ngang, sai số ±30 frame.",
+      "sign_frame_first_det": 2814,
+      "pass_frame_confidence": "medium",
+      "applies_to_ego_road": {
+        "value": "yes",
+        "confidence": "medium",
+        "evidence": "Biển P.131a kèm biển phụ xanh trên cột bên phải vỉa hè (f2826-2850), cùng phía với làn xe đang chạy; có vẻ là biển nhắc lại sau biển r2 trên cùng đoạn đường."
+      },
+      "end": {
+        "clip": "MOVI1584",
+        "frame": 3240,
+        "reason": "intersection",
+        "confidence": "medium",
+        "evidence": "Ngã tư có đèn tín hiệu: góc vỉa hè bên trái kết thúc ở f~3220-3245, thấy đường cắt ngang với vạch qua đường (f3245-3295). Vạch qua đường giữa đoạn ở f~2800-2826 không có đường cắt ngang rõ nên không tính là nút giao."
+      },
+      "label_source": "sonnet-proposal (needs human check)"
+    },
+    {
+      "id": "r2",
+      "sign": "P.131a",
+      "sign_frame": 2616,
+      "frame_start": 2620,
+      "start_before_clip": false,
+      "frame_end": 3240,
+      "end_open": false,
+      "end_reason": "intersection",
+      "supplements": [],
+      "lane_scope": [
+        "ALL"
+      ],
+      "vehicle_scope": [
+        "all"
+      ],
+      "note": "[streetview draft] detector 13 hits, first conf 0.58; đã xem crop: đã pick tay | pass: biển nằm sát mép phải ảnh từ f2592, rời ảnh ở f~2620; confidence low vì biển xa và bị cây che. Sau 4 s có biển nhắc lại r1 (f2858).",
+      "sign_frame_first_det": 2586,
+      "pass_frame_confidence": "low",
+      "applies_to_ego_road": {
+        "value": "yes",
+        "confidence": "medium",
+        "evidence": "Biển P.131a trên cột bên phải ở góc xa của ngã tư vừa đi qua (f2580-2616); cùng phía với làn xe. Biển ở xa và sát mép phải nên mốc pass chỉ ước lượng."
+      },
+      "end": {
+        "clip": "MOVI1584",
+        "frame": 3240,
+        "reason": "intersection",
+        "confidence": "medium",
+        "evidence": "Cùng ngã tư có đèn tín hiệu như r1 (f~3240); trước đó chỉ có vạch qua đường giữa đoạn (f~2800-2826), không thấy ngã tư thật khác trên đoạn thẳng f2650-3200."
+      },
+      "label_source": "sonnet-proposal (needs human check)"
+    }
+  ],
+  "events": []
+}

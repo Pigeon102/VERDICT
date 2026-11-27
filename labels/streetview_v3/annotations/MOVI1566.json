@@ -1,0 +1,108 @@
+{
+  "format": "verdict-annotations/2",
+  "ontology_version": "0.3",
+  "tool": "scripts/streetview_detect_draft.py (DRAFT - human review required)",
+  "video": {
+    "file": "MOVI1566.mp4",
+    "fps": 24.928,
+    "duration_s": 181.12,
+    "num_frames": 4515
+  },
+  "annotator": "sonnet-proposal-A",
+  "regulations": [
+    {
+      "id": "r1",
+      "sign": "P.102",
+      "sign_frame": 3090,
+      "frame_start": 3095,
+      "start_before_clip": false,
+      "frame_end": null,
+      "end_open": false,
+      "end_reason": null,
+      "supplements": [],
+      "lane_scope": [
+        "ALL"
+      ],
+      "vehicle_scope": [
+        "all"
+      ],
+      "note": "[streetview draft] detector 2 hits, first conf 0.79; đã xem crop: khớp | [proposal-A] Cột P.102 ở mép phải rời khung quanh f3090-3100 khi xe đi qua giao lộ có vạch qua đường (f3040-3136).",
+      "sign_frame_first_det": 3084,
+      "end": null,
+      "applies_to_ego_road": {
+        "value": "unsure",
+        "confidence": "low",
+        "evidence": "Biển P.102 (cấm đi ngược chiều) gắn cột ở góc phải của giao lộ mà ta đi thẳng qua; biển hướng vào đường ngang/đường một chiều nên có thể không điều chỉnh tuyến đường ta đi, nhưng không đủ bằng chứng khẳng định."
+      },
+      "pass_frame_confidence": "medium",
+      "label_source": "sonnet-proposal (needs human check)"
+    },
+    {
+      "id": "r3",
+      "sign": "P.130",
+      "sign_frame": 1560,
+      "frame_start": 1585,
+      "start_before_clip": false,
+      "frame_end": null,
+      "end_open": true,
+      "end_reason": null,
+      "supplements": [],
+      "lane_scope": [
+        "ALL"
+      ],
+      "vehicle_scope": [
+        "all"
+      ],
+      "note": "[streetview draft] detector 98 hits, first conf 0.71; đã xem crop: đã pick tay | [proposal-A] Cột rời khung bên phải quanh f1583-1590 (thấy f1545-1575).",
+      "sign_frame_first_det": 1500,
+      "end": {
+        "clip": "MOVI1566",
+        "frame": 1875,
+        "reason": "intersection",
+        "confidence": "medium",
+        "evidence": "Giao lộ có vạch qua đường và xe ngang (taxi) ở f1790-1970; vạch qua đường sát mũi xe khoảng f1875. Trước đó không thấy giao lộ khác từ f1585."
+      },
+      "applies_to_ego_road": {
+        "value": "yes",
+        "confidence": "medium",
+        "evidence": "Biển P.130 (+ biển xanh) trên cột cam đặt ở góc bồn cây bên phải ngay sau giao lộ, quay mặt về xe tới trên đường ta đi tiếp."
+      },
+      "pass_frame_confidence": "medium",
+      "label_source": "sonnet-proposal (needs human check)"
+    },
+    {
+      "id": "r4",
+      "sign": "P.131a",
+      "sign_frame": 348,
+      "frame_start": 380,
+      "start_before_clip": false,
+      "frame_end": null,
+      "end_open": true,
+      "end_reason": null,
+      "supplements": [],
+      "lane_scope": [
+        "ALL"
+      ],
+      "vehicle_scope": [
+        "all"
+      ],
+      "note": "[streetview draft] detector 4 hits, first conf 0.50; đã xem crop: khớp | [proposal-A] Cột rời khung bên phải quanh f380-390; vùng hiệu lực rất ngắn (~50 frame) vì biển đặt sát giao lộ.",
+      "sign_frame_first_det": 348,
+      "end": {
+        "clip": "MOVI1566",
+        "frame": 430,
+        "reason": "intersection",
+        "confidence": "medium",
+        "evidence": "Vạch qua đường của giao lộ có đèn tín hiệu sát mũi xe khoảng f425-440; xe rẽ phải tại giao lộ này (f445-560)."
+      },
+      "applies_to_ego_road": {
+        "value": "yes",
+        "confidence": "medium",
+        "evidence": "Biển P.131a gắn cột bên phải, cạnh cột đèn tín hiệu, ngay trước giao lộ có vạch qua đường; quay mặt về xe tới."
+      },
+      "pass_frame_confidence": "medium",
+      "label_source": "sonnet-proposal (needs human check)"
+    }
+  ],
+  "events": []
+}

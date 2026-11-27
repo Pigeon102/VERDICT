@@ -1,0 +1,95 @@
+{
+ "format": "verdict-annotations/2",
+ "ontology_version": "0.3",
+ "tool": "scripts/streetview_detect_draft.py (DRAFT - human review required)",
+ "video": {
+  "file": "MOVI1587.mp4",
+  "fps": 24.922,
+  "duration_s": 180.56,
+  "num_frames": 4500
+ },
+ "annotator": "sonnet-proposal-B",
+ "regulations": [
+  {
+   "id": "r2",
+   "sign": "P.131a",
+   "sign_frame": 714,
+   "frame_start": 776,
+   "start_before_clip": false,
+   "frame_end": 1712,
+   "end_open": false,
+   "end_reason": "intersection",
+   "supplements": [],
+   "lane_scope": [
+    "ALL"
+   ],
+   "vehicle_scope": [
+    "all"
+   ],
+   "note": "[streetview draft] detector 232 hits, first conf 0.36; đã xem crop: đã pick tay | mã đổi P.130->P.131a (pick tay) | pass: biển nằm sát mép phải-trên ảnh ở f772, hết ở f~776. Nghi trùng với r3.",
+   "sign_frame_first_det": 108,
+   "pass_frame_confidence": "medium",
+   "applies_to_ego_road": {
+    "value": "yes",
+    "confidence": "medium",
+    "evidence": "Biển P.131a kèm biển phụ nhỏ trên cột ở góc vỉa hè bên phải sau ngã tư đèn (f640-772), cùng phía làn xe; xe băng qua ngã tư rồi đi sát biển. sign_frame 714 và r3 (sign_frame 144) rất có thể là CÙNG MỘT biển vật lý: vị trí tương đối trong ảnh liên tục từ f160 (đang chờ đèn đỏ) đến f772, cần người duyệt gộp hai regulation."
+   },
+   "end": {
+    "clip": "MOVI1587",
+    "frame": 1712,
+    "reason": "intersection",
+    "confidence": "high",
+    "evidence": "Ngã tư đèn tín hiệu có đường cắt ngang, vạch dừng/vạch qua đường dưới đầu xe ở f~1698-1712 (đèn đỏ, xe cộ chạy ngang). Các chỗ hở bên phải ở f1400-1520 chỉ là lối vào sân/hẻm nên không tính."
+   },
+   "label_source": "sonnet-proposal (needs human check)",
+   "review": {
+    "by": "claude-review-1 (2026-11-27)",
+    "decision": "keep",
+    "reason": "duplicate of the same physical sign merged here",
+    "merged": [
+     "r3"
+    ]
+   }
+  },
+  {
+   "id": "r3",
+   "sign": "P.131a",
+   "sign_frame": 144,
+   "frame_start": 776,
+   "start_before_clip": false,
+   "frame_end": 1712,
+   "end_open": false,
+   "end_reason": "intersection",
+   "supplements": [],
+   "lane_scope": [
+    "ALL"
+   ],
+   "vehicle_scope": [
+    "all"
+   ],
+   "note": "[streetview draft] detector 78 hits, first conf 0.40; đã xem crop: đã pick tay | pass: sign_frame 144 là lần phát hiện từ xa; biển thực sự rời ảnh ở f~776. Nghi trùng r2, đề nghị người duyệt gộp. Hint cũ đặt pass 144 không hợp lý (xe còn cách biển ~600 frame).",
+   "sign_frame_first_det": 108,
+   "pass_frame_confidence": "medium",
+   "applies_to_ego_road": {
+    "value": "yes",
+    "confidence": "medium",
+    "evidence": "Như r2: biển P.131a ở góc xa bên phải ngã tư đèn (nhìn thấy từ xa từ f144, xe dừng chờ đèn đỏ f200-560, rồi qua ngã tư f640-760 và đi qua biển ~f776). Nghi trùng với r2 (cùng biển)."
+   },
+   "end": {
+    "clip": "MOVI1587",
+    "frame": 1712,
+    "reason": "intersection",
+    "confidence": "high",
+    "evidence": "Cùng ngã tư đèn tín hiệu tiếp theo ở f~1712 như r2. Hint cũ ghi end 694 là sai: đó là điểm giữa ngã tư mà xe đang băng qua và biển ở phía bên kia ngã tư."
+   },
+   "label_source": "sonnet-proposal (needs human check)",
+   "review": {
+    "by": "claude-review-1 (2026-11-27)",
+    "decision": "merged",
+    "reason": "same physical sign as r2 (same pole, same pass and end)",
+    "into": "r2"
+   }
+  }
+ ],
+ "events": []
+}

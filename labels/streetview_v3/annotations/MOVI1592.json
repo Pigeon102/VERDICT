@@ -1,0 +1,41 @@
+{
+  "format": "verdict-annotations/2",
+  "ontology_version": "0.3",
+  "tool": "scripts/streetview_detect_draft.py (DRAFT - human review required)",
+  "video": {
+    "file": "MOVI1592.mp4",
+    "fps": 24.911,
+    "duration_s": 180.48,
+    "num_frames": 4496
+  },
+  "annotator": "sonnet-proposal-B",
+  "regulations": [
+    {
+      "id": "r1",
+      "sign": "P.102",
+      "sign_frame": 1530,
+      "frame_start": 1636,
+      "start_before_clip": false,
+      "frame_end": null,
+      "end_open": false,
+      "end_reason": null,
+      "supplements": [],
+      "lane_scope": [
+        "ALL"
+      ],
+      "vehicle_scope": [
+        "all"
+      ],
+      "note": "[streetview draft] detector 7 hits, first conf 0.54; đã xem crop: khớp | pass: cột biển trượt ra mép trái ảnh, f1615 còn ở x≈0.1, f1630 sát mép, f1645 hết; mốc ~f1636. Do xe di chuyển chậm trong ngã tư nên mốc có thể lệch ±15 frame.",
+      "sign_frame_first_det": 1470,
+      "pass_frame_confidence": "medium",
+      "applies_to_ego_road": {
+        "value": "no",
+        "confidence": "medium",
+        "evidence": "Biển cấm đi ngược chiều (P.102) trên cột bên trái ở góc nhà đỏ, kèm biển xanh hướng đi gắn cao (f1480-1645); biển nằm ở góc trái ngã tư mà xe đang băng qua, mặt biển hướng vào đường nhánh bên trái, không phải làn xe đi thẳng. Hint cũ ghi unsure."
+      },
+      "label_source": "sonnet-proposal (needs human check)"
+    }
+  ],
+  "events": []
+}

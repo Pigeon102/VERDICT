@@ -110,15 +110,20 @@ def load_labels(label_dir: str, index: Mapping[str, ClipPos], zone_kind: Mapping
                 "applies": _value(r.get("applies_to_ego_road")),
                 "zone_kind": zone_kind.get(r["sign"], "unknown"),
                 "source": r.get("label_source") or ann.get("annotator") or "",
+                "decision": (r.get("review") or {}).get("decision", "keep"),
+                "decision_reason": (r.get("review") or {}).get("reason", ""),
             })
     return out
 
 
 def gold_rows(labels: Iterable[Dict[str, Any]], chain_len: Mapping[str, float]
               ) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]], List[Dict[str, Any]]]:
-    """-> (zone golds in zone_match format, no-zone golds, unsure)."""
+    """-> (zone golds in zone_match format, no-zone golds, unsure). Rows a review merged or excluded are dropped
+    (see `excluded`)."""
     zone, nozone, unsure = [], [], []
     for r in labels:
+        if r.get("decision", "keep") != "keep":
+            continue
         base = {"clip_id": r["chain"], "sign": r["sign"], "start_s": r["pass_t"], "key": r["key"]}
         if r["zone_kind"] != "segment":
             nozone.append({**base, "why": r["zone_kind"]})
@@ -130,6 +135,12 @@ def gold_rows(labels: Iterable[Dict[str, Any]], chain_len: Mapping[str, float]
             zone.append({**base, "zone": [r["pass_t"], r["end_t"]], "clip_end": chain_len[r["chain"]],
                          "end_reason": r["end_reason"]})
     return zone, nozone, unsure
+
+
+def excluded(labels: Iterable[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """Rows a review merged into another row or excluded from scope, with the reason."""
+    return [{"key": r["key"], "decision": r["decision"], "reason": r["decision_reason"]}
+            for r in labels if r.get("decision", "keep") != "keep"]
 
 
 def false_zones(nozone: Iterable[Dict[str, Any]], preds: Iterable[Dict[str, Any]], gate_s: float = 5.0

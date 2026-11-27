@@ -1,0 +1,48 @@
+{
+  "format": "verdict-annotations/2",
+  "ontology_version": "0.3",
+  "tool": "scripts/streetview_detect_draft.py (DRAFT - human review required)",
+  "video": {
+    "file": "MOVI1570.mp4",
+    "fps": 24.917,
+    "duration_s": 180.56,
+    "num_frames": 4499
+  },
+  "annotator": "sonnet-proposal-B",
+  "regulations": [
+    {
+      "id": "r1",
+      "sign": "P.130",
+      "sign_frame": 3372,
+      "frame_start": 3388,
+      "start_before_clip": false,
+      "frame_end": null,
+      "end_open": true,
+      "end_reason": null,
+      "supplements": [],
+      "lane_scope": [
+        "ALL"
+      ],
+      "vehicle_scope": [
+        "all"
+      ],
+      "note": "[streetview draft] detector 15 hits, first conf 0.73; đã xem crop: khớp | pass: biển rời khỏi mép phải ảnh ở f~3388 (f3384 còn ở mép, f3396 hết). Vùng cấm kéo qua hết MOVI1570 và vào MOVI1571, kết thúc tại nút giao có đèn (MOVI1571 f~2150).",
+      "sign_frame_first_det": 3300,
+      "pass_frame_confidence": "medium",
+      "applies_to_ego_road": {
+        "value": "yes",
+        "confidence": "medium",
+        "evidence": "Biển P.130 gắn trên cột bên phải đường, ngay sau nút giao có vạch qua đường (f3324-3384); đặt dọc mép đường xe đang chạy, không có dải phân cách hay biển hướng dẫn kèm theo. Xe chạy thẳng cùng chiều."
+      },
+      "end": {
+        "clip": "MOVI1571",
+        "frame": 2150,
+        "reason": "intersection",
+        "confidence": "medium",
+        "evidence": "Sau biển xe đi chậm/dừng trong dòng xe tắc (cuối MOVI1570 đến MOVI1571 f~1860). Nút giao có đèn tín hiệu, vạch qua đường dưới đầu xe ở MOVI1571 f2140, xe vào nút giao ~f2160. Không thấy ngã tư thật nào trước đó (f3690-3820 chỉ có lối vào sân/xe taxi vượt bên phải)."
+      },
+      "label_source": "sonnet-proposal (needs human check)"
+    }
+  ],
+  "events": []
+}

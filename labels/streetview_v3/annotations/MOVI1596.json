@@ -1,0 +1,74 @@
+{
+  "format": "verdict-annotations/2",
+  "ontology_version": "0.3",
+  "tool": "scripts/streetview_detect_draft.py (DRAFT - human review required)",
+  "video": {
+    "file": "MOVI1596.mp4",
+    "fps": 24.89,
+    "duration_s": 181.12,
+    "num_frames": 4508
+  },
+  "annotator": "sonnet-proposal-B",
+  "regulations": [
+    {
+      "id": "r1",
+      "sign": "P.102",
+      "sign_frame": 1308,
+      "frame_start": 1312,
+      "start_before_clip": false,
+      "frame_end": null,
+      "end_open": false,
+      "end_reason": null,
+      "supplements": [],
+      "lane_scope": [
+        "ALL"
+      ],
+      "vehicle_scope": [
+        "all"
+      ],
+      "note": "[streetview draft] detector 20 hits, first conf 0.44; đã xem crop: khớp | pass: cột biển rời mép trái ảnh ở f~1312 (f1300 còn ở x≈0.2, f1320 hết, chân cột cam còn đến f1330).",
+      "sign_frame_first_det": 1236,
+      "pass_frame_confidence": "medium",
+      "applies_to_ego_road": {
+        "value": "no",
+        "confidence": "high",
+        "evidence": "Biển cấm đi ngược chiều kèm biển xanh hướng đi trên cột cam-trắng ở mũi dải phân cách bên trái, sau ngã tư có vạch qua đường (f1240-1300); thuộc chiều ngược lại, không áp dụng cho làn xe đi thẳng."
+      },
+      "label_source": "sonnet-proposal (needs human check)"
+    },
+    {
+      "id": "r3",
+      "sign": "P.131a",
+      "sign_frame": 3414,
+      "frame_start": 3456,
+      "start_before_clip": false,
+      "frame_end": 3725,
+      "end_open": false,
+      "end_reason": "intersection",
+      "supplements": [],
+      "lane_scope": [
+        "ALL"
+      ],
+      "vehicle_scope": [
+        "all"
+      ],
+      "note": "[streetview draft] detector 26 hits, first conf 0.55; đã xem crop: đã pick tay | pass: biển rời mép phải ảnh ở f~3456 (f3448 còn ở mép, f3454 chỉ còn một phần, f3460 hết). End ở vạch dừng đèn đỏ f~3725, sai số ±15 frame.",
+      "sign_frame_first_det": 3342,
+      "pass_frame_confidence": "medium",
+      "applies_to_ego_road": {
+        "value": "yes",
+        "confidence": "medium",
+        "evidence": "Biển P.131a trên cột sát vỉa hè bên phải, phía trên có biển cấm xe tải và biển xanh chỉ làn (f3396-3448), cùng phía làn xe đang chạy; không nằm trên dải phân cách."
+      },
+      "end": {
+        "clip": "MOVI1596",
+        "frame": 3725,
+        "reason": "intersection",
+        "confidence": "medium",
+        "evidence": "Ngã tư đèn tín hiệu lớn: vạch dừng ngang ngay dưới đầu xe ở f3720-3734, vạch qua đường f3748-3776, đường cắt ngang rộng nhìn thấy f3790-3874 (hint cũ ghi 3764). Biển cấm đỗ có chữ 'LUG' ở f3636 là biển khác nằm sát lề phải, không tính."
+      },
+      "label_source": "sonnet-proposal (needs human check)"
+    }
+  ],
+  "events": []
+}

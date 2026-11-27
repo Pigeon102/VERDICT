@@ -1,0 +1,48 @@
+{
+  "format": "verdict-annotations/2",
+  "ontology_version": "0.3",
+  "tool": "scripts/streetview_detect_draft.py (DRAFT - human review required)",
+  "video": {
+    "file": "MOVI1583.mp4",
+    "fps": 24.928,
+    "duration_s": 180.56,
+    "num_frames": 4501
+  },
+  "annotator": "sonnet-proposal-B",
+  "regulations": [
+    {
+      "id": "r2",
+      "sign": "P.131a",
+      "sign_frame": 3516,
+      "frame_start": 3517,
+      "start_before_clip": false,
+      "frame_end": 4160,
+      "end_open": false,
+      "end_reason": "intersection",
+      "supplements": [],
+      "lane_scope": [
+        "ALL"
+      ],
+      "vehicle_scope": [
+        "all"
+      ],
+      "note": "[streetview draft] detector 12 hits, first conf 0.41; đã xem crop: đã pick tay | pass: biển rời mép phải ảnh ở f~3517 (f3510 còn ở mép, f3515 sát mép). Mốc end là điểm xe chạm mép đường cắt ngang, sai số ±30 frame.",
+      "sign_frame_first_det": 3444,
+      "pass_frame_confidence": "medium",
+      "applies_to_ego_road": {
+        "value": "yes",
+        "confidence": "medium",
+        "evidence": "Biển P.131a kèm biển phụ xanh trên cột sát vỉa hè bên phải, ở góc ngã ba (f3490-3515); cùng phía với làn xe đang chạy, mặt biển hướng về phía xe."
+      },
+      "end": {
+        "clip": "MOVI1583",
+        "frame": 4160,
+        "reason": "intersection",
+        "confidence": "medium",
+        "evidence": "Nút giao đèn tín hiệu có đường cắt ngang rộng: xe mở vào nút ở f~4140-4180, vạch qua đường phía xa ở f~4260 (hint cũ 4216 là vị trí giữa nút). Vạch qua đường giữa đoạn ở f~3856-3880 và khe hẻm bên phải f~3888 không tính là nút giao."
+      },
+      "label_source": "sonnet-proposal (needs human check)"
+    }
+  ],
+  "events": []
+}

@@ -1,0 +1,48 @@
+{
+  "format": "verdict-annotations/2",
+  "ontology_version": "0.3",
+  "tool": "scripts/streetview_detect_draft.py (DRAFT - human review required)",
+  "video": {
+    "file": "MOVI1568.mp4",
+    "fps": 24.917,
+    "duration_s": 181.12,
+    "num_frames": 4513
+  },
+  "annotator": "sonnet-proposal-A",
+  "regulations": [
+    {
+      "id": "r3",
+      "sign": "P.131a",
+      "sign_frame": 1002,
+      "frame_start": 1022,
+      "start_before_clip": false,
+      "frame_end": null,
+      "end_open": true,
+      "end_reason": null,
+      "supplements": [],
+      "lane_scope": [
+        "ALL"
+      ],
+      "vehicle_scope": [
+        "all"
+      ],
+      "note": "[streetview draft] detector 16 hits, first conf 0.56; đã xem crop: khớp | [proposal-A] Cột (có biển cờ/banner xanh phía trước) rời khung bên phải quanh f1018-1025. Biển sign_frame 1002 là lúc còn xa.",
+      "sign_frame_first_det": 996,
+      "end": {
+        "clip": "MOVI1568",
+        "frame": 1935,
+        "reason": "intersection",
+        "confidence": "medium",
+        "evidence": "Giao lộ có vạch qua đường rộng và đường cắt ngang bên trái (dải phân cách mở) khoảng f1920-1995; mốc là lúc xe chạm vạch qua đường f1935. Từ f1022 đến đó chỉ thấy lối vào nhỏ."
+      },
+      "applies_to_ego_road": {
+        "value": "yes",
+        "confidence": "medium",
+        "evidence": "Biển P.131a (tròn xanh-đỏ) cùng biển xanh chỉ làn (ô tô, xe máy) gắn trên cột bên phải đường ngay sau giao lộ có vạch qua đường (f980-1010), quay mặt về xe tới; ta tiếp tục đi thẳng."
+      },
+      "pass_frame_confidence": "medium",
+      "label_source": "sonnet-proposal (needs human check)"
+    }
+  ],
+  "events": []
+}

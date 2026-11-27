@@ -1,0 +1,108 @@
+{
+  "format": "verdict-annotations/2",
+  "ontology_version": "0.3",
+  "tool": "scripts/streetview_detect_draft.py (DRAFT - human review required)",
+  "video": {
+    "file": "MOVI1558.mp4",
+    "fps": 24.923,
+    "duration_s": 181.08,
+    "num_frames": 4513
+  },
+  "annotator": "sonnet-proposal-A",
+  "regulations": [
+    {
+      "id": "r1",
+      "sign": "P.102",
+      "sign_frame": 924,
+      "frame_start": 935,
+      "start_before_clip": false,
+      "frame_end": null,
+      "end_open": false,
+      "end_reason": null,
+      "supplements": [],
+      "lane_scope": [
+        "ALL"
+      ],
+      "vehicle_scope": [
+        "all"
+      ],
+      "note": "[streetview draft] detector 14 hits, first conf 0.64; đã xem crop: khớp | [proposal-A] Biển thấy ở f860-920 và ra khỏi khung quanh f930-940; độ tin cậy pass thấp vì xe đi chéo qua giao lộ.",
+      "sign_frame_first_det": 864,
+      "end": null,
+      "applies_to_ego_road": {
+        "value": "no",
+        "confidence": "low",
+        "evidence": "Cột P.102 + biển xanh ở đầu dải phân cách giữa đường cạnh giao lộ rộng, xe ta đi qua bên cạnh (xe trắng cắt ngang ở f960-1000); hình học không rõ vì xe chuyển hướng nhẹ nhưng biển nằm trên đầu dải chia nên ghi \"no\" giống các biển cùng loại."
+      },
+      "pass_frame_confidence": "low",
+      "label_source": "sonnet-proposal (needs human check)"
+    },
+    {
+      "id": "r2",
+      "sign": "P.130",
+      "sign_frame": 1572,
+      "frame_start": 1568,
+      "start_before_clip": false,
+      "frame_end": null,
+      "end_open": true,
+      "end_reason": null,
+      "supplements": [],
+      "lane_scope": [
+        "ALL"
+      ],
+      "vehicle_scope": [
+        "all"
+      ],
+      "note": "[streetview draft] detector 22 hits, first conf 0.40; đã xem crop: đã pick tay | [proposal-A] Cột rời khung bên trái quanh f1565-1572 (thấy ở f1550); thùng cam/bollard ở chân cột.",
+      "sign_frame_first_det": 1518,
+      "end": {
+        "clip": "MOVI1558",
+        "frame": 2262,
+        "reason": "intersection",
+        "confidence": "medium",
+        "evidence": "Sau đoạn đi dưới cầu vượt, xe tới vạch qua đường của giao lộ đèn khoảng f2255-2270 (đường ngang mở ra ở f2300). Không thấy giao lộ nào khác từ f1568."
+      },
+      "applies_to_ego_road": {
+        "value": "yes",
+        "confidence": "low",
+        "evidence": "Biển P.130 (+ biển xanh) trên cột ở đầu dải phân cách bên trái (thùng cam/bollard), quay mặt về phía xe đang tới; vị trí đầu dải chia nên chưa chắc 100%."
+      },
+      "pass_frame_confidence": "medium",
+      "label_source": "sonnet-proposal (needs human check)"
+    },
+    {
+      "id": "r3",
+      "sign": "P.130",
+      "sign_frame": 2364,
+      "frame_start": 2455,
+      "start_before_clip": false,
+      "frame_end": null,
+      "end_open": true,
+      "end_reason": null,
+      "supplements": [],
+      "lane_scope": [
+        "ALL"
+      ],
+      "vehicle_scope": [
+        "all"
+      ],
+      "note": "[streetview draft] detector 21 hits, first conf 0.56; đã xem crop: đã pick tay | mã đổi P.131a->P.130 (pick tay) | [proposal-A] Cột rời khung bên phải quanh f2450-2460 (thấy f2340-2440). Xe đi thẳng, không rẽ.",
+      "sign_frame_first_det": 2310,
+      "end": {
+        "clip": "MOVI1558",
+        "frame": 3165,
+        "reason": "intersection",
+        "confidence": "medium",
+        "evidence": "Giao lộ có đèn tín hiệu và vạch qua đường rộng: vạch qua đường tới sát mũi xe khoảng f3150-3170 (thấy ngã ba từ f3000). Có giao lộ nữa ở f3500-3560 nhưng sau mốc này."
+      },
+      "applies_to_ego_road": {
+        "value": "yes",
+        "confidence": "medium",
+        "evidence": "Biển P.130 (đỏ gạch chéo) + biển xanh trên cột ở góc phải ngay sau đường ngang, quay mặt về xe tới trên đường thẳng ta đi tiếp (xe đi thẳng qua f2300-2500)."
+      },
+      "pass_frame_confidence": "medium",
+      "label_source": "sonnet-proposal (needs human check)"
+    }
+  ],
+  "events": []
+}

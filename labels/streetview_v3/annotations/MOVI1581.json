@@ -1,0 +1,74 @@
+{
+  "format": "verdict-annotations/2",
+  "ontology_version": "0.3",
+  "tool": "scripts/streetview_detect_draft.py (DRAFT - human review required)",
+  "video": {
+    "file": "MOVI1581.mp4",
+    "fps": 24.934,
+    "duration_s": 181.12,
+    "num_frames": 4516
+  },
+  "annotator": "sonnet-proposal-B",
+  "regulations": [
+    {
+      "id": "r1",
+      "sign": "P.102",
+      "sign_frame": 1164,
+      "frame_start": 1190,
+      "start_before_clip": false,
+      "frame_end": null,
+      "end_open": false,
+      "end_reason": null,
+      "supplements": [],
+      "lane_scope": [
+        "ALL"
+      ],
+      "vehicle_scope": [
+        "all"
+      ],
+      "note": "[streetview draft] detector 5 hits, first conf 0.36; đã xem crop: khớp | pass: biển nằm cao ở mép trên-trái ảnh ở f1175, hết ở f1200; mốc ước lượng ~f1190.",
+      "sign_frame_first_det": 1098,
+      "pass_frame_confidence": "medium",
+      "applies_to_ego_road": {
+        "value": "no",
+        "confidence": "high",
+        "evidence": "Biển cấm đi ngược chiều (kèm biển xanh hướng đi) trên cột ở mũi dải phân cách bên trái, đầu đoạn dải phân cách sắt (f1150-1175); thuộc chiều ngược lại, không áp dụng cho làn xe đi thẳng."
+      },
+      "label_source": "sonnet-proposal (needs human check)"
+    },
+    {
+      "id": "r2",
+      "sign": "P.130",
+      "sign_frame": 876,
+      "frame_start": 885,
+      "start_before_clip": false,
+      "frame_end": 1290,
+      "end_open": false,
+      "end_reason": "intersection",
+      "supplements": [],
+      "lane_scope": [
+        "ALL"
+      ],
+      "vehicle_scope": [
+        "all"
+      ],
+      "note": "[streetview draft] detector 9 hits, first conf 0.47; đã xem crop: khớp | pass: biển rời mép phải/trên ảnh ở f~885 (f875 còn ở x≈0.95). Vùng cấm ~16 s, kết thúc ở ngã tư f~1290.",
+      "sign_frame_first_det": 822,
+      "pass_frame_confidence": "medium",
+      "applies_to_ego_road": {
+        "value": "yes",
+        "confidence": "high",
+        "evidence": "Biển P.130 kèm biển phụ trên cột ở góc nhà bên phải, sau vạch qua đường của ngã tư (f830-875); biển hướng ra đường xe đang chạy, cùng phía vỉa hè bên phải."
+      },
+      "end": {
+        "clip": "MOVI1581",
+        "frame": 1290,
+        "reason": "intersection",
+        "confidence": "high",
+        "evidence": "Ngã tư lớn có vạch qua đường và vạch sọc dẫn hướng cạnh dải phân cách (f1250-1340); xe vào vạch qua đường ~f1290. Không có giao lộ nào khác giữa f885 và đó (f905-1225 là đường liền, chỉ có hẻm nhỏ)."
+      },
+      "label_source": "sonnet-proposal (needs human check)"
+    }
+  ],
+  "events": []
+}

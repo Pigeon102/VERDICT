@@ -1,0 +1,81 @@
+{
+  "format": "verdict-annotations/2",
+  "ontology_version": "0.3",
+  "tool": "scripts/streetview_detect_draft.py (DRAFT - human review required)",
+  "video": {
+    "file": "MOVI1569.mp4",
+    "fps": 24.934,
+    "duration_s": 180.52,
+    "num_frames": 4501
+  },
+  "annotator": "sonnet-proposal-A",
+  "regulations": [
+    {
+      "id": "r1",
+      "sign": "P.130",
+      "sign_frame": 2376,
+      "frame_start": 2478,
+      "start_before_clip": false,
+      "frame_end": null,
+      "end_open": true,
+      "end_reason": null,
+      "supplements": [],
+      "lane_scope": [
+        "ALL"
+      ],
+      "vehicle_scope": [
+        "all"
+      ],
+      "note": "[streetview draft] detector 32 hits, first conf 0.42; đã xem crop: đã pick tay | [proposal-A] Cột rời khung bên phải quanh f2475-2480 (thấy rõ f2376-2470). r1 và r2 là cùng một cột biển.",
+      "sign_frame_first_det": 2304,
+      "end": {
+        "clip": "MOVI1570",
+        "frame": 3270,
+        "reason": "intersection",
+        "confidence": "medium",
+        "evidence": "Hiệu lực kéo sang MOVI1570: xe kẹt sau xe buýt từ cuối MOVI1569 đến ~f3170 của MOVI1570, rồi tới vạch qua đường của giao lộ có đèn/đường cắt (vạch kẻ vàng) khoảng f3270 của MOVI1570. Không thấy giao lộ khác trong f2478-4500 của MOVI1569 và f0-3170 của MOVI1570 (chỉ có ngõ nhỏ)."
+      },
+      "applies_to_ego_road": {
+        "value": "yes",
+        "confidence": "medium",
+        "evidence": "Biển P.130 (tròn đỏ-xanh gạch chéo) ở phía trên trên cột bên phải đường, dưới là P.131a và biển xanh chỉ làn (ô tô, xe máy); quay mặt về xe tới trên đường ta đi thẳng."
+      },
+      "pass_frame_confidence": "medium",
+      "label_source": "sonnet-proposal (needs human check)"
+    },
+    {
+      "id": "r2",
+      "sign": "P.131a",
+      "sign_frame": 2454,
+      "frame_start": 2478,
+      "start_before_clip": false,
+      "frame_end": null,
+      "end_open": true,
+      "end_reason": null,
+      "supplements": [],
+      "lane_scope": [
+        "ALL"
+      ],
+      "vehicle_scope": [
+        "all"
+      ],
+      "note": "[streetview draft] detector 9 hits, first conf 0.58; đã xem crop: đã pick tay | [proposal-A] Cùng cột với r1; cả hai rời khung quanh f2475-2480.",
+      "sign_frame_first_det": 2382,
+      "end": {
+        "clip": "MOVI1570",
+        "frame": 3270,
+        "reason": "intersection",
+        "confidence": "medium",
+        "evidence": "Hiệu lực kéo sang MOVI1570: xe kẹt sau xe buýt từ cuối MOVI1569 đến ~f3170 của MOVI1570, rồi tới vạch qua đường của giao lộ có đèn/đường cắt (vạch kẻ vàng) khoảng f3270 của MOVI1570. Không thấy giao lộ khác trong f2478-4500 của MOVI1569 và f0-3170 của MOVI1570 (chỉ có ngõ nhỏ). Lưu ý: cả P.130 và P.131a cùng cột có thể chồng hiệu lực; P.130 bao trùm P.131a."
+      },
+      "applies_to_ego_road": {
+        "value": "yes",
+        "confidence": "medium",
+        "evidence": "Biển P.131a (một gạch chéo) ở giữa cột bên phải, dưới biển P.130, trên biển xanh chỉ làn; quay mặt về xe tới."
+      },
+      "pass_frame_confidence": "medium",
+      "label_source": "sonnet-proposal (needs human check)"
+    }
+  ],
+  "events": []
+}

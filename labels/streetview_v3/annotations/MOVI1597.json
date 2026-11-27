@@ -1,0 +1,74 @@
+{
+  "format": "verdict-annotations/2",
+  "ontology_version": "0.3",
+  "tool": "scripts/streetview_detect_draft.py (DRAFT - human review required)",
+  "video": {
+    "file": "MOVI1597.mp4",
+    "fps": 24.934,
+    "duration_s": 180.52,
+    "num_frames": 4501
+  },
+  "annotator": "sonnet-proposal-B",
+  "regulations": [
+    {
+      "id": "r1",
+      "sign": "P.102",
+      "sign_frame": 1704,
+      "frame_start": 1740,
+      "start_before_clip": false,
+      "frame_end": null,
+      "end_open": false,
+      "end_reason": null,
+      "supplements": [],
+      "lane_scope": [
+        "ALL"
+      ],
+      "vehicle_scope": [
+        "all"
+      ],
+      "note": "[streetview draft] detector 6 hits, first conf 0.52; đã xem crop: khớp | pass: biển ở mép trên-trái ảnh ở f1732, hết ở f~1740 (chân cột cam còn đến f1760).",
+      "sign_frame_first_det": 1680,
+      "pass_frame_confidence": "medium",
+      "applies_to_ego_road": {
+        "value": "no",
+        "confidence": "high",
+        "evidence": "Biển cấm đi ngược chiều kèm biển xanh hướng đi trên cột cam-trắng ở mũi dải phân cách bên trái (f1620-1732), ngay trước đoạn dải phân cách sắt; thuộc chiều ngược lại, không áp dụng cho làn xe đi thẳng."
+      },
+      "label_source": "sonnet-proposal (needs human check)"
+    },
+    {
+      "id": "r3",
+      "sign": "P.131a",
+      "sign_frame": 630,
+      "frame_start": 652,
+      "start_before_clip": false,
+      "frame_end": 900,
+      "end_open": false,
+      "end_reason": "intersection",
+      "supplements": [],
+      "lane_scope": [
+        "ALL"
+      ],
+      "vehicle_scope": [
+        "all"
+      ],
+      "note": "[streetview draft] detector 32 hits, first conf 0.50; đã xem crop: đã pick tay | pass: biển rời mép phải ảnh ở f~652. End: vạch qua đường giao lộ f~900, sai số ±20 frame. Sau f900 còn nút giao khác (f~1380) và nút đèn (f~1930).",
+      "sign_frame_first_det": 558,
+      "pass_frame_confidence": "medium",
+      "applies_to_ego_road": {
+        "value": "yes",
+        "confidence": "medium",
+        "evidence": "Biển P.131a trên cột sát vỉa hè bên phải đường, kèm biển phụ chữ nhật nhỏ (f570-645), cùng phía làn xe đang chạy; biển trượt ra mép phải ảnh ở f~645-652. Hint cũ ghi 648 gần đúng."
+      },
+      "end": {
+        "clip": "MOVI1597",
+        "frame": 900,
+        "reason": "intersection",
+        "confidence": "medium",
+        "evidence": "Đường cắt ngang có vạch qua đường dưới đầu xe ở f882-896 và xe cộ chạy ngang ở f910-938; đây là giao lộ thực đầu tiên sau biển (f660-840 là đường liền). Hint cũ ghi 1930 là nút đèn tín hiệu ở xa hơn. Giữa f900 và f1930 còn các biển nhắc lại P.131a (f1184, f1704) nên người duyệt có thể gộp thành chuỗi vùng cấm."
+      },
+      "label_source": "sonnet-proposal (needs human check)"
+    }
+  ],
+  "events": []
+}

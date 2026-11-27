@@ -1,0 +1,74 @@
+{
+  "format": "verdict-annotations/2",
+  "ontology_version": "0.3",
+  "tool": "scripts/streetview_detect_draft.py (DRAFT - human review required)",
+  "video": {
+    "file": "MOVI1573.mp4",
+    "fps": 24.922,
+    "duration_s": 180.56,
+    "num_frames": 4500
+  },
+  "annotator": "sonnet-proposal-B",
+  "regulations": [
+    {
+      "id": "r1",
+      "sign": "P.102",
+      "sign_frame": 3006,
+      "frame_start": 3012,
+      "start_before_clip": false,
+      "frame_end": null,
+      "end_open": false,
+      "end_reason": null,
+      "supplements": [],
+      "lane_scope": [
+        "ALL"
+      ],
+      "vehicle_scope": [
+        "all"
+      ],
+      "note": "[streetview draft] detector 60 hits, first conf 0.63; đã xem crop: khớp | pass: cột biển ra khỏi mép trái ảnh ở f~3012 (biển nằm cao nên khuất sớm); ước lượng.",
+      "sign_frame_first_det": 2934,
+      "pass_frame_confidence": "medium",
+      "applies_to_ego_road": {
+        "value": "no",
+        "confidence": "high",
+        "evidence": "Biển cấm đi ngược chiều kèm biển xanh hướng đi gắn trên cột ở mũi dải phân cách bên trái, sau nút giao đèn (f2960-3000); chiều ngược lại/đường nhánh, không áp dụng cho làn xe đang chạy."
+      },
+      "label_source": "sonnet-proposal (needs human check)"
+    },
+    {
+      "id": "r2",
+      "sign": "P.130",
+      "sign_frame": 2616,
+      "frame_start": 2620,
+      "start_before_clip": false,
+      "frame_end": 2775,
+      "end_open": false,
+      "end_reason": "intersection",
+      "supplements": [],
+      "lane_scope": [
+        "ALL"
+      ],
+      "vehicle_scope": [
+        "all"
+      ],
+      "note": "[streetview draft] detector 55 hits, first conf 0.77; đã xem crop: khớp | pass: biển rời mép phải ảnh ở f~2620 (f2615 còn x≈0.96, f2640 hết). Vùng cấm ngắn (~6 s), kết thúc tại vạch dừng nút giao f~2775.",
+      "sign_frame_first_det": 2544,
+      "pass_frame_confidence": "medium",
+      "applies_to_ego_road": {
+        "value": "yes",
+        "confidence": "medium",
+        "evidence": "Biển P.130 gắn trên cột bên phải vỉa hè (f2540-2615), cùng bên đường xe chạy, không kèm biển hướng dẫn trên dải phân cách."
+      },
+      "end": {
+        "clip": "MOVI1573",
+        "frame": 2775,
+        "reason": "intersection",
+        "confidence": "high",
+        "evidence": "Nút giao đèn tín hiệu có giàn biển; vạch dừng ở f~2760-2774, vạch qua đường f~2790-2800; xe vào nút giao ~f2800. Không có ngã tư nào khác giữa biển và nút giao này."
+      },
+      "label_source": "sonnet-proposal (needs human check)"
+    }
+  ],
+  "events": []
+}

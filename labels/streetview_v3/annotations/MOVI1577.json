@@ -1,0 +1,53 @@
+{
+ "format": "verdict-annotations/2",
+ "ontology_version": "0.3",
+ "tool": "scripts/streetview_detect_draft.py (DRAFT - human review required)",
+ "video": {
+  "file": "MOVI1577.mp4",
+  "fps": 24.917,
+  "duration_s": 180.56,
+  "num_frames": 4499
+ },
+ "annotator": "sonnet-proposal-B",
+ "regulations": [
+  {
+   "id": "r1",
+   "sign": "P.130",
+   "sign_frame": 0,
+   "frame_start": 8,
+   "start_before_clip": false,
+   "frame_end": 4300,
+   "end_open": false,
+   "end_reason": "intersection",
+   "supplements": [],
+   "lane_scope": [
+    "ALL"
+   ],
+   "vehicle_scope": [
+    "all"
+   ],
+   "note": "[streetview draft] detector 2 hits, first conf 0.76; đã xem crop: khớp | pass: biển rời mép trái ảnh ở f~8 (biển nằm sát lề trái, xe đi qua gần f0). Zone P.130 có biển phụ cho phép dừng tối đa 3 phút (khu đón/trả khách), ngữ cảnh sân bay nên điểm kết thúc không rõ.",
+   "sign_frame_first_det": 0,
+   "pass_frame_confidence": "medium",
+   "applies_to_ego_road": {
+    "value": "yes",
+    "confidence": "medium",
+    "evidence": "Biển P.130 kèm biển phụ chữ \"DỪNG XE KHÔNG QUÁ 3 PHÚT\" trên cột sơn đỏ-trắng ở đảo bên trái làn xe vào sảnh sân bay, mặt biển hướng về xe (cuối MOVI1576 f4452-4508 và MOVI1577 f0); xe đi dọc làn đón khách trước nhà ga nên biển áp dụng cho làn này."
+   },
+   "end": {
+    "clip": "MOVI1577",
+    "frame": 4300,
+    "reason": "intersection",
+    "confidence": "low",
+    "evidence": "Đoạn sảnh nhà ga không có ngã tư; xe rời sảnh lên đường dốc vòng (f3700-4250) rồi nhập vào đường chính của sân bay tại chỗ vạch phân luồng nhập làn ~f4282-4320 (đường nhánh gặp đường chính). Phương án khác: cổng soát vé/trạm thu phí ở MOVI1578 f~1400-1650 rồi ra đường công cộng ~f1700. Chưa chắc chắn điểm nào là điểm kết thúc theo quy định; cần người duyệt."
+   },
+   "label_source": "sonnet-proposal (needs human check)",
+   "review": {
+    "by": "claude-review-1 (2026-11-27)",
+    "decision": "exclude",
+    "reason": "end_undefined: airport terminal forecourt; two plausible ends (ramp merge f4300, toll gate MOVI1578); kept as a qualitative example"
+   }
+  }
+ ],
+ "events": []
+}
