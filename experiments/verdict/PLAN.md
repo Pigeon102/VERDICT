@@ -212,3 +212,14 @@ Mọi run đều: chỉnh trên val, chạy test một lần, ghi kết quả th
 | O4. Báo cáo | | `experiments/verdict/ONTOLOGY_CHECK.md` sinh tự động | Có bảng cho O1–O3 |
 
 **Trạng thái:** [ ] O1  [ ] O2a  [ ] O2b  [ ] O2c  [ ] O3a  [ ] O3b  [ ] O3c (người)  [ ] O4
+
+## 10. Kênh latent v3: thiết kế lại cách trao đổi perception → VLM (yêu cầu 29/11)
+
+**Lý do:** v2 (hub encoder + pooler) và hub MLP chưa hơn kênh văn bản có LoRA; chênh lệch giữa các lần chạy lớn ngang chênh lệch giữa các phương pháp. Việc này phải nghiên cứu kỹ trước khi thiết kế lại.
+
+| Bước | Nội dung | Tiêu chí xong |
+| --- | --- | --- |
+| L1. Research sâu | Chữ làm mất gì của từng perception (giá trị liên tục, phân phối xác suất, bản đồ không gian, mẫu thời gian), nên cần latent; chỗ nào chữ đã đủ. Adapter phù hợp cho từng loại. Cách chèn ngoài soft token đầu vào: cross-attention có cổng chèn vào lớp LLM, attention khởi tạo 0, deep prompt nhiều lớp, chèn vào KV cache, chỉ chèn ở lớp giữa. Cách train để kênh latent thực sự được dùng: chưng cất từ kênh chữ, căn chỉnh tương phản, information bottleneck | `LATENT_V3_RESEARCH.md` có trích nguồn (đang chạy) |
+| L2. Probe "chữ hay latent" cho từng perception | Huấn luyện probe đọc lại đại lượng (ví dụ độ rộng đường theo thời gian, vị trí biển) từ (a) chữ, (b) token latent; chỉ dùng latent cho đại lượng mà chữ làm mất | Bảng quyết định cho từng perception |
+| L3. Thiết kế v3 | Adapter riêng cho từng perception + cách chèn được chọn theo L1/L2; thử cả sửa lớp bên trong (cross-attention có cổng) | Code + test |
+| L4. So sánh | v3 so với v2, hub MLP, chữ viết thành chữ, kênh chữ; ≥ 3 seed; xáo đặc trưng / token rỗng; ablation từng perception | Bảng có CI; kết luận claim C4 đúng hay sai |
