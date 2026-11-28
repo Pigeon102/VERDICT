@@ -146,6 +146,7 @@ flowchart BT
   n_reasoning --> n_schemas
   n_scene --> n_geometry
   n_scene --> n_schemas
+  n_sv --> n_eval
   n_utils --> n_schemas
   n_validator --> n_ontology
   n_validator --> n_schemas
@@ -215,6 +216,7 @@ flowchart LR
   end
   subgraph n_pkg_sv[sv]
     n_verdict_sv_evidence[evidence]
+    n_verdict_sv_forms[forms]
     n_verdict_sv_vlm_window[vlm_window]
   end
   subgraph n_pkg_utils[utils]
@@ -287,6 +289,7 @@ flowchart LR
   n_verdict_scene_graph --> n_verdict_geometry_sign_position
   n_verdict_scene_graph --> n_verdict_schemas_io
   n_verdict_scene_graph --> n_verdict_schemas_packet
+  n_verdict_sv_forms --> n_verdict_eval_verdict_metrics
   n_verdict_utils_jsonl --> n_verdict_schemas_io
   n_verdict_utils_rundir --> n_verdict_utils_config
   n_verdict_validator_validate --> n_verdict_ontology_loader
@@ -301,7 +304,7 @@ flowchart LR
 | `verdict.eval.detection` | [detection.py](../src/verdict/eval/detection.py) | Detection metrics (X1) via the shared E1 script. | `compute` | `utils.config` | — |
 | `verdict.eval.metrics` | [metrics.py](../src/verdict/eval/metrics.py) | Metrics for X2-X6 (detection metrics for X1 live in verdict.eval.detection). | `edit_distance`, `cer`, `event_recall`, `rule_key`, `rule_prf`, `zone_iou`, `risk_coverage`, `aurc` | — | `experiments.x2_ocr`, `experiments.x3_mllm`, `experiments.x5_events`, `eval.zone_match` |
 | `verdict.eval.streetview` | [streetview.py](../src/verdict/eval/streetview.py) | Streetview drive: chain time axis, labels -> gold rows for zone scoring (configs/datasets/streetview.yaml). | `ClipPos`, `load_config`, `probe_videos`, `build_index`, `chain_time`, `load_labels`, `gold_rows`, `excluded`, `false_zones` | — | — |
-| `verdict.eval.verdict_metrics` | [verdict_metrics.py](../src/verdict/eval/verdict_metrics.py) | Metrics of the VERDICT main experiments (experiments/verdict/METRICS.md, task M1). | `family`, `match_family`, `zone_scores`, `false_zone_rate`, `binary_scores`, `accuracy`, `hallucination_rate`, `clip_of`, `bootstrap_ci`, `paired_bootstrap` | `eval.zone_match` | — |
+| `verdict.eval.verdict_metrics` | [verdict_metrics.py](../src/verdict/eval/verdict_metrics.py) | Metrics of the VERDICT main experiments (experiments/verdict/METRICS.md, task M1). | `family`, `match_family`, `zone_scores`, `false_zone_rate`, `binary_scores`, `accuracy`, `hallucination_rate`, `clip_of`, `bootstrap_ci`, `paired_bootstrap` | `eval.zone_match` | `sv.forms` |
 | `verdict.eval.zone_match` | [zone_match.py](../src/verdict/eval/zone_match.py) | Match predicted regulations to gold regulations (X6) and score the zones. | `Match`, `MatchResult`, `match`, `score`, `per_gold_rows` | `eval.metrics` | `experiments.x6_zone`, `eval.verdict_metrics` |
 | `verdict.events.collect` | [collect.py](../src/verdict/events/collect.py) | Collect candidate termination events on the s axis (X5) -> events.jsonl. | `from_tracks`, `video_end`, `merge`, `classify_junctions` | `geometry.ego_s`, `schemas.io` | `pipeline.execute` |
 | `verdict.events.features` | [features.py](../src/verdict/events/features.py) | Per-frame features for the intersection detector. | `extract` | — | — |
@@ -335,6 +338,7 @@ flowchart LR
 | `verdict.schemas.ir` | [ir.py](../src/verdict/schemas/ir.py) | Regulatory IR: the structured output of the MLLM parser. | `IRFormatError`, `RegulatoryIR` | — | `experiments.x3_mllm`, `mllm.confidence`, `mllm.parse`, `pipeline.execute`, `reasoning.facts`, `validator.validate` |
 | `verdict.schemas.packet` | [packet.py](../src/verdict/schemas/packet.py) | Scene Observation Graph and the evidence packet given to the MLLM. | `SceneObservationGraph`, `EvidencePacket` | — | `experiments.x3_mllm`, `mllm.prompts`, `packet.builder`, `pipeline.execute`, `reasoning.facts`, `scene.graph`, `validator.validate` |
 | `verdict.sv.evidence` | [evidence.py](../src/verdict/sv/evidence.py) | Perception evidence for the streetview experiments (experiments/verdict/PLAN.md §4-§5). | `sign_events`, `junction_candidates`, `candidates_after`, `best_frames` | — | — |
+| `verdict.sv.forms` | [forms.py](../src/verdict/sv/forms.py) | Target forms from the gold labels, for training the VLM channels (LoRA text control and latent hub, PLAN.md §6 #3). | `match_event`, `gold_form` | `eval.verdict_metrics` | — |
 | `verdict.sv.vlm_window` | [vlm_window.py](../src/verdict/sv/vlm_window.py) | Experiment "VLM alone" (experiments/verdict/PLAN.md §6, #1): a VLM watches the drive window by window. | `ontology_rules`, `system_prompt`, `State`, `parse_json`, `update`, `preds_no_ontology`, `asp_facts`, `preds_from_asp`, `window_plan` | — | — |
 | `verdict.utils.cache` | [cache.py](../src/verdict/utils/cache.py) | Per-stage cache keys. | `fingerprint`, `stage_key`, `is_cached`, `mark_done` | — | `pipeline.run` |
 | `verdict.utils.config` | [config.py](../src/verdict/utils/config.py) | Load YAML configs and resolve project paths (never hard-code paths in code). | `load_yaml`, `deep_merge`, `project_paths`, `pipeline_config` | — | `experiments.x1_detector`, `experiments.x2_ocr`, `experiments.x3_mllm`, `experiments.x4_ego_s`, `experiments.x5_events`, `experiments.x6_zone`, `eval.detection`, `pipeline.execute`, `pipeline.run`, `utils.rundir` |

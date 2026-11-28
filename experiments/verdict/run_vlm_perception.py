@@ -1,16 +1,22 @@
-"""Experiment "VLM + perception" (PLAN.md §6 #2) and the reference "Perception + rules" (--vlm none).
+"""Experiment "VLM + perception, text channel" (PLAN.md §6 #2) and the reference "Perception + rules" (--vlm none).
 
-For every perception sign event the VLM fills ONE form from an evidence packet (ids + crops + candidate junction frames):
-    governs_my_road (yes/no/unsure), plate type, a verdict per junction candidate (intersection / alley / none),
-    end_event (a candidate id | open | unknown), evidence ids used.
-The sign code is a perception fact (D/H type): the VLM's code is logged but not used. ASP (asp/zone.lp +
-asp/relations.lp + ontology facts) derives zones, relations and abstentions over each chain.
+v2 (29/11, chosen on val): two kinds of forms instead of one form per sign.
+  sign form       per perception sign event, from crops + the whole frame + a JSON packet with ids:
+                  governs_my_road (yes / no / unsure), plate type, speed (km/h, P.127 only), evidence ids.
+  junction form   per junction candidate (loose segmentation heuristic, P4), ONCE, from 3 frames around its time:
+                  intersection / alley / none. A junction is a fact about the road, not about one sign; v1 asked it
+                  inside every sign form and the answers contradicted each other across forms (ASP abstained on 32/59).
+The sign code is a perception fact (P2 classifier): the VLM's code is logged, not used. ASP decides the zones: the end of a
+zone is the first VLM-confirmed intersection after the pass (chosen_end), checked by asp/zone.lp + asp/relations.lp
+against every confirmed event and the relation rules.
 
---vlm none   Perception + rules: no VLM; applies = yes (P.102 has no zone by rule); junctions = the strict heuristic
-             events (results/streetview/bench/junction_events.json), end = first of them after the pass (ASP).
+--vlm none   Perception + rules: no VLM; applies = yes (P.102 has no zone by rule); intersections = the strict heuristic
+             events (results/streetview/bench/junction_events.json).
 
-    python experiments/verdict/run_vlm_perception.py --vlm Qwen/Qwen3.5-4B --split val --run vlm_perc_text_q4b_val
-Writes results/verdict/<run>/: config.json, packets.json, raw.jsonl, preds.json, asp_model_<chain>.txt
+    python experiments/verdict/run_vlm_perception.py --vlm Qwen/Qwen3.5-4B --split val --run vlm_perc_text_q4b_val \
+        --codes results/verdict/perception/event_codes.json
+Writes results/verdict/<run>/: config.json, packets.json, raw_sign.jsonl, raw_junction.jsonl, preds.json,
+junction_verdicts.json, asp_model_<chain>.txt
 """
 from __future__ import annotations
 
@@ -38,14 +44,15 @@ from verdict.sv import evidence as EV  # noqa: E402
 from verdict.sv import vlm_window as W  # noqa: E402
 
 SCALE = 10
-FORM = """Fill this form for the sign in the evidence packet. Reply with JSON only:
+SIGN_FORM = """Fill this form for the sign in the evidence packet. Reply with JSON only:
 {"code": "<P.130|P.131a|P.127|P.102|other>", "speed_kmh": <number or null>,
- "governs_my_road": "<yes|no|unsure>", "plate": "<none|time|vehicle|text|other>",
- "junctions": {"<candidate id>": "<intersection|alley|none>", ...},
- "end_event": "<candidate id|open|unknown>", "evidence": ["<ids you used>"]}
-Rules: judge every junction candidate from its frame (intersection = a crossing or joining road wide enough for a car;
-alley = a lane, driveway or parking entrance; none = no opening). end_event is the first candidate that ends this sign's
-zone under the rules, "open" if none of the candidates does, "unknown" if you cannot tell. Use only ids from the packet."""
+ "governs_my_road": "<yes|no|unsure>", "plate": "<none|time|vehicle|text|other>", "evidence": ["<ids you used>"]}
+governs_my_road: does this sign regulate the road / carriageway the car is driving on (yes), or a side road, the other
+direction, a lane or slip road the car is not in, or the head of a median (no)? Use only ids from the packet."""
+JUNCTION_FORM = """These frames show the moment {jid} (t={t:.1f}s) and one second before and after it. Is the car passing
+an intersection at this moment? Reply with JSON only: {{"{jid}": "<intersection|alley|none>"}}
+intersection = a crossing or joining road wide enough for a car (with or without traffic lights or a crosswalk);
+alley = a narrow lane, driveway, parking or building entrance; none = no opening on either side."""
 
 
 def b64(img):
@@ -93,59 +100,67 @@ def sign_images(vid, e):
     return parts
 
 
-def packet(e, cands):
+def sign_packet(e):
     return {"sign": {"id": e["id"], "perception_code": e["code"], "perception_confidence": round(e["score"], 2),
-                     "t_pass": round(e["pass_t"], 1)},
-            "junction_candidates": [{"id": j["id"], "t": round(j["t"], 1), "seconds_after_pass":
-                                     round(j["t"] - e["pass_t"], 1), "cues": j["cues"]} for j in cands]}
+                     "t_pass": round(e["pass_t"], 1)}}
 
 
-def messages(sys_prompt, pk, sign_parts, cand_frames):
+def sign_messages(sys_prompt, pk, parts):
     content = [{"type": "text", "text": "Evidence packet:\n" + json.dumps(pk)}]
-    for cap, img in sign_parts:
+    for cap, img in parts:
         content += [{"type": "text", "text": f"{pk['sign']['id']}: {cap}"}, b64(img)]
-    for jid, t, img in cand_frames:
-        content += [{"type": "text", "text": f"{jid} (t={t:.1f}):"}, b64(img)]
-    content.append({"type": "text", "text": FORM})
+    content.append({"type": "text", "text": SIGN_FORM})
     return [{"role": "system", "content": sys_prompt}, {"role": "user", "content": content}]
 
 
-def asp_for_chain(events, forms, junc_by_id, strict_events=None):
+def junction_messages(sys_prompt, j, frames):
+    content = []
+    for lab, img in frames:
+        content += [{"type": "text", "text": lab}, b64(img)]
+    content.append({"type": "text", "text": JUNCTION_FORM.format(jid=j["id"], t=j["t"])})
+    return [{"role": "system", "content": sys_prompt}, {"role": "user", "content": content}]
+
+
+def junction_frames(j, frames_idx, frames_dir):
+    import cv2
+    out = []
+    pos = frames_idx[j["clip"]]
+    i = min(range(len(pos)), key=lambda k: abs(pos[k][0] - j["frame"]))
+    for d, lab in ((-2, "1 s before"), (0, "at the moment"), (2, "1 s after")):
+        k = min(max(0, i + d), len(pos) - 1)
+        img = cv2.imread(os.path.join(frames_dir, j["clip"], f"{pos[k][0]:05d}.jpg"))
+        if img is not None:
+            out.append((lab, img))
+    return out
+
+
+def needed_candidates(events, junc):
+    """Candidates that can end a zone: inside the horizon after a sign that can have one."""
+    need = {}
+    for e in events:
+        if e["code"] == "P.102":
+            continue
+        for j in EV.candidates_after(junc, e["chain"], e["pass_t"], max_n=50):
+            need[j["id"]] = j
+    return sorted(need.values(), key=lambda j: (j["chain"], j["t"]))
+
+
+def asp_facts(events, sign_forms, intersections, applies_default=None):
+    """intersections: [(id, t, type)] of confirmed events on this chain."""
     facts = []
     for e in events:
         k = e["id"].lower()
-        fm = forms.get(e["id"]) or {}
+        fm = sign_forms.get(e["id"]) or {}
         facts += [f"regulation({k}).", f'reg_sign({k},"{e["code"]}").', f"start_s({k},{round(e['pass_t'] * SCALE)})."]
-        g = fm.get("governs_my_road", "yes") if strict_events is None else "yes"
+        g = applies_default or fm.get("governs_my_road", "unsure")
         facts.append(f"applies({k},{g if g in ('yes', 'no', 'unsure') else 'unsure'}).")
         sp = fm.get("speed_kmh")
-        if isinstance(sp, (int, float)) and sp > 0:
+        if e["code"] == "P.127" and isinstance(sp, (int, float)) and sp > 0:
             facts.append(f"param({k},{int(sp)}).")
-        if strict_events is not None:
-            continue
-        end = str(fm.get("end_event", "unknown"))
-        if end == "open":
-            facts.append(f"chosen_open({k}).")
-        elif end in junc_by_id and fm.get("junctions", {}).get(end) in ("intersection", "alley"):
-            facts.append(f"chosen_end({k},{end.lower()}).")
-        else:
-            facts.append(f"chosen_unknown({k}).")
-    if strict_events is not None:       # Perception + rules: every strict event is an intersection; ASP's earliest
-        for i, j in enumerate(strict_events):
-            facts += [f'event(h{i},"intersection",{round(j["t"] * SCALE)}).', f"event_conf(h{i},90)."]
-        for e in events:                 # choose the first strict event after the pass (rule), else open
-            k = e["id"].lower()
-            nxt = [i for i, j in enumerate(strict_events) if j["t"] > e["pass_t"] + 1.0]
-            facts.append(f"chosen_end({k},h{nxt[0]})." if nxt else f"chosen_open({k}).")
-        return facts
-    seen = set()
-    for e in events:
-        for jid, verdict in ((forms.get(e["id"]) or {}).get("junctions") or {}).items():
-            if jid in junc_by_id and jid not in seen and verdict in ("intersection", "alley"):
-                seen.add(jid)
-                typ = "intersection" if verdict == "intersection" else "minor_access"
-                facts += [f'event({jid.lower()},"{typ}",{round(junc_by_id[jid]["t"] * SCALE)}).',
-                          f"event_conf({jid.lower()},90)."]
+        nxt = [jid for jid, t, typ in intersections if typ == "intersection" and t > e["pass_t"] + 1.0]
+        facts.append(f"chosen_end({k},{nxt[0].lower()})." if nxt else f"chosen_open({k}).")
+    for jid, t, typ in intersections:
+        facts += [f'event({jid.lower()},"{typ}",{round(t * SCALE)}).', f"event_conf({jid.lower()},90)."]
     return facts
 
 
@@ -154,14 +169,14 @@ def main():
     ap.add_argument("--vlm", required=True, help="model id, or 'none' for Perception + rules")
     ap.add_argument("--split", required=True)
     ap.add_argument("--run", required=True)
-    ap.add_argument("--codes", default=None, help="json {event key: code} from the P2 classifier")
+    ap.add_argument("--codes", default=None, help="json {clip|first_frame: code} from the P2 classifier")
     ap.add_argument("--max_model_len", type=int, default=32768)
     ap.add_argument("--thinking", action="store_true")
     a = ap.parse_args()
     out = os.path.join("results/verdict", a.run)
     os.makedirs(out, exist_ok=True)
     commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()
-    json.dump({**vars(a), "commit": commit, "pass_offset": EV.PASS_OFFSET, "loose": EV.LOOSE},
+    json.dump({**vars(a), "commit": commit, "pass_offset": EV.PASS_OFFSET, "loose": EV.LOOSE, "protocol": "v2"},
               open(os.path.join(out, "config.json"), "w"), indent=1)
     onto = load_ontology("ontology")
     cfg = load_config("configs/datasets/streetview.yaml")
@@ -171,65 +186,71 @@ def main():
     codes = json.load(open(a.codes)) if a.codes else {}
     for e in events:
         e["code"] = codes.get(f"{e['clip']}|{e['first_f']}", e["detector_code"])
-    junc = EV.junction_candidates(idx, clips, SJ.SEG, SJ.features, SJ.runs)
-    junc_by_id = {j["id"]: j for j in junc}
 
-    forms, raws = {}, []
-    if a.vlm != "none":
-        import cv2
+    sign_forms, verdicts = {}, {}
+    if a.vlm == "none":
+        strict = json.load(open(os.path.join(B.OUT, "junction_events.json")))
+        conf_events = [(f"H{i}", j["t"], "intersection", j["chain"]) for i, j in enumerate(strict)
+                       if j["clip"] in set(clips)]
+    else:
         from vllm import LLM, SamplingParams
+        junc = EV.junction_candidates(idx, clips, SJ.SEG, SJ.features, SJ.runs)
+        cands = needed_candidates(events, junc)
         frames_idx = json.load(open("results/verdict/frames_2fps/index.json"))
         vid = Video(cfg)
         sys_prompt = W.TASK + "\n\n" + W.ontology_rules(onto)
-        msgs, pks = [], []
+        s_msgs, pks = [], []
         for e in events:
-            cands = EV.candidates_after(junc, e["chain"], e["pass_t"])
-            cf = []
-            for j in cands:      # nearest cached 2 fps frame
-                fr = min(frames_idx[j["clip"]], key=lambda x: abs(x[0] - j["frame"]))[0]
-                img = cv2.imread(os.path.join("results/verdict/frames_2fps", j["clip"], f"{fr:05d}.jpg"))
-                if img is not None:
-                    cf.append((j["id"], j["t"], img))
-            pk = packet(e, cands)
+            pk = sign_packet(e)
             pks.append(pk)
-            msgs.append(messages(sys_prompt, pk, sign_images(vid, e), cf))
-        json.dump(pks, open(os.path.join(out, "packets.json"), "w"), indent=0)
-        llm = LLM(a.vlm, max_model_len=a.max_model_len, limit_mm_per_prompt={"image": 20},
-                  gpu_memory_utilization=0.88, seed=0)
+            s_msgs.append(sign_messages(sys_prompt, pk, sign_images(vid, e)))
+        j_msgs = [junction_messages(sys_prompt, j, junction_frames(j, frames_idx, "results/verdict/frames_2fps"))
+                  for j in cands]
+        json.dump({"signs": pks, "junction_candidates": cands}, open(os.path.join(out, "packets.json"), "w"), indent=0)
+        llm = LLM(a.vlm, max_model_len=a.max_model_len, limit_mm_per_prompt={"image": 6},
+                  gpu_memory_utilization=0.88, seed=0, max_num_seqs=32)
+        sp = SamplingParams(temperature=0, max_tokens=512)
+        kw = {"chat_template_kwargs": {"enable_thinking": a.thinking}}
         t = time.time()
-        outs = llm.chat(msgs, SamplingParams(temperature=0, max_tokens=1024),
-                        chat_template_kwargs={"enable_thinking": a.thinking})
-        print(f"{len(outs)} forms in {time.time() - t:.0f}s", flush=True)
-        with open(os.path.join(out, "raw.jsonl"), "w") as fh:
-            for e, pk, o in zip(events, pks, outs):
+        s_out = llm.chat(s_msgs, sp, **kw)
+        j_out = llm.chat(j_msgs, sp, **kw)
+        print(f"{len(s_out)} sign forms, {len(j_out)} junction forms in {time.time() - t:.0f}s", flush=True)
+        with open(os.path.join(out, "raw_sign.jsonl"), "w") as fh:
+            for e, o in zip(events, s_out):
                 txt = o.outputs[0].text
                 fm = W.parse_json(txt)
-                forms[e["id"]] = fm or {}
-                avail = {e["id"]} | {j["id"] for j in pk["junction_candidates"]}
-                rec = {"id": e["id"], "parsed": fm is not None, "answer": txt,
-                       "cited": (fm or {}).get("evidence") or [], "available": sorted(avail),
-                       "prompt_tokens": len(o.prompt_token_ids)}
-                raws.append(rec)
-                fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
-    strict = json.load(open(os.path.join(B.OUT, "junction_events.json"))) if a.vlm == "none" else None
+                sign_forms[e["id"]] = fm or {}
+                fh.write(json.dumps({"id": e["id"], "parsed": fm is not None, "answer": txt,
+                                     "cited": (fm or {}).get("evidence") or [], "available": [e["id"]],
+                                     "prompt_tokens": len(o.prompt_token_ids)}, ensure_ascii=False) + "\n")
+        with open(os.path.join(out, "raw_junction.jsonl"), "w") as fh:
+            for j, o in zip(cands, j_out):
+                txt = o.outputs[0].text
+                fm = W.parse_json(txt) or {}
+                v = str(fm.get(j["id"], "")).lower()
+                verdicts[j["id"]] = v if v in ("intersection", "alley", "none") else "unparsed"
+                fh.write(json.dumps({"id": j["id"], "verdict": verdicts[j["id"]], "answer": txt}) + "\n")
+        json.dump(verdicts, open(os.path.join(out, "junction_verdicts.json"), "w"), indent=0)
+        typ = {"intersection": "intersection", "alley": "minor_access"}
+        conf_events = [(j["id"], j["t"], typ[verdicts[j["id"]]], j["chain"]) for j in cands
+                       if verdicts.get(j["id"]) in typ]
     preds = []
     for ch in dict.fromkeys(e["chain"] for e in events):
         evs = [e for e in events if e["chain"] == ch]
-        st = [j for j in strict if j["chain"] == ch] if strict is not None else None
-        facts = asp_for_chain(evs, forms, junc_by_id, st)
+        inter = [(i, t, ty) for i, t, ty, c in conf_events if c == ch]
+        facts = asp_facts(evs, sign_forms, inter, applies_default="yes" if a.vlm == "none" else None)
         model = solve(["asp/zone.lp", "asp/relations.lp", "ontology/build/facts.lp"], facts)
         open(os.path.join(out, f"asp_model_{ch}.txt"), "w").write("\n".join(sorted(model)))
         state = W.State()
         for e in evs:
-            fm = forms.get(e["id"]) or {}
-            state.regs[e["id"].lower()] = {"code": e["code"], "t_pass": e["pass_t"],
-                                           "governs": fm.get("governs_my_road", "yes") if strict is None else "yes"}
+            g = "yes" if a.vlm == "none" else (sign_forms.get(e["id"]) or {}).get("governs_my_road", "unsure")
+            state.regs[e["id"].lower()] = {"code": e["code"], "t_pass": e["pass_t"], "governs": g}
         for p in W.preds_from_asp(state, ch, model):
             p["confidence"] = round(next(e["score"] for e in evs if e["id"].lower() == p["rid"]), 3)
-            p["vlm_code"] = (forms.get(p["rid"].upper()) or {}).get("code")
+            p["vlm_code"] = (sign_forms.get(p["rid"].upper()) or {}).get("code")
             preds.append(p)
     json.dump(preds, open(os.path.join(out, "preds.json"), "w"), indent=1)
-    print("RUN_DONE", len(events), "sign events", len(junc), "junction candidates", len(preds), "predictions")
+    print("RUN_DONE", len(events), "sign events", len(conf_events), "confirmed events", len(preds), "predictions")
 
 
 if __name__ == "__main__":

@@ -71,7 +71,9 @@
     "bootstrap_ci",
     "paired_bootstrap"
    ],
-   "imported_by": []
+   "imported_by": [
+    "verdict.sv.forms"
+   ]
   },
   "verdict.eval.zone_match": {
    "path": "src/verdict/eval/zone_match.py",
@@ -696,6 +698,19 @@
    ],
    "imported_by": []
   },
+  "verdict.sv.forms": {
+   "path": "src/verdict/sv/forms.py",
+   "kind": "module",
+   "summary": "Target forms from the gold labels, for training the VLM channels (LoRA text control and latent hub, PLAN.md §6 #3).",
+   "imports": [
+    "verdict.eval.verdict_metrics"
+   ],
+   "defines": [
+    "match_event",
+    "gold_form"
+   ],
+   "imported_by": []
+  },
   "verdict.sv.vlm_window": {
    "path": "src/verdict/sv/vlm_window.py",
    "kind": "module",
@@ -1157,6 +1172,10 @@
   [
    "verdict.scene.graph",
    "verdict.schemas.packet"
+  ],
+  [
+   "verdict.sv.forms",
+   "verdict.eval.verdict_metrics"
   ],
   [
    "verdict.utils.jsonl",
