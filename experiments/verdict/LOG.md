@@ -23,3 +23,10 @@ Mỗi dòng ghi một việc đã làm thật: ngày, id việc trong [PLAN.md](
   - Lưu ý: P.127 có 7 vùng ở train, 0 ở val, 1 ở test, nên không chấm riêng P.127 được.
   - Còn lại của D2: kiểm trùng phố giữa các tập (chưa làm).
 - **[D1]** Xong. `scripts/streetview_apply_corrections.py`: 9 áp, 5 giữ nhãn người, 1 bác bỏ, 6 không đổi. Quyết định ở `inventory/corrections_decisions.json`; 3 câu hỏi cho Nhân ở `inventory/questions_for_human.md`. Script chạy lại vẫn cho cùng kết quả.
+- **[M1]** Xong. `src/verdict/eval/verdict_metrics.py`, 6 test; METRICS.md. Ghép cặp theo nhóm biển (P.130 và P.131a chung nhóm), độ chính xác mã báo riêng. Bootstrap theo clip; paired bootstrap.
+- **[D3]** Xong phần luật và nhãn tự sinh; còn chờ người kiểm.
+  - Ontology: thêm `action_includes` (P.130 bao hàm P.131a) vào `ontology/schema.yaml`; compiler sinh thêm fact `norm_action/2`, `action_includes/2`.
+  - `asp/relations.lp`: các quan hệ chồng lấp / bổ sung / bác bỏ; P.102 và biển "không áp" không có vùng; "không chắc" thì abstain. Tầng quan hệ giữ phân tầng (test kiểm chỉ có một answer set). 9 ca test mới; 59 test ASP pass. `zone.lp` thêm điều kiện `not blocked(R)`; 49 test cũ vẫn pass.
+  - `scripts/verdict_gold_relations.py` → `experiments/verdict/gold_relations.json`: 59 quan hệ, gồm 45 chồng lấp và 14 bổ sung, **0 bác bỏ**. Theo tập: train 19 / 11, val 11 / 1, test 15 / 2. Metric quan hệ trên test mỏng (chỉ 2 ca bổ sung) và không có ca bác bỏ để đo; paper phải ghi rõ.
+  - Mẫu 16 cặp cho người kiểm: `experiments/verdict/relations_check.csv` (chưa ai kiểm).
+  - Phát hiện: cả 60 mục ontology đều `verified: false` (chưa đối chiếu văn bản QCVN). Cần Nhân kiểm ít nhất P.102, P.127, P.130, P.131a trước khi viết claim C2.

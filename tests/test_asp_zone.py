@@ -70,3 +70,23 @@ def test_end_to_end_with_compiled_ontology(tmp_path, graph, onto):
     res = run(to_facts(ir, p), ROOT / "asp" / "zone.lp", paths["facts"])
     # E1 (intersection, conf 0.9) lies before the chosen E2 -> ASP rejects the choice
     assert res["s1"].abstain == ["earlier_valid_event_skipped"]
+
+
+RELATIONS = sorted((ROOT / "asp" / "tests" / "relations").glob("*.lp"))
+
+
+@pytest.mark.parametrize("case", RELATIONS, ids=[c.stem for c in RELATIONS])
+def test_relation_case(case, ontology_facts):
+    """asp/relations.lp (overlap / supplement / override, no-zone, applies) with the compiled ontology."""
+    _check(case, [ROOT / "asp" / "zone.lp", ROOT / "asp" / "relations.lp", ontology_facts, case])
+
+
+def test_relations_program_has_one_answer_set(ontology_facts):
+    """The relation layer must stay stratified: a unique answer set, whatever the input."""
+    ctl = clingo.Control(["0"])
+    for p in [ROOT / "asp" / "zone.lp", ROOT / "asp" / "relations.lp", ontology_facts, RELATIONS[3]]:
+        ctl.load(str(p))
+    ctl.ground([("base", [])])
+    models = []
+    ctl.solve(on_model=lambda m: models.append(1))
+    assert len(models) == 1

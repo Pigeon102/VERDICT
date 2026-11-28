@@ -4,7 +4,8 @@
     ontology/build/output_schema.json           Regulatory IR JSON schema (MLLM guided decoding)
     ontology/build/evidence_packet.schema.json  evidence packet JSON schema
     ontology/build/facts.lp                     ASP facts: ends_at/2, extent_kind/2, terminates/2, family/2,
-                                                supp_allowed/2, modifies/2, code_group/2
+                                                supp_allowed/2, modifies/2, code_group/2, norm_action/2,
+                                                action_includes/2
 
 Usage:
     python -m verdict.ontology.compiler --ontology ontology --out ontology/build
@@ -32,6 +33,9 @@ def asp_facts(onto: Ontology) -> str:
         lines.append(f"code_group({_q(code)},{e['group']}).")
         if e["kind"] == "main":
             lines.append(f"extent_kind({_q(code)},{onto.extent_kind(code)}).")
+            act = (e.get("norm") or {}).get("action")
+            if act:
+                lines.append(f"norm_action({_q(code)},{_q(act)}).")
             for t in onto.ends_at(code):
                 lines.append(f"ends_at({_q(code)},{_q(t)}).")
             for t in onto.terminates(code):
@@ -42,6 +46,9 @@ def asp_facts(onto: Ontology) -> str:
                 lines.append(f"supp_allowed({_q(code)},{_q(s)}).")
         else:
             lines.append(f"modifies({_q(code)},{e['modifies']}).")
+    for outer, inner in sorted((onto.schema.get("action_includes") or {}).items()):
+        for a in inner:
+            lines.append(f"action_includes({_q(outer)},{_q(a)}).")
     return "\n".join(lines) + "\n"
 
 

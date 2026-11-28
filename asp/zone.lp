@@ -33,6 +33,13 @@
 
 #const conf_min = 70.
 
+% blocked/1, applies/2, param/2: defined by relations.lp when it is loaded (streetview pipeline).
+#defined blocked/1.
+#defined applies/2.
+#defined param/2.
+#defined action_includes/2.
+#defined norm_action/2.
+
 high_conf(E) :- event_conf(E, C), C >= conf_min.
 
 % End signs / zone markers (DP.13x, R.421) end other regulations; they are not one.
@@ -55,14 +62,14 @@ length_end(R, S0 + L) :- chosen_length(R), start_s(R, S0), extent_len(R, L), len
 skipped(R) :- chosen_valid(R, E, S), valid_end(R, E2, S2), high_conf(E2), S2 < S.
 skipped(R) :- length_end(R, SL), valid_end(R, E2, S2), high_conf(E2), S2 < SL.
 
-zone(R, S0, S)       :- chosen_valid(R, E, S), start_s(R, S0), not skipped(R), not no_zone(R).
-zone(R, S0, SL)      :- length_end(R, SL), start_s(R, S0), not skipped(R), not no_zone(R).
-zone_end_event(R, E) :- chosen_valid(R, E, _), not skipped(R), not no_zone(R).
+zone(R, S0, S)       :- chosen_valid(R, E, S), start_s(R, S0), not skipped(R), not no_zone(R), not blocked(R).
+zone(R, S0, SL)      :- length_end(R, SL), start_s(R, S0), not skipped(R), not no_zone(R), not blocked(R).
+zone_end_event(R, E) :- chosen_valid(R, E, _), not skipped(R), not no_zone(R), not blocked(R).
 
 % "open": nothing ended the zone inside the clip.
 video_end_s(SV) :- event(_, "video_end", SV).
 length_ends_in_clip(R) :- start_s(R, S0), extent_len(R, L), length_allowed(R), video_end_s(SV), S0 + L < SV.
-zone_open(R, S0) :- chosen_open(R), start_s(R, S0), not any_high_valid(R),
+zone_open(R, S0) :- chosen_open(R), start_s(R, S0), not any_high_valid(R), not blocked(R),
                     not length_ends_in_clip(R), not no_zone(R).
 
 abstain(R, sign_has_no_zone)             :- regulation(R), no_zone(R).

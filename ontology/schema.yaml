@@ -69,6 +69,12 @@ event_types:
     description: "Hết video; chọn sự kiện này nghĩa là quy định chưa kết thúc trong clip"
 
 # Observability of the regulated action from a dashcam (research table in the ontology report)
+# Relations between two regulations whose zones meet (overlap / supplement / override), task D3.
+# action_includes: forbidding the outer action also forbids the inner one, so a later sign with the inner action
+# repeats an existing ban (overlap) instead of adding one. Used by asp/relations.lp (facts action_includes/2).
+action_includes:
+  stop_or_park: [park]     # P.130 (no stopping or parking) includes P.131a (no parking); QCVN 41 B.30, B.31
+
 observability_levels: [observable, estimable_with_uncertainty, not_observable]
 
 # Required fields per entry kind
