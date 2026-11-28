@@ -55,3 +55,27 @@ Mỗi dòng ghi một việc đã làm thật: ngày, id việc trong [PLAN.md](
   - Đã kiểm pipeline không có lỗi: không có thời điểm ngoài cửa sổ, không có id lạ. Model chỉ báo 24–39 biển (val có 41 quy định trong phạm vi) và hay tự cho biển theo đoạn "không có vùng".
   - Cần ghi trong paper: VLM xem 640×360, perception xem 1280×720. Nếu có thời gian, chạy thêm "VLM đơn" ở độ phân giải gốc.
 - **[P2]** Dữ liệu crop xong (`data/verdict_cls`): 211 biển streetview có track khớp; ở test, P.130 chỉ có 8 biển. Script train sẵn sàng, chờ GPU rảnh.
+- **[X1, VLM đơn, Qwen3.5-9B, val]**
+  - Không ontology: recall 0,00, Zone IoU đầu–cuối 0,00.
+  - Có ontology: recall 0,09, Zone IoU đầu–cuối 0,03.
+  - Kết luận giống 4B: VLM đơn gần như không làm được.
+- **[X1, Qwen3.8-27B-NVFP4]** Chưa chạy được, đã sửa 3 lỗi môi trường liên tiếp:
+  1. vLLM mặc định 256 chuỗi > 81 khối Mamba cache → thêm `--max_num_seqs 8`;
+  2. thiếu `nvcc` cho kernel FP4 JIT → `conda install cuda-nvcc=13.0 cuda-cudart-dev cuda-cccl` (env verdict), `CUDA_HOME=$CONDA_PREFIX`;
+  3. thiếu `curand_kernel.h` → `conda install libcurand-dev cuda-version=13.0`.
+  Lần chạy thứ 4 đang biên dịch kernel thì server mất phản hồi SSH (xem dưới).
+- **[P2]** Xong, đạt tiêu chí.
+  - `experiments/verdict/perception_cls_train.py`, yolo11s-cls, 30 epoch, imgsz 128; train = crop công khai + crop streetview train (11.513 ảnh); chọn checkpoint trên crop streetview val.
+  - Kết quả theo biển (gộp phiếu theo track), val / test:
+    - classifier: acc 0,80 / 0,80, macro-F1 0,79 / 0,78;
+    - detector: acc 0,73 / 0,64, macro-F1 0,68 / 0,73.
+  - Lỗi còn lại: P.131a → P.130 (10 biển ở test).
+  - `results/verdict/perception/cls.json`; mã cho 309 mốc biển: `event_codes.json` (106 mã khác detector).
+  - "Perception + luật" có mã P2: val Zone IoU đầu–cuối 0,49 (trước 0,45), độ chính xác mã 0,75 (trước 0,57); test IoU 0,51, mã 0,67.
+- **[X2, VLM + perception, Qwen3.5-4B, val]**, so với "Perception + luật": IoU 0,49, BA 0,50.
+  - **v1** (một form cho mỗi biển, gồm cả phán từng ứng viên nút giao): IoU đầu–cuối 0,16, "áp cho đường mình" **BA 1,00, MCC 1,00** (coverage 0,84), bằng chứng bịa 0/59. ASP abstain 32/59, vì các form mâu thuẫn nhau về cùng một ứng viên.
+  - **v2** (form biển + form nút giao riêng cho từng ứng viên; ASP chọn nút giao đầu tiên được xác nhận): IoU đầu–cuối 0,40, kết thúc trong ±3 s 0,20, sớm 0,00, BA 1,00. Bộ xác nhận nút giao: recall 0,18, specificity 1,00 (`junction_check.py`), tức quá thận trọng.
+  - **v3** (đang chạy): P(intersection) từ logprob token đầu, kèm gợi ý perception (vạch qua đường, khoảng mở); ngưỡng chọn trên val; `--reuse_raw` để đổi ngưỡng không cần gọi lại VLM.
+- **[X3]** Viết xong `experiments/verdict/latent_hub.py`: projector cho từng bộ perception → soft token qua hook ở lớp embedding; đối chứng text + LoRA cùng dữ liệu và prompt. Đã bắt đầu bước build trên server.
+- **[!]** Khoảng 18:05 UTC server ngừng trả banner SSH (TCP vẫn kết nối được), nhiều khả năng do hết RAM: 27B biên dịch FP4 (ninja + nvcc), vLLM 4B v3 và bước build đọc video chạy cùng lúc. Đang chờ server hồi lại.
+  - Bài học: trên server này không chạy song song việc biên dịch kernel với việc khác; giới hạn số job compile (`MAX_JOBS`).
