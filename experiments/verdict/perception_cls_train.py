@@ -46,16 +46,22 @@ def main():
     ap.add_argument("--epochs", type=int, default=30)
     ap.add_argument("--imgsz", type=int, default=128)
     ap.add_argument("--model", default="yolo11s-cls.pt")
+    ap.add_argument("--weights", default=None, help="skip training, evaluate these weights")
     a = ap.parse_args()
     from ultralytics import YOLO
     ds = os.path.join(a.data, "_ds")
     link_tree([os.path.join(a.data, "pub_train"), os.path.join(a.data, "sv_train")], os.path.join(ds, "train"))
     link_tree([os.path.join(a.data, "sv_val")], os.path.join(ds, "val"))
     link_tree([os.path.join(a.data, "sv_test")], os.path.join(ds, "test"))
-    model = YOLO(a.model)
-    model.train(data=ds, epochs=a.epochs, imgsz=a.imgsz, batch=256, project="results/verdict/perception",
-                name="cls", exist_ok=True, seed=0, deterministic=True, verbose=False, plots=False)
-    best = YOLO("results/verdict/perception/cls/weights/best.pt")
+    if a.weights:
+        weights = a.weights
+    else:
+        model = YOLO(a.model)
+        model.train(data=ds, epochs=a.epochs, imgsz=a.imgsz, batch=256, project=os.path.abspath("results/verdict/perception"),
+                    name="cls", exist_ok=True, seed=0, deterministic=True, verbose=False, plots=False)
+        weights = str(model.trainer.best)          # ultralytics may nest the project dir; ask the trainer
+    print("weights:", weights, flush=True)
+    best = YOLO(weights)
     meta = {(m["clip"], m["id"]): m for m in json.load(open(os.path.join(a.data, "sv_meta.json")))}
     out = {}
     for split in ("val", "test"):
@@ -82,6 +88,7 @@ def main():
             "confusion_classifier": Counter(f"{g}->{p}" for g, p in per_sign if g != p),
             "confusion_detector": Counter(f"{g}->{p}" for g, p in det if g != p),
         }
+    out["weights"] = weights
     json.dump(out, open("results/verdict/perception/cls.json", "w"), indent=1)
     print(json.dumps(out, indent=1))
 
