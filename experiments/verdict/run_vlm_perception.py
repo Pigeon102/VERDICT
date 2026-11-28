@@ -49,10 +49,13 @@ SIGN_FORM = """Fill this form for the sign in the evidence packet. Reply with JS
  "governs_my_road": "<yes|no|unsure>", "plate": "<none|time|vehicle|text|other>", "evidence": ["<ids you used>"]}
 governs_my_road: does this sign regulate the road / carriageway the car is driving on (yes), or a side road, the other
 direction, a lane or slip road the car is not in, or the head of a median (no)? Use only ids from the packet."""
-JUNCTION_FORM = """These frames show the moment {jid} (t={t:.1f}s) and one second before and after it. Is the car passing
-an intersection at this moment? Reply with JSON only: {{"{jid}": "<intersection|alley|none>"}}
-intersection = a crossing or joining road wide enough for a car (with or without traffic lights or a crosswalk);
-alley = a narrow lane, driveway, parking or building entrance; none = no opening on either side."""
+JUNCTION_FORM = """These frames show the moment {jid} (t={t:.1f}s) and one second before and after it.
+Perception cues at this moment: {cues}.
+Is the car passing an intersection at this moment? intersection = a crossing or joining road wide enough for a car
+(with or without traffic lights or a crosswalk); alley = a narrow lane, driveway, parking or building entrance;
+none = no opening on either side. Answer with one word: intersection, alley or none."""
+CUE_TEXT = {"crosswalk": "a crosswalk is marked across the road ahead",
+            "side_opening": "the road surface reaches the left or right image edge (an opening on that side)"}
 
 
 def b64(img):
@@ -117,7 +120,8 @@ def junction_messages(sys_prompt, j, frames):
     content = []
     for lab, img in frames:
         content += [{"type": "text", "text": lab}, b64(img)]
-    content.append({"type": "text", "text": JUNCTION_FORM.format(jid=j["id"], t=j["t"])})
+    cues = "; ".join(CUE_TEXT.get(c, c) for c in j.get("cues", [])) or "none"
+    content.append({"type": "text", "text": JUNCTION_FORM.format(jid=j["id"], t=j["t"], cues=cues)})
     return [{"role": "system", "content": sys_prompt}, {"role": "user", "content": content}]
 
 
@@ -164,6 +168,36 @@ def asp_facts(events, sign_forms, intersections, applies_default=None):
     return facts
 
 
+def first_token_probs(output):
+    """Probability mass of the three answers at the first generated token (vLLM logprobs, top 20)."""
+    import math
+    lp = output.logprobs[0] if output.logprobs else {}
+    mass = {"intersection": 0.0, "alley": 0.0, "none": 0.0}
+    for tok in lp.values():
+        w = (tok.decoded_token or "").strip().lower()
+        p = math.exp(tok.logprob)
+        if w and "intersection".startswith(w) and len(w) >= 2:
+            mass["intersection"] += p
+        elif w and "alley".startswith(w) and len(w) >= 2:
+            mass["alley"] += p
+        elif w and ("none".startswith(w) or w in ("no",)) and len(w) >= 2:
+            mass["none"] += p
+    tot = sum(mass.values()) or 1.0
+    return {k: round(v / tot, 4) for k, v in mass.items()}
+
+
+def junction_events(cands, pint, thr):
+    """Confirmed events: P(intersection) >= thr -> intersection; else alley if it is the most likely answer."""
+    out = []
+    for j in cands:
+        p = pint.get(j["id"]) or {}
+        if p.get("intersection", 0) >= thr:
+            out.append((j["id"], j["t"], "intersection", j["chain"]))
+        elif p and max(p, key=p.get) == "alley":
+            out.append((j["id"], j["t"], "minor_access", j["chain"]))
+    return out
+
+
 def assemble(events, sign_forms, conf_events, out, applies_default=None):
     """Facts -> ASP -> prediction rows, per chain. conf_events: [(id, t, type, chain)] of confirmed junction events."""
     preds = []
@@ -192,6 +226,8 @@ def main():
     ap.add_argument("--codes", default=None, help="json {clip|first_frame: code} from the P2 classifier")
     ap.add_argument("--max_model_len", type=int, default=32768)
     ap.add_argument("--thinking", action="store_true")
+    ap.add_argument("--junction_thr", type=float, default=0.5, help="P(intersection) threshold (chosen on val)")
+    ap.add_argument("--reuse_raw", action="store_true", help="re-assemble from the stored VLM answers (no VLM call)")
     a = ap.parse_args()
     out = os.path.join("results/verdict", a.run)
     os.makedirs(out, exist_ok=True)
@@ -212,6 +248,13 @@ def main():
         strict = json.load(open(os.path.join(B.OUT, "junction_events.json")))
         conf_events = [(f"H{i}", j["t"], "intersection", j["chain"]) for i, j in enumerate(strict)
                        if j["clip"] in set(clips)]
+    elif a.reuse_raw:
+        cands = json.load(open(os.path.join(out, "packets.json")))["junction_candidates"]
+        for l in open(os.path.join(out, "raw_sign.jsonl")):
+            r = json.loads(l)
+            sign_forms[r["id"]] = W.parse_json(r["answer"]) or {}
+        pint = {json.loads(l)["id"]: json.loads(l)["p"] for l in open(os.path.join(out, "raw_junction.jsonl"))}
+        conf_events = junction_events(cands, pint, a.junction_thr)
     else:
         from vllm import LLM, SamplingParams
         junc = EV.junction_candidates(idx, clips, SJ.SEG, SJ.features, SJ.runs)
@@ -229,11 +272,10 @@ def main():
         json.dump({"signs": pks, "junction_candidates": cands}, open(os.path.join(out, "packets.json"), "w"), indent=0)
         llm = LLM(a.vlm, max_model_len=a.max_model_len, limit_mm_per_prompt={"image": 6},
                   gpu_memory_utilization=0.88, seed=0, max_num_seqs=32)
-        sp = SamplingParams(temperature=0, max_tokens=512)
         kw = {"chat_template_kwargs": {"enable_thinking": a.thinking}}
         t = time.time()
-        s_out = llm.chat(s_msgs, sp, **kw)
-        j_out = llm.chat(j_msgs, sp, **kw)
+        s_out = llm.chat(s_msgs, SamplingParams(temperature=0, max_tokens=512), **kw)
+        j_out = llm.chat(j_msgs, SamplingParams(temperature=0, max_tokens=3, logprobs=20), **kw)
         print(f"{len(s_out)} sign forms, {len(j_out)} junction forms in {time.time() - t:.0f}s", flush=True)
         with open(os.path.join(out, "raw_sign.jsonl"), "w") as fh:
             for e, o in zip(events, s_out):
@@ -243,17 +285,16 @@ def main():
                 fh.write(json.dumps({"id": e["id"], "parsed": fm is not None, "answer": txt,
                                      "cited": (fm or {}).get("evidence") or [], "available": [e["id"]],
                                      "prompt_tokens": len(o.prompt_token_ids)}, ensure_ascii=False) + "\n")
+        pint = {}
         with open(os.path.join(out, "raw_junction.jsonl"), "w") as fh:
             for j, o in zip(cands, j_out):
-                txt = o.outputs[0].text
-                fm = W.parse_json(txt) or {}
-                v = str(fm.get(j["id"], "")).lower()
-                verdicts[j["id"]] = v if v in ("intersection", "alley", "none") else "unparsed"
-                fh.write(json.dumps({"id": j["id"], "verdict": verdicts[j["id"]], "answer": txt}) + "\n")
-        json.dump(verdicts, open(os.path.join(out, "junction_verdicts.json"), "w"), indent=0)
-        typ = {"intersection": "intersection", "alley": "minor_access"}
-        conf_events = [(j["id"], j["t"], typ[verdicts[j["id"]]], j["chain"]) for j in cands
-                       if verdicts.get(j["id"]) in typ]
+                probs = first_token_probs(o.outputs[0])
+                pint[j["id"]] = probs
+                fh.write(json.dumps({"id": j["id"], "answer": o.outputs[0].text, "p": probs}) + "\n")
+        conf_events = junction_events(cands, pint, a.junction_thr)
+    if a.vlm != "none":
+        json.dump({j: (t, ty) for j, t, ty, _ in conf_events}, open(os.path.join(out, "junction_verdicts.json"), "w"),
+                  indent=0)
     preds = assemble(events, sign_forms, conf_events, out, applies_default="yes" if a.vlm == "none" else None)
     json.dump(preds, open(os.path.join(out, "preds.json"), "w"), indent=1)
     print("RUN_DONE", len(events), "sign events", len(conf_events), "confirmed events", len(preds), "predictions")
