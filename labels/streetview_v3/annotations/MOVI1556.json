@@ -37,7 +37,10 @@
    "pass_frame_confidence": "medium",
    "label_source": "sonnet-proposal (needs human check)",
    "pass_frame_leave_image": 1880,
-   "pass_source": "leave_image"
+   "pass_source": "leave_image",
+   "pole": "p2",
+   "position": "top",
+   "side": "median"
   },
   {
    "id": "n1",
@@ -77,7 +80,10 @@
     "reason": "added by agent C"
    },
    "pass_frame_leave_image": 1868,
-   "pass_source": "human"
+   "pass_source": "human",
+   "pole": "B",
+   "position": "top (70)",
+   "side": "right"
   },
   {
    "id": "n2",
@@ -117,8 +123,210 @@
     "reason": "added by agent C; P.130 vs P.131a inferred"
    },
    "pass_frame_leave_image": 1868,
-   "pass_source": "human"
+   "pass_source": "human",
+   "pole": "B",
+   "position": "2nd (blue disc)",
+   "side": "right"
+  },
+  {
+   "id": "s1",
+   "sign": "P.117",
+   "sign_frame": 40,
+   "frame_start": 55,
+   "pass_source": "model",
+   "pole": "g0",
+   "position": "left disc on underpass face",
+   "side": "overhead",
+   "supplements_observed": [
+    "white plate beside it, unreadable"
+   ],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "Mounted on the tunnel portal face, ahead of ego | f0-45 zoom"
+   },
+   "code_confidence": "high",
+   "code_alt": null,
+   "confidence": "medium",
+   "note": "NEW (t1). Red ring with height arrows and number ~4.5. Ego enters the tunnel f50.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E1",
+   "faces": "ego carriageway entering the tunnel (4.x m clearance)"
+  },
+  {
+   "id": "s2",
+   "sign": "P.127",
+   "sign_frame": 1260,
+   "frame_start": 1610,
+   "pass_source": "model",
+   "pole": "A",
+   "position": "top (70)",
+   "side": "right",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "Pole at the right of ego carriageway, f1100-1580"
+   },
+   "code_confidence": "high",
+   "code_alt": null,
+   "confidence": "medium",
+   "note": "NEW (t8,t19). Reads 70. Same triplet as pole B (existing n1/n2). Slow queue so pass is approx (last det f1578 + ~30).",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E1",
+   "end": {
+    "clip": "MOVI1556",
+    "frame": 1722,
+    "reason": "intersection",
+    "evidence": "signalised junction with crosswalk at the bottom edge f1720; ego creeps in a queue from f1300"
+   }
+  },
+  {
+   "id": "s3",
+   "sign": "P.130",
+   "sign_frame": 1260,
+   "frame_start": 1610,
+   "pass_source": "model",
+   "pole": "A",
+   "position": "2nd (blue disc)",
+   "side": "right",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "same pole"
+   },
+   "code_confidence": "low",
+   "code_alt": "P.131a",
+   "confidence": "low",
+   "note": "NEW (t5). Blue disc with red ring.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E1",
+   "end": {
+    "clip": "MOVI1556",
+    "frame": 1722,
+    "reason": "intersection",
+    "evidence": "as pole A top"
+   },
+   "needs_human": true
+  },
+  {
+   "id": "s4",
+   "sign": "P.106a",
+   "sign_frame": 1260,
+   "frame_start": 1610,
+   "pass_source": "model",
+   "pole": "A",
+   "position": "3rd (red-ring disc with slash)",
+   "side": "right",
+   "supplements_observed": [
+    "red plate CAM + text"
+   ],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "same pole"
+   },
+   "code_confidence": "low",
+   "code_alt": "P.104",
+   "confidence": "low",
+   "note": "NEW (t13,t6,t29). Same slash + vehicles disc as MOVI1555 p7.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E1",
+   "faces": "ego road ahead",
+   "needs_human": true
+  },
+  {
+   "id": "s5",
+   "sign": "P.124a",
+   "sign_frame": 1708,
+   "frame_start": 1740,
+   "pass_source": "model",
+   "pole": "g1",
+   "position": "right end of gantry",
+   "side": "overhead",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "Disc hangs on the traffic-light gantry over the junction | f1660-1704"
+   },
+   "code_confidence": "low",
+   "code_alt": "P.124b",
+   "confidence": "low",
+   "note": "NEW (t42,t46; detector said P.127). Red ring with U-turn arrow and slash at right of gantry; ego goes straight.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E1",
+   "junction": {
+    "clip": "MOVI1556",
+    "frame": 1725,
+    "evidence": "signalised junction under the gantry; stop line / crosswalk ~f1720-1730"
+   },
+   "ego_maneuver": "straight",
+   "needs_human": true
+  },
+  {
+   "id": "s6",
+   "sign": "P.106a",
+   "sign_frame": 1860,
+   "frame_start": 1888,
+   "pass_source": "model",
+   "pole": "B",
+   "position": "3rd (red-ring disc with slash)",
+   "side": "right",
+   "supplements_observed": [
+    "red plate CAM + text"
+   ],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "same pole"
+   },
+   "code_confidence": "low",
+   "code_alt": "P.104",
+   "confidence": "low",
+   "note": "NEW (t58,t62). Same triplet.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E1",
+   "faces": "ego road ahead",
+   "needs_human": true
+  },
+  {
+   "id": "s7",
+   "sign": "P.123b",
+   "sign_frame": 3764,
+   "frame_start": 3790,
+   "pass_source": "model",
+   "pole": "q",
+   "position": "top",
+   "side": "right",
+   "supplements_observed": [
+    "plate \"120 m\" (distance to the junction)"
+   ],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "Right-side pole before the junction"
+   },
+   "code_confidence": "low",
+   "code_alt": "P.123a",
+   "confidence": "medium",
+   "note": "NEW (t68). Warning triangle (curve) under the plate (not recorded). Arrow bend direction ambiguous: here reads bent to right, in MOVI1557 the same disc looks bent to left. Lead should compare with MOVI1557 q.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E1",
+   "junction": {
+    "clip": "MOVI1557",
+    "frame": 1806,
+    "evidence": "junction where the same pole shows at MOVI1557 f1700-1830 (t6); ego held in a long queue f3800 -> MOVI1557 f1800"
+   },
+   "ego_maneuver": "straight",
+   "needs_human": true
   }
  ],
- "events": []
+ "events": [],
+ "inventory": {
+  "false_candidates": [
+   "t45",
+   "t67",
+   "t70"
+  ],
+  "other_signs_seen": [
+   "blue lane arrow gantry f1660-1704 with countdown timers (guide)",
+   "f3760 yellow curve warning triangle under plate"
+  ],
+  "notes": "t45 light, t67/t70 = yellow triangle. f2000-3600 of MOVI1556 not sampled. Existing n1/n2 ends point into MOVI1557 f1830."
+ }
 }

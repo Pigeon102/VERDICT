@@ -36,7 +36,10 @@
    },
    "label_source": "sonnet-proposal (needs human check)",
    "pass_frame_leave_image": 3440,
-   "pass_source": "leave_image"
+   "pass_source": "leave_image",
+   "pole": "p6",
+   "position": "top",
+   "side": "median"
   },
   {
    "id": "r3",
@@ -71,7 +74,10 @@
    },
    "label_source": "sonnet-proposal (needs human check)",
    "pass_frame_leave_image": 3405,
-   "pass_source": "human"
+   "pass_source": "human",
+   "pole": "p7",
+   "position": "top",
+   "side": "right"
   },
   {
    "id": "r4",
@@ -114,8 +120,317 @@
     }
    ],
    "pass_frame_leave_image": 2276,
-   "pass_source": "human"
+   "pass_source": "human",
+   "pole": "p3",
+   "position": "top",
+   "side": "right"
+  },
+  {
+   "id": "s1",
+   "sign": "P.123b",
+   "sign_frame": 1300,
+   "frame_start": null,
+   "pass_source": "model",
+   "pole": "p1",
+   "position": null,
+   "side": "right",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "ring with right-hooked arrow + slash on the right-corner pole of the junction with the pink corner building; seen from far away during a long red-light queue (f900-1850) | ring with right-hooked arrow + slash on the right-corner pole of the junction with the pink corner building; seen from far away during a long red-light queue (f900-1850)"
+   },
+   "code_confidence": "low",
+   "code_alt": "P.124a",
+   "confidence": "low",
+   "note": "Far pole, 25px; the glyph is an up-right hook arrow. Detector tracks t0/t5/t12/t14/t29 (P.124a/P.137) are the same ring. Probably the same pole as s2 (truck ring + lane panel) once near.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E2",
+   "junction": {
+    "clip": "MOVI1571",
+    "frame": 2170,
+    "evidence": "ego crosses the stop line/crosswalk of this junction ~f2140-2200 (existing r4 end region); ego continues straight"
+   },
+   "ego_maneuver": "straight",
+   "needs_human": true
+  },
+  {
+   "id": "s2",
+   "sign": "P.106a",
+   "sign_frame": 2124,
+   "frame_start": 2184,
+   "pass_source": "model",
+   "pole": "p2",
+   "position": "top",
+   "side": "right",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "no-truck ring above blue lane-allocation panel on the right-corner pole after the stop line | no-truck ring above blue lane-allocation panel on the right-corner pole after the stop line"
+   },
+   "code_confidence": "medium",
+   "code_alt": "P.103a",
+   "confidence": "low",
+   "note": "Ego is a car; ban concerns trucks. Pole passes at ~f2190-2200.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E2",
+   "end": {
+    "clip": "MOVI1572",
+    "frame": 600,
+    "reason": "intersection",
+    "evidence": "assumed same segment as r3 (next junction MOVI1572 ~f590)"
+   },
+   "needs_human": true
+  },
+  {
+   "id": "s3",
+   "sign": "R.415a",
+   "sign_frame": 2124,
+   "frame_start": 2184,
+   "pass_source": "model",
+   "pole": "p2",
+   "position": "2nd",
+   "side": "right",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "blue rectangular panel with car and truck icons under the ring | blue rectangular panel with car and truck icons under the ring"
+   },
+   "code_confidence": "low",
+   "code_alt": "R.412",
+   "confidence": "low",
+   "note": "Not readable (7-10px glyph).",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E2",
+   "end": {
+    "clip": "MOVI1572",
+    "frame": 600,
+    "reason": "intersection",
+    "evidence": "assumed segment same as s2"
+   },
+   "review": {
+    "decision": "exclude",
+    "reason": "lane-level sign (future work)",
+    "by": "inventory-merge"
+   },
+   "needs_human": true
+  },
+  {
+   "id": "s4",
+   "sign": "P.137",
+   "sign_frame": 2310,
+   "frame_start": 2345,
+   "pass_source": "model",
+   "pole": "p4",
+   "position": null,
+   "side": "right",
+   "supplements_observed": [
+    "red plate with text, unreadable"
+   ],
+   "applies_to_ego_road": {
+    "value": "unsure",
+    "evidence": "ring with a black T (two horizontal arrowheads) and a red plate with text below, on the next right pole | ring with a black T (two horizontal arrowheads) and a red plate with text below, on the next right pole"
+   },
+   "code_confidence": "low",
+   "code_alt": "P.124a",
+   "confidence": "low",
+   "note": "T-shaped glyph with arrows left/right matches P.137 (no left or right turn). Plate red text: unreadable.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E2",
+   "junction": {
+    "clip": "MOVI1571",
+    "frame": 2780,
+    "evidence": "assumed the big junction at f2720-2790 (ego straight)"
+   },
+   "ego_maneuver": "straight",
+   "needs_human": true
+  },
+  {
+   "id": "s5",
+   "sign": "P.123b",
+   "sign_frame": 3252,
+   "frame_start": 3270,
+   "pass_source": "model",
+   "pole": "p5",
+   "position": null,
+   "side": "right",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "ring with arrow bending right + slash on the right-corner pole at the signalised junction ahead | ring with arrow bending right + slash on the right-corner pole at the signalised junction ahead"
+   },
+   "code_confidence": "medium",
+   "code_alt": "P.124a",
+   "confidence": "medium",
+   "note": "Detector t54/t56 (P.127/P.123b). A small P.102 disc is visible further right at f3270-3290 low on a post (faces the cross street, ignored).",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E2",
+   "junction": {
+    "clip": "MOVI1571",
+    "frame": 3310,
+    "evidence": "ego crosses the crosswalk/stop line f3290-3330"
+   },
+   "ego_maneuver": "straight"
+  },
+  {
+   "id": "s6",
+   "sign": "P.131a",
+   "sign_frame": 3380,
+   "frame_start": 3420,
+   "pass_source": "model",
+   "pole": "p6",
+   "position": "2nd",
+   "side": "median",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "unsure",
+    "evidence": "blue disc with a diagonal bar under the no-entry sign on the median pole | blue disc with a diagonal bar under the no-entry sign on the median pole"
+   },
+   "code_confidence": "low",
+   "code_alt": "P.130",
+   "confidence": "low",
+   "note": "Blue disc with white diagonal; red rim not visible (backlit). Governs which side? Facing ego so probably ego carriageway.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E2",
+   "end": {
+    "clip": "MOVI1572",
+    "frame": 600,
+    "reason": "intersection",
+    "evidence": "assumed same segment as r3"
+   },
+   "needs_human": true
+  },
+  {
+   "id": "s7",
+   "sign": "P.131a",
+   "sign_frame": 3395,
+   "frame_start": 3447,
+   "pass_source": "model",
+   "pole": "p7",
+   "position": "2nd",
+   "side": "right",
+   "supplements_observed": [
+    "plate, unreadable"
+   ],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "second disc on the same plate strip | second disc on the same plate strip"
+   },
+   "code_confidence": "low",
+   "code_alt": "P.130",
+   "confidence": "low",
+   "note": "Interior not resolved.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E2",
+   "end": {
+    "clip": "MOVI1572",
+    "frame": 600,
+    "reason": "intersection",
+    "evidence": "existing end kept"
+   },
+   "needs_human": true,
+   "possible_duplicate_of": [
+    "s6"
+   ]
+  },
+  {
+   "id": "s8",
+   "sign": "R.415a",
+   "sign_frame": 3380,
+   "frame_start": 3447,
+   "pass_source": "model",
+   "pole": "p7",
+   "position": "3rd",
+   "side": "right",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "blue panel with car | motorbike | truck icons | blue panel with car | motorbike | truck icons"
+   },
+   "code_confidence": "medium",
+   "code_alt": "R.412",
+   "confidence": "medium",
+   "note": "Lane numbers unreadable.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E2",
+   "end": {
+    "clip": "MOVI1572",
+    "frame": 600,
+    "reason": "intersection",
+    "evidence": "same segment"
+   },
+   "review": {
+    "decision": "exclude",
+    "reason": "lane-level sign (future work)",
+    "by": "inventory-merge"
+   }
+  },
+  {
+   "id": "s9",
+   "sign": "P.106a",
+   "sign_frame": 3405,
+   "frame_start": 3440,
+   "pass_source": "model",
+   "pole": "p8",
+   "position": "top",
+   "side": "right",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "no-truck ring on a small pole just left of the p7 pole | no-truck ring on a small pole just left of the p7 pole"
+   },
+   "code_confidence": "medium",
+   "code_alt": "P.103a",
+   "confidence": "medium",
+   "note": "Detector t? not listed; seen f3395-3430 with a blue sign behind.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E2",
+   "end": {
+    "clip": "MOVI1572",
+    "frame": 600,
+    "reason": "intersection",
+    "evidence": "same segment"
+   }
+  },
+  {
+   "id": "s10",
+   "sign": "P.123a",
+   "sign_frame": 4122,
+   "frame_start": 4150,
+   "pass_source": "model",
+   "pole": "p9",
+   "position": null,
+   "side": "right",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "ring with left-hooked arrow + slash on right pole in front of a white wall, before the red-light junction | ring with left-hooked arrow + slash on right pole in front of a white wall, before the red-light junction"
+   },
+   "code_confidence": "medium",
+   "code_alt": "P.124a",
+   "confidence": "medium",
+   "note": "Detector t69 P.124a at f4114.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E2",
+   "junction": {
+    "clip": "MOVI1572",
+    "frame": 590,
+    "evidence": "ego crosses the crosswalk at ~f560-600 of MOVI1572 and continues straight"
+   },
+   "ego_maneuver": "straight"
   }
  ],
- "events": []
+ "events": [],
+ "inventory": {
+  "false_candidates": [
+   "t1",
+   "t45",
+   "t51",
+   "t67"
+  ],
+  "other_signs_seen": [
+   "f4200+ blue guide gantry ahead",
+   "f2230-2260 blue square lane-arrow info signs"
+  ],
+  "notes": "Dups: t0/t5/t12/t14/t29 = s1 (far ring, P.124a/P.137 by detector); t40/t41 = pole at 2124-2192 (s2/s4); t54/t56=s6; t62=s7; t64=s9. f0-2000 is a long queue at a red light. f3500-4100: no signs seen in samples every 100."
+ }
 }

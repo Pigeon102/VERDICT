@@ -1,0 +1,132 @@
+{
+ "clip": "MOVI1546",
+ "signs": [
+  {
+   "code": "P.124a",
+   "existing_id": null,
+   "pole": "p1",
+   "position": "only",
+   "side": "right",
+   "sign_frame": 62,
+   "pass_frame": 80,
+   "supplements": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "Disc faces ego on right side of narrow one-way street before the junction",
+    "evidence": "f20-75 zoom: red ring, U-turn arrow + slash"
+   },
+   "extent": {
+    "kind": "at_junction",
+    "junction": {
+     "clip": "MOVI1546",
+     "frame": 115,
+     "evidence": "narrow street ends at T-junction with the wide divided road at f110-120; ego emerges and turns right"
+    },
+    "ego_maneuver": "right"
+   },
+   "confidence": "medium",
+   "note": "NEW (t2). No-U-turn disc on red-white pole at right; pole at right edge by f75-80. Junction frame/maneuver approximate (ego appears to turn right onto main road)."
+  },
+  {
+   "code": "P.102",
+   "existing_id": "r1",
+   "pole": "p2",
+   "position": "top",
+   "side": "median",
+   "sign_frame": 462,
+   "pass_frame": 472,
+   "supplements": [],
+   "applies_to_ego_road": {
+    "value": "no",
+    "reason": "P.102 on a median head faces the opposite-direction carriageway; paired blue keep-right arrow below",
+    "evidence": "red no-entry disc over blue round arrow on median-end pole, left of ego road"
+   },
+   "extent": {
+    "kind": "road_entry",
+    "faces": "opposite carriageway entrance across the median opening (wrong-way entry)"
+   },
+   "confidence": "high",
+   "note": "Existing r1; agree (pole base leaves f466-476)"
+  },
+  {
+   "code": "P.102",
+   "existing_id": null,
+   "pole": "p3",
+   "position": "top",
+   "side": "right",
+   "sign_frame": 944,
+   "pass_frame": 962,
+   "supplements": [],
+   "applies_to_ego_road": {
+    "value": "no",
+    "reason": "P.102 on a median head faces the opposite-direction carriageway; paired blue keep-right arrow below",
+    "evidence": "red no-entry disc over blue round arrow on median-end pole, left of ego road"
+   },
+   "extent": {
+    "kind": "road_entry",
+    "faces": "opposite carriageway entrance across the median opening (wrong-way entry)"
+   },
+   "confidence": "medium",
+   "note": "NEW (t8,t9). P.102 over blue arrow on a T-bracket pole at the right front of the cross street while ego waits at junction (f752-954) and then turns left; pass approx (pole exits right ~f960)."
+  },
+  {
+   "code": "P.106a",
+   "existing_id": null,
+   "pole": "p4",
+   "position": "only",
+   "side": "right",
+   "sign_frame": 1070,
+   "pass_frame": 1100,
+   "supplements": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "Disc faces ego on the street ego enters (corner pole)",
+    "evidence": "f975-1096"
+   },
+   "extent": {
+    "kind": "road_entry",
+    "faces": "narrow street entered by ego after the left turn (trucks forbidden); disc first seen far at f975"
+   },
+   "confidence": "medium",
+   "note": "NEW (t14). Red ring no-trucks disc. The street is narrow (possibly a hem): lead may drop. Pole exits right ~f1100."
+  },
+  {
+   "code": "P.123b",
+   "existing_id": null,
+   "pole": "p5",
+   "position": "only",
+   "side": "right",
+   "sign_frame": 2870,
+   "pass_frame": 2892,
+   "supplements": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "Corner pole on right of ego road before the junction",
+    "evidence": "f2830-2885"
+   },
+   "extent": {
+    "kind": "at_junction",
+    "junction": {
+     "clip": "MOVI1546",
+     "frame": 2900,
+     "evidence": "ego enters the cross-street area at f2885-2900; crosswalk at f2930"
+    },
+    "ego_maneuver": "straight"
+   },
+   "confidence": "medium",
+   "note": "NEW (t23). Red ring, bent arrow to the right + slash, small car symbol at the bottom inside the disc (no right turn for cars). Ego appears to continue straight; pass approx.",
+   "code_confidence": "medium"
+  }
+ ],
+ "corrections_to_existing": [],
+ "false_candidates": [
+  "t3",
+  "t4"
+ ],
+ "other_signs_seen": [
+  "f98-110 blue disc with white up arrow (mandatory straight) t3,t4",
+  "blue keep-right arrows below P.102 (t5,t9)",
+  "f20-110 blue round sign far left (mandatory)"
+ ],
+ "notes": "t3 detector \"One way street\" = blue mandatory disc. Between f120 and f324 no regulatory signs seen in sampled frames."
+}

@@ -37,8 +37,84 @@
    "pass_frame_confidence": "low",
    "label_source": "sonnet-proposal (needs human check)",
    "pass_frame_leave_image": 2195,
-   "pass_source": "leave_image"
+   "pass_source": "leave_image",
+   "pole": "p2",
+   "position": "top",
+   "side": "median"
+  },
+  {
+   "id": "s1",
+   "sign": "P.102",
+   "sign_frame": 854,
+   "frame_start": 882,
+   "pass_source": "model",
+   "pole": "p1",
+   "position": "top",
+   "side": "median",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "no",
+    "evidence": "P.102 on a median head faces the opposite-direction carriageway; paired blue keep-right arrow below | red no-entry disc over blue round arrow on median-end pole, left of ego road"
+   },
+   "code_confidence": "high",
+   "code_alt": null,
+   "confidence": "high",
+   "note": "Median-head pole approaching from f716 (tracks t6,t8,t10,t11,t12,t13); P.102 over blue keep-right arrow. pass approx (last det 864 + ~18)",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E1",
+   "faces": "opposite carriageway entrance across the median opening (wrong-way entry)"
+  },
+  {
+   "id": "s2",
+   "sign": "P.102",
+   "sign_frame": 3400,
+   "frame_start": 3478,
+   "pass_source": "model",
+   "pole": "p3",
+   "position": "top",
+   "side": "median",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "no",
+    "evidence": "P.102 on a median head faces the opposite-direction carriageway; paired blue keep-right arrow below | red no-entry disc over blue round arrow on median-end pole, left of ego road"
+   },
+   "code_confidence": "high",
+   "code_alt": null,
+   "confidence": "high",
+   "note": "Median-head pole in front of pedestrian overpass; first seen far f2986 (t29), ego then stopped in traffic; P.102 clear f3400, arrow only in last frames (t33). pass approx",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E1",
+   "faces": "opposite carriageway entrance across the median opening (wrong-way entry)"
+  },
+  {
+   "id": "s3",
+   "sign": "P.102",
+   "sign_frame": 3862,
+   "frame_start": 3912,
+   "pass_source": "model",
+   "pole": "p4",
+   "position": "top",
+   "side": "median",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "no",
+    "evidence": "P.102 on a median head faces the opposite-direction carriageway; paired blue keep-right arrow below | red no-entry disc over blue round arrow on median-end pole, left of ego road"
+   },
+   "code_confidence": "high",
+   "code_alt": null,
+   "confidence": "medium",
+   "note": "Median-head pole tracked f3660-3894 (t35,t36,t37,t38,t42,t44) as ego creeps in traffic; P.102 over arrow; pass approx (last det 3894 + ~18)",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E1",
+   "faces": "opposite carriageway entrance across the median opening (wrong-way entry)"
   }
  ],
- "events": []
+ "events": [],
+ "inventory": {
+  "false_candidates": [],
+  "other_signs_seen": [
+   "blue keep-right arrow under each P.102 (t10,t12,t22,t33,t35,t42)"
+  ],
+  "notes": "All candidates are the P.102 + blue arrow median-head pairs."
+ }
 }

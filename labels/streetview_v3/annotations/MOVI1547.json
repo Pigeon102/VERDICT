@@ -48,7 +48,10 @@
     "reason": "added by agent D from q4_review group; checked against stills"
    },
    "pass_frame_leave_image": 1772,
-   "pass_source": "human"
+   "pass_source": "human",
+   "pole": "p1",
+   "position": "only",
+   "side": "right"
   },
   {
    "id": "m2",
@@ -88,8 +91,59 @@
     "reason": "added by agent D from q4_review group; checked against stills"
    },
    "pass_frame_leave_image": 3305,
-   "pass_source": "human"
+   "pass_source": "human",
+   "pole": "p2",
+   "position": "top (blue disc)",
+   "side": "right"
+  },
+  {
+   "id": "s1",
+   "sign": "P.131a",
+   "sign_frame": 3628,
+   "frame_start": 3640,
+   "pass_source": "model",
+   "pole": "p3",
+   "position": "only",
+   "side": "right",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "Right-side pole on ego street | f3600-3628 zoom"
+   },
+   "code_confidence": "low",
+   "code_alt": "P.130",
+   "confidence": "low",
+   "note": "NEW (t61). Blue disc with red ring on pole at right in busy street; dark/blurry, slash not visible; could be P.130. Pole gone by f3645. End is in the next clip.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E1",
+   "end": {
+    "clip": "MOVI1548",
+    "frame": 155,
+    "reason": "intersection",
+    "evidence": "signalised junction: ego crosses stop line ~f150-160 of MOVI1548 (green light, crosswalk at f160); no junction between f3640 of MOVI1547 and then seen in sampled frames f3700-4500"
+   },
+   "needs_human": true
   }
  ],
- "events": []
+ "events": [],
+ "inventory": {
+  "false_candidates": [
+   "t30",
+   "t36",
+   "t42",
+   "t43",
+   "t47",
+   "t48",
+   "t51",
+   "t52",
+   "t53",
+   "t54",
+   "t56",
+   "t57"
+  ],
+  "other_signs_seen": [
+   "yellow warning triangle (children) under p2 disc, f2916-3298"
+  ],
+  "notes": "Traffic lights ignored. t30,t36,t42,t43,t48,t52,t57 are \"intersection/pedestrian\" detector classes = the yellow W triangle under p2 (listed as false). t47,t51,t53,t54,t56 and t49,t59 are the p2 disc tracks (not false candidates; listed here only because they duplicate p2) - treat as same pole p2."
+ }
 }

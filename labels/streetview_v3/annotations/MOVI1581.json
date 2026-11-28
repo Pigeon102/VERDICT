@@ -36,7 +36,10 @@
    },
    "label_source": "sonnet-proposal (needs human check)",
    "pass_frame_leave_image": 1190,
-   "pass_source": "leave_image"
+   "pass_source": "leave_image",
+   "pole": "p3",
+   "position": "top",
+   "side": "median"
   },
   {
    "id": "r2",
@@ -79,7 +82,10 @@
     }
    ],
    "pass_frame_leave_image": 885,
-   "pass_source": "human"
+   "pass_source": "human",
+   "pole": "p1",
+   "position": "top",
+   "side": "right"
   },
   {
    "id": "m1",
@@ -119,7 +125,10 @@
     "reason": "degenerate: the human-corrected pass frame is after the end (very short zone)"
    },
    "pass_frame_leave_image": 3626,
-   "pass_source": "human"
+   "pass_source": "human",
+   "pole": "p4",
+   "position": "top",
+   "side": "right"
   },
   {
    "id": "m2",
@@ -159,8 +168,155 @@
     "reason": "added from q4_review (ego_road_missed) after viewing frames"
    },
    "pass_frame_leave_image": 4210,
-   "pass_source": "human"
+   "pass_source": "human",
+   "pole": "p5",
+   "position": "top",
+   "side": "right"
+  },
+  {
+   "id": "s1",
+   "sign": "P.130",
+   "sign_frame": 876,
+   "frame_start": 911,
+   "pass_source": "model",
+   "pole": "p1",
+   "position": "2nd",
+   "side": "right",
+   "supplements_observed": "second time plate under this disk, unreadable",
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "same pole as r2 | f860-876"
+   },
+   "code_confidence": "low",
+   "code_alt": "P.131a",
+   "confidence": "low",
+   "note": "second disk, slash type not resolvable",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E3",
+   "end": {
+    "clip": "MOVI1581",
+    "frame": 1290,
+    "reason": "intersection",
+    "evidence": "same as r2"
+   },
+   "needs_human": true,
+   "possible_duplicate_of": [
+    "r2"
+   ]
+  },
+  {
+   "id": "s2",
+   "sign": "P.123b",
+   "sign_frame": 1186,
+   "frame_start": 1215,
+   "pass_source": "model",
+   "pole": "p2",
+   "position": "top",
+   "side": "right",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "on right kerb in front of Goc Ca Phe shop, faces ego, red ring with right-bent arrow | f1166-1186 zoom"
+   },
+   "code_confidence": "medium",
+   "code_alt": "P.124d",
+   "confidence": "medium",
+   "note": "Detector said P.124a. Glyph is a single arrow bending right with slash. Twin: median pole at f1142-1170 carries P.102 + blue diagonal sign (that is existing r1), no turn ban twin seen on the median.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E3",
+   "junction": {
+    "clip": "MOVI1581",
+    "frame": 1290,
+    "evidence": "cross street/junction with crosswalk crossed at f~1290"
+   },
+   "ego_maneuver": "straight"
+  },
+  {
+   "id": "s3",
+   "sign": "R.415a",
+   "sign_frame": 3616,
+   "frame_start": 3655,
+   "pass_source": "model",
+   "pole": "p4",
+   "position": "2nd",
+   "side": "right",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "blue panel with car/motorbike icons per lane columns under the P.131a | f3606-3616 zoom"
+   },
+   "code_confidence": "medium",
+   "code_alt": "R.412a-h",
+   "confidence": "low",
+   "note": "3 columns with vehicle icons: looks like lane-by-vehicle combined sign",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E3",
+   "end": {
+    "clip": "MOVI1581",
+    "frame": 3640,
+    "reason": "intersection (same as P.131a, unverified)",
+    "evidence": "assumed"
+   },
+   "review": {
+    "decision": "exclude",
+    "reason": "lane-level sign (future work)",
+    "by": "inventory-merge"
+   },
+   "needs_human": true
+  },
+  {
+   "id": "s4",
+   "sign": "R.415a",
+   "sign_frame": 4206,
+   "frame_start": 4245,
+   "pass_source": "model",
+   "pole": "p5",
+   "position": "2nd",
+   "side": "right",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "same layout as p4: blue lane/vehicle panel below the P.131a | f4196-4206"
+   },
+   "code_confidence": "medium",
+   "code_alt": "R.412a-h",
+   "confidence": "low",
+   "note": "icons unreadable",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E3",
+   "end": {
+    "clip": "MOVI1582",
+    "frame": 45,
+    "reason": "intersection (same as m2, unverified)",
+    "evidence": "assumed"
+   },
+   "review": {
+    "decision": "exclude",
+    "reason": "lane-level sign (future work)",
+    "by": "inventory-merge"
+   },
+   "needs_human": true
   }
  ],
- "events": []
+ "events": [],
+ "inventory": {
+  "false_candidates": [
+   "t5",
+   "t8",
+   "t18",
+   "t21",
+   "t40",
+   "t51",
+   "t58",
+   "t60",
+   "t72",
+   "t76"
+  ],
+  "other_signs_seen": [
+   "f1142-1166 blue round diagonal-stripe sign on median pole under P.102 (t25,t34)",
+   "f1800-1830 back of a round sign on median island (faces away)",
+   "f1550 f3450 junction road arrows"
+  ],
+  "notes": "t14,t15 = p1; t25,t28,t32,t33,t34,t35 = median pole p3; t31 = p2; t73,t76 (t72) = p4; t80 = p5. Stride-250 scan found no other signs. p3 (t25/t34) blue sign is a mandatory pass-obstacle arrow, not recorded."
+ }
 }

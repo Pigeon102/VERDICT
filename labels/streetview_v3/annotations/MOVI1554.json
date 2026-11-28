@@ -48,8 +48,20 @@
     "reason": "out_of_scope_private: 5 km/h sign on a movable stand at a parking-lot exit, not a fixed public-road sign"
    },
    "pass_frame_leave_image": 3198,
-   "pass_source": "leave_image+28"
+   "pass_source": "leave_image+28",
+   "pole": "t1",
+   "position": "only",
+   "side": "left"
   }
  ],
- "events": []
+ "events": [],
+ "inventory": {
+  "false_candidates": [
+   "t15"
+  ],
+  "other_signs_seen": [
+   "t15 f4158-4198 blue lane-allocation board (guide)"
+  ],
+  "notes": "t4,t6 = tripod 5km/h disc (listed under sign t1, not false). Lead decides whether a temporary tripod sign counts."
+ }
 }

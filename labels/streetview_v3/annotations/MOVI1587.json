@@ -59,7 +59,10 @@
     }
    ],
    "pass_frame_leave_image": 776,
-   "pass_source": "human"
+   "pass_source": "human",
+   "pole": "p2",
+   "position": "top",
+   "side": "right"
   },
   {
    "id": "r3",
@@ -149,7 +152,10 @@
     "end_ok": "?",
     "applies_ok": "y",
     "fix_note": "chưa qua đc biển?"
-   }
+   },
+   "pole": "p1",
+   "position": "top",
+   "side": "right"
   },
   {
    "id": "m2",
@@ -196,8 +202,144 @@
     "end_ok": "y",
     "applies_ok": "y",
     "fix_note": ""
+   },
+   "pole": "p4",
+   "position": "top",
+   "side": "right"
+  },
+  {
+   "id": "s1",
+   "sign": "P.131a",
+   "sign_frame": 650,
+   "frame_start": 690,
+   "pass_source": "model",
+   "pole": "p1",
+   "position": "2nd",
+   "side": "right",
+   "supplements_observed": "plate, unreadable",
+   "applies_to_ego_road": {
+    "value": "unsure",
+    "evidence": "second disc on the same pole | f660 zoom"
+   },
+   "code_confidence": "low",
+   "code_alt": "P.130",
+   "confidence": "low",
+   "note": "second stacked disc; code unresolved (P.131a vs P.130)",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E3",
+   "end": {
+    "clip": "MOVI1587",
+    "frame": 1712,
+    "reason": "intersection",
+    "evidence": "as above"
+   },
+   "needs_human": true,
+   "possible_duplicate_of": [
+    "m1"
+   ]
+  },
+  {
+   "id": "s2",
+   "sign": "P.123a",
+   "sign_frame": 1630,
+   "frame_start": 1675,
+   "pass_source": "model",
+   "pole": "p3",
+   "position": "top",
+   "side": "right",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "right kerb before the signalised junction | f1596-1632 zoom: red ring, arrow bending left with slash"
+   },
+   "code_confidence": "medium",
+   "code_alt": "P.123a",
+   "confidence": "medium",
+   "note": "detector gave P.103a/P.123a/P.137/P.124a/P.127 (all the same disc). Not in existing.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E3",
+   "junction": {
+    "clip": "MOVI1587",
+    "frame": 1712,
+    "evidence": "stop line/crosswalk of the junction at f~1712"
+   },
+   "ego_maneuver": "straight"
+  },
+  {
+   "id": "s3",
+   "sign": "P.123b",
+   "sign_frame": 3406,
+   "frame_start": 3440,
+   "pass_source": "model",
+   "pole": "p5",
+   "position": "top",
+   "side": "right",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "right kerb at the blue-wall corner before signalised junction | f3406 t186: red ring, right-bent arrow with slash"
+   },
+   "code_confidence": "high",
+   "code_alt": null,
+   "confidence": "high",
+   "note": "t176/t180 = same pole from afar. Not in existing.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E3",
+   "junction": {
+    "clip": "MOVI1588",
+    "frame": 230,
+    "evidence": "ego queues at red f3500-1588 f150 and crosses the zebra/stop line at MOVI1588 f~200-240"
+   },
+   "ego_maneuver": "straight"
+  },
+  {
+   "id": "s4",
+   "sign": "P.131a",
+   "sign_frame": 4000,
+   "frame_start": 4500,
+   "pass_source": "model",
+   "pole": "p6",
+   "position": "top",
+   "side": "right",
+   "supplements_observed": "plate, unreadable",
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "right kerb across the junction (far corner) | t196/t201 sheets: disc + plate"
+   },
+   "code_confidence": "high",
+   "code_alt": null,
+   "confidence": "medium",
+   "note": "Continues into MOVI1588: existing MOVI1588 r1 (sf 0) / r2 (sf 282, pf 368). Seen from f3558 through f4498 (ego waits at red light); pass frame is in MOVI1588 f365.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E3",
+   "end": {
+    "clip": "MOVI1588",
+    "frame": 745,
+    "reason": "intersection",
+    "evidence": "existing MOVI1588 r1/r2 end"
    }
   }
  ],
- "events": []
+ "events": [],
+ "inventory": {
+  "false_candidates": [
+   "t98",
+   "t101",
+   "t115",
+   "t124",
+   "t148",
+   "t158",
+   "t161",
+   "t163",
+   "t164",
+   "t190",
+   "t88",
+   "t99"
+  ],
+  "other_signs_seen": [
+   "f1850,f2904 yellow school-children warning triangle below the P.131a (t164, t163)",
+   "f3420 f3700 back of round grey signs on left pole (face away)"
+  ],
+  "notes": "Fixed candidate groups: t33/t21/t64/t65 (r2 pole), t58/t60 (pole p1), t67/t69/t70/t78/t79/t84/t85 (P.123a pole p3), t94/t99/t104/t107/t113/t114/t117/t122/t129/t136/t137/t140/t141/t144 (p4), t176/t180/t186 (p5), t196/t201 (p6). I list the sub-tracks that are the same sign as false only in the sense 'not additional signs'. t94-t141 are far views of the p4 pole (ego queued f1700-2560). Chain 1586->1587->1588 continuous."
+ }
 }

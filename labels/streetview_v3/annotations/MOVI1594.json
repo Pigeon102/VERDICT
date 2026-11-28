@@ -36,7 +36,10 @@
    },
    "label_source": "sonnet-proposal (needs human check)",
    "pass_frame_leave_image": 592,
-   "pass_source": "leave_image"
+   "pass_source": "leave_image",
+   "pole": "pMed4",
+   "position": "top",
+   "side": "median"
   },
   {
    "id": "r2",
@@ -86,7 +89,10 @@
     "end_ok": "y",
     "applies_ok": "y",
     "fix_note": "thiếu biển"
-   }
+   },
+   "pole": "pR4",
+   "position": "top",
+   "side": "right"
   },
   {
    "id": "m1",
@@ -126,8 +132,72 @@
     "reason": "added from q4_review (ego_road_missed) after viewing frames"
    },
    "pass_frame_leave_image": 3400,
-   "pass_source": "leave_image+28"
+   "pass_source": "leave_image+28",
+   "pole": "pR5",
+   "position": "top",
+   "side": "right"
+  },
+  {
+   "id": "s1",
+   "sign": "P.102",
+   "sign_frame": 4175,
+   "frame_start": 4195,
+   "pass_source": "model",
+   "pole": "bar1",
+   "position": "single",
+   "side": "right",
+   "supplements_observed": "none; the same barricade carries a blue left arrow disk and an orange road-works warning triangle (not recorded)",
+   "applies_to_ego_road": {
+    "value": "no",
+    "evidence": "temporary red no-entry disk on a movable metal barricade behind a parked yellow vacuum truck on the right edge: it closes the work area / manhole, not a street; ego passes on the left | f4140-4195 crops"
+   },
+   "code_confidence": "low",
+   "code_alt": null,
+   "confidence": "low",
+   "note": "Temporary sign; a negative example for the applies-to-ego test. Not a permanent pole sign.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E4",
+   "faces": "the road-works area on the right kerb (temporary)",
+   "needs_human": true
+  },
+  {
+   "id": "s2",
+   "sign": "P.102",
+   "sign_frame": 4440,
+   "frame_start": 4485,
+   "pass_source": "model",
+   "pole": "pMed5",
+   "position": "top",
+   "side": "median",
+   "supplements_observed": "none; blue keep-right arrow under it (not recorded)",
+   "applies_to_ego_road": {
+    "value": "no",
+    "evidence": "no-entry disk on the median nose at the stop line of the next signalised junction, faces ego, forbids entering the opposite carriageway | f4301-4514 crops"
+   },
+   "code_confidence": "high",
+   "code_alt": null,
+   "confidence": "medium",
+   "note": "t63, t67, t68 are this pole (t63 far range, t68 blue arrow). Pole base passes the hood at about f4485.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E4",
+   "faces": "entry into the opposite-direction carriageway behind the median fence"
   }
  ],
- "events": []
+ "events": [],
+ "inventory": {
+  "false_candidates": [
+   "t12",
+   "t58",
+   "t59",
+   "t68",
+   "t78"
+  ],
+  "other_signs_seen": [
+   "f4086-4140 blue square bus-stop sign on the right (guide)",
+   "f4301-4430 blue guide boards and small round blue arrows far ahead (guide/mandatory)",
+   "f4172-4195 orange road-works warning triangle on the barricade (W)",
+   "t1,t13,t31,t45 traffic lights, no sheet"
+  ],
+  "notes": "f700-2200 ego follows a white VinFast with no signs on a tree-lined street; no regulatory signs seen in f620-2150 (sampled every 100 frames). The two P.131a poles (pR4/pR5) and the one before the junction are the existing labels; I found no second disk on pR4 despite the human note 'thieu bien' on r2 (which may refer to the median P.102 pole pMed4 now added as r1, or to the pair at 1593)."
+ }
 }

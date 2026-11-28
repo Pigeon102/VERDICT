@@ -54,8 +54,85 @@
     "end_ok": "n",
     "applies_ok": "y",
     "fix_note": ""
-   }
+   },
+   "pole": "p2",
+   "position": "top",
+   "side": "right"
+  },
+  {
+   "id": "s1",
+   "sign": "P.131a",
+   "sign_frame": 46,
+   "frame_start": 70,
+   "pass_source": "model",
+   "pole": "p1",
+   "position": null,
+   "side": "right",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "disc above a blue plate on the far-right corner pole of the signalised junction, ego stopped at/crossing the stop line at f50-75 | disc above a blue plate on the far-right corner pole of the signalised junction, ego stopped at/crossing the stop line at f50-75"
+   },
+   "code_confidence": "low",
+   "code_alt": "P.130",
+   "confidence": "low",
+   "note": "Disc shows blue with a slash, tiny/overexposed (detector t2 P.130 weak). Blue camera/info plate below.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E2",
+   "end": {
+    "clip": "MOVI1567",
+    "frame": 75,
+    "reason": "intersection",
+    "evidence": "pole stands at the stop line of the junction ego crosses ~f70-100; zone ends immediately at the junction"
+   },
+   "needs_human": true
+  },
+  {
+   "id": "s2",
+   "sign": "P.124a",
+   "sign_frame": 4499,
+   "frame_start": null,
+   "pass_source": "model",
+   "pole": "p3",
+   "position": null,
+   "side": "median",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "unsure",
+    "evidence": "ring with a bent arrow and slash at the far side of the next signalised junction (median head); ego is stopped in the queue at a red light | ring with a bent arrow and slash at the far side of the next signalised junction (median head); ego is stopped in the queue at a red light"
+   },
+   "code_confidence": "low",
+   "code_alt": "P.123a",
+   "confidence": "low",
+   "note": "Seen f4420-4499 of MOVI1567 and MOVI1568 f0-60 through trees, then hidden; arrow shape unreadable. pass_frame not observable. Could be a no U-turn on the median head.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E2",
+   "junction": {
+    "clip": "MOVI1568",
+    "frame": 560,
+    "evidence": "ego crosses the junction (green at f450-520, stop line ~f540-560 in MOVI1568) and passes the median head ~f600"
+   },
+   "ego_maneuver": "straight",
+   "needs_human": true
   }
  ],
- "events": []
+ "events": [],
+ "inventory": {
+  "false_candidates": [
+   "t0",
+   "t12",
+   "t13",
+   "t19",
+   "t27",
+   "t35",
+   "t38",
+   "t40"
+  ],
+  "other_signs_seen": [
+   "f215-250 orange triangular warning sign and blue lane-arrow panel on s2 pole",
+   "f30-60 blue square info plate on s1 pole",
+   "f2100-3000 distant small red ring at the far junction (too small to classify, no frame closer in this clip)"
+  ],
+  "notes": "Long traffic jam f700-4400 with no regulatory sign visible on the right side in samples (every 150-200 frames). "
+ }
 }

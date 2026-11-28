@@ -1,0 +1,17 @@
+{
+ "format": "verdict-annotations/2",
+ "ontology_version": "0.3",
+ "video": {
+  "file": "MOVI1536.mp4"
+ },
+ "annotator": "sonnet-inventory-E",
+ "regulations": [],
+ "events": [],
+ "inventory": {
+  "false_candidates": [
+   "t35"
+  ],
+  "other_signs_seen": [],
+  "notes": "t4 is a red traffic light (ignored). t35 Low Clearance = glare/building, not a sign. No regulatory signs found among candidates; only detector-driven coverage."
+ }
+}

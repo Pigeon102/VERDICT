@@ -1,0 +1,208 @@
+{
+ "clip": "MOVI1580",
+ "signs": [
+  {
+   "code": "P.124a",
+   "code_confidence": "low",
+   "code_alt": "P.124b",
+   "existing_id": null,
+   "pole": "p0",
+   "position": "top",
+   "side": "median",
+   "sign_frame": 1040,
+   "pass_frame": 1090,
+   "supplements": null,
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "on the fence/median left of ego, face towards ego, for the big signalised junction ahead",
+    "evidence": "f1000-1040 zoom: red ring, U-turn style symbol (same glyph as MOVI1578 f2430-2500 and f1830)"
+   },
+   "extent": {
+    "junction": {
+     "clip": "MOVI1580",
+     "frame": 2300,
+     "evidence": "ego queues at red light f1300-2250 and crosses the stop line at f~2290 (crosswalk f2330)"
+    },
+    "ego_maneuver": "straight"
+   },
+   "confidence": "low",
+   "note": "Glyph blurry. The pair of round signs seen from behind at f1300-1950 on the far median (grey backs) face away from ego, not recorded."
+  },
+  {
+   "code": "P.130",
+   "code_confidence": "medium",
+   "code_alt": "P.131a",
+   "existing_id": "r1",
+   "pole": "p1",
+   "position": "top",
+   "side": "right",
+   "sign_frame": 2846,
+   "pass_frame": 2901,
+   "supplements": "time plate under the disk, 2 lines like '6:00-14:00 / 20:00-?', unreadable",
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "right kerb of ego road in front of OCB bank",
+    "evidence": "f2826-2850 pole with two disks"
+   },
+   "extent": {
+    "end": {
+     "clip": "MOVI1580",
+     "frame": 3158,
+     "reason": "intersection",
+     "evidence": "existing: crossing at f~3150; new sign p2 at f3170"
+    }
+   },
+   "confidence": "medium",
+   "note": "Top disk looks like X (P.130). Pole cut by image top edge at f2856 so the top disk is best seen f2826-2838."
+  },
+  {
+   "code": "P.131a",
+   "code_confidence": "low",
+   "code_alt": "P.130",
+   "existing_id": null,
+   "pole": "p1",
+   "position": "2nd",
+   "side": "right",
+   "sign_frame": 2846,
+   "pass_frame": 2901,
+   "supplements": "second time plate under this disk, 2 lines, unreadable",
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "same pole as r1",
+    "evidence": "f2838-2866"
+   },
+   "extent": {
+    "end": {
+     "clip": "MOVI1580",
+     "frame": 3158,
+     "reason": "intersection",
+     "evidence": "same as r1"
+    }
+   },
+   "confidence": "low",
+   "note": "Single thin slash seen on this disk (f2856-2866) so P.131a; seen larger and clearly single-slash with plate in MOVI1581 f3616 P.131a. detector votes P.130."
+  },
+  {
+   "code": "P.130",
+   "code_confidence": "low",
+   "code_alt": "P.131a",
+   "existing_id": null,
+   "pole": "p2",
+   "position": "top",
+   "side": "right",
+   "sign_frame": 3190,
+   "pass_frame": 3240,
+   "supplements": "time plate, unreadable",
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "right kerb at Kaico coffee, new zone after junction",
+    "evidence": "f3170-3205"
+   },
+   "extent": {
+    "end": {
+     "clip": "MOVI1580",
+     "frame": 3720,
+     "reason": "intersection",
+     "evidence": "straight street f3240-3600; crosswalk of a cross street at f3650-3730 (street opens left and right), ego crosses ~f3720; another no-park pole (m1) right after it"
+    }
+   },
+   "confidence": "low",
+   "note": "Not in existing labels."
+  },
+  {
+   "code": "P.130",
+   "code_confidence": "low",
+   "code_alt": "P.131a",
+   "existing_id": null,
+   "pole": "p2",
+   "position": "2nd",
+   "side": "right",
+   "sign_frame": 3190,
+   "pass_frame": 3240,
+   "supplements": "time plate, unreadable",
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "same pole",
+    "evidence": "f3190"
+   },
+   "extent": {
+    "end": {
+     "clip": "MOVI1580",
+     "frame": 3720,
+     "reason": "intersection",
+     "evidence": "same as p2 top"
+    }
+   },
+   "confidence": "low",
+   "note": "two disks each with own plate"
+  },
+  {
+   "code": "P.130",
+   "code_confidence": "medium",
+   "code_alt": "P.131a",
+   "existing_id": "m1",
+   "pole": "p3",
+   "position": "top",
+   "side": "right",
+   "sign_frame": 3800,
+   "pass_frame": 3880,
+   "supplements": "time plate, unreadable",
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "right kerb",
+    "evidence": "f3732-3830"
+   },
+   "extent": {
+    "end": {
+     "clip": "MOVI1581",
+     "frame": 615,
+     "reason": "intersection",
+     "evidence": "existing"
+    }
+   },
+   "confidence": "medium",
+   "note": "existing m1; pole carries two disks"
+  },
+  {
+   "code": "P.130",
+   "code_confidence": "low",
+   "code_alt": "P.131a",
+   "existing_id": null,
+   "pole": "p3",
+   "position": "2nd",
+   "side": "right",
+   "sign_frame": 3830,
+   "pass_frame": 3880,
+   "supplements": "time plate, unreadable",
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "same pole as m1",
+    "evidence": "f3830"
+   },
+   "extent": {
+    "end": {
+     "clip": "MOVI1581",
+     "frame": 615,
+     "reason": "intersection",
+     "evidence": "same as m1"
+    }
+   },
+   "confidence": "low",
+   "note": "second disk"
+  }
+ ],
+ "corrections_to_existing": [],
+ "false_candidates": [
+  "t3",
+  "t5",
+  "t11",
+  "t15",
+  "t16",
+  "t20"
+ ],
+ "other_signs_seen": [
+  "f1300-1950 back of two round signs on a far median pole, face away",
+  "f2250-2550 blue overhead direction signs"
+ ],
+ "notes": "Sign pole disks are ~20 px tall in the best frames; code distinction P.130 vs P.131a is low confidence for 2nd disks. Candidate ids t22-t25 belong to p1, t27-t28 to p2, t30-t39 to p3. I did not dense-scan f0-1000 and f1100-2800 (stride 300 only)."
+}

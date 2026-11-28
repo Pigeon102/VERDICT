@@ -37,8 +37,126 @@
    "pass_frame_confidence": "medium",
    "label_source": "sonnet-proposal (needs human check)",
    "pass_frame_leave_image": 2002,
-   "pass_source": "leave_image"
+   "pass_source": "leave_image",
+   "pole": "p1",
+   "position": "top",
+   "side": "median"
+  },
+  {
+   "id": "s1",
+   "sign": "P.123a",
+   "sign_frame": 1806,
+   "frame_start": 1830,
+   "pass_source": "model",
+   "pole": "q",
+   "position": "top",
+   "side": "right",
+   "supplements_observed": [
+    "plate under disc (120 m seen in MOVI1556 f3764)"
+   ],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "Corner pole at right of the junction, faces ego"
+   },
+   "code_confidence": "low",
+   "code_alt": "P.123b",
+   "confidence": "medium",
+   "note": "NEW (t6). Same physical pole as MOVI1556 q (probably). Arrow reads bent to left here (f1700, f1806). pass: pole leaves right edge by ~f1830.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E1",
+   "junction": {
+    "clip": "MOVI1557",
+    "frame": 1830,
+    "evidence": "ego passes the junction stop line / crosswalk f1830-1850"
+   },
+   "ego_maneuver": "straight",
+   "needs_human": true
+  },
+  {
+   "id": "s2",
+   "sign": "P.123a",
+   "sign_frame": 1790,
+   "frame_start": 1830,
+   "pass_source": "model",
+   "pole": "q2",
+   "position": "only",
+   "side": "left",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "unsure",
+    "evidence": "Far disc on the left side of the junction at f1790-1830 (twin of q?) | f1790 zoom"
+   },
+   "code_confidence": "low",
+   "code_alt": "P.123b",
+   "confidence": "low",
+   "note": "NEW. Small distant disc with the bent arrow at left, visible f1750-1830; may be on the cross street.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E1",
+   "junction": {
+    "clip": "MOVI1557",
+    "frame": 1830,
+    "evidence": "twin of q across the junction"
+   },
+   "ego_maneuver": "straight",
+   "needs_human": true,
+   "possible_duplicate_of": [
+    "s1"
+   ]
+  },
+  {
+   "id": "s3",
+   "sign": "P.123a",
+   "sign_frame": 2800,
+   "frame_start": 2840,
+   "pass_source": "model",
+   "pole": "r",
+   "position": "top",
+   "side": "right",
+   "supplements_observed": [
+    "white plate with truck silhouette and 2 text lines (applies to trucks?)"
+   ],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "Right pole beside the right-turn lane, faces ego"
+   },
+   "code_confidence": "low",
+   "code_alt": "P.123b",
+   "confidence": "low",
+   "note": "NEW (t15). Bent arrow looks bent to the left in f2794; the plate with a truck silhouette would limit the ban to trucks. Junction frame approximate.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E1",
+   "junction": {
+    "clip": "MOVI1557",
+    "frame": 2900,
+    "evidence": "junction ahead at about f2900-3000 (right turn lane arrow on road; crossing area near the underpass)"
+   },
+   "ego_maneuver": "straight",
+   "needs_human": true
   }
  ],
- "events": []
+ "events": [],
+ "inventory": {
+  "false_candidates": [
+   "t7",
+   "t9",
+   "t20",
+   "t21",
+   "t23",
+   "t24",
+   "t27",
+   "t28",
+   "t36",
+   "t40",
+   "t47",
+   "t52",
+   "t61"
+  ],
+  "other_signs_seen": [
+   "t9,t12 blue keep-right arrow under P.102",
+   "t20/t21 blue mandatory disc f3006 (roundabout/arrow)",
+   "t61 f4096 blue pedestrian-crossing sign (information)",
+   "f1960-2002 second blue arrow on left pole"
+  ],
+  "notes": "Lights ignored. Clip is mostly a long queue; f2100-4500 sampled coarsely."
+ }
 }

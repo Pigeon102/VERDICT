@@ -1,0 +1,138 @@
+{
+ "clip": "MOVI1570",
+ "signs": [
+  {
+   "id": "s1",
+   "code": "P.123a",
+   "code_confidence": "medium",
+   "code_alt": "P.123b",
+   "existing_id": null,
+   "pole": "p1",
+   "position": null,
+   "side": "right",
+   "sign_frame": 3100,
+   "pass_frame": 3200,
+   "supplements": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "ring with L-shaped arrow turning left + slash on the near-right corner pole next to the traffic light; ego queues then crosses straight",
+    "evidence": "ring with L-shaped arrow turning left + slash on the near-right corner pole next to the traffic light; ego queues then crosses straight"
+   },
+   "extent": {
+    "junction": {
+     "clip": "MOVI1570",
+     "frame": 3270,
+     "evidence": "ego crosses the stop line/crosswalk of the signalised junction at ~f3250-3280 (existing end of MOVI1569 signs)"
+    },
+    "ego_maneuver": "straight"
+   },
+   "confidence": "medium",
+   "note": "Seen f3050-3190 (detector t23 P.123a). Arrow bends left. A left-hand twin is not visible (hidden by traffic)."
+  },
+  {
+   "id": "s2",
+   "code": "P.106a",
+   "code_confidence": "high",
+   "code_alt": "P.103a",
+   "existing_id": null,
+   "pole": "p2",
+   "position": "top",
+   "side": "right",
+   "sign_frame": 3346,
+   "pass_frame": 3425,
+   "supplements": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "ring with truck silhouette and slash at the top of the first pole after the junction; ego is a car",
+    "evidence": "ring with truck silhouette and slash at the top of the first pole after the junction; ego is a car"
+   },
+   "extent": {
+    "end": {
+     "clip": "MOVI1571",
+     "frame": 2150,
+     "reason": "intersection",
+     "evidence": "existing end kept: stop line of the signalised junction at MOVI1571 ~f2140-2150"
+    }
+   },
+   "confidence": "high",
+   "note": "Same pole is visible from far away since f3050 (above the queue). Detector t39 P.106a 0.91."
+  },
+  {
+   "id": "s3",
+   "code": "P.130",
+   "code_confidence": "medium",
+   "code_alt": "P.131a",
+   "existing_id": "r1",
+   "pole": "p2",
+   "position": "2nd",
+   "side": "right",
+   "sign_frame": 3346,
+   "pass_frame": 3427,
+   "supplements": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "blue/red disc under the truck ring, right-hand pole after the junction",
+    "evidence": "blue/red disc under the truck ring, right-hand pole after the junction"
+   },
+   "extent": {
+    "end": {
+     "clip": "MOVI1571",
+     "frame": 2150,
+     "reason": "intersection",
+     "evidence": "existing end kept: stop line of the signalised junction at MOVI1571 ~f2140-2150"
+    }
+   },
+   "confidence": "medium",
+   "note": "Disc interior looks like an X/ cross blob at f3346-3360 (blurred). Existing sign_frame 3372 is late: sign is already at the frame top edge; clearest f3346-3360. A blue square camera-zone info sign sits below the disc (not recorded)."
+  },
+  {
+   "id": "s4",
+   "code": "R.415a",
+   "code_confidence": "medium",
+   "code_alt": "R.412",
+   "existing_id": null,
+   "pole": "p3",
+   "position": "top",
+   "side": "right",
+   "sign_frame": 3330,
+   "pass_frame": 3405,
+   "supplements": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "blue rectangular panel with car | motorbike | vehicle icons on a separate pole just after the junction (lane allocation by vehicle type)",
+    "evidence": "blue rectangular panel with car | motorbike | vehicle icons on a separate pole just after the junction (lane allocation by vehicle type)"
+   },
+   "extent": {
+    "end": {
+     "clip": "MOVI1571",
+     "frame": 2150,
+     "reason": "intersection",
+     "evidence": "existing end kept: stop line of the signalised junction at MOVI1571 ~f2140-2150"
+    }
+   },
+   "confidence": "medium",
+   "note": "Lane numbers/arrows not readable; may be R.412 or R.411 variant. First seen f3210 from far away."
+  }
+ ],
+ "corrections_to_existing": [
+  {
+   "id": "r1",
+   "field": "sign_frame",
+   "new_value": 3346,
+   "evidence": "disc and truck ring clear f3330-3360; at f3376 only the lower part is left at the top edge"
+  }
+ ],
+ "false_candidates": [
+  "t14",
+  "t15",
+  "t29",
+  "t34",
+  "t40",
+  "t41"
+ ],
+ "other_signs_seen": [
+  "f3700-3830 blue square guide sign with lane arrows on right (info)",
+  "f3346 blue square camera-zone info sign under s3"
+ ],
+ "notes": "Dups: t30/t34/t41 = s3 (+s2=t39,t15 dup), t23=s1, t40=s4. f0-3000: stuck behind the red bus; nothing regulatory visible in the sampled frames (every 300). f3500-4498: no regulatory signs seen in samples (every 100). A wide open paved area on the left at f3700-3830 could be a side road or entrance: if it is a road junction, the end of r1/s2/s3/s4 could be earlier than MOVI1571 f2150; this should be checked by the lead (existing label keeps 2150)."
+}

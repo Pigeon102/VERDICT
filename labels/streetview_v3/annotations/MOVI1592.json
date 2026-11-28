@@ -43,7 +43,10 @@
     "end_ok": "",
     "applies_ok": "n",
     "fix_note": "biển P.102 nằm ở đường rẽ nhưng mình k rẽ"
-   }
+   },
+   "pole": "pA",
+   "position": "top",
+   "side": "left"
   },
   {
    "id": "m1",
@@ -84,7 +87,108 @@
    },
    "pass_frame_leave_image": 2355,
    "pass_source": "leave_image+28"
+  },
+  {
+   "id": "s1",
+   "sign": "P.131a",
+   "sign_frame": 1582,
+   "frame_start": 1650,
+   "pass_source": "model",
+   "pole": "pB",
+   "position": "top",
+   "side": "left",
+   "supplements_observed": "none seen; a yellow notice board hangs at the pole foot (not a plate)",
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "disks on a pole on the left kerb in front of the red building, facing ego's lane just after the junction | f1560-1608 crops"
+   },
+   "code_confidence": "low",
+   "code_alt": "P.130",
+   "confidence": "low",
+   "note": "Top disk of pole pB: blue face with red rim; the slash is not resolvable (single slash = P.131a, cross = P.130). Resolution too poor.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E4",
+   "end": {
+    "clip": "MOVI1592",
+    "frame": 1660,
+    "reason": "intersection",
+    "evidence": "low confidence: zebra crossing with a side road opening on the right at f1650-1700"
+   },
+   "needs_human": true
+  },
+  {
+   "id": "s2",
+   "sign": "P.130",
+   "sign_frame": 1582,
+   "frame_start": 1650,
+   "pass_source": "model",
+   "pole": "pB",
+   "position": "2nd",
+   "side": "left",
+   "supplements_observed": "none seen",
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "same pole as the disk above | f1560-1608 crops"
+   },
+   "code_confidence": "low",
+   "code_alt": "P.131a",
+   "confidence": "low",
+   "note": "Second disk below the blue one: red ring, pale face with dark diagonal strokes; detector t18 said P.130. Could be a different prohibition.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E4",
+   "end": {
+    "clip": "MOVI1592",
+    "frame": 1660,
+    "reason": "intersection",
+    "evidence": "same as top disk, low confidence"
+   },
+   "needs_human": true
+  },
+  {
+   "id": "s3",
+   "sign": "P.123a",
+   "sign_frame": 1626,
+   "frame_start": 1655,
+   "pass_source": "model",
+   "pole": "pC",
+   "position": "top",
+   "side": "left",
+   "supplements_observed": "none",
+   "applies_to_ego_road": {
+    "value": "unsure",
+    "evidence": "no-left-turn disk on a grey pole at the corner of the red building, facing ego just after the big junction; there is a one-way street on the left (P.102 on pole pA) so a left-turn ban fits, but the next opening on the left at f1640+ is only a gate | f1608-1634 crops; arrow shape with head to the left, blurred"
+   },
+   "code_confidence": "low",
+   "code_alt": "P.123b",
+   "confidence": "low",
+   "note": "Detector said P.123b; arrow looks like a left-pointing arrow, so P.123a is the better guess. Ego goes straight so the sign is not triggered.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E4",
+   "junction": {
+    "clip": "MOVI1592",
+    "frame": 1450,
+    "evidence": "ego passes the crosswalk and enters the big junction (cross traffic f1380-1600)"
+   },
+   "ego_maneuver": "straight",
+   "needs_human": true
   }
  ],
- "events": []
+ "events": [],
+ "inventory": {
+  "false_candidates": [
+   "t1",
+   "t13",
+   "t22"
+  ],
+  "other_signs_seen": [
+   "f1256-1266 (t1) blue round mandatory arrow (diagonal) on a pole at the right of the junction (mandatory, not recorded); another one under P.102 on pole pA, f1440-1530",
+   "f1380-1530 overhead blue direction gantry at the junction (guide)",
+   "f1594-1640 blue street-name boards on the red building wall",
+   "f2110 (t22) orange warning triangle with yellow board on a right pole (W)",
+   "f2270-2400 blue guide board with three arrows and a street-name board under the P.131a on the right pole",
+   "t13 = blue mandatory diagonal arrow disk under the P.102 (not a prohibition)",
+   "t26,t27,t28,t29 = tracks of the m1 P.131a pole (not false); t17 = existing r1 P.102; t18 = pole pB; t21 = pole pC"
+  ],
+  "notes": "f0-1350 ego waits behind a truck at the junction; no signs near except far gantry. f2400-4496 behind truck/HOA MAI bus in a narrow street, no regulatory signs seen (sampled every 75-100 frames). m1's end is judged in MOVI1593."
+ }
 }

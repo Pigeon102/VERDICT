@@ -50,7 +50,10 @@
     "end_ok": "y",
     "applies_ok": "y",
     "fix_note": "thiếu biển"
-   }
+   },
+   "pole": "p2",
+   "position": "top",
+   "side": "right"
   },
   {
    "id": "r2",
@@ -92,8 +95,111 @@
     "end_ok": "y",
     "applies_ok": "y",
     "fix_note": "thiếu biển"
+   },
+   "pole": "p2",
+   "position": "2nd",
+   "side": "right"
+  },
+  {
+   "id": "s1",
+   "sign": "P.123b",
+   "sign_frame": 2314,
+   "frame_start": 2336,
+   "pass_source": "model",
+   "pole": "p1",
+   "position": "top",
+   "side": "right",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "ring with L-shaped arrow turning right + slash on a pole at the near-right corner of the junction, next to a traffic light; faces ego | ring with L-shaped arrow turning right + slash on a pole at the near-right corner of the junction, next to a traffic light; faces ego"
+   },
+   "code_confidence": "medium",
+   "code_alt": "P.123a",
+   "confidence": "high",
+   "note": "Reviewer example. Arrow stem goes up and the hook points right. Seen f2290-2326, sign leaves right edge ~f2330. Detector t13/t14 split P.123a/P.123b. Left twin on the median/opposite corner: only back of a round sign (f2330-2345) visible, no front.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E2",
+   "junction": {
+    "clip": "MOVI1569",
+    "frame": 2360,
+    "evidence": "ego crosses the crosswalk/stop line of the signalised junction at f2340-2380 (green light at f2290-2330)"
+   },
+   "ego_maneuver": "straight"
+  },
+  {
+   "id": "s2",
+   "sign": "R.415a",
+   "sign_frame": 2444,
+   "frame_start": 2490,
+   "pass_source": "model",
+   "pole": "p2",
+   "position": "3rd",
+   "side": "right",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "blue rectangular panel under the two discs: car | (motorbike) | (bus) icons, lane-allocation by vehicle type | blue rectangular panel under the two discs: car | (motorbike) | (bus) icons, lane-allocation by vehicle type"
+   },
+   "code_confidence": "medium",
+   "code_alt": "R.412",
+   "confidence": "medium",
+   "note": "Cells: a car front view, and two stacked vehicle silhouettes with a sloped-triangle icon. Lane numbers/direction arrows not readable. Might be R.412 variants or R.411.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E2",
+   "end": {
+    "clip": "MOVI1570",
+    "frame": 3270,
+    "reason": "intersection",
+    "evidence": "existing end: stop line of the signalised junction at MOVI1570 ~f3270"
+   },
+   "review": {
+    "decision": "exclude",
+    "reason": "lane-level sign (future work)",
+    "by": "inventory-merge"
    }
+  },
+  {
+   "id": "s3",
+   "sign": "P.131a",
+   "sign_frame": 2385,
+   "frame_start": 2430,
+   "pass_source": "model",
+   "pole": "p3",
+   "position": "top",
+   "side": "left",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "unsure",
+    "evidence": "blue disc (red rim) on a left-side pole beyond the junction, with a blue lane panel below; face seen from far away | blue disc (red rim) on a left-side pole beyond the junction, with a blue lane panel below; face seen from far away"
+   },
+   "code_confidence": "low",
+   "code_alt": "P.130",
+   "confidence": "low",
+   "note": "Disc just visible at top of pole in f2365-2405; likely same type as the right pole but on the opposite side of the road (zone shared). Pass frame ~f2445 (pole leaves left edge). Also in f2330-2345 a large round sign BACK face on the left pole (ignored).",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E2",
+   "end": {
+    "clip": "MOVI1570",
+    "frame": 3270,
+    "reason": "intersection",
+    "evidence": "existing end: stop line of the signalised junction at MOVI1570 ~f3270"
+   },
+   "needs_human": true
   }
  ],
- "events": []
+ "events": [],
+ "inventory": {
+  "false_candidates": [
+   "t2",
+   "t9",
+   "t23"
+  ],
+  "other_signs_seen": [
+   "f2290-2330 distant traffic lights (green) on right",
+   "f2240-2400 blue street-name plates and a blue square lane/guide sign on left corner pole",
+   "f2330 BACK of a large round sign on the left (faces away)"
+  ],
+  "notes": "Dups: t4/t18/t24 = s2+s3 (+s4 panel); t13/t14 = s1. Bus blocks the right side from f3300 to the end of clip, also queue; no further signs seen in samples at f2550-4500 (every 150-200 frames), f0-2200 is a traffic jam under trees with no sign visible on the right (sampled every 250)."
+ }
 }

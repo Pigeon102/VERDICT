@@ -36,7 +36,10 @@
    },
    "label_source": "sonnet-proposal (needs human check)",
    "pass_frame_leave_image": 1740,
-   "pass_source": "leave_image"
+   "pass_source": "leave_image",
+   "pole": "pMed1",
+   "position": "top",
+   "side": "median"
   },
   {
    "id": "r3",
@@ -86,7 +89,10 @@
     "end_ok": "y",
     "applies_ok": "y",
     "fix_note": ""
-   }
+   },
+   "pole": "pR1",
+   "position": "top",
+   "side": "right"
   },
   {
    "id": "m1",
@@ -126,7 +132,10 @@
     "reason": "added from q4_review (ego_road_missed) after viewing frames"
    },
    "pass_frame_leave_image": 1192,
-   "pass_source": "leave_image+28"
+   "pass_source": "leave_image+28",
+   "pole": "pR2",
+   "position": "top",
+   "side": "right"
   },
   {
    "id": "m2",
@@ -166,7 +175,10 @@
     "reason": "added from q4_review (ego_road_missed) after viewing frames"
    },
    "pass_frame_leave_image": 1720,
-   "pass_source": "leave_image+28"
+   "pass_source": "leave_image+28",
+   "pole": "pR3",
+   "position": "top",
+   "side": "right"
   },
   {
    "id": "m3",
@@ -213,8 +225,31 @@
     "end_ok": "y",
     "applies_ok": "y",
     "fix_note": ""
-   }
+   },
+   "pole": "pL1",
+   "position": "top",
+   "side": "left"
   }
  ],
- "events": []
+ "events": [],
+ "inventory": {
+  "false_candidates": [
+   "t0",
+   "t13",
+   "t15",
+   "t18",
+   "t19",
+   "t20",
+   "t21",
+   "t24"
+  ],
+  "other_signs_seen": [
+   "f0-35 blue bus-stop sign on the right (guide) (t0)",
+   "f1290-1370 orange warning triangles (W) and bus stop sign (t21, t24)",
+   "f1730 blue round arrow under the median P.102 (mandatory)",
+   "f1850 grey backs of round signs on a median pole facing the other way",
+   "f3160-3225 orange warning triangle (sharp left turn) on a right pole (W); f3260-4501 ego drives in a narrow alley (hem), no signs"
+  ],
+  "notes": "From about f3250 ego is in an alley, so nothing after that counts. Sampled every 40-50 frames over the whole clip. No second sign was found on the P.131a poles r3, m1, m2."
+ }
 }

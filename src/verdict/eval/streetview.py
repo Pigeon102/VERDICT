@@ -105,7 +105,8 @@ def load_labels(label_dir: str, index: Mapping[str, ClipPos], zone_kind: Mapping
                 "key": f"{clip}|{r['id']}", "clip": clip, "rid": r["id"], "sign": r["sign"],
                 "chain": index[clip].chain,
                 "sign_t": chain_time(index, clip, r.get("sign_frame")),
-                "pass_t": chain_time(index, clip, r.get("frame_start", r.get("sign_frame"))),
+                "pass_t": chain_time(index, clip, r["sign_frame"] if r.get("frame_start") is None
+                                     else r["frame_start"]),
                 "end_t": end_t, "end_reason": reason if end_t is not None else (reason or "open"),
                 "applies": _value(r.get("applies_to_ego_road")),
                 "zone_kind": zone_kind.get(r["sign"], "unknown"),

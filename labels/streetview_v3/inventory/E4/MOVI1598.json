@@ -1,0 +1,11 @@
+{"clip":"MOVI1598","signs":[
+{"code":"P.131a","existing_id":"r2","pole":"pAlley","position":"top","side":"right","sign_frame":684,"pass_frame":null,
+ "supplements":"none seen (grey electric box above it, no plate)",
+ "applies_to_ego_road":{"value":"unsure","reason":"the disk is on an electric pole at a gate inside a narrow alley (hem); ego is inside the alley, then stops and reverses (the disk recedes f960-1290) and finally pulls into a garage on the left from f~3000. Alley signs are not a street segment.","evidence":"f560-1290 tiles, f3000-3500 tiles"},
+ "extent":{"end":null,"end_note":"censored at the chain end: ego stays in the alley/garage until f4496, no cross street seen after the sign"},
+ "confidence":"medium","note":"matches r2 (decision exclude). Single disk, blue face with red rim and one slash, clear at f640-880. Pass_frame is ambiguous: the base of the pole never goes under the hood; ego passes it at about f880-920 (disk at the right edge) and reverses back to a position 10 m before it. Existing pass_frame 3368 is when the disk leaves the view while entering the garage."}
+],
+"corrections_to_existing":[],
+"false_candidates":["t3","t6","t7","t9","t12","t13","t14","t17","t18","t20","t21","t22","t23","t24","t26","t28","t29","t30","t31","t33","t35","t37","t38"],
+"other_signs_seen":["f1600-3400 tracks t3-t38 are the same P.131a disk on the alley pole at distance (ego stationary or parking), not new signs"],
+"notes":"First 560 frames behind a grey Subaru in the alley (MOVI1597 f3260 onward). No other sign anywhere in the clip. t1 and t25 are the same disk as r2 (kept in signs). Last clip of chain3: nothing else open."}

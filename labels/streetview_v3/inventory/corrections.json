@@ -1,0 +1,166 @@
+[
+ {
+  "clip": "MOVI1544",
+  "agent": "E1",
+  "id": "r1",
+  "field": "pass_frame",
+  "new_value": "check",
+  "evidence": "r1 P.127 gantry is at f504; its pass (top edge) is ~f525-530, not 629. 629 matches the pole p4 (P.130+P.104) which leaves at ~f628. Possible confusion of two signs under one label."
+ },
+ {
+  "clip": "MOVI1555",
+  "agent": "E1",
+  "id": "n3",
+  "field": "pass_frame",
+  "new_value": 3515,
+  "evidence": "gantry leaves top edge at ~f3510-3520; f3565 matches pole p9 (n4) instead"
+ },
+ {
+  "clip": "MOVI1558",
+  "agent": "E2",
+  "id": "r2",
+  "field": "sign_frame",
+  "new_value": 1552,
+  "evidence": "sign is clear on the left median pole at f1530-1566; f1572 is when the sign is already leaving the frame"
+ },
+ {
+  "clip": "MOVI1558",
+  "agent": "E2",
+  "id": "r3",
+  "field": "sign_frame",
+  "new_value": 2448,
+  "evidence": "pole with P.106a/P.123a/P.130 first readable ~f2400, clearest f2425-2448; nothing visible at f2364"
+ },
+ {
+  "clip": "MOVI1558",
+  "agent": "E2",
+  "id": "r3",
+  "field": "end/applies",
+  "new_value": "applies no; end = ego turn at f2440",
+  "evidence": "ego turns right at the junction right after the pole (f2440-2480); existing end 3165 belongs to the later poles"
+ },
+ {
+  "clip": "MOVI1569",
+  "agent": "E2",
+  "id": "r1",
+  "field": "sign_frame",
+  "new_value": 2430,
+  "evidence": "at f2376 the disc is only a tiny blue dot; the X is readable from ~f2420"
+ },
+ {
+  "clip": "MOVI1569",
+  "agent": "E2",
+  "id": "r1",
+  "field": "pass_frame",
+  "new_value": 2490,
+  "evidence": "pole leaves right edge ~f2465, base reaches the bottom ~f2490 (existing 2518 may be late; low confidence)"
+ },
+ {
+  "clip": "MOVI1570",
+  "agent": "E2",
+  "id": "r1",
+  "field": "sign_frame",
+  "new_value": 3346,
+  "evidence": "disc and truck ring clear f3330-3360; at f3376 only the lower part is left at the top edge"
+ },
+ {
+  "clip": "MOVI1571",
+  "agent": "E2",
+  "id": "r4",
+  "field": "pass_frame",
+  "new_value": 2290,
+  "evidence": "disc pole leaves the top-right ~f2275-2290; 2309 matches the following T-sign pole"
+ },
+ {
+  "clip": "MOVI1572",
+  "agent": "E2",
+  "id": "r3",
+  "field": "sign_frame",
+  "new_value": 730,
+  "evidence": "disc readable from ~f690, leaving the top edge at f750"
+ },
+ {
+  "clip": "MOVI1577",
+  "agent": "E3",
+  "id": "m1",
+  "field": "end",
+  "new_value": {
+   "clip": "MOVI1578",
+   "frame": 1660,
+   "reason": "intersection (toll plaza exit merges onto public road)"
+  },
+  "evidence": "MOVI1578 is part of chain3 between 1577 and 1579; clock 13:41:57 continuous. See sign entry."
+ },
+ {
+  "clip": "MOVI1585",
+  "agent": "E3",
+  "id": "m4",
+  "field": "end",
+  "new_value": {
+   "clip": "MOVI1585",
+   "frame": 3965,
+   "reason": "intersection"
+  },
+  "evidence": "existing end null; crossing with cross street at f3930-3965 (next crosswalk), see frames"
+ },
+ {
+  "clip": "MOVI1588",
+  "agent": "E3",
+  "id": "m2",
+  "field": "end",
+  "new_value": "unresolved (ego turns right at the junction f~3150; follow in MOVI1589)",
+  "evidence": "f3130-3200 frames: road changes after the junction"
+ },
+ {
+  "clip": "MOVI1592",
+  "agent": "E4",
+  "id": "m1",
+  "field": "note",
+  "new_value": "sign confirmed: single P.131a disk plus plate (unreadable) on the right corner pole, with a blue guide board (3 arrows) and a street-name board below; sign_frame 2335 / pass_frame 2383 look right",
+  "evidence": "f2270-2400 crops"
+ },
+ {
+  "clip": "MOVI1595",
+  "agent": "E4",
+  "id": "r3",
+  "field": "end",
+  "new_value": {
+   "clip": "MOVI1595",
+   "frame": 1335,
+   "reason": "same_family_sign"
+  },
+  "evidence": "a new P.131a pole at f1325 (pass about f1335) renews the zone; also possible side opening on the right at f1250-1300. Existing end f1696 skips this."
+ },
+ {
+  "clip": "MOVI1595",
+  "agent": "E4",
+  "id": "r3",
+  "field": "applies",
+  "new_value": "yes (re-check)",
+  "evidence": "disk faces ego on the right kerb pole at f500-700"
+ },
+ {
+  "clip": "MOVI1595",
+  "agent": "E4",
+  "id": "r1",
+  "field": "sign_frame",
+  "new_value": 848,
+  "evidence": "disk clearest at f848 (existing 666 is the first sighting); pass_frame 892 fine"
+ },
+ {
+  "clip": "MOVI1596",
+  "agent": "E4",
+  "id": "r1",
+  "field": "pass_frame",
+  "new_value": 1340,
+  "evidence": "orange pole base visible at f1330, gone by f1350; existing 1312 is only 4 frames after sign_frame 1308"
+ },
+ {
+  "clip": "MOVI1596",
+  "agent": "E4",
+  "id": "r1",
+  "field": "sign_frame",
+  "new_value": 1280,
+  "evidence": "disk clear from f1240-1310"
+ }
+]

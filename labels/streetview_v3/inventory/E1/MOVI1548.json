@@ -1,0 +1,385 @@
+{
+ "clip": "MOVI1548",
+ "signs": [
+  {
+   "code": "P.131a",
+   "existing_id": "r3",
+   "pole": "p1",
+   "position": "only",
+   "side": "right",
+   "sign_frame": 190,
+   "pass_frame": 215,
+   "supplements": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "Right pole on ego street",
+    "evidence": ""
+   },
+   "extent": {
+    "kind": "segment",
+    "end": {
+     "clip": "MOVI1548",
+     "frame": 1030,
+     "reason": "intersection",
+     "evidence": "per existing r3 (wide crosswalk with turning car f1005-1095); not re-verified"
+    }
+   },
+   "confidence": "medium",
+   "note": "Existing r3 (t9). Blue guide plate sits above the disc on the same pole (not recorded). Existing pass_frame 192 looks too early (pole base reaches bottom ~f210-220).",
+   "code_confidence": "medium",
+   "code_alt": "P.130"
+  },
+  {
+   "code": "P.131a",
+   "existing_id": null,
+   "pole": "p2",
+   "position": "only",
+   "side": "right",
+   "sign_frame": 1066,
+   "pass_frame": 1100,
+   "supplements": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "Right-side pole just after the junction ego crossed at ~f1030",
+    "evidence": "f1030-1075 frames"
+   },
+   "extent": {
+    "kind": "segment",
+    "end": {
+     "clip": "MOVI1548",
+     "frame": 1680,
+     "reason": "intersection",
+     "evidence": "junction with crosswalk and cross traffic at f1664-1690; no junction seen in sampled frames f1100-1635"
+    }
+   },
+   "confidence": "low",
+   "note": "NEW (t14). Blue disc with red ring on red-white pole at the right corner after the f1030 junction: a new same-type sign starting a new zone. Pole base leaves bottom ~f1100.",
+   "code_confidence": "low",
+   "code_alt": "P.130"
+  },
+  {
+   "code": "P.123a",
+   "existing_id": null,
+   "pole": "p3",
+   "position": "top",
+   "side": "right",
+   "sign_frame": 1664,
+   "pass_frame": 1685,
+   "supplements": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "Disc on right corner pole facing ego before the junction",
+    "evidence": "f1630-1664: red ring, bent left arrow"
+   },
+   "extent": {
+    "kind": "at_junction",
+    "junction": {
+     "clip": "MOVI1548",
+     "frame": 1685,
+     "evidence": "ego crosses crosswalk/junction f1672-1690"
+    },
+    "ego_maneuver": "straight"
+   },
+   "confidence": "medium",
+   "note": "NEW (t16,t21). Below it a yellow triangle (W, not recorded). Ego goes straight.",
+   "code_confidence": "medium",
+   "code_alt": "P.124c"
+  },
+  {
+   "code": "P.130",
+   "existing_id": "r2",
+   "pole": "p4",
+   "position": "top",
+   "side": "left",
+   "sign_frame": 1922,
+   "pass_frame": 1950,
+   "supplements": [],
+   "applies_to_ego_road": {
+    "value": "no",
+    "reason": "Left-median pole facing ego direction; existing label says applies=no",
+    "evidence": "f1922: disc on thin pole, big lane-allocation board (guide) below"
+   },
+   "extent": {
+    "kind": "segment",
+    "end": {
+     "clip": "MOVI1548",
+     "frame": 2870,
+     "reason": "intersection",
+     "evidence": "per existing r2; not re-verified"
+    }
+   },
+   "confidence": "medium",
+   "note": "Existing r2 (t23). The big blue board below is a lane-allocation guide sign (not recorded)."
+  },
+  {
+   "code": "P.127",
+   "existing_id": "r1",
+   "pole": "b1",
+   "position": "middle disc (50)",
+   "side": "left",
+   "sign_frame": 2354,
+   "pass_frame": 2395,
+   "supplements": [],
+   "applies_to_ego_road": {
+    "value": "no",
+    "reason": "Left-median speed board facing ego carriageway; existing label says applies=no; unsure",
+    "evidence": "f2260-2380"
+   },
+   "extent": {
+    "kind": "segment",
+    "end": {
+     "clip": "MOVI1548",
+     "frame": 2870,
+     "reason": "intersection",
+     "evidence": "per existing r1; not re-verified"
+    }
+   },
+   "confidence": "medium",
+   "note": "Existing r1. Board with 3 stacked discs: top \"10?\" (see other_signs_seen), middle 50 (speed), bottom no-pedestrians (not in ontology). Pole carries a blue vehicle-lane board above. Gone by f2410."
+  },
+  {
+   "code": "P.106a",
+   "existing_id": null,
+   "pole": "p5",
+   "position": "top",
+   "side": "median",
+   "sign_frame": 2690,
+   "pass_frame": 2725,
+   "supplements": [],
+   "applies_to_ego_road": {
+    "value": "unsure",
+    "reason": "Disc sits directly over a blue LAN XE QUAY DAU guide plate, so it probably governs the U-turn lane, not ego road",
+    "evidence": "f2650-2730"
+   },
+   "extent": {
+    "kind": "road_entry",
+    "faces": "U-turn lane (LAN XE QUAY DAU) at the median opening: trucks forbidden"
+   },
+   "confidence": "medium",
+   "note": "NEW (t64). Red ring with truck icon (no trucks)."
+  },
+  {
+   "code": "P.131a",
+   "existing_id": "m1",
+   "pole": "p6",
+   "position": "top",
+   "side": "right",
+   "sign_frame": 3478,
+   "pass_frame": 3500,
+   "supplements": [
+    "small white plate with bus silhouette (applies to buses / bus lane)"
+   ],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "Right pole at corner before side street",
+    "evidence": ""
+   },
+   "extent": {
+    "kind": "segment",
+    "end": {
+     "clip": "MOVI1548",
+     "frame": 3530,
+     "reason": "intersection",
+     "evidence": "per existing m1 (side street right ~f3490-3560)"
+    }
+   },
+   "confidence": "medium",
+   "note": "Existing m1 (t71,t72). Pole has 2 blue discs + bus plate between them (this = top disc). P.131a vs P.130 not resolvable.",
+   "code_confidence": "low",
+   "code_alt": "P.130"
+  },
+  {
+   "code": "P.131a",
+   "existing_id": null,
+   "pole": "p6",
+   "position": "2nd (bottom disc)",
+   "side": "right",
+   "sign_frame": 3478,
+   "pass_frame": 3500,
+   "supplements": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "same pole as p6 top",
+    "evidence": ""
+   },
+   "extent": {
+    "kind": "segment",
+    "end": {
+     "clip": "MOVI1548",
+     "frame": 3530,
+     "reason": "intersection",
+     "evidence": "as p6 top"
+    }
+   },
+   "confidence": "low",
+   "note": "NEW second disc of pole p6 (t72/t67). Possibly a P.130/P.131a pair.",
+   "code_confidence": "low",
+   "code_alt": "P.130"
+  },
+  {
+   "code": "P.131a",
+   "existing_id": "m2",
+   "pole": "p7",
+   "position": "top",
+   "side": "right",
+   "sign_frame": 3712,
+   "pass_frame": 3740,
+   "supplements": [
+    "small white plate with bus silhouette (applies to buses / bus lane)"
+   ],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "Right pole on ego street",
+    "evidence": ""
+   },
+   "extent": {
+    "kind": "segment",
+    "end": {
+     "clip": "MOVI1548",
+     "frame": 3870,
+     "reason": "intersection",
+     "evidence": "per existing m2; not re-verified"
+    }
+   },
+   "confidence": "medium",
+   "note": "Existing m2 (t82,t83,t84). Pole has disc, bus plate, second disc.",
+   "code_confidence": "low",
+   "code_alt": "P.130"
+  },
+  {
+   "code": "P.131a",
+   "existing_id": null,
+   "pole": "p7",
+   "position": "2nd (bottom disc)",
+   "side": "right",
+   "sign_frame": 3712,
+   "pass_frame": 3740,
+   "supplements": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "same pole as p7 top",
+    "evidence": ""
+   },
+   "extent": {
+    "kind": "segment",
+    "end": {
+     "clip": "MOVI1548",
+     "frame": 3870,
+     "reason": "intersection",
+     "evidence": "as p7 top"
+    }
+   },
+   "confidence": "low",
+   "note": "NEW second disc of p7.",
+   "code_confidence": "low",
+   "code_alt": "P.130"
+  },
+  {
+   "code": "P.130",
+   "existing_id": null,
+   "pole": "p8",
+   "position": "top",
+   "side": "left",
+   "sign_frame": 3920,
+   "pass_frame": 3955,
+   "supplements": [],
+   "applies_to_ego_road": {
+    "value": "unsure",
+    "reason": "Disc on left-side pole above a blue 4-panel lane board, facing ego road",
+    "evidence": "f3880-3944"
+   },
+   "extent": {
+    "kind": "segment",
+    "end": {
+     "clip": "MOVI1548",
+     "frame": 4350,
+     "reason": "intersection",
+     "evidence": "side street at right and corner at f4270-4340 (sampled)"
+    }
+   },
+   "confidence": "low",
+   "note": "NEW (t86). Blue disc with red ring; board below shows 4 panels with round emblems and vehicles (guide, not recorded).",
+   "code_confidence": "low",
+   "code_alt": "P.131a"
+  },
+  {
+   "code": "P.131a",
+   "existing_id": null,
+   "pole": "p9",
+   "position": "top",
+   "side": "left",
+   "sign_frame": 4300,
+   "pass_frame": 4345,
+   "supplements": [
+    "small white plate with bus silhouette (applies to buses / bus lane)"
+   ],
+   "applies_to_ego_road": {
+    "value": "unsure",
+    "reason": "Pole ahead facing ego (t89-t92)",
+    "evidence": "f4270-4336"
+   },
+   "extent": {
+    "kind": "segment",
+    "end": {
+     "clip": "MOVI1548",
+     "frame": 4400,
+     "reason": "intersection",
+     "evidence": "crosswalk at f4420; junction corner at f4340"
+    }
+   },
+   "confidence": "low",
+   "note": "NEW (t89,t90,t91,t92). Disc, bus plate, second disc as p6/p7. Side not certain.",
+   "code_confidence": "low",
+   "code_alt": "P.130"
+  },
+  {
+   "code": "P.131a",
+   "existing_id": null,
+   "pole": "p9",
+   "position": "2nd (bottom disc)",
+   "side": "left",
+   "sign_frame": 4300,
+   "pass_frame": 4345,
+   "supplements": [],
+   "applies_to_ego_road": {
+    "value": "unsure",
+    "reason": "same pole as p9 top",
+    "evidence": ""
+   },
+   "extent": {
+    "kind": "segment",
+    "end": {
+     "clip": "MOVI1548",
+     "frame": 4400,
+     "reason": "intersection",
+     "evidence": "as p9 top"
+    }
+   },
+   "confidence": "low",
+   "note": "NEW second disc of p9.",
+   "code_confidence": "low",
+   "code_alt": "P.130"
+  }
+ ],
+ "corrections_to_existing": [],
+ "false_candidates": [
+  "t27",
+  "t40",
+  "t43",
+  "t44",
+  "t57",
+  "t70",
+  "t76",
+  "t79",
+  "t80",
+  "t24",
+  "t32"
+ ],
+ "other_signs_seen": [
+  "f2354 top disc of board b1 \"10?\" (maybe weight limit 10T, outside ontology) and bottom no-pedestrian disc",
+  "f1922 blue lane-allocation board; f3920 4-panel blue board",
+  "f2714 blue guide plate LAN XE QUAY DAU",
+  "f1664 yellow triangle under p3"
+ ],
+ "notes": "t29/t32/t44 are all board b1. Poles p6/p7/p9 look like repeated P.130+P.131a combos with a bus plate; which disc is which could not be read. Ends partly from existing labels and sampled frames; side streets between 3700-4400 not exhaustively checked."
+}

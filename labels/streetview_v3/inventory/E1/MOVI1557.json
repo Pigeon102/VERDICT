@@ -1,0 +1,137 @@
+{
+ "clip": "MOVI1557",
+ "signs": [
+  {
+   "code": "P.123a",
+   "existing_id": null,
+   "pole": "q",
+   "position": "top",
+   "side": "right",
+   "sign_frame": 1806,
+   "pass_frame": 1830,
+   "supplements": [
+    "plate under disc (120 m seen in MOVI1556 f3764)"
+   ],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "Corner pole at right of the junction, faces ego",
+    "evidence": ""
+   },
+   "extent": {
+    "kind": "at_junction",
+    "junction": {
+     "clip": "MOVI1557",
+     "frame": 1830,
+     "evidence": "ego passes the junction stop line / crosswalk f1830-1850"
+    },
+    "ego_maneuver": "straight"
+   },
+   "confidence": "medium",
+   "note": "NEW (t6). Same physical pole as MOVI1556 q (probably). Arrow reads bent to left here (f1700, f1806). pass: pole leaves right edge by ~f1830.",
+   "code_confidence": "low",
+   "code_alt": "P.123b"
+  },
+  {
+   "code": "P.123a",
+   "existing_id": null,
+   "pole": "q2",
+   "position": "only",
+   "side": "left",
+   "sign_frame": 1790,
+   "pass_frame": 1830,
+   "supplements": [],
+   "applies_to_ego_road": {
+    "value": "unsure",
+    "reason": "Far disc on the left side of the junction at f1790-1830 (twin of q?)",
+    "evidence": "f1790 zoom"
+   },
+   "extent": {
+    "kind": "at_junction",
+    "junction": {
+     "clip": "MOVI1557",
+     "frame": 1830,
+     "evidence": "twin of q across the junction"
+    },
+    "ego_maneuver": "straight"
+   },
+   "confidence": "low",
+   "note": "NEW. Small distant disc with the bent arrow at left, visible f1750-1830; may be on the cross street.",
+   "code_confidence": "low",
+   "code_alt": "P.123b"
+  },
+  {
+   "code": "P.102",
+   "existing_id": "r1",
+   "pole": "p1",
+   "position": "top",
+   "side": "median",
+   "sign_frame": 1984,
+   "pass_frame": 2002,
+   "supplements": [],
+   "applies_to_ego_road": {
+    "value": "no",
+    "reason": "P.102 on a median head faces the opposite-direction carriageway; paired blue keep-right arrow below",
+    "evidence": "red no-entry disc over blue round arrow on median-end pole, left of ego road"
+   },
+   "extent": {
+    "kind": "road_entry",
+    "faces": "opposite carriageway entrance across the median opening (wrong-way entry)"
+   },
+   "confidence": "high",
+   "note": "Existing r1 (t10,t12). P.102 over blue arrow on a left island pole; seen from f1900."
+  },
+  {
+   "code": "P.123a",
+   "existing_id": null,
+   "pole": "r",
+   "position": "top",
+   "side": "right",
+   "sign_frame": 2800,
+   "pass_frame": 2840,
+   "supplements": [
+    "white plate with truck silhouette and 2 text lines (applies to trucks?)"
+   ],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "Right pole beside the right-turn lane, faces ego",
+    "evidence": ""
+   },
+   "extent": {
+    "kind": "at_junction",
+    "junction": {
+     "clip": "MOVI1557",
+     "frame": 2900,
+     "evidence": "junction ahead at about f2900-3000 (right turn lane arrow on road; crossing area near the underpass)"
+    },
+    "ego_maneuver": "straight"
+   },
+   "confidence": "low",
+   "note": "NEW (t15). Bent arrow looks bent to the left in f2794; the plate with a truck silhouette would limit the ban to trucks. Junction frame approximate.",
+   "code_confidence": "low",
+   "code_alt": "P.123b"
+  }
+ ],
+ "corrections_to_existing": [],
+ "false_candidates": [
+  "t7",
+  "t9",
+  "t20",
+  "t21",
+  "t23",
+  "t24",
+  "t27",
+  "t28",
+  "t36",
+  "t40",
+  "t47",
+  "t52",
+  "t61"
+ ],
+ "other_signs_seen": [
+  "t9,t12 blue keep-right arrow under P.102",
+  "t20/t21 blue mandatory disc f3006 (roundabout/arrow)",
+  "t61 f4096 blue pedestrian-crossing sign (information)",
+  "f1960-2002 second blue arrow on left pole"
+ ],
+ "notes": "Lights ignored. Clip is mostly a long queue; f2100-4500 sampled coarsely."
+}

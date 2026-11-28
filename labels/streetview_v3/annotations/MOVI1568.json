@@ -50,7 +50,10 @@
     "end_ok": "y",
     "applies_ok": "y",
     "fix_note": ""
-   }
+   },
+   "pole": "p1",
+   "position": "top",
+   "side": "right"
   },
   {
    "id": "m1",
@@ -90,7 +93,10 @@
     "reason": "added by agent D from q4_review group; checked against stills"
    },
    "pass_frame_leave_image": 2150,
-   "pass_source": "human"
+   "pass_source": "human",
+   "pole": "p3",
+   "position": "top",
+   "side": "right"
   },
   {
    "id": "m2",
@@ -130,7 +136,10 @@
     "reason": "added by agent D from q4_review group; checked against stills"
    },
    "pass_frame_leave_image": 3722,
-   "pass_source": "human"
+   "pass_source": "human",
+   "pole": "p6",
+   "position": "top",
+   "side": "right"
   },
   {
    "id": "m3",
@@ -171,8 +180,247 @@
     "end_ok": "y",
     "applies_ok": "y",
     "fix_note": ""
+   },
+   "pole": "p7",
+   "position": "2nd",
+   "side": "left"
+  },
+  {
+   "id": "s1",
+   "sign": "R.415a",
+   "sign_frame": 990,
+   "frame_start": 1047,
+   "pass_source": "model",
+   "pole": "p1",
+   "position": "2nd",
+   "side": "right",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "blue panel with car | motorbike | car icons below the disc, lane allocation by vehicle type | blue panel with car | motorbike | car icons below the disc, lane allocation by vehicle type"
+   },
+   "code_confidence": "medium",
+   "code_alt": "R.412",
+   "confidence": "medium",
+   "note": "Three cells with car, motorbike and bus/car icons; lane numbers not readable.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E2",
+   "end": {
+    "clip": "MOVI1568",
+    "frame": 1935,
+    "reason": "intersection",
+    "evidence": "same junction as s1"
+   },
+   "review": {
+    "decision": "exclude",
+    "reason": "lane-level sign (future work)",
+    "by": "inventory-merge"
    }
+  },
+  {
+   "id": "s2",
+   "sign": "P.123b",
+   "sign_frame": 1730,
+   "frame_start": 1768,
+   "pass_source": "model",
+   "pole": "p2",
+   "position": "top",
+   "side": "right",
+   "supplements_observed": [
+    "plate with left arrow and vehicle silhouette, unreadable"
+   ],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "ring with arrow bending right + slash, top of pole before the junction, plate below it | ring with arrow bending right + slash, top of pole before the junction, plate below it"
+   },
+   "code_confidence": "medium",
+   "code_alt": "P.137",
+   "confidence": "medium",
+   "note": "Detector t40/t41 P.123b, t47/t48 P.137.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E2",
+   "junction": {
+    "clip": "MOVI1568",
+    "frame": 1935,
+    "evidence": "ego crosses the stop line/crosswalk of the cross street at f1920-1940"
+   },
+   "ego_maneuver": "straight"
+  },
+  {
+   "id": "s3",
+   "sign": "P.123a",
+   "sign_frame": 1730,
+   "frame_start": 1768,
+   "pass_source": "model",
+   "pole": "p2",
+   "position": "2nd",
+   "side": "right",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "ring with arrow bending left + slash, 2nd on the same pole | ring with arrow bending left + slash, 2nd on the same pole"
+   },
+   "code_confidence": "high",
+   "code_alt": null,
+   "confidence": "high",
+   "note": "Clear in f1750 zoom. Plate sits between the two rings, belongs to the top ring or both.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E2",
+   "junction": {
+    "clip": "MOVI1568",
+    "frame": 1935,
+    "evidence": "same junction"
+   },
+   "ego_maneuver": "straight"
+  },
+  {
+   "id": "s4",
+   "sign": "P.123a",
+   "sign_frame": 3575,
+   "frame_start": 3600,
+   "pass_source": "model",
+   "pole": "p4",
+   "position": null,
+   "side": "right",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "ring with up-left bent arrow + slash on the traffic-light pole at the near-right corner of the junction ahead | ring with up-left bent arrow + slash on the traffic-light pole at the near-right corner of the junction ahead"
+   },
+   "code_confidence": "low",
+   "code_alt": "P.123b",
+   "confidence": "medium",
+   "note": "Arrow is up-left (left-turn glyph, viewed obliquely); detector t69 says P.123b.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E2",
+   "junction": {
+    "clip": "MOVI1568",
+    "frame": 3650,
+    "evidence": "ego crosses the junction f3630-3660"
+   },
+   "ego_maneuver": "straight",
+   "needs_human": true
+  },
+  {
+   "id": "s5",
+   "sign": "P.131a",
+   "sign_frame": 3574,
+   "frame_start": 3600,
+   "pass_source": "model",
+   "pole": "p5",
+   "position": "2nd",
+   "side": "right",
+   "supplements_observed": [
+    "plate, unreadable"
+   ],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "blue/red disc on a right pole with white plate strip, with another disc below it | blue/red disc on a right pole with white plate strip, with another disc below it"
+   },
+   "code_confidence": "low",
+   "code_alt": "P.130",
+   "confidence": "low",
+   "note": "Top of the pole has a ring with hidden symbol (not readable). Seen only edge-of-frame f3566-3582.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E2",
+   "end": {
+    "clip": "MOVI1568",
+    "frame": 3650,
+    "reason": "intersection",
+    "evidence": "junction crossed immediately after"
+   },
+   "needs_human": true
+  },
+  {
+   "id": "s6",
+   "sign": "P.131a",
+   "sign_frame": 3574,
+   "frame_start": 3600,
+   "pass_source": "model",
+   "pole": "p5",
+   "position": "3rd",
+   "side": "right",
+   "supplements_observed": [
+    "plate, unreadable"
+   ],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "second disc under the first on the same plate strip | second disc under the first on the same plate strip"
+   },
+   "code_confidence": "low",
+   "code_alt": "P.130",
+   "confidence": "low",
+   "note": "",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E2",
+   "end": {
+    "clip": "MOVI1568",
+    "frame": 3650,
+    "reason": "intersection",
+    "evidence": "junction crossed immediately after"
+   },
+   "needs_human": true,
+   "possible_duplicate_of": [
+    "s5"
+   ]
+  },
+  {
+   "id": "s7",
+   "sign": "P.131a",
+   "sign_frame": 3666,
+   "frame_start": 3718,
+   "pass_source": "model",
+   "pole": "p7",
+   "position": "3rd",
+   "side": "left",
+   "supplements_observed": [
+    "plate, unreadable"
+   ],
+   "applies_to_ego_road": {
+    "value": "unsure",
+    "evidence": "lower disc on the same left pole, with its own plate | lower disc on the same left pole, with its own plate"
+   },
+   "code_confidence": "low",
+   "code_alt": "P.130",
+   "confidence": "low",
+   "note": "Disc interior shows a vertical figure-like symbol; may be P.130/P.131a.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E2",
+   "end": {
+    "clip": "MOVI1569",
+    "frame": 2420,
+    "reason": "intersection",
+    "evidence": "assumed same segment as m2"
+   },
+   "needs_human": true,
+   "possible_duplicate_of": [
+    "m2",
+    "m3"
+   ]
   }
  ],
- "events": []
+ "events": [],
+ "inventory": {
+  "false_candidates": [
+   "t1",
+   "t2",
+   "t9",
+   "t10",
+   "t11",
+   "t13",
+   "t20",
+   "t54",
+   "t56",
+   "t64",
+   "t83",
+   "t90",
+   "t91"
+  ],
+  "other_signs_seen": [
+   "f940-1014 blue vehicle-type lane panel (recorded as s2)",
+   "f1984-2030 blue square one-way arrow and blue \"xe 2 banh vao khu dan cu\" plate (info)",
+   "f3640-3720 blue square info signs, blue lane arrows panel under s9"
+  ],
+  "notes": "Dups: t6/t16=s1, t9/t11/t13=s2, t27/t29/t31/t35/t36/t38/t40/t41/t43/t47/t48=s3+s4, t60/t61=s5, t69=s6, t74/t76=s9, t87/t88/t91 = s10/s11 (left pole). Junction f1935 and f3650 are the crossed junctions. Ring t64 Sharp Left Turn and one-way signs are not regulatory (ontology)."
+ }
 }

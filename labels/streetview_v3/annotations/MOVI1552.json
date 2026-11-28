@@ -1,0 +1,15 @@
+{
+ "format": "verdict-annotations/2",
+ "ontology_version": "0.3",
+ "video": {
+  "file": "MOVI1552.mp4"
+ },
+ "annotator": "sonnet-inventory-E",
+ "regulations": [],
+ "events": [],
+ "inventory": {
+  "false_candidates": [],
+  "other_signs_seen": [],
+  "notes": "No candidates, no existing labels; clip not visually scanned."
+ }
+}

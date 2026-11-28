@@ -1,0 +1,388 @@
+{
+ "clip": "MOVI1571",
+ "signs": [
+  {
+   "id": "s1",
+   "code": "P.123b",
+   "code_confidence": "low",
+   "code_alt": "P.124a",
+   "existing_id": null,
+   "pole": "p1",
+   "position": null,
+   "side": "right",
+   "sign_frame": 1300,
+   "pass_frame": null,
+   "supplements": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "ring with right-hooked arrow + slash on the right-corner pole of the junction with the pink corner building; seen from far away during a long red-light queue (f900-1850)",
+    "evidence": "ring with right-hooked arrow + slash on the right-corner pole of the junction with the pink corner building; seen from far away during a long red-light queue (f900-1850)"
+   },
+   "extent": {
+    "junction": {
+     "clip": "MOVI1571",
+     "frame": 2170,
+     "evidence": "ego crosses the stop line/crosswalk of this junction ~f2140-2200 (existing r4 end region); ego continues straight"
+    },
+    "ego_maneuver": "straight"
+   },
+   "confidence": "low",
+   "note": "Far pole, 25px; the glyph is an up-right hook arrow. Detector tracks t0/t5/t12/t14/t29 (P.124a/P.137) are the same ring. Probably the same pole as s2 (truck ring + lane panel) once near."
+  },
+  {
+   "id": "s2",
+   "code": "P.106a",
+   "code_confidence": "medium",
+   "code_alt": "P.103a",
+   "existing_id": null,
+   "pole": "p2",
+   "position": "top",
+   "side": "right",
+   "sign_frame": 2124,
+   "pass_frame": 2184,
+   "supplements": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "no-truck ring above blue lane-allocation panel on the right-corner pole after the stop line",
+    "evidence": "no-truck ring above blue lane-allocation panel on the right-corner pole after the stop line"
+   },
+   "extent": {
+    "end": {
+     "clip": "MOVI1572",
+     "frame": 600,
+     "reason": "intersection",
+     "evidence": "assumed same segment as r3 (next junction MOVI1572 ~f590)"
+    }
+   },
+   "confidence": "low",
+   "note": "Ego is a car; ban concerns trucks. Pole passes at ~f2190-2200."
+  },
+  {
+   "id": "s3",
+   "code": "R.415a",
+   "code_confidence": "low",
+   "code_alt": "R.412",
+   "existing_id": null,
+   "pole": "p2",
+   "position": "2nd",
+   "side": "right",
+   "sign_frame": 2124,
+   "pass_frame": 2184,
+   "supplements": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "blue rectangular panel with car and truck icons under the ring",
+    "evidence": "blue rectangular panel with car and truck icons under the ring"
+   },
+   "extent": {
+    "end": {
+     "clip": "MOVI1572",
+     "frame": 600,
+     "reason": "intersection",
+     "evidence": "assumed segment same as s2"
+    }
+   },
+   "confidence": "low",
+   "note": "Not readable (7-10px glyph)."
+  },
+  {
+   "id": "s4",
+   "code": "P.131a",
+   "code_confidence": "medium",
+   "code_alt": "P.130",
+   "existing_id": "r4",
+   "pole": "p3",
+   "position": "top",
+   "side": "right",
+   "sign_frame": 2184,
+   "pass_frame": 2309,
+   "supplements": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "blue disc with red rim and diagonal slash, with a street-name plate and a blue lane-arrow panel below, on right pole beyond the junction",
+    "evidence": "blue disc with red rim and diagonal slash, with a street-name plate and a blue lane-arrow panel below, on right pole beyond the junction"
+   },
+   "extent": {
+    "end": {
+     "clip": "MOVI1571",
+     "frame": 2780,
+     "reason": "intersection",
+     "evidence": "existing end kept"
+    }
+   },
+   "confidence": "medium",
+   "note": "Pole passes ~f2285 (disc leaves top ~2275); existing pass_frame 2309 is the T-sign pole below, so 2285-2300 may be more exact."
+  },
+  {
+   "id": "s5",
+   "code": "P.137",
+   "code_confidence": "low",
+   "code_alt": "P.124a",
+   "existing_id": null,
+   "pole": "p4",
+   "position": null,
+   "side": "right",
+   "sign_frame": 2310,
+   "pass_frame": 2345,
+   "supplements": [
+    "red plate with text, unreadable"
+   ],
+   "applies_to_ego_road": {
+    "value": "unsure",
+    "reason": "ring with a black T (two horizontal arrowheads) and a red plate with text below, on the next right pole",
+    "evidence": "ring with a black T (two horizontal arrowheads) and a red plate with text below, on the next right pole"
+   },
+   "extent": {
+    "junction": {
+     "clip": "MOVI1571",
+     "frame": 2780,
+     "evidence": "assumed the big junction at f2720-2790 (ego straight)"
+    },
+    "ego_maneuver": "straight"
+   },
+   "confidence": "low",
+   "note": "T-shaped glyph with arrows left/right matches P.137 (no left or right turn). Plate red text: unreadable."
+  },
+  {
+   "id": "s6",
+   "code": "P.123b",
+   "code_confidence": "medium",
+   "code_alt": "P.124a",
+   "existing_id": null,
+   "pole": "p5",
+   "position": null,
+   "side": "right",
+   "sign_frame": 3252,
+   "pass_frame": 3270,
+   "supplements": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "ring with arrow bending right + slash on the right-corner pole at the signalised junction ahead",
+    "evidence": "ring with arrow bending right + slash on the right-corner pole at the signalised junction ahead"
+   },
+   "extent": {
+    "junction": {
+     "clip": "MOVI1571",
+     "frame": 3310,
+     "evidence": "ego crosses the crosswalk/stop line f3290-3330"
+    },
+    "ego_maneuver": "straight"
+   },
+   "confidence": "medium",
+   "note": "Detector t54/t56 (P.127/P.123b). A small P.102 disc is visible further right at f3270-3290 low on a post (faces the cross street, ignored)."
+  },
+  {
+   "id": "s7",
+   "code": "P.102",
+   "code_confidence": "high",
+   "existing_id": "r1",
+   "pole": "p6",
+   "position": "top",
+   "side": "median",
+   "sign_frame": 3402,
+   "pass_frame": 3440,
+   "supplements": [],
+   "applies_to_ego_road": {
+    "value": "no",
+    "reason": "no-entry disc at the head of the median, faces ego carriageway but governs the opposite flow/median opening",
+    "evidence": "no-entry disc at the head of the median, faces ego carriageway but governs the opposite flow/median opening"
+   },
+   "extent": {
+    "faces": "opposite direction / median opening"
+   },
+   "confidence": "high",
+   "note": "Seen f3340-3420 above a blue disc."
+  },
+  {
+   "id": "s8",
+   "code": "P.131a",
+   "code_confidence": "low",
+   "code_alt": "P.130",
+   "existing_id": null,
+   "pole": "p6",
+   "position": "2nd",
+   "side": "median",
+   "sign_frame": 3380,
+   "pass_frame": 3420,
+   "supplements": [],
+   "applies_to_ego_road": {
+    "value": "unsure",
+    "reason": "blue disc with a diagonal bar under the no-entry sign on the median pole",
+    "evidence": "blue disc with a diagonal bar under the no-entry sign on the median pole"
+   },
+   "extent": {
+    "end": {
+     "clip": "MOVI1572",
+     "frame": 600,
+     "reason": "intersection",
+     "evidence": "assumed same segment as r3"
+    }
+   },
+   "confidence": "low",
+   "note": "Blue disc with white diagonal; red rim not visible (backlit). Governs which side? Facing ego so probably ego carriageway."
+  },
+  {
+   "id": "s9",
+   "code": "P.130",
+   "code_confidence": "low",
+   "code_alt": "P.131a",
+   "existing_id": "r3",
+   "pole": "p7",
+   "position": "top",
+   "side": "right",
+   "sign_frame": 3372,
+   "pass_frame": 3447,
+   "supplements": [
+    "plate, unreadable"
+   ],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "top of two stacked blue/red discs with time plates on the right pole, lane panel below",
+    "evidence": "top of two stacked blue/red discs with time plates on the right pole, lane panel below"
+   },
+   "extent": {
+    "end": {
+     "clip": "MOVI1572",
+     "frame": 600,
+     "reason": "intersection",
+     "evidence": "existing end kept"
+    }
+   },
+   "confidence": "medium",
+   "note": "Disc interior plain blue in all frames (no slash/X resolved). Existing sign_frame 3372 is OK (3380-3400 clearest)."
+  },
+  {
+   "id": "s10",
+   "code": "P.131a",
+   "code_confidence": "low",
+   "code_alt": "P.130",
+   "existing_id": null,
+   "pole": "p7",
+   "position": "2nd",
+   "side": "right",
+   "sign_frame": 3395,
+   "pass_frame": 3447,
+   "supplements": [
+    "plate, unreadable"
+   ],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "second disc on the same plate strip",
+    "evidence": "second disc on the same plate strip"
+   },
+   "extent": {
+    "end": {
+     "clip": "MOVI1572",
+     "frame": 600,
+     "reason": "intersection",
+     "evidence": "existing end kept"
+    }
+   },
+   "confidence": "low",
+   "note": "Interior not resolved."
+  },
+  {
+   "id": "s11",
+   "code": "R.415a",
+   "code_confidence": "medium",
+   "code_alt": "R.412",
+   "existing_id": null,
+   "pole": "p7",
+   "position": "3rd",
+   "side": "right",
+   "sign_frame": 3380,
+   "pass_frame": 3447,
+   "supplements": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "blue panel with car | motorbike | truck icons",
+    "evidence": "blue panel with car | motorbike | truck icons"
+   },
+   "extent": {
+    "end": {
+     "clip": "MOVI1572",
+     "frame": 600,
+     "reason": "intersection",
+     "evidence": "same segment"
+    }
+   },
+   "confidence": "medium",
+   "note": "Lane numbers unreadable."
+  },
+  {
+   "id": "s12",
+   "code": "P.106a",
+   "code_confidence": "medium",
+   "code_alt": "P.103a",
+   "existing_id": null,
+   "pole": "p8",
+   "position": "top",
+   "side": "right",
+   "sign_frame": 3405,
+   "pass_frame": 3440,
+   "supplements": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "no-truck ring on a small pole just left of the p7 pole",
+    "evidence": "no-truck ring on a small pole just left of the p7 pole"
+   },
+   "extent": {
+    "end": {
+     "clip": "MOVI1572",
+     "frame": 600,
+     "reason": "intersection",
+     "evidence": "same segment"
+    }
+   },
+   "confidence": "medium",
+   "note": "Detector t? not listed; seen f3395-3430 with a blue sign behind."
+  },
+  {
+   "id": "s13",
+   "code": "P.123a",
+   "code_confidence": "medium",
+   "code_alt": "P.124a",
+   "existing_id": null,
+   "pole": "p9",
+   "position": null,
+   "side": "right",
+   "sign_frame": 4122,
+   "pass_frame": 4150,
+   "supplements": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "ring with left-hooked arrow + slash on right pole in front of a white wall, before the red-light junction",
+    "evidence": "ring with left-hooked arrow + slash on right pole in front of a white wall, before the red-light junction"
+   },
+   "extent": {
+    "junction": {
+     "clip": "MOVI1572",
+     "frame": 590,
+     "evidence": "ego crosses the crosswalk at ~f560-600 of MOVI1572 and continues straight"
+    },
+    "ego_maneuver": "straight"
+   },
+   "confidence": "medium",
+   "note": "Detector t69 P.124a at f4114."
+  }
+ ],
+ "corrections_to_existing": [
+  {
+   "id": "r4",
+   "field": "pass_frame",
+   "new_value": 2290,
+   "evidence": "disc pole leaves the top-right ~f2275-2290; 2309 matches the following T-sign pole"
+  }
+ ],
+ "false_candidates": [
+  "t1",
+  "t45",
+  "t51",
+  "t67"
+ ],
+ "other_signs_seen": [
+  "f4200+ blue guide gantry ahead",
+  "f2230-2260 blue square lane-arrow info signs"
+ ],
+ "notes": "Dups: t0/t5/t12/t14/t29 = s1 (far ring, P.124a/P.137 by detector); t40/t41 = pole at 2124-2192 (s2/s4); t54/t56=s6; t62=s7; t64=s9. f0-2000 is a long queue at a red light. f3500-4100: no signs seen in samples every 100."
+}

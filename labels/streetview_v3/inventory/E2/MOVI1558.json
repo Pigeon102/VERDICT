@@ -1,0 +1,406 @@
+{
+ "clip": "MOVI1558",
+ "signs": [
+  {
+   "id": "s1",
+   "code": "P.131a",
+   "code_confidence": "medium",
+   "code_alt": "P.130",
+   "existing_id": null,
+   "pole": "p1",
+   "position": null,
+   "side": "right",
+   "sign_frame": 320,
+   "pass_frame": null,
+   "supplements": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "no-parking disc on the right sidewalk wall, ego drives next to a bus lane (bus ahead on the right)",
+    "evidence": "no-parking disc on the right sidewalk wall, ego drives next to a bus lane (bus ahead on the right)"
+   },
+   "extent": {
+    "end": {
+     "clip": "MOVI1558",
+     "frame": 945,
+     "reason": "intersection",
+     "evidence": "wide cross street opens f930-1030 after median head; no other junction seen f390-930"
+    }
+   },
+   "confidence": "low",
+   "note": "Tiny (25px) and then hidden behind the bus; pass_frame not observable. Detector t1 only."
+  },
+  {
+   "id": "s2",
+   "code": "P.102",
+   "code_confidence": "high",
+   "existing_id": "r1",
+   "pole": "p2",
+   "position": "top",
+   "side": "median",
+   "sign_frame": 924,
+   "pass_frame": 935,
+   "supplements": [],
+   "applies_to_ego_road": {
+    "value": "no",
+    "reason": "median-head no-entry disc faces ego lanes but governs the opposite carriageway/median opening, ego is not entering it",
+    "evidence": "median-head no-entry disc faces ego lanes but governs the opposite carriageway/median opening, ego is not entering it"
+   },
+   "extent": {
+    "faces": "median opening / opposite carriageway ahead"
+   },
+   "confidence": "high",
+   "note": "Same pole carries blue round turn-right-only (other)."
+  },
+  {
+   "id": "s3",
+   "code": "P.124a",
+   "code_confidence": "low",
+   "code_alt": "P.123b",
+   "existing_id": null,
+   "pole": "p3",
+   "position": "top",
+   "side": "median",
+   "sign_frame": 908,
+   "pass_frame": 930,
+   "supplements": [],
+   "applies_to_ego_road": {
+    "value": "unsure",
+    "reason": "ring sign next to the P.102 on a second median pole; ego continues straight through the junction",
+    "evidence": "ring sign next to the P.102 on a second median pole; ego continues straight through the junction"
+   },
+   "extent": {
+    "junction": {
+     "clip": "MOVI1558",
+     "frame": 950,
+     "evidence": "wide cross street opens at f930-1000, ego crosses it"
+    },
+    "ego_maneuver": "straight"
+   },
+   "confidence": "low",
+   "note": "Pictogram is an inverted-U arrow with a slash (looks like no U-turn, near a U-turn area guide sign at f790); detector says P.123b. Pedestrian ban (P.112, not in ontology) also possible. Rear of another disc visible under it."
+  },
+  {
+   "id": "s4",
+   "code": "P.130",
+   "code_confidence": "high",
+   "existing_id": "r2",
+   "pole": "p4",
+   "position": "2nd",
+   "side": "median",
+   "sign_frame": 1552,
+   "pass_frame": 1585,
+   "supplements": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "blue X disc on left median pole facing ego",
+    "evidence": "blue X disc on left median pole facing ego"
+   },
+   "extent": {
+    "end": {
+     "clip": "MOVI1558",
+     "frame": 2262,
+     "reason": "intersection",
+     "evidence": "existing end kept"
+    }
+   },
+   "confidence": "high",
+   "note": "Top of same pole: red ring pedestrian-prohibition sign (P.112, not in ontology). Existing sign_frame 1572 is late; clearest ~1552."
+  },
+  {
+   "id": "s5",
+   "code": "P.130",
+   "code_confidence": "low",
+   "code_alt": "P.131a",
+   "existing_id": null,
+   "pole": "p5",
+   "position": null,
+   "side": "right",
+   "sign_frame": 1898,
+   "pass_frame": 1935,
+   "supplements": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "disc on right sidewalk pole in shadow",
+    "evidence": "disc on right sidewalk pole in shadow"
+   },
+   "extent": {
+    "end": {
+     "clip": "MOVI1558",
+     "frame": 2262,
+     "reason": "intersection",
+     "evidence": "same junction as s4 end (f2255-2270), no other junction seen f1583-2255"
+    }
+   },
+   "confidence": "low",
+   "note": "Dark/blurred; detector splits P.130 5.0 vs P.131a 4.6. pass_frame estimated (pole leaves right edge ~f1910)."
+  },
+  {
+   "id": "s6",
+   "code": "P.106a",
+   "code_confidence": "medium",
+   "code_alt": "P.103a",
+   "existing_id": null,
+   "pole": "p6",
+   "position": "top",
+   "side": "right",
+   "sign_frame": 2448,
+   "pass_frame": 2483,
+   "supplements": [],
+   "applies_to_ego_road": {
+    "value": "no",
+    "reason": "corner pole after the crosswalk; ego (car) turns right at ~f2440 so the road it governs is not ego path",
+    "evidence": "corner pole after the crosswalk; ego (car) turns right at ~f2440 so the road it governs is not ego path"
+   },
+   "extent": {
+    "end": {
+     "clip": "MOVI1558",
+     "frame": 2440,
+     "reason": "ego_turned_off",
+     "evidence": "ego turns right at the junction right after the pole"
+    }
+   },
+   "confidence": "medium",
+   "note": "Ring with horizontal truck silhouette + slash; t49 detector P.106a 40 votes."
+  },
+  {
+   "id": "s7",
+   "code": "P.123a",
+   "code_confidence": "medium",
+   "code_alt": "P.124c",
+   "existing_id": null,
+   "pole": "p6",
+   "position": "2nd",
+   "side": "right",
+   "sign_frame": 2448,
+   "pass_frame": 2483,
+   "supplements": [],
+   "applies_to_ego_road": {
+    "value": "no",
+    "reason": "no-left-turn at this junction; ego turns right (not prohibited)",
+    "evidence": "no-left-turn at this junction; ego turns right (not prohibited)"
+   },
+   "extent": {
+    "junction": {
+     "clip": "MOVI1558",
+     "frame": 2440,
+     "evidence": "ego turns right at the corner where the pole stands"
+    },
+    "ego_maneuver": "right"
+   },
+   "confidence": "medium",
+   "note": "Bent arrow turning left with slash."
+  },
+  {
+   "id": "s8",
+   "code": "P.130",
+   "code_confidence": "high",
+   "existing_id": "r3",
+   "pole": "p6",
+   "position": "3rd",
+   "side": "right",
+   "sign_frame": 2448,
+   "pass_frame": 2483,
+   "supplements": [],
+   "applies_to_ego_road": {
+    "value": "no",
+    "reason": "ego turns right right after the pole; sign governs the straight road, not ego new street",
+    "evidence": "ego turns right right after the pole; sign governs the straight road, not ego new street"
+   },
+   "extent": {
+    "end": {
+     "clip": "MOVI1558",
+     "frame": 2440,
+     "reason": "ego_turned_off",
+     "evidence": "ego leaves the road at f2440"
+    }
+   },
+   "confidence": "high",
+   "note": "Blue X disc. Existing sign_frame 2364 is too early (pole not visible before ~f2395)."
+  },
+  {
+   "id": "s9",
+   "code": "P.131a",
+   "code_confidence": "medium",
+   "code_alt": "P.130",
+   "existing_id": null,
+   "pole": "p7",
+   "position": null,
+   "side": "right",
+   "sign_frame": 2950,
+   "pass_frame": 2995,
+   "supplements": [
+    "plate, unreadable"
+   ],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "blue/red disc on right sidewalk pole, small plate below",
+    "evidence": "blue/red disc on right sidewalk pole, small plate below"
+   },
+   "extent": {
+    "end": {
+     "clip": "MOVI1558",
+     "frame": 3165,
+     "reason": "intersection",
+     "evidence": "signalised junction, stop line at ~f3165"
+    }
+   },
+   "confidence": "medium",
+   "note": "t72 P.131a 5.8 vs P.130 0.8. Leaves right edge ~f2985."
+  },
+  {
+   "id": "s10",
+   "code": "P.130",
+   "code_confidence": "high",
+   "existing_id": null,
+   "pole": "p8",
+   "position": "top",
+   "side": "right",
+   "sign_frame": 3066,
+   "pass_frame": 3095,
+   "supplements": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "blue disc with red X on right corner pole facing ego",
+    "evidence": "blue disc with red X on right corner pole facing ego"
+   },
+   "extent": {
+    "end": {
+     "clip": "MOVI1558",
+     "frame": 3165,
+     "reason": "intersection",
+     "evidence": "signalised junction, stop line at ~f3165"
+    }
+   },
+   "confidence": "medium",
+   "note": "Red X visible in f3066."
+  },
+  {
+   "id": "s11",
+   "code": "P.131a",
+   "code_confidence": "low",
+   "code_alt": "P.130",
+   "existing_id": null,
+   "pole": "p9",
+   "position": "top",
+   "side": "right",
+   "sign_frame": 3124,
+   "pass_frame": 3150,
+   "supplements": [
+    "plate, unreadable"
+   ],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "right corner pole at the junction",
+    "evidence": "right corner pole at the junction"
+   },
+   "extent": {
+    "end": {
+     "clip": "MOVI1558",
+     "frame": 3165,
+     "reason": "intersection",
+     "evidence": "stop line ~f3165"
+    }
+   },
+   "confidence": "medium",
+   "note": "Single dark slash in f3118; detector t88 P.131a 6.8 vs P.130 2.2. Plate with small text under it."
+  },
+  {
+   "id": "s12",
+   "code": "P.106a",
+   "code_confidence": "medium",
+   "code_alt": "P.103a",
+   "existing_id": null,
+   "pole": "p9",
+   "position": "2nd",
+   "side": "right",
+   "sign_frame": 3124,
+   "pass_frame": 3150,
+   "supplements": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "ring with truck silhouette and slash on pole at junction",
+    "evidence": "ring with truck silhouette and slash on pole at junction"
+   },
+   "extent": {
+    "end": {
+     "clip": "MOVI1558",
+     "frame": 3165,
+     "reason": "intersection",
+     "evidence": "stop line ~f3165"
+    }
+   },
+   "confidence": "medium",
+   "note": "Ego is a car; ban is for trucks."
+  },
+  {
+   "id": "s13",
+   "code": "R.415a",
+   "code_confidence": "medium",
+   "code_alt": "R.412",
+   "existing_id": null,
+   "pole": "p9",
+   "position": "3rd",
+   "side": "right",
+   "sign_frame": 3134,
+   "pass_frame": 3150,
+   "supplements": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "blue rectangular lane-allocation panel by vehicle type (cars | motorbikes ...) mounted on the same pole",
+    "evidence": "blue rectangular lane-allocation panel by vehicle type (cars | motorbikes ...) mounted on the same pole"
+   },
+   "extent": {
+    "end": {
+     "clip": "MOVI1558",
+     "frame": 3165,
+     "reason": "intersection",
+     "evidence": "stop line ~f3165"
+    }
+   },
+   "confidence": "medium",
+   "note": "Three panels with car / motorbike icons; lane numbers not readable."
+  }
+ ],
+ "corrections_to_existing": [
+  {
+   "id": "r2",
+   "field": "sign_frame",
+   "new_value": 1552,
+   "evidence": "sign is clear on the left median pole at f1530-1566; f1572 is when the sign is already leaving the frame"
+  },
+  {
+   "id": "r3",
+   "field": "sign_frame",
+   "new_value": 2448,
+   "evidence": "pole with P.106a/P.123a/P.130 first readable ~f2400, clearest f2425-2448; nothing visible at f2364"
+  },
+  {
+   "id": "r3",
+   "field": "end/applies",
+   "new_value": "applies no; end = ego turn at f2440",
+   "evidence": "ego turns right at the junction right after the pole (f2440-2480); existing end 3165 belongs to the later poles"
+  }
+ ],
+ "false_candidates": [
+  "t7",
+  "t10",
+  "t16",
+  "t19",
+  "t32",
+  "t46",
+  "t52",
+  "t66",
+  "t68",
+  "t70",
+  "t84",
+  "t78"
+ ],
+ "other_signs_seen": [
+  "f780-806 blue square U-turn-area guide sign on left (not regulatory)",
+  "f854-926 blue round turn-right-only on median pole under P.102 (mandatory direction)",
+  "f1530-1566 ring pedestrian-prohibition (P.112) on the s4 pole top (not in ontology)",
+  "f1530 overhead guide gantry (lane arrows) left top",
+  "f2326-2356 blue square straight arrow / one-way sign on right corner pole"
+ ],
+ "notes": "Duplicate tracks: t1=s1, t15=s3, t17/t26=s2, t33/t37=s4, t38=s5, t49/t56=s6, t64=s7, t44=s8, t72/t74=s9, t81=s10, t88=s11, t82/t87/t93=s12, t95=s13. Left poles f790-822 show only rear faces. s1 pass frame not observable (bus hides it)."
+}

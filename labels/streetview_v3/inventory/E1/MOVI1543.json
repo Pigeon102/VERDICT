@@ -1,0 +1,95 @@
+{
+ "clip": "MOVI1543",
+ "signs": [
+  {
+   "code": "P.102",
+   "existing_id": "r1",
+   "pole": "p1",
+   "position": "top",
+   "side": "median",
+   "sign_frame": 3150,
+   "pass_frame": 3195,
+   "supplements": [],
+   "applies_to_ego_road": {
+    "value": "no",
+    "reason": "P.102 on a median head faces the opposite-direction carriageway; paired blue keep-right arrow below",
+    "evidence": "red no-entry disc over blue round arrow on median-end pole, left of ego road"
+   },
+   "extent": {
+    "kind": "road_entry",
+    "faces": "opposite carriageway entrance across the median opening (wrong-way entry)"
+   },
+   "confidence": "high",
+   "note": "Existing r1; agree. Pole also carries a traffic light head below the arrow (not recorded)."
+  },
+  {
+   "code": "P.127",
+   "existing_id": "r2",
+   "pole": "g1",
+   "position": "board A (2nd from left)",
+   "side": "overhead",
+   "sign_frame": 3380,
+   "pass_frame": 3395,
+   "supplements": [
+    "2 vehicle-type silhouettes under the number (car/truck?), unreadable detail"
+   ],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "Overhead speed-limit board on lane gantry over ego carriageway",
+    "evidence": "f3350-3388; board sits between blue lane-arrow boards"
+   },
+   "extent": {
+    "kind": "segment",
+    "end": {
+     "clip": "MOVI1544",
+     "frame": 262,
+     "reason": "intersection",
+     "evidence": "per existing r2 (signalised junction, stop line ~f262); not re-verified"
+    }
+   },
+   "confidence": "medium",
+   "note": "Existing r2 (detector t24 at x763 = board A). Number reads ~80 (blurry; 60/80). pass_frame = gantry leaves top edge ~f3395 (existing r2 has 3422 = left support base leaving, keep whichever convention lead prefers)."
+  },
+  {
+   "code": "P.127",
+   "existing_id": null,
+   "pole": "g1",
+   "position": "board B (4th from left)",
+   "side": "overhead",
+   "sign_frame": 3376,
+   "pass_frame": 3395,
+   "supplements": [
+    "2 vehicle-type silhouettes under the number, unreadable"
+   ],
+   "applies_to_ego_road": {
+    "value": "unsure",
+    "reason": "Second speed board on the same gantry, one lane further right; boards are per lane group (blue lane boards between). Lane of ego vs board not resolved",
+    "evidence": "f3350-3376 zoom: gantry shows blue,P.127,blue,P.127,blue,blue,blue,blue"
+   },
+   "extent": {
+    "kind": "segment",
+    "end": {
+     "clip": "MOVI1544",
+     "frame": 262,
+     "reason": "intersection",
+     "evidence": "per existing r2 (signalised junction, stop line ~f262); not re-verified"
+    }
+   },
+   "confidence": "medium",
+   "note": "NEW: second P.127 board on gantry g1 (not labelled). Number ~60 (blurry). Same end as r2 if applicable. Human note on 1544 r1 about lanes suggests per-lane handling."
+  }
+ ],
+ "corrections_to_existing": [],
+ "false_candidates": [
+  "t5",
+  "t12",
+  "t14",
+  "t15",
+  "t20"
+ ],
+ "other_signs_seen": [
+  "t20 = blue arrow on pole p1 (arrow of r1)",
+  "gantry g1 carries 6 blue lane-direction boards with vehicle symbols (not recorded as regulatory codes here)"
+ ],
+ "notes": "Green lights ignored. Only two P.127 boards identified on gantry g1; the far right part of the gantry (3 more blue boards) was blue only."
+}

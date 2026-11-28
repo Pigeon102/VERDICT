@@ -36,8 +36,284 @@
    },
    "label_source": "sonnet-proposal (needs human check)",
    "pass_frame_leave_image": 2074,
-   "pass_source": "leave_image"
+   "pass_source": "leave_image",
+   "pole": "p0",
+   "position": "top",
+   "side": "left"
+  },
+  {
+   "id": "s1",
+   "sign": "P.102",
+   "sign_frame": 3300,
+   "frame_start": 3330,
+   "pass_source": "model",
+   "pole": "p5",
+   "position": "top",
+   "side": "left",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "no",
+    "evidence": "no-entry sign at left corner of the cross street ahead (canal-side junction), same pattern as r1 | f3286-3300 zoom: red disc with white bar on red-orange pole"
+   },
+   "code_confidence": "high",
+   "code_alt": null,
+   "confidence": "medium",
+   "note": "another pole just left has a blue obstacle-direction arrow sign (not recorded); detector t30 'Turn Right Only'",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E3",
+   "faces": "side street at left"
+  },
+  {
+   "id": "s2",
+   "sign": "P.131a",
+   "sign_frame": 2080,
+   "frame_start": 2120,
+   "pass_source": "model",
+   "pole": "p1",
+   "position": "top",
+   "side": "right",
+   "supplements_observed": "time plate, unreadable at this size",
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "right kerb pole with P.131a above blue lane/vehicle panel | sheets t21,t24,t28,t31"
+   },
+   "code_confidence": "high",
+   "code_alt": null,
+   "confidence": "medium",
+   "note": "repeat sign along the same segment (poles A-D, each after the previous). Not in existing labels. Start frame of this pole: 2080",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E3",
+   "end": {
+    "clip": "MOVI1582",
+    "frame": 3345,
+    "reason": "intersection",
+    "evidence": "Canal-side road runs straight with only alleys and mid-block crosswalks from f2100 to f3300 (stride scan); junction with crosswalk and cross street at left at f3300-3345 (t31 sheet: crosswalk ahead, corner kerb)"
+   }
+  },
+  {
+   "id": "s3",
+   "sign": "R.415a",
+   "sign_frame": 2080,
+   "frame_start": 2120,
+   "pass_source": "model",
+   "pole": "p1",
+   "position": "2nd",
+   "side": "right",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "blue panel with car/motorbike icons in columns under the P.131a | sheets t21,t24,t31"
+   },
+   "code_confidence": "low",
+   "code_alt": "R.412a-h",
+   "confidence": "low",
+   "note": "lane-by-vehicle combined sign; icons unreadable",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E3",
+   "end": {
+    "clip": "MOVI1582",
+    "frame": 3345,
+    "reason": "intersection",
+    "evidence": "assumed same as paired P.131a"
+   },
+   "review": {
+    "decision": "exclude",
+    "reason": "lane-level sign (future work)",
+    "by": "inventory-merge"
+   },
+   "needs_human": true
+  },
+  {
+   "id": "s4",
+   "sign": "P.131a",
+   "sign_frame": 2366,
+   "frame_start": 2410,
+   "pass_source": "model",
+   "pole": "p2",
+   "position": "top",
+   "side": "right",
+   "supplements_observed": "time plate, unreadable at this size",
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "right kerb pole with P.131a above blue lane/vehicle panel | sheets t21,t24,t28,t31"
+   },
+   "code_confidence": "high",
+   "code_alt": null,
+   "confidence": "medium",
+   "note": "repeat sign along the same segment (poles A-D, each after the previous). Not in existing labels. Start frame of this pole: 2366",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E3",
+   "end": {
+    "clip": "MOVI1582",
+    "frame": 3345,
+    "reason": "intersection",
+    "evidence": "Canal-side road runs straight with only alleys and mid-block crosswalks from f2100 to f3300 (stride scan); junction with crosswalk and cross street at left at f3300-3345 (t31 sheet: crosswalk ahead, corner kerb)"
+   }
+  },
+  {
+   "id": "s5",
+   "sign": "R.415a",
+   "sign_frame": 2366,
+   "frame_start": 2410,
+   "pass_source": "model",
+   "pole": "p2",
+   "position": "2nd",
+   "side": "right",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "blue panel with car/motorbike icons in columns under the P.131a | sheets t21,t24,t31"
+   },
+   "code_confidence": "low",
+   "code_alt": "R.412a-h",
+   "confidence": "low",
+   "note": "lane-by-vehicle combined sign; icons unreadable",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E3",
+   "end": {
+    "clip": "MOVI1582",
+    "frame": 3345,
+    "reason": "intersection",
+    "evidence": "assumed same as paired P.131a"
+   },
+   "review": {
+    "decision": "exclude",
+    "reason": "lane-level sign (future work)",
+    "by": "inventory-merge"
+   },
+   "needs_human": true
+  },
+  {
+   "id": "s6",
+   "sign": "P.131a",
+   "sign_frame": 2968,
+   "frame_start": 3010,
+   "pass_source": "model",
+   "pole": "p3",
+   "position": "top",
+   "side": "right",
+   "supplements_observed": "time plate, unreadable at this size",
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "right kerb pole with P.131a above blue lane/vehicle panel | sheets t21,t24,t28,t31"
+   },
+   "code_confidence": "high",
+   "code_alt": null,
+   "confidence": "medium",
+   "note": "repeat sign along the same segment (poles A-D, each after the previous). Not in existing labels. Start frame of this pole: 2968",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E3",
+   "end": {
+    "clip": "MOVI1582",
+    "frame": 3345,
+    "reason": "intersection",
+    "evidence": "Canal-side road runs straight with only alleys and mid-block crosswalks from f2100 to f3300 (stride scan); junction with crosswalk and cross street at left at f3300-3345 (t31 sheet: crosswalk ahead, corner kerb)"
+   }
+  },
+  {
+   "id": "s7",
+   "sign": "R.415a",
+   "sign_frame": 2968,
+   "frame_start": 3010,
+   "pass_source": "model",
+   "pole": "p3",
+   "position": "2nd",
+   "side": "right",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "blue panel with car/motorbike icons in columns under the P.131a | sheets t21,t24,t31"
+   },
+   "code_confidence": "low",
+   "code_alt": "R.412a-h",
+   "confidence": "low",
+   "note": "lane-by-vehicle combined sign; icons unreadable",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E3",
+   "end": {
+    "clip": "MOVI1582",
+    "frame": 3345,
+    "reason": "intersection",
+    "evidence": "assumed same as paired P.131a"
+   },
+   "review": {
+    "decision": "exclude",
+    "reason": "lane-level sign (future work)",
+    "by": "inventory-merge"
+   },
+   "needs_human": true
+  },
+  {
+   "id": "s8",
+   "sign": "P.131a",
+   "sign_frame": 3290,
+   "frame_start": 3330,
+   "pass_source": "model",
+   "pole": "p4",
+   "position": "top",
+   "side": "right",
+   "supplements_observed": "time plate, unreadable at this size",
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "right kerb pole with P.131a above blue lane/vehicle panel | sheets t21,t24,t28,t31"
+   },
+   "code_confidence": "high",
+   "code_alt": null,
+   "confidence": "medium",
+   "note": "repeat sign along the same segment (poles A-D, each after the previous). Not in existing labels. Start frame of this pole: 3290",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E3",
+   "end": {
+    "clip": "MOVI1582",
+    "frame": 3345,
+    "reason": "intersection",
+    "evidence": "Canal-side road runs straight with only alleys and mid-block crosswalks from f2100 to f3300 (stride scan); junction with crosswalk and cross street at left at f3300-3345 (t31 sheet: crosswalk ahead, corner kerb)"
+   }
+  },
+  {
+   "id": "s9",
+   "sign": "R.415a",
+   "sign_frame": 3290,
+   "frame_start": 3330,
+   "pass_source": "model",
+   "pole": "p4",
+   "position": "2nd",
+   "side": "right",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "blue panel with car/motorbike icons in columns under the P.131a | sheets t21,t24,t31"
+   },
+   "code_confidence": "low",
+   "code_alt": "R.412a-h",
+   "confidence": "low",
+   "note": "lane-by-vehicle combined sign; icons unreadable",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E3",
+   "end": {
+    "clip": "MOVI1582",
+    "frame": 3345,
+    "reason": "intersection",
+    "evidence": "assumed same as paired P.131a"
+   },
+   "review": {
+    "decision": "exclude",
+    "reason": "lane-level sign (future work)",
+    "by": "inventory-merge"
+   },
+   "needs_human": true
   }
  ],
- "events": []
+ "events": [],
+ "inventory": {
+  "false_candidates": [
+   "t4",
+   "t36"
+  ],
+  "other_signs_seen": [
+   "t17 f2028-2048 and f3286 blue round diagonal arrow (pass obstacle) on pole at left corner",
+   "f4308 yellow warning triangle with red text sign (t36), warning family"
+  ],
+  "notes": "Existing labels had only the P.102. Four P.131a poles (+panel each) are missing. t19=p0, t21=A, t24=B, t28=C, t31=D (t30 = blue arrow sign / P.102 p5). Zone ends: previous zones from MOVI1581 m2 end at 1582 f45. f3600-4500 only coarse view (t36 is a warning sign). I did not read plate text. Poles A-D likely each reset the P.131a zone (new sign of same type), so a stricter reading ends A at B's pole etc."
+ }
 }

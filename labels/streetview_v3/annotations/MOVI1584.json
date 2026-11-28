@@ -51,7 +51,10 @@
     }
    ],
    "pass_frame_leave_image": 2858,
-   "pass_source": "human"
+   "pass_source": "human",
+   "pole": "p2",
+   "position": "top",
+   "side": "right"
   },
   {
    "id": "r2",
@@ -94,7 +97,10 @@
     }
    ],
    "pass_frame_leave_image": 2620,
-   "pass_source": "human"
+   "pass_source": "human",
+   "pole": "p1",
+   "position": "top",
+   "side": "right"
   },
   {
    "id": "m1",
@@ -134,8 +140,177 @@
     "reason": "added from q4_review (ego_road_missed) after viewing frames"
    },
    "pass_frame_leave_image": 3390,
-   "pass_source": "human"
+   "pass_source": "human",
+   "pole": "p4",
+   "position": "top",
+   "side": "right"
+  },
+  {
+   "id": "s1",
+   "sign": "R.411",
+   "sign_frame": 2630,
+   "frame_start": 2666,
+   "pass_source": "model",
+   "pole": "p1",
+   "position": "2nd",
+   "side": "right",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "blue panel with 3 lane arrows (straight/right pattern) under the P.131a plate | f2630-2650"
+   },
+   "code_confidence": "low",
+   "code_alt": "R.415a",
+   "confidence": "low",
+   "note": "lane-direction panel, same style as at 1585 f1430 (arrows up / up+right)",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E3",
+   "end": {
+    "clip": "MOVI1584",
+    "frame": 3240,
+    "reason": "intersection",
+    "evidence": "existing: signalised junction with crosswalk f3245-3295"
+   },
+   "review": {
+    "decision": "exclude",
+    "reason": "lane-level sign (future work)",
+    "by": "inventory-merge"
+   },
+   "needs_human": true
+  },
+  {
+   "id": "s2",
+   "sign": "R.411",
+   "sign_frame": 2850,
+   "frame_start": 2907,
+   "pass_source": "model",
+   "pole": "p2",
+   "position": "2nd",
+   "side": "right",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "blue lane-arrow panel under the disk | f2850-2862"
+   },
+   "code_confidence": "low",
+   "code_alt": "R.415a",
+   "confidence": "low",
+   "note": "",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E3",
+   "end": {
+    "clip": "MOVI1584",
+    "frame": 3240,
+    "reason": "intersection",
+    "evidence": "existing: signalised junction with crosswalk f3245-3295"
+   },
+   "review": {
+    "decision": "exclude",
+    "reason": "lane-level sign (future work)",
+    "by": "inventory-merge"
+   },
+   "needs_human": true
+  },
+  {
+   "id": "s3",
+   "sign": "P.123b",
+   "sign_frame": 3048,
+   "frame_start": 3100,
+   "pass_source": "model",
+   "pole": "p3",
+   "position": "top",
+   "side": "right",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "right kerb, junction with traffic lights ahead (f3240) | f3012-3060 zoom: red ring, right-bent arrow, diagonal slash"
+   },
+   "code_confidence": "medium",
+   "code_alt": "P.124d",
+   "confidence": "medium",
+   "note": "detector gave P.124a/P.123a/P.123b alternately; glyph is right-bent arrow so P.123b. No plate. Twin on left/median not seen (left side is a sidewalk with terrace).",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E3",
+   "junction": {
+    "clip": "MOVI1584",
+    "frame": 3240,
+    "evidence": "signalised junction, crosswalk f3245-3295 per existing r1/r2"
+   },
+   "ego_maneuver": "straight"
+  },
+  {
+   "id": "s4",
+   "sign": "P.131a",
+   "sign_frame": 4352,
+   "frame_start": 4410,
+   "pass_source": "model",
+   "pole": "p5",
+   "position": "top",
+   "side": "right",
+   "supplements_observed": "time plate, unreadable",
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "right kerb after the junction at f4295 | f4335-4380 zoom: blue disk with single slash and small plate"
+   },
+   "code_confidence": "high",
+   "code_alt": null,
+   "confidence": "medium",
+   "note": "new sign after the junction of m1's end; detector t63 labelled P.106a (that is the lower sign)",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E3",
+   "end": {
+    "clip": "MOVI1585",
+    "frame": 700,
+    "reason": "intersection",
+    "evidence": "signalised crossing with zebra and cross street on the left at MOVI1585 f630-720 (f696 zebra under hood); no junction between MOVI1584 f4352 and there (planted median, f4400-1585 f450)"
+   }
+  },
+  {
+   "id": "s5",
+   "sign": "P.106a",
+   "sign_frame": 4352,
+   "frame_start": 4410,
+   "pass_source": "model",
+   "pole": "p5",
+   "position": "2nd",
+   "side": "right",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "same pole, red ring with two-car silhouettes (no overtaking) | f4335-4380 zoom; ring is red/white, silhouette dark over lighter"
+   },
+   "code_confidence": "low",
+   "code_alt": "P.125",
+   "confidence": "low",
+   "note": "red ring with dark vehicle silhouette(s), no slash seen; detector t63 said P.106a (truck ban). Alt P.125 (no overtaking). If P.125, the zone is ended by the red-ring/slashed DP.133 disc at MOVI1585 f1384.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E3",
+   "end": {
+    "clip": "MOVI1585",
+    "frame": 700,
+    "reason": "intersection",
+    "evidence": "signalised crossing with zebra and cross street on the left at MOVI1585 f630-720 (f696 zebra under hood); no junction between MOVI1584 f4352 and there (planted median, f4400-1585 f450)"
+   },
+   "needs_human": true
   }
  ],
- "events": []
+ "events": [],
+ "inventory": {
+  "false_candidates": [
+   "t3",
+   "t5",
+   "t8",
+   "t22",
+   "t31",
+   "t35",
+   "t45",
+   "t46"
+  ],
+  "other_signs_seen": [
+   "f4395 blue lane-arrow panel on a left-ahead pole",
+   "f4170-4255 of MOVI1583 shows P.102 at corner (see MOVI1583)",
+   "f2600 left pole near t18: blue pedestrian/guide sign"
+  ],
+  "notes": "t18=p1 (r2), t23=p2 (r1), t28/t31/t34/t35=p3 (single sign, tracks differ by distance; t34 'P.123a', t35 'P.123b' same box), t45/t46 = p4 (m1), t63=p5. 1584 f0-2500 not densely scanned (traffic stuck behind bus continuing; MOVI1583 had no signs in the same stretch). t22 f2770 P.130: not a sign (distance, no sheet check beyond sheet) mark false."
+ }
 }

@@ -1,0 +1,17 @@
+{
+ "format": "verdict-annotations/2",
+ "ontology_version": "0.3",
+ "video": {
+  "file": "MOVI1549.mp4"
+ },
+ "annotator": "sonnet-inventory-E",
+ "regulations": [],
+ "events": [],
+ "inventory": {
+  "false_candidates": [
+   "t0"
+  ],
+  "other_signs_seen": [],
+  "notes": "t0 (f3116, top-right corner) is building/awning, no sign. No existing labels."
+ }
+}

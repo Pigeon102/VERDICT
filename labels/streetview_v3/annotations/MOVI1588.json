@@ -48,7 +48,10 @@
     "into": "r2"
    },
    "pass_frame_leave_image": 340,
-   "pass_source": "human"
+   "pass_source": "human",
+   "pole": "p0",
+   "position": "top",
+   "side": "right"
   },
   {
    "id": "r2",
@@ -99,7 +102,10 @@
     }
    ],
    "pass_frame_leave_image": 340,
-   "pass_source": "leave_image+28"
+   "pass_source": "leave_image+28",
+   "pole": "p1",
+   "position": "top",
+   "side": "right"
   },
   {
    "id": "m1",
@@ -139,7 +145,10 @@
     "reason": "added from q4_review (ego_road_missed) after viewing frames"
    },
    "pass_frame_leave_image": 1975,
-   "pass_source": "leave_image+28"
+   "pass_source": "leave_image+28",
+   "pole": "p3",
+   "position": "2nd",
+   "side": "right"
   },
   {
    "id": "m2",
@@ -186,8 +195,174 @@
     "end_ok": "?",
     "applies_ok": "n",
     "fix_note": "biển cho làn đi thẳng nhưng mình rẽ phải"
-   }
+   },
+   "pole": "p5",
+   "position": "top",
+   "side": "left"
+  },
+  {
+   "id": "s1",
+   "sign": "P.123b",
+   "sign_frame": 588,
+   "frame_start": 640,
+   "pass_source": "model",
+   "pole": "p2",
+   "position": "top",
+   "side": "right",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "right kerb, before signalised junction at f745 | t13 f588 / t14 f580: red ring, right-bent arrow with slash"
+   },
+   "code_confidence": "high",
+   "code_alt": null,
+   "confidence": "high",
+   "note": "not in existing (detector t14 'P.137'); pass frame is an estimate. Twin on left/median not seen.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E3",
+   "junction": {
+    "clip": "MOVI1588",
+    "frame": 745,
+    "evidence": "stop line f~700-745, cross street f745-1100"
+   },
+   "ego_maneuver": "straight"
+  },
+  {
+   "id": "s2",
+   "sign": "P.103a",
+   "sign_frame": 1960,
+   "frame_start": 2003,
+   "pass_source": "model",
+   "pole": "p3",
+   "position": "top",
+   "side": "right",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "right kerb, two discs stacked above a blue lane-arrow panel | f1940-1960 zoom: red ring with dark car silhouette crossed by a diagonal slash"
+   },
+   "code_confidence": "low",
+   "code_alt": "P.106a",
+   "confidence": "low",
+   "note": "Silhouette looks like a sedan (rounded roof) so P.103a, but detector said P.106a (0.9). Low confidence in both code and applicability. Not in existing.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E3",
+   "faces": "road entry for cars (ego is a car and drove on, so it probably refers to something else, e.g. this lane/time)",
+   "needs_human": true
+  },
+  {
+   "id": "s3",
+   "sign": "R.411",
+   "sign_frame": 1960,
+   "frame_start": 2003,
+   "pass_source": "model",
+   "pole": "p3",
+   "position": "3rd",
+   "side": "right",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "blue lane-direction panel (straight arrow | straight arrow + right-turn arrow) under the discs | f1940-1960 zoom"
+   },
+   "code_confidence": "low",
+   "code_alt": "R.415a",
+   "confidence": "low",
+   "note": "t16/t18 detector tracks; lane panel not a prohibition.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E3",
+   "review": {
+    "decision": "exclude",
+    "reason": "lane-level sign (future work)",
+    "by": "inventory-merge"
+   },
+   "needs_human": true
+  },
+  {
+   "id": "s4",
+   "sign": "P.124c",
+   "sign_frame": 2736,
+   "frame_start": 2780,
+   "pass_source": "model",
+   "pole": "p4",
+   "position": "top",
+   "side": "right",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "right side at the Petrolimex kiosk, junction ahead | t53/t62 f2736-2758: red ring, up arrow bending left (+ possibly U-turn hook)"
+   },
+   "code_confidence": "low",
+   "code_alt": "P.123a",
+   "confidence": "low",
+   "note": "detector gave P.124a/P.124c/P.123a; resolution not enough to tell P.123a (left only) from P.124c (left + U-turn).",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E3",
+   "junction": {
+    "clip": "MOVI1588",
+    "frame": 3000,
+    "evidence": "ego queues f2600-3000 behind motorbikes and crosses the stop line ~f3000"
+   },
+   "ego_maneuver": "unknown",
+   "needs_human": true
+  },
+  {
+   "id": "s5",
+   "sign": "R.411",
+   "sign_frame": 3130,
+   "frame_start": 3193,
+   "pass_source": "model",
+   "pole": "p5",
+   "position": "2nd",
+   "side": "left",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "unsure",
+    "evidence": "blue panel with two lane arrows below the disc | t78 f3160 zoom"
+   },
+   "code_confidence": "low",
+   "code_alt": "R.415a",
+   "confidence": "low",
+   "note": "",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E3",
+   "review": {
+    "decision": "exclude",
+    "reason": "lane-level sign (future work)",
+    "by": "inventory-merge"
+   },
+   "needs_human": true
   }
  ],
- "events": []
+ "events": [],
+ "inventory": {
+  "false_candidates": [
+   "t10",
+   "t17",
+   "t23",
+   "t26",
+   "t31",
+   "t33",
+   "t36",
+   "t37",
+   "t38",
+   "t43",
+   "t60",
+   "t63",
+   "t65",
+   "t75",
+   "t76",
+   "t86",
+   "t88",
+   "t90",
+   "t91",
+   "t18"
+  ],
+  "other_signs_seen": [
+   "f1964 blue lane-arrow panel (t16,t18)",
+   "f2020 yellow warning triangle",
+   "f2112-2134 raised pedestrian crossing (marking)",
+   "f3060-3130 overhead blue direction gantry"
+  ],
+  "notes": "t0/t3 = r2 pole; t13/t14 = p2; t16/t18/t20 = p3 (t20 f2072, t23, t41, t26 = trees/rubbish); t53/t60/t62/t63/t65 = p4 (t65 P.106a at f2776 is the kiosk/gas pricing sign); t75/t76/t78 = p5. t86-t91 are brake lights. t10 f540 far red-ring sign near [848,210] not resolved (maybe P.123b pole earlier view). 1588 f3200-4498 only coarsely scanned (no signs found, stuck behind SUV)."
+ }
 }

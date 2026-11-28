@@ -1,0 +1,110 @@
+{
+ "format": "verdict-annotations/2",
+ "ontology_version": "0.3",
+ "video": {
+  "file": "MOVI1578.mp4"
+ },
+ "annotator": "sonnet-inventory-E",
+ "regulations": [
+  {
+   "id": "s1",
+   "sign": "P.102",
+   "sign_frame": 1000,
+   "frame_start": 1080,
+   "pass_source": "model",
+   "pole": "p1",
+   "position": "top",
+   "side": "right",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "no",
+    "evidence": "portable no-entry sign on a base next to the toll-lane island, faces ego, forbids entering the exit/opposite toll lane at right | f672 f750 f948 f1000: red disk with white bar on small base beside cones at right, beyond the ego lane"
+   },
+   "code_confidence": "high",
+   "code_alt": null,
+   "confidence": "medium",
+   "note": "airport toll plaza. pass_frame is a guess (sign leaves view ~f1050-1100).",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E3",
+   "faces": "toll-plaza exit lane on right (wrong-way entry)"
+  },
+  {
+   "id": "s2",
+   "sign": "P.124a",
+   "sign_frame": 1850,
+   "frame_start": 1900,
+   "pass_source": "model",
+   "pole": "p2",
+   "position": "top",
+   "side": "right",
+   "supplements_observed": "plate, unreadable (light-blue/white, text illegible)",
+   "applies_to_ego_road": {
+    "value": "unsure",
+    "evidence": "U-turn sign at viaduct pillar right side; likely refers to the signalised junction ahead (f2680) or a U-turn gap under the viaduct | f1830-1850 zoom: red ring, inverted-U arrow (U-turn symbol)"
+   },
+   "code_confidence": "low",
+   "code_alt": "P.124b",
+   "confidence": "low",
+   "note": "Could be the same junction as p3.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E3",
+   "junction": {
+    "clip": "MOVI1578",
+    "frame": 2680,
+    "evidence": "first stop line / crosswalk of the signalised junction at f2640-2700; ego_maneuver unknown, ego goes straight (f2740 straight arrow lane)"
+   },
+   "ego_maneuver": "straight",
+   "needs_human": true
+  },
+  {
+   "id": "s3",
+   "sign": "P.124a",
+   "sign_frame": 2480,
+   "frame_start": 2560,
+   "pass_source": "model",
+   "pole": "p3",
+   "position": "top",
+   "side": "left",
+   "supplements_observed": "plate, unreadable (light blue/white)",
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "on viaduct pillar left of ego, faces ego, junction ahead | f2430-2520 zoom: red ring with U-turn symbol plus small mark at right"
+   },
+   "code_confidence": "low",
+   "code_alt": "P.124b",
+   "confidence": "low",
+   "note": "Symbol resembles U-turn; small extra mark on the right might make it P.124b (left turn + U-turn). Twin on other side/median not found.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E3",
+   "junction": {
+    "clip": "MOVI1578",
+    "frame": 2680,
+    "evidence": "crosswalk and signal stop line at f2640-2700"
+   },
+   "ego_maneuver": "straight",
+   "needs_human": true
+  }
+ ],
+ "events": [],
+ "inventory": {
+  "false_candidates": [
+   "t3",
+   "t4",
+   "t6",
+   "t11",
+   "t13",
+   "t25",
+   "t26",
+   "t28",
+   "t34",
+   "t35"
+  ],
+  "other_signs_seen": [
+   "f672-1330 red-ring width-limit sign (horizontal inward arrows, '1m'?) with blue plate on red-white pole at toll-lane island, left of ego (P.118 not in ontology; detector said P.117/P.127/P.106a/P.130/Roundabout)",
+   "f400-1400 small round signs on toll canopy (speed?) and blue signs on canopy",
+   "f1850 blue direction sign on pole",
+   "t34 t35 green lights"
+  ],
+  "notes": "Chain: 1577 -> 1578 continuous. f0-1650 toll plaza of the airport; f1650+ public road under viaduct. After f2740 straight road, f2800-4490 no signs found in 150-300 frame strides (not dense)."
+ }
+}

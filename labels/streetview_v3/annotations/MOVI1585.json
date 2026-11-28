@@ -51,7 +51,10 @@
     }
    ],
    "pass_frame_leave_image": 700,
-   "pass_source": "human"
+   "pass_source": "human",
+   "pole": "p2",
+   "position": "top",
+   "side": "left"
   },
   {
    "id": "m1",
@@ -91,7 +94,10 @@
     "reason": "added from q4_review (ego_road_missed) after viewing frames"
    },
    "pass_frame_leave_image": 1432,
-   "pass_source": "human"
+   "pass_source": "human",
+   "pole": "p7",
+   "position": "top",
+   "side": "right"
   },
   {
    "id": "m2",
@@ -131,7 +137,10 @@
     "reason": "added from q4_review (ego_road_missed) after viewing frames"
    },
    "pass_frame_leave_image": 1895,
-   "pass_source": "human"
+   "pass_source": "human",
+   "pole": "p8",
+   "position": "top",
+   "side": "right"
   },
   {
    "id": "m3",
@@ -171,7 +180,10 @@
     "reason": "added from q4_review (ego_road_missed) after viewing frames"
    },
    "pass_frame_leave_image": 2325,
-   "pass_source": "human"
+   "pass_source": "human",
+   "pole": "p10",
+   "position": "top",
+   "side": "right"
   },
   {
    "id": "m4",
@@ -218,8 +230,384 @@
     "end_ok": "?",
     "applies_ok": "n",
     "fix_note": ""
-   }
+   },
+   "pole": "p11",
+   "position": "top",
+   "side": "right"
+  },
+  {
+   "id": "s1",
+   "sign": "P.123b",
+   "sign_frame": 445,
+   "frame_start": 480,
+   "pass_source": "model",
+   "pole": "p1",
+   "position": "top",
+   "side": "right",
+   "supplements_observed": "plate with vehicle silhouette, unreadable",
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "right kerb before signalised cross street | f430-455 zoom: right-bent arrow with slash"
+   },
+   "code_confidence": "medium",
+   "code_alt": "P.124d",
+   "confidence": "medium",
+   "note": "detector t1 said P.137. Plate with a vehicle icon below (type-limited).",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E3",
+   "junction": {
+    "clip": "MOVI1585",
+    "frame": 700,
+    "evidence": "signalised crossing with zebra and cross street f630-720 (approx.)"
+   },
+   "ego_maneuver": "straight"
+  },
+  {
+   "id": "s2",
+   "sign": "P.131a",
+   "sign_frame": 696,
+   "frame_start": 750,
+   "pass_source": "model",
+   "pole": "p3",
+   "position": "top",
+   "side": "right",
+   "supplements_observed": "time plate, unreadable",
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "right kerb corner pole | t19 sheet f696: disk + time plate + blue panel"
+   },
+   "code_confidence": "high",
+   "code_alt": null,
+   "confidence": "medium",
+   "note": "not in existing labels; detector t19 'P.130'",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E3",
+   "end": {
+    "clip": "MOVI1585",
+    "frame": 1255,
+    "reason": "intersection",
+    "evidence": "same segment as r2 (first junction f1255)"
+   },
+   "possible_duplicate_of": [
+    "r2"
+   ],
+   "needs_human": true
+  },
+  {
+   "id": "s3",
+   "sign": "R.411",
+   "sign_frame": 696,
+   "frame_start": 750,
+   "pass_source": "model",
+   "pole": "p3",
+   "position": "2nd",
+   "side": "right",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "blue lane-arrow panel under the P.131a | t19 sheet"
+   },
+   "code_confidence": "low",
+   "code_alt": "R.415a",
+   "confidence": "low",
+   "note": "three-lane arrows panel (up / left+up / up?)",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E3",
+   "end": {
+    "clip": "MOVI1585",
+    "frame": 1255,
+    "reason": "intersection",
+    "evidence": "junction"
+   },
+   "review": {
+    "decision": "exclude",
+    "reason": "lane-level sign (future work)",
+    "by": "inventory-merge"
+   },
+   "needs_human": true
+  },
+  {
+   "id": "s4",
+   "sign": "P.123b",
+   "sign_frame": 1234,
+   "frame_start": 1270,
+   "pass_source": "model",
+   "pole": "p4",
+   "position": "top",
+   "side": "right",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "right kerb before junction with traffic lights at f1255 | t29 f1234 zoom: right-bent arrow, slash"
+   },
+   "code_confidence": "medium",
+   "code_alt": "P.124d",
+   "confidence": "medium",
+   "note": "t26 P.123a / t29 P.123b / t30 / t31 P.137 are the same sign; arrow bends right so P.123b. Existing r2 end = this junction.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E3",
+   "junction": {
+    "clip": "MOVI1585",
+    "frame": 1255,
+    "evidence": "junction crossed at f~1255 (existing r2 end)"
+   },
+   "ego_maneuver": "straight"
+  },
+  {
+   "id": "s5",
+   "sign": "DP.133",
+   "sign_frame": 1384,
+   "frame_start": 1400,
+   "pass_source": "model",
+   "pole": "p5",
+   "position": "top",
+   "side": "left",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "white disc with red/black ring, diagonal slash through two vehicle silhouettes, with red text plate below | f1372-1388 zoom"
+   },
+   "code_confidence": "low",
+   "code_alt": "P.125",
+   "confidence": "low",
+   "note": "code uncertain: DP.133 (end of no overtaking) vs a vehicle-type ban. Red plate below has white text, unreadable. Blue lane-direction panel on the same pole.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E3",
+   "needs_human": true
+  },
+  {
+   "id": "s6",
+   "sign": "R.411",
+   "sign_frame": 1384,
+   "frame_start": 1400,
+   "pass_source": "model",
+   "pole": "p5",
+   "position": "2nd",
+   "side": "left",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "blue lane arrow panel under the slash disc | f1384"
+   },
+   "code_confidence": "low",
+   "code_alt": "R.415a",
+   "confidence": "low",
+   "note": "lane arrows: left-turn arrow + straight arrows",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E3",
+   "review": {
+    "decision": "exclude",
+    "reason": "lane-level sign (future work)",
+    "by": "inventory-merge"
+   },
+   "needs_human": true
+  },
+  {
+   "id": "s7",
+   "sign": "P.131a",
+   "sign_frame": 1388,
+   "frame_start": 1410,
+   "pass_source": "model",
+   "pole": "p6",
+   "position": "top",
+   "side": "left",
+   "supplements_observed": "time plate, unreadable",
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "left kerb second pole just after p5, disc + time plate + blue plate | f1384-1400 zoom"
+   },
+   "code_confidence": "high",
+   "code_alt": null,
+   "confidence": "medium",
+   "note": "not in existing labels (existing m1 is the right pole p7)",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E3",
+   "end": {
+    "clip": "MOVI1585",
+    "frame": 1730,
+    "reason": "intersection",
+    "evidence": "existing m1 end"
+   },
+   "possible_duplicate_of": [
+    "m1"
+   ],
+   "needs_human": true
+  },
+  {
+   "id": "s8",
+   "sign": "R.411",
+   "sign_frame": 1430,
+   "frame_start": 1460,
+   "pass_source": "model",
+   "pole": "p7",
+   "position": "2nd",
+   "side": "right",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "blue lane arrow panel (up, up+right) | t45 f1430 zoom: arrows up and right-fork"
+   },
+   "code_confidence": "low",
+   "code_alt": "R.415a",
+   "confidence": "low",
+   "note": "",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E3",
+   "end": {
+    "clip": "MOVI1585",
+    "frame": 1730,
+    "reason": "intersection",
+    "evidence": "existing"
+   },
+   "review": {
+    "decision": "exclude",
+    "reason": "lane-level sign (future work)",
+    "by": "inventory-merge"
+   },
+   "needs_human": true
+  },
+  {
+   "id": "s9",
+   "sign": "R.411",
+   "sign_frame": 1888,
+   "frame_start": 1930,
+   "pass_source": "model",
+   "pole": "p8",
+   "position": "2nd",
+   "side": "right",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "lane arrow panel | t59 sheet"
+   },
+   "code_confidence": "low",
+   "code_alt": "R.415a",
+   "confidence": "low",
+   "note": "",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E3",
+   "end": {
+    "clip": "MOVI1585",
+    "frame": 2225,
+    "reason": "intersection",
+    "evidence": "existing"
+   },
+   "review": {
+    "decision": "exclude",
+    "reason": "lane-level sign (future work)",
+    "by": "inventory-merge"
+   },
+   "needs_human": true
+  },
+  {
+   "id": "s10",
+   "sign": "P.131a",
+   "sign_frame": 2316,
+   "frame_start": 2370,
+   "pass_source": "model",
+   "pole": "p9",
+   "position": "top",
+   "side": "left",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "left kerb pole seen edge-on, blue disc with red ring | f2290-2316 zoom"
+   },
+   "code_confidence": "low",
+   "code_alt": "P.130",
+   "confidence": "low",
+   "note": "seen mostly edge-on (can only see the rim and slash). Not in existing labels.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E3",
+   "end": {
+    "clip": "MOVI1585",
+    "frame": 3185,
+    "reason": "intersection",
+    "evidence": "existing m3 end"
+   },
+   "needs_human": true,
+   "possible_duplicate_of": [
+    "m3"
+   ]
+  },
+  {
+   "id": "s11",
+   "sign": "R.411",
+   "sign_frame": 2324,
+   "frame_start": 2366,
+   "pass_source": "model",
+   "pole": "p10",
+   "position": "2nd",
+   "side": "right",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "lane arrow panel | t71 sheet"
+   },
+   "code_confidence": "low",
+   "code_alt": "R.415a",
+   "confidence": "low",
+   "note": "",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E3",
+   "end": {
+    "clip": "MOVI1585",
+    "frame": 3185,
+    "reason": "intersection",
+    "evidence": "existing"
+   },
+   "review": {
+    "decision": "exclude",
+    "reason": "lane-level sign (future work)",
+    "by": "inventory-merge"
+   },
+   "needs_human": true
+  },
+  {
+   "id": "s12",
+   "sign": "P.131a",
+   "sign_frame": 3260,
+   "frame_start": 3296,
+   "pass_source": "model",
+   "pole": "p12",
+   "position": "top",
+   "side": "left",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "left kerb pole at the same junction | t81 sheet: blue disc with orange rim at left edge"
+   },
+   "code_confidence": "low",
+   "code_alt": "P.130",
+   "confidence": "low",
+   "note": "not in existing labels; low resolution",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E3",
+   "end": {
+    "clip": "MOVI1585",
+    "frame": 3965,
+    "reason": "intersection",
+    "evidence": "same as p11"
+   },
+   "needs_human": true,
+   "possible_duplicate_of": [
+    "m4"
+   ]
   }
  ],
- "events": []
+ "events": [],
+ "inventory": {
+  "false_candidates": [
+   "t10",
+   "t12",
+   "t47",
+   "t76"
+  ],
+  "other_signs_seen": [
+   "t10/t12 f598-672 yellow warning triangles (children) under left P.131a pole",
+   "f1330 left yellow warning sign",
+   "blue mandatory/guide panels"
+  ],
+  "notes": "Chain 1584->1585 continuous. 1584 f4352 P.131a (+ low-confidence P.125) pole zone ends at the signalised crossing ~f700 here, and a possible DP.133 at f1384 might end the P.125. Several poles on each kerb; panels with arrows are lane-direction signs under the disks. 1585 f1450-1830 and f2400-3200 only stride-scanned."
+ }
 }

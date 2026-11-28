@@ -1,0 +1,74 @@
+{
+ "format": "verdict-annotations/2",
+ "ontology_version": "0.3",
+ "video": {
+  "file": "MOVI1591.mp4"
+ },
+ "annotator": "sonnet-inventory-E",
+ "regulations": [
+  {
+   "id": "s1",
+   "sign": "P.103a",
+   "sign_frame": 0,
+   "frame_start": 60,
+   "pass_source": "model",
+   "pole": "g1",
+   "position": "top",
+   "side": "left",
+   "supplements_observed": "none visible; a yellow vertical notice board sits beside it on the gate pillar (not a traffic plate)",
+   "applies_to_ego_road": {
+    "value": "unsure",
+    "evidence": "red-ring white disk with a dark vehicle-like pictogram, fixed to a gate pillar on the left kerb at the entrance of a walled property/lane, partly hidden by a market umbrella; it most likely governs that entrance, not ego's through lane | MOVI1590 f4470-4496 and MOVI1591 f0-30 crops"
+   },
+   "code_confidence": "low",
+   "code_alt": "P.104",
+   "confidence": "low",
+   "note": "First seen MOVI1590 f4470, last seen MOVI1591 ~f40. Pictogram is too blurry to tell car (P.103a) from motorcycle (P.104). Detector produced no track for it. pass_frame is an estimate: sign leaves the left edge about f40.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E4",
+   "faces": "entrance/gate on the left side (property or lane), not the main road",
+   "needs_human": true
+  }
+ ],
+ "events": [],
+ "inventory": {
+  "false_candidates": [
+   "t1",
+   "t2",
+   "t3",
+   "t6",
+   "t8",
+   "t12",
+   "t15",
+   "t16",
+   "t17",
+   "t18",
+   "t21",
+   "t22",
+   "t24",
+   "t33",
+   "t34",
+   "t38",
+   "t44",
+   "t45",
+   "t46",
+   "t48",
+   "t49",
+   "t54",
+   "t59",
+   "t69",
+   "t70",
+   "t73",
+   "t74",
+   "t76",
+   "t88"
+  ],
+  "other_signs_seen": [
+   "f3760 white painted right-turn arrow on the road surface (marking, not a sign)",
+   "f3920-4480 far ahead at the junction: blue round mandatory arrow sign (straight/ahead arrow) on a pole at the right, plus blue street-name boards",
+   "f1900-2700 distant blue rectangular board (guide)",
+   "t59 = tiny pale disc on a distant pole at f2170, unresolvable and not seen again; treated as lamp/false"
+  ],
+  "notes": "Long queue behind a white Mazda then a truck; almost all candidates are taillights (t70, t88 are traffic lights, no sheet). Sampled every 100 frames over the full clip."
+ }
+}

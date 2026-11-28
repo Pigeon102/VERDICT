@@ -1,0 +1,129 @@
+{
+ "clip": "MOVI1540",
+ "signs": [
+  {
+   "code": "P.102",
+   "existing_id": "r1",
+   "pole": "p1",
+   "position": "top",
+   "side": "median",
+   "sign_frame": 294,
+   "pass_frame": 318,
+   "supplements": [],
+   "applies_to_ego_road": {
+    "value": "no",
+    "reason": "P.102 on a median head faces the opposite-direction carriageway; paired blue keep-right arrow below",
+    "evidence": "red no-entry disc over blue round arrow on median-end pole, left of ego road"
+   },
+   "extent": {
+    "kind": "road_entry",
+    "faces": "opposite carriageway entrance across the median opening (wrong-way entry)"
+   },
+   "confidence": "high",
+   "note": "Existing r1; agree (tracks t1,t2)"
+  },
+  {
+   "code": "P.102",
+   "existing_id": null,
+   "pole": "p2",
+   "position": "top",
+   "side": "median",
+   "sign_frame": 792,
+   "pass_frame": 832,
+   "supplements": [],
+   "applies_to_ego_road": {
+    "value": "no",
+    "reason": "P.102 on a median head faces the opposite-direction carriageway; paired blue keep-right arrow below",
+    "evidence": "red no-entry disc over blue round arrow on median-end pole, left of ego road"
+   },
+   "extent": {
+    "kind": "road_entry",
+    "faces": "opposite carriageway entrance across the median opening (wrong-way entry)"
+   },
+   "confidence": "high",
+   "note": "P.102 over blue arrow (t8; arrow top at t6/f806); pole base passes ~f826-835"
+  },
+  {
+   "code": "P.102",
+   "existing_id": null,
+   "pole": "p3",
+   "position": "top",
+   "side": "median",
+   "sign_frame": 1496,
+   "pass_frame": 1515,
+   "supplements": [],
+   "applies_to_ego_road": {
+    "value": "no",
+    "reason": "P.102 on a median head faces the opposite-direction carriageway; paired blue keep-right arrow below",
+    "evidence": "red no-entry disc over blue round arrow on median-end pole, left of ego road"
+   },
+   "extent": {
+    "kind": "road_entry",
+    "faces": "opposite carriageway entrance across the median opening (wrong-way entry)"
+   },
+   "confidence": "high",
+   "note": "P.102 over arrow (t11,t12); pole already out of frame by f1512, pass approx"
+  },
+  {
+   "code": "P.102",
+   "existing_id": null,
+   "pole": "p4",
+   "position": "top",
+   "side": "median",
+   "sign_frame": 1744,
+   "pass_frame": 1785,
+   "supplements": [],
+   "applies_to_ego_road": {
+    "value": "no",
+    "reason": "P.102 on a median head faces the opposite-direction carriageway; paired blue keep-right arrow below",
+    "evidence": "red no-entry disc over blue round arrow on median-end pole, left of ego road"
+   },
+   "extent": {
+    "kind": "road_entry",
+    "faces": "opposite carriageway entrance across the median opening (wrong-way entry)"
+   },
+   "confidence": "high",
+   "note": "Median head, P.102 over arrow, seen far from f1700 (t15); pole gone by f1790"
+  },
+  {
+   "code": "P.124b",
+   "existing_id": null,
+   "pole": "p5",
+   "position": "top",
+   "side": "median",
+   "sign_frame": 2232,
+   "pass_frame": 2285,
+   "supplements": [
+    "plate under disc, 2 lines of text (time ranges?), unreadable (backlit)"
+   ],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "Sign faces ego carriageway at median opening before the junction; prohibits U-turn there",
+    "evidence": "disc faces camera f2200-2246, median pole on left"
+   },
+   "extent": {
+    "kind": "at_junction",
+    "junction": {
+     "clip": "MOVI1540",
+     "frame": 2285,
+     "evidence": "sign on median head just before signalised junction; ego passes pole and crosswalk at f2262-2290"
+    },
+    "ego_maneuver": "straight"
+   },
+   "confidence": "low",
+   "note": "Red ring disc with U-turn arrow + slash and tiny symbol (car?) at bottom -> P.124b (no U-turn for cars), could be P.124a/P.124e; strongly backlit. Plate below not readable. Traffic light red ahead (not recorded).",
+   "code_confidence": "low",
+   "code_alt": "P.124a"
+  }
+ ],
+ "corrections_to_existing": [],
+ "false_candidates": [
+  "t6",
+  "t22",
+  "t32"
+ ],
+ "other_signs_seen": [
+  "blue keep-right arrows below each P.102"
+ ],
+ "notes": "t6 = wide box on trees/shop, not a sign. t22/t32 traffic lights. t23 (Turn Right Only) is the P.124b disc + plate (p5), not an arrow."
+}

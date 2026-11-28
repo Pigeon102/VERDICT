@@ -1,0 +1,106 @@
+{
+ "clip": "MOVI1567",
+ "signs": [
+  {
+   "id": "s1",
+   "code": "P.131a",
+   "code_confidence": "low",
+   "code_alt": "P.130",
+   "existing_id": null,
+   "pole": "p1",
+   "position": null,
+   "side": "right",
+   "sign_frame": 46,
+   "pass_frame": 70,
+   "supplements": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "disc above a blue plate on the far-right corner pole of the signalised junction, ego stopped at/crossing the stop line at f50-75",
+    "evidence": "disc above a blue plate on the far-right corner pole of the signalised junction, ego stopped at/crossing the stop line at f50-75"
+   },
+   "extent": {
+    "end": {
+     "clip": "MOVI1567",
+     "frame": 75,
+     "reason": "intersection",
+     "evidence": "pole stands at the stop line of the junction ego crosses ~f70-100; zone ends immediately at the junction"
+    }
+   },
+   "confidence": "low",
+   "note": "Disc shows blue with a slash, tiny/overexposed (detector t2 P.130 weak). Blue camera/info plate below."
+  },
+  {
+   "id": "s2",
+   "code": "P.130",
+   "code_confidence": "medium",
+   "code_alt": "P.131a",
+   "existing_id": "r1",
+   "pole": "p2",
+   "position": "top",
+   "side": "right",
+   "sign_frame": 250,
+   "pass_frame": 312,
+   "supplements": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "blue/red disc on right pole, with orange warning triangle and blue lane-arrow panel below",
+    "evidence": "blue/red disc on right pole, with orange warning triangle and blue lane-arrow panel below"
+   },
+   "extent": {
+    "end": {
+     "clip": "MOVI1567",
+     "frame": 455,
+     "reason": "intersection",
+     "evidence": "existing end kept"
+    }
+   },
+   "confidence": "medium",
+   "note": "Disc first readable f235; pole passes ~f300 (existing pass_frame 312 kept). Cannot tell slash vs X at 800px."
+  },
+  {
+   "id": "s3",
+   "code": "P.124a",
+   "code_confidence": "low",
+   "code_alt": "P.123a",
+   "existing_id": null,
+   "pole": "p3",
+   "position": null,
+   "side": "median",
+   "sign_frame": 4499,
+   "pass_frame": null,
+   "supplements": [],
+   "applies_to_ego_road": {
+    "value": "unsure",
+    "reason": "ring with a bent arrow and slash at the far side of the next signalised junction (median head); ego is stopped in the queue at a red light",
+    "evidence": "ring with a bent arrow and slash at the far side of the next signalised junction (median head); ego is stopped in the queue at a red light"
+   },
+   "extent": {
+    "junction": {
+     "clip": "MOVI1568",
+     "frame": 560,
+     "evidence": "ego crosses the junction (green at f450-520, stop line ~f540-560 in MOVI1568) and passes the median head ~f600"
+    },
+    "ego_maneuver": "straight"
+   },
+   "confidence": "low",
+   "note": "Seen f4420-4499 of MOVI1567 and MOVI1568 f0-60 through trees, then hidden; arrow shape unreadable. pass_frame not observable. Could be a no U-turn on the median head."
+  }
+ ],
+ "corrections_to_existing": [],
+ "false_candidates": [
+  "t0",
+  "t12",
+  "t13",
+  "t19",
+  "t27",
+  "t35",
+  "t38",
+  "t40"
+ ],
+ "other_signs_seen": [
+  "f215-250 orange triangular warning sign and blue lane-arrow panel on s2 pole",
+  "f30-60 blue square info plate on s1 pole",
+  "f2100-3000 distant small red ring at the far junction (too small to classify, no frame closer in this clip)"
+ ],
+ "notes": "Long traffic jam f700-4400 with no regulatory sign visible on the right side in samples (every 150-200 frames). "
+}

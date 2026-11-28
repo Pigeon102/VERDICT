@@ -50,8 +50,112 @@
     "end_ok": "y",
     "applies_ok": "y",
     "fix_note": ""
+   },
+   "pole": "p2",
+   "position": "2nd",
+   "side": "right"
+  },
+  {
+   "id": "s1",
+   "sign": "P.123a",
+   "sign_frame": 3100,
+   "frame_start": 3200,
+   "pass_source": "model",
+   "pole": "p1",
+   "position": null,
+   "side": "right",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "ring with L-shaped arrow turning left + slash on the near-right corner pole next to the traffic light; ego queues then crosses straight | ring with L-shaped arrow turning left + slash on the near-right corner pole next to the traffic light; ego queues then crosses straight"
+   },
+   "code_confidence": "medium",
+   "code_alt": "P.123b",
+   "confidence": "medium",
+   "note": "Seen f3050-3190 (detector t23 P.123a). Arrow bends left. A left-hand twin is not visible (hidden by traffic).",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E2",
+   "junction": {
+    "clip": "MOVI1570",
+    "frame": 3270,
+    "evidence": "ego crosses the stop line/crosswalk of the signalised junction at ~f3250-3280 (existing end of MOVI1569 signs)"
+   },
+   "ego_maneuver": "straight"
+  },
+  {
+   "id": "s2",
+   "sign": "P.106a",
+   "sign_frame": 3346,
+   "frame_start": 3425,
+   "pass_source": "model",
+   "pole": "p2",
+   "position": "top",
+   "side": "right",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "ring with truck silhouette and slash at the top of the first pole after the junction; ego is a car | ring with truck silhouette and slash at the top of the first pole after the junction; ego is a car"
+   },
+   "code_confidence": "high",
+   "code_alt": "P.103a",
+   "confidence": "high",
+   "note": "Same pole is visible from far away since f3050 (above the queue). Detector t39 P.106a 0.91.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E2",
+   "end": {
+    "clip": "MOVI1571",
+    "frame": 2150,
+    "reason": "intersection",
+    "evidence": "existing end kept: stop line of the signalised junction at MOVI1571 ~f2140-2150"
+   }
+  },
+  {
+   "id": "s3",
+   "sign": "R.415a",
+   "sign_frame": 3330,
+   "frame_start": 3405,
+   "pass_source": "model",
+   "pole": "p3",
+   "position": "top",
+   "side": "right",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "blue rectangular panel with car | motorbike | vehicle icons on a separate pole just after the junction (lane allocation by vehicle type) | blue rectangular panel with car | motorbike | vehicle icons on a separate pole just after the junction (lane allocation by vehicle type)"
+   },
+   "code_confidence": "medium",
+   "code_alt": "R.412",
+   "confidence": "medium",
+   "note": "Lane numbers/arrows not readable; may be R.412 or R.411 variant. First seen f3210 from far away.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E2",
+   "end": {
+    "clip": "MOVI1571",
+    "frame": 2150,
+    "reason": "intersection",
+    "evidence": "existing end kept: stop line of the signalised junction at MOVI1571 ~f2140-2150"
+   },
+   "review": {
+    "decision": "exclude",
+    "reason": "lane-level sign (future work)",
+    "by": "inventory-merge"
    }
   }
  ],
- "events": []
+ "events": [],
+ "inventory": {
+  "false_candidates": [
+   "t14",
+   "t15",
+   "t29",
+   "t34",
+   "t40",
+   "t41"
+  ],
+  "other_signs_seen": [
+   "f3700-3830 blue square guide sign with lane arrows on right (info)",
+   "f3346 blue square camera-zone info sign under s3"
+  ],
+  "notes": "Dups: t30/t34/t41 = s3 (+s2=t39,t15 dup), t23=s1, t40=s4. f0-3000: stuck behind the red bus; nothing regulatory visible in the sampled frames (every 300). f3500-4498: no regulatory signs seen in samples (every 100). A wide open paved area on the left at f3700-3830 could be a side road or entrance: if it is a road junction, the end of r1/s2/s3/s4 could be earlier than MOVI1571 f2150; this should be checked by the lead (existing label keeps 2150)."
+ }
 }

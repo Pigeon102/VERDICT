@@ -43,8 +43,50 @@
     "end_ok": "",
     "applies_ok": "y",
     "fix_note": ""
-   }
+   },
+   "pole": "p2",
+   "position": "top",
+   "side": "median"
+  },
+  {
+   "id": "s1",
+   "sign": "P.102",
+   "sign_frame": 600,
+   "frame_start": 612,
+   "pass_source": "model",
+   "pole": "p1",
+   "position": "2nd",
+   "side": "median",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "no",
+    "evidence": "no-entry sign at the head of a median/traffic island, protects the opposite carriageway entry; ego is on the other side | f580-600: pole at left island, blue round diagonal-stripe sign on top (keep-right/obstacle), red no-entry below"
+   },
+   "code_confidence": "high",
+   "code_alt": null,
+   "confidence": "medium",
+   "note": "Same layout as existing r1 at f4452. Detector did not catch it.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E3",
+   "faces": "opposite carriageway entry at median head"
   }
  ],
- "events": []
+ "events": [],
+ "inventory": {
+  "false_candidates": [
+   "t4",
+   "t9",
+   "t10",
+   "t13",
+   "t14",
+   "t15",
+   "t28"
+  ],
+  "other_signs_seen": [
+   "f580 and f4260-4486 blue round sign with white diagonal stripe (pass-obstacle direction) on top of the median P.102 poles (t34,t40 detector 'Turn Right Only')",
+   "f850 f1100 f1850 blue overhead direction signs on gantry",
+   "t9 is a countdown timer on signal head, t4,t10,t13,t14,t15 red lights, t28 green light"
+  ],
+  "notes": "Chain: 1578 -> 1579 -> 1580 continuous (clocks). 1579 is a long run through a signalised roundabout area; no other regulatory signs found in stride 250 scan (not dense) besides the two median P.102 poles."
+ }
 }

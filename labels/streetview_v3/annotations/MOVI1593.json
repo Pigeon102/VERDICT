@@ -51,7 +51,10 @@
     }
    ],
    "pass_frame_leave_image": 1772,
-   "pass_source": "leave_image+28"
+   "pass_source": "leave_image+28",
+   "pole": "pR1",
+   "position": "top",
+   "side": "right"
   },
   {
    "id": "m1",
@@ -98,8 +101,155 @@
     "end_ok": "y",
     "applies_ok": "y",
     "fix_note": ""
-   }
+   },
+   "pole": "pR3",
+   "position": "top",
+   "side": "right"
+  },
+  {
+   "id": "s1",
+   "sign": "P.102",
+   "sign_frame": 1734,
+   "frame_start": 1770,
+   "pass_source": "model",
+   "pole": "pMed1",
+   "position": "top",
+   "side": "median",
+   "supplements_observed": "none; a blue round mandatory arrow (pointing down-right, keep right) is mounted directly under it (not recorded)",
+   "applies_to_ego_road": {
+    "value": "no",
+    "evidence": "no-entry disk on the nose of the median fence (orange/black bollards) facing ego's approach: it forbids entering the opposite carriageway; ego keeps right and goes straight | f1560-1776 crops; blue arrow below shows keep right"
+   },
+   "code_confidence": "high",
+   "code_alt": null,
+   "confidence": "medium",
+   "note": "First visible far away at f1550 (t23, t28 and t24 are tracks of this pole). Pole base goes under the hood at about f1770.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E4",
+   "faces": "entry into the opposite-direction carriageway behind the median fence"
+  },
+  {
+   "id": "s2",
+   "sign": "P.124a",
+   "sign_frame": 1916,
+   "frame_start": 1945,
+   "pass_source": "model",
+   "pole": "pMed2",
+   "position": "top",
+   "side": "median",
+   "supplements_observed": "time plate, two lines; second line 16:00-19:00, first line starts with an unreadable digit then ':00-9:00' (probably 6:00-9:00)",
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "no U-turn disk on the nose of the median fence (white/orange banded pole with orange barrels at its foot) facing ego just before the crossing/median opening | f1892-1950 crops; pictogram is a U-turn arrow without a car, so P.124a not P.124b"
+   },
+   "code_confidence": "high",
+   "code_alt": null,
+   "confidence": "medium",
+   "note": "Detector t40/t43/t44/t47/t48 mislabelled this as P.127/P.137. Time-limited prohibition; the dashcam time-of-day 14:28 is outside the plate hours, so the sign is not active for ego. No twin on the right side seen.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E4",
+   "junction": {
+    "clip": "MOVI1593",
+    "frame": 1960,
+    "evidence": "ego crosses the zebra/median opening right after the pole (f1950-1960)"
+   },
+   "ego_maneuver": "straight"
+  },
+  {
+   "id": "s3",
+   "sign": "P.123b",
+   "sign_frame": 2380,
+   "frame_start": 2395,
+   "pass_source": "model",
+   "pole": "pR2",
+   "position": "top",
+   "side": "right",
+   "supplements_observed": "none",
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "no-right-turn disk on the right kerb before the signalised junction at the Noon building | f2330-2390 crops; arrow stem goes up then bends right"
+   },
+   "code_confidence": "high",
+   "code_alt": null,
+   "confidence": "high",
+   "note": "Detector gave P.124a/P.123a/P.123b alternately (t61,t63,t66,t68,t70 all this pole). No twin sign seen on the left/median side. pass_frame about +-10.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E4",
+   "junction": {
+    "clip": "MOVI1593",
+    "frame": 3040,
+    "evidence": "ego crosses the stop line of that junction after the green (f2950-3040)"
+   },
+   "ego_maneuver": "straight"
+  },
+  {
+   "id": "s4",
+   "sign": "P.131a",
+   "sign_frame": 3215,
+   "frame_start": 3245,
+   "pass_source": "model",
+   "pole": "pL1",
+   "position": "top",
+   "side": "left",
+   "supplements_observed": "none visible; a blue street-name board sits below",
+   "applies_to_ego_road": {
+    "value": "unsure",
+    "evidence": "blue disk with red rim and a white vertical stroke on a lattice/electric pole at the far-left corner in front of the 7-Eleven, after the junction; seen from the side-ish angle | f3140-3230 left crops"
+   },
+   "code_confidence": "low",
+   "code_alt": "P.130",
+   "confidence": "low",
+   "note": "t89. Could be a blue mandatory sign with a red rim or a P.131a; face is partly hidden by cables.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E4",
+   "end": {
+    "clip": "MOVI1593",
+    "frame": 3280,
+    "reason": "unsure",
+    "evidence": "low confidence; no clear end"
+   },
+   "needs_human": true,
+   "possible_duplicate_of": [
+    "m1"
+   ]
+  },
+  {
+   "id": "s5",
+   "sign": "P.102",
+   "sign_frame": 3740,
+   "frame_start": 3775,
+   "pass_source": "model",
+   "pole": "pMed3",
+   "position": "top",
+   "side": "median",
+   "supplements_observed": "none; blue keep-right arrow below (not recorded)",
+   "applies_to_ego_road": {
+    "value": "no",
+    "evidence": "same as pMed1: no-entry disk on the median nose before the next junction (Mat Kinh Au Viet corner), ego passes on its right | f3700-3790 crops"
+   },
+   "code_confidence": "high",
+   "code_alt": null,
+   "confidence": "medium",
+   "note": "t96, t97 (t96 is the blue arrow).",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E4",
+   "faces": "entry into the opposite-direction carriageway behind the median fence"
   }
  ],
- "events": []
+ "events": [],
+ "inventory": {
+  "false_candidates": [
+   "t22",
+   "t24",
+   "t96"
+  ],
+  "other_signs_seen": [
+   "f1550-1776 and f3700-3775 blue round diagonal arrows (mandatory keep-right) under each median P.102",
+   "f1500-1960 blue overhead guide board at the junction; f3742-3820 blue overhead 3-direction guide board (guide, not recorded)",
+   "f2900-3040 and f3932: grey backs of round signs facing the other way on the junction poles (not facing ego)",
+   "f3607-3661 red no-entry disk far left (= pMed3 at long range)",
+   "t57,t65,t73,t75,t77,t95,t100,t102,t103,t105,t110,t111,t114,t116,t126,t127,t129 traffic lights (no sheet) ignored"
+  ],
+  "notes": "f0-1400 ego behind HOA MAI bus in a narrow street; no signs. f3880-4494 ego queues behind a tricycle at the stop line of the Mat Kinh Au Viet junction, no new signs near the car; m1 end (MOVI1594 f235) not re-checked here (it belongs to the next clip). The two median-nose P.102 poles are negatives for the applies-to-ego test."
+ }
 }

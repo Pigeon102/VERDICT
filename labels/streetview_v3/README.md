@@ -1,22 +1,24 @@
-# Nhãn streetview v3 (bản duyệt lượt 1)
+# Nhãn streetview v3
 
 Đây là nhãn vùng hiệu lực cho drive streetview: 61 clip, 3 chuỗi, gồm 127 quy định.
 - **Nguồn nhãn:**
   - Lượt 1: 2 agent Sonnet đề xuất, thêm 1 agent bổ sung biển bị sót; Claude duyệt.
   - Lượt 2: chạy detector E1 trên cả drive, xem các track không khớp nhãn nào, rồi 2 agent gán bổ sung các vùng bị sót (id `m*`, `label_source` = `sonnet-proposal-D`).
   - Lượt 3: Nhân duyệt 31 mục checklist và frame đi ngang biển của 90 vùng (xem bên dưới).
+  - Lượt 4 (kiểm kê đầy đủ): Nhân ghi "thiếu biển", tức trên một cột có nhiều biển mà nhãn chỉ có 1. 4 agent Sonnet kiểm kê lại mọi cột biển, gồm mọi mã có trong ontology chứ không chỉ 4 mã cũ (id `s*`, `label_source` = `sonnet-inventory-E`). Xem phần "Lượt 4" bên dưới.
 - **Biên bản duyệt:** [REVIEW_DONE.md](REVIEW_DONE.md). Mỗi quyết định gộp, loại hoặc sửa nằm trong trường `review` của quy định tương ứng.
 - **Biển phụ quan sát được:** ghi trong trường `supplements_observed`. Ở 720p phần lớn không đọc được chữ.
 - **Code đọc nhãn:** `verdict.eval.streetview` (`load_labels`, `gold_rows`, `excluded`). Cấu hình chuỗi ở `configs/datasets/streetview.yaml`.
 
 | Nội dung | Số lượng |
 | --- | --- |
-| Vùng làm đáp án | 80: P.131a 50, P.130 25, P.127 5 |
-| Biển không có vùng | 34: 28 P.102 (`road_entry`) và 6 biển áp cho đường hoặc làn khác (`not_ego_road`) |
-| Không chắc | 5, không chấm điểm |
-| Đã gộp hoặc loại | 10 |
+| Vùng làm đáp án | 123: P.131a 79, P.130 36, P.127 8 |
+| Biển không có vùng | 175: 119 biển cấm đi vào (`road_entry`: P.102, P.106a, P.117 ...), 49 biển cấm rẽ / quay đầu (`at_junction`), 6 biển áp cho đường hoặc làn khác (`not_ego_road`), 1 marker |
+| Không chắc hoặc đã gộp / loại | 50, không chấm điểm |
 
-Số liệu trên tính **sau khi Nhân duyệt** (27/11, [REVIEW_NHAN.md](REVIEW_NHAN.md)). Kết quả duyệt đã đưa vào JSON bằng `scripts/streetview_apply_human_review.py`:
+Số liệu trên tính sau lượt 4. Trước lượt 4 (chỉ 4 mã): 78 vùng, 34 biển không vùng.
+
+Kết quả duyệt của Nhân (27/11, [REVIEW_NHAN.md](REVIEW_NHAN.md)): Kết quả duyệt đã đưa vào JSON bằng `scripts/streetview_apply_human_review.py`:
 
 - **`frame_start`** là frame xe đi ngang chân cột biển (định nghĩa của Nhân):
   - 69 vùng dùng frame Nhân chọn (`pass_source: human`);
@@ -62,3 +64,14 @@ Kết quả dùng làm số "độ đồng thuận giữa nhãn mô hình và nh
 - **Chỗ đường nhánh nhập vào hoặc rẽ ra được tính là nút giao.** Đây là quyết định mới, ví dụ MOVI1544 f2490 và MOVI1555 f3920. Có thể sai so với cách hiểu của văn bản QCVN; nếu thấy sai thì ghi vào `fix_note`.
 - **Xe dừng đèn đỏ:** điểm kết thúc là lúc xe qua vạch dừng.
 - **P.102 không bao giờ có vùng.** Biển này chỉ cấm đi vào đường mà nó quay mặt về.
+
+## Lượt 4: kiểm kê đầy đủ (28/11)
+
+- **Đề xuất gốc:** [inventory/](inventory/), mỗi agent một thư mục (`E1`–`E4`), mỗi clip một file. Hướng dẫn cho agent: [inventory/INSTRUCTIONS.md](inventory/INSTRUCTIONS.md); báo cáo của từng agent: `E*/DONE.md`.
+- **Gộp vào JSON:** `scripts/streetview_apply_inventory.py`.
+  - Thêm 221 biển mới; 111 biển agent gắn vào nhãn cũ (thêm `pole`, `position`, `side`).
+  - Loại khỏi chấm điểm: biển theo làn (R.411, R.412*, R.415a; future work), mã ngoài ontology, biển theo đoạn chưa có điểm kết thúc.
+  - Biển cấm rẽ / quay đầu có trường `junction` (nút giao áp dụng, kèm `ego_maneuver`); biển cấm đi vào có `faces`.
+- **Chưa xong:** MOVI1573–1576 (agent bị giới hạn lượt gọi; sẽ chạy tiếp).
+- **Cần người xem** (`needs_human: true`, khoảng 95 biển): mã hoặc toàn bộ độ tin cậy thấp, thiếu frame đi ngang, hoặc `possible_duplicate_of` (cạnh nhãn cùng mã trong 40 frame; thường là biển thứ hai thật trên giàn hoặc cột bên kia, đôi khi là trùng).
+- **Đề xuất sửa nhãn cũ:** [inventory/corrections.json](inventory/corrections.json), 19 mục, **chưa áp**. Cần xem frame trước khi áp.

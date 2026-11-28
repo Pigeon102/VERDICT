@@ -1,0 +1,11 @@
+{"clip":"MOVI1589","signs":[
+{"code":"P.131a","existing_id":"r1","pole":"p1","position":"top","side":"right","sign_frame":1284,"pass_frame":1349,
+ "supplements":"plate, unreadable (white rectangular plate directly below the disk)",
+ "applies_to_ego_road":{"value":"yes","reason":"disk on right sidewalk just past the crosswalk, facing ego lane","evidence":"f1262-1292 crops"},
+ "extent":{"end":{"clip":"MOVI1589","frame":1580,"reason":"intersection","evidence":"existing label kept; wide crosswalk f1560-1590 with motorbikes entering from right"}},
+ "confidence":"medium","note":"Single-slash no-parking disk, blue with red ring; matches existing r1. Pole base is off the right edge so pass_frame is not directly observable; existing value kept."}
+],
+"corrections_to_existing":[],
+"false_candidates":["t6","t23","t25","t29","t32","t33","t37","t40","t41","t43","t49","t52","t9","t12","t14","t15","t18"],
+"other_signs_seen":["f1230-1330 on a farther pole behind r1: orange warning triangle (W, pedestrian/bump type) above a blue square one-way arrow (guide), left of the P.131a pole","t6,t23-t52: taillights of the white Mazda ahead (car queue f380-1030 and f1896-4515)"],
+"notes":"Clip mostly stuck behind a white Mazda in traffic (red light f200-1100, queue f1896-4515). Sampled every 100 frames over the whole clip; no other regulatory signs. t10 is the same physical sign as r1 (not a false candidate, track duplicate)."}

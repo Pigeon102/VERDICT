@@ -1,0 +1,230 @@
+{
+ "clip": "MOVI1584",
+ "signs": [
+  {
+   "code": "P.131a",
+   "existing_id": "r2",
+   "pole": "p1",
+   "position": "top",
+   "side": "right",
+   "sign_frame": 2616,
+   "pass_frame": 2666,
+   "supplements": "time plate, unreadable",
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "right kerb",
+    "evidence": "f2600-2616 zoom"
+   },
+   "extent": {
+    "end": {
+     "clip": "MOVI1584",
+     "frame": 3240,
+     "reason": "intersection",
+     "evidence": "existing: signalised junction with crosswalk f3245-3295"
+    }
+   },
+   "confidence": "medium",
+   "note": "existing r2"
+  },
+  {
+   "code": "R.411",
+   "code_confidence": "low",
+   "code_alt": "R.415a",
+   "existing_id": null,
+   "pole": "p1",
+   "position": "2nd",
+   "side": "right",
+   "sign_frame": 2630,
+   "pass_frame": 2666,
+   "supplements": null,
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "blue panel with 3 lane arrows (straight/right pattern) under the P.131a plate",
+    "evidence": "f2630-2650"
+   },
+   "extent": {
+    "end": {
+     "clip": "MOVI1584",
+     "frame": 3240,
+     "reason": "intersection",
+     "evidence": "existing: signalised junction with crosswalk f3245-3295"
+    }
+   },
+   "confidence": "low",
+   "note": "lane-direction panel, same style as at 1585 f1430 (arrows up / up+right)"
+  },
+  {
+   "code": "P.131a",
+   "existing_id": "r1",
+   "pole": "p2",
+   "position": "top",
+   "side": "right",
+   "sign_frame": 2862,
+   "pass_frame": 2907,
+   "supplements": "time plate, unreadable",
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "right kerb",
+    "evidence": "f2850-2862"
+   },
+   "extent": {
+    "end": {
+     "clip": "MOVI1584",
+     "frame": 3240,
+     "reason": "intersection",
+     "evidence": "existing: signalised junction with crosswalk f3245-3295"
+    }
+   },
+   "confidence": "medium",
+   "note": "existing r1"
+  },
+  {
+   "code": "R.411",
+   "code_confidence": "low",
+   "code_alt": "R.415a",
+   "existing_id": null,
+   "pole": "p2",
+   "position": "2nd",
+   "side": "right",
+   "sign_frame": 2850,
+   "pass_frame": 2907,
+   "supplements": null,
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "blue lane-arrow panel under the disk",
+    "evidence": "f2850-2862"
+   },
+   "extent": {
+    "end": {
+     "clip": "MOVI1584",
+     "frame": 3240,
+     "reason": "intersection",
+     "evidence": "existing: signalised junction with crosswalk f3245-3295"
+    }
+   },
+   "confidence": "low",
+   "note": ""
+  },
+  {
+   "code": "P.123b",
+   "code_confidence": "medium",
+   "code_alt": "P.124d",
+   "existing_id": null,
+   "pole": "p3",
+   "position": "top",
+   "side": "right",
+   "sign_frame": 3048,
+   "pass_frame": 3100,
+   "supplements": null,
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "right kerb, junction with traffic lights ahead (f3240)",
+    "evidence": "f3012-3060 zoom: red ring, right-bent arrow, diagonal slash"
+   },
+   "extent": {
+    "junction": {
+     "clip": "MOVI1584",
+     "frame": 3240,
+     "evidence": "signalised junction, crosswalk f3245-3295 per existing r1/r2"
+    },
+    "ego_maneuver": "straight"
+   },
+   "confidence": "medium",
+   "note": "detector gave P.124a/P.123a/P.123b alternately; glyph is right-bent arrow so P.123b. No plate. Twin on left/median not seen (left side is a sidewalk with terrace)."
+  },
+  {
+   "code": "P.131a",
+   "existing_id": "m1",
+   "pole": "p4",
+   "position": "top",
+   "side": "right",
+   "sign_frame": 3365,
+   "pass_frame": 3420,
+   "supplements": "time plate, unreadable",
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "right kerb at MOO shop",
+    "evidence": "f3350-3380"
+   },
+   "extent": {
+    "end": {
+     "clip": "MOVI1584",
+     "frame": 4295,
+     "reason": "intersection",
+     "evidence": "existing (crosswalk with left cross street f4295)"
+    }
+   },
+   "confidence": "medium",
+   "note": "existing m1; sign clear at f3365-3380"
+  },
+  {
+   "code": "P.131a",
+   "existing_id": null,
+   "pole": "p5",
+   "position": "top",
+   "side": "right",
+   "sign_frame": 4352,
+   "pass_frame": 4410,
+   "supplements": "time plate, unreadable",
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "right kerb after the junction at f4295",
+    "evidence": "f4335-4380 zoom: blue disk with single slash and small plate"
+   },
+   "extent": {
+    "end": {
+     "clip": "MOVI1585",
+     "frame": 700,
+     "reason": "intersection",
+     "evidence": "signalised crossing with zebra and cross street on the left at MOVI1585 f630-720 (f696 zebra under hood); no junction between MOVI1584 f4352 and there (planted median, f4400-1585 f450)"
+    }
+   },
+   "confidence": "medium",
+   "note": "new sign after the junction of m1's end; detector t63 labelled P.106a (that is the lower sign)"
+  },
+  {
+   "code": "P.106a",
+   "code_confidence": "low",
+   "code_alt": "P.125",
+   "existing_id": null,
+   "pole": "p5",
+   "position": "2nd",
+   "side": "right",
+   "sign_frame": 4352,
+   "pass_frame": 4410,
+   "supplements": null,
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "same pole, red ring with two-car silhouettes (no overtaking)",
+    "evidence": "f4335-4380 zoom; ring is red/white, silhouette dark over lighter"
+   },
+   "extent": {
+    "end": {
+     "clip": "MOVI1585",
+     "frame": 700,
+     "reason": "intersection",
+     "evidence": "signalised crossing with zebra and cross street on the left at MOVI1585 f630-720 (f696 zebra under hood); no junction between MOVI1584 f4352 and there (planted median, f4400-1585 f450)"
+    }
+   },
+   "confidence": "low",
+   "note": "red ring with dark vehicle silhouette(s), no slash seen; detector t63 said P.106a (truck ban). Alt P.125 (no overtaking). If P.125, the zone is ended by the red-ring/slashed DP.133 disc at MOVI1585 f1384."
+  }
+ ],
+ "corrections_to_existing": [],
+ "false_candidates": [
+  "t3",
+  "t5",
+  "t8",
+  "t22",
+  "t31",
+  "t35",
+  "t45",
+  "t46"
+ ],
+ "other_signs_seen": [
+  "f4395 blue lane-arrow panel on a left-ahead pole",
+  "f4170-4255 of MOVI1583 shows P.102 at corner (see MOVI1583)",
+  "f2600 left pole near t18: blue pedestrian/guide sign"
+ ],
+ "notes": "t18=p1 (r2), t23=p2 (r1), t28/t31/t34/t35=p3 (single sign, tracks differ by distance; t34 'P.123a', t35 'P.123b' same box), t45/t46 = p4 (m1), t63=p5. 1584 f0-2500 not densely scanned (traffic stuck behind bus continuing; MOVI1583 had no signs in the same stretch). t22 f2770 P.130: not a sign (distance, no sheet check beyond sheet) mark false."
+}

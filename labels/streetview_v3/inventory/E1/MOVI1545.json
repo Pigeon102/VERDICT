@@ -1,0 +1,169 @@
+{
+ "clip": "MOVI1545",
+ "signs": [
+  {
+   "code": "P.130",
+   "existing_id": "r3",
+   "pole": "p1",
+   "position": "top (blue disc)",
+   "side": "right",
+   "sign_frame": 114,
+   "pass_frame": 124,
+   "supplements": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "Right-side pole on ego road",
+    "evidence": ""
+   },
+   "extent": {
+    "kind": "segment",
+    "end": {
+     "clip": "MOVI1545",
+     "frame": 365,
+     "reason": "intersection",
+     "evidence": "per existing r3 (wide junction, ego turns right ~f365); not re-verified"
+    }
+   },
+   "confidence": "medium",
+   "note": "Existing r3 (r4 is a merged duplicate of the same sign). Blue disc with red ring on top; a blue mandatory disc (white bar) sits below it (not recorded). P.130 vs P.131a not resolvable (blurry, t0)."
+  },
+  {
+   "code": "P.123b",
+   "existing_id": null,
+   "pole": "p2",
+   "position": "top",
+   "side": "right",
+   "sign_frame": 322,
+   "pass_frame": 340,
+   "supplements": [
+    "plate under disc with truck and bus silhouettes (applies to trucks/buses)"
+   ],
+   "applies_to_ego_road": {
+    "value": "no",
+    "reason": "Plate with truck+bus symbols limits the no-right-turn to trucks/buses; ego (car) turns right here",
+    "evidence": "f300-334 zoom"
+   },
+   "extent": {
+    "kind": "at_junction",
+    "junction": {
+     "clip": "MOVI1545",
+     "frame": 360,
+     "evidence": "wide junction ahead; ego turns right ~f350-365 per existing r3 evidence"
+    },
+    "ego_maneuver": "right"
+   },
+   "confidence": "medium",
+   "note": "NEW. Detected t8/t17 (P.123b/P.123a, same sign). Bent arrow head points right. Likely another P.123 twin on the other side not seen."
+  },
+  {
+   "code": "P.106a",
+   "existing_id": null,
+   "pole": "p3",
+   "position": "top (on white board)",
+   "side": "right",
+   "sign_frame": 326,
+   "pass_frame": 338,
+   "supplements": [
+    "white board with 2 text lines (zone / time?), unreadable"
+   ],
+   "applies_to_ego_road": {
+    "value": "unsure",
+    "reason": "Board stands next to p2 on right corner; which road it governs (side street vs ego road) not resolved",
+    "evidence": "f300-334 zoom"
+   },
+   "extent": {
+    "kind": "road_entry",
+    "faces": "street/zone on the right at the junction (heavy trucks forbidden)"
+   },
+   "confidence": "medium",
+   "note": "NEW. Red ring disc with truck on white rectangular board with \"ZONE...\" text. Yellow warning triangle above it (W, not recorded) and more triangles on a neighbouring pole."
+  },
+  {
+   "code": "P.106a",
+   "existing_id": null,
+   "pole": "g1",
+   "position": "left disc on height-barrier beam",
+   "side": "overhead",
+   "sign_frame": 700,
+   "pass_frame": 722,
+   "supplements": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "Disc is on the barrier spanning ego road",
+    "evidence": "f680-716"
+   },
+   "extent": {
+    "kind": "road_entry",
+    "faces": "ego road ahead under the height barrier (trucks forbidden)"
+   },
+   "confidence": "medium",
+   "note": "NEW (t30,t34). Red-white height barrier over the road, two discs on top beam. pass = beam leaves top edge ~f722."
+  },
+  {
+   "code": "P.117",
+   "existing_id": null,
+   "pole": "g1",
+   "position": "right disc on height-barrier beam",
+   "side": "overhead",
+   "sign_frame": 700,
+   "pass_frame": 722,
+   "supplements": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "Disc on barrier spanning ego road",
+    "evidence": "f680-716"
+   },
+   "extent": {
+    "kind": "road_entry",
+    "faces": "ego road ahead under the height barrier (clearance 3.0 m)"
+   },
+   "confidence": "high",
+   "note": "NEW (t38 P.117 3.0 m)."
+  },
+  {
+   "code": "P.102",
+   "existing_id": null,
+   "pole": "p4",
+   "position": "only",
+   "side": "left",
+   "sign_frame": 4034,
+   "pass_frame": 4080,
+   "supplements": [],
+   "applies_to_ego_road": {
+    "value": "no",
+    "reason": "Red-white pole at start of a planted island under a flyover on ego left; disc faces ego direction, governs the other carriageway",
+    "evidence": "f4000-4066"
+   },
+   "extent": {
+    "kind": "road_entry",
+    "faces": "carriageway on the far side of the island/pole (wrong-way entry from ego direction)"
+   },
+   "confidence": "medium",
+   "note": "NEW (t62). No arrow plate under it. pole at left, gone by f4090; pass approx."
+  }
+ ],
+ "corrections_to_existing": [],
+ "false_candidates": [
+  "t2",
+  "t6",
+  "t12",
+  "t13",
+  "t16",
+  "t27",
+  "t32",
+  "t39",
+  "t41",
+  "t44",
+  "t45",
+  "t46",
+  "t47",
+  "t49"
+ ],
+ "other_signs_seen": [
+  "f114 blue disc with white vertical bar under P.130 (mandatory)",
+  "f1450-1500 red-ring disc with pedestrian symbol (no pedestrians, code outside ontology) over blue roundabout disc, red-white pole at roundabout (t49,t50,t53)",
+  "warning triangles f254-330, f722-782 (W)",
+  "f322 yellow warning triangle above P.106a board"
+ ],
+ "notes": "t27 = object not a sign. t47 (P.123b) at f782 is a yellow warning triangle (curve). t49/t50/t53 roundabout: pole carries a no-pedestrian disc and blue roundabout disc only. Existing r3 end not re-verified."
+}

@@ -49,7 +49,10 @@
     "value": "yes",
     "confidence": "medium",
     "evidence": "Biển P.127 (xếp trên biển cấm đỗ/dừng) gắn trên cột đầu dải phân cách bên trái, quay mặt về phía xe tới; không có biển phụ cho loại xe khác."
-   }
+   },
+   "pole": "b1",
+   "position": "middle disc (50)",
+   "side": "left"
   },
   {
    "id": "r2",
@@ -98,7 +101,10 @@
     "value": "yes",
     "confidence": "medium",
     "evidence": "Biển P.130 gắn trên cột ở đầu đảo/dải phân cách bên trái ngay sau giao lộ f1700-1800, quay mặt về phía xe tới trên chiều của ta, kèm biển chỉ đường xanh."
-   }
+   },
+   "pole": "p4",
+   "position": "top",
+   "side": "left"
   },
   {
    "id": "r3",
@@ -133,7 +139,10 @@
    "pass_frame_confidence": "medium",
    "label_source": "sonnet-proposal (needs human check)",
    "pass_frame_leave_image": 198,
-   "pass_source": "human"
+   "pass_source": "human",
+   "pole": "p1",
+   "position": "only",
+   "side": "right"
   },
   {
    "id": "m1",
@@ -173,7 +182,10 @@
     "reason": "added by agent D from q4_review group; checked against stills"
    },
    "pass_frame_leave_image": 3482,
-   "pass_source": "human"
+   "pass_source": "human",
+   "pole": "p6",
+   "position": "top",
+   "side": "right"
   },
   {
    "id": "m2",
@@ -213,8 +225,261 @@
     "reason": "added by agent D from q4_review group; checked against stills"
    },
    "pass_frame_leave_image": 3722,
-   "pass_source": "human"
+   "pass_source": "human",
+   "pole": "p7",
+   "position": "top",
+   "side": "right"
+  },
+  {
+   "id": "s1",
+   "sign": "P.131a",
+   "sign_frame": 1066,
+   "frame_start": 1100,
+   "pass_source": "model",
+   "pole": "p2",
+   "position": "only",
+   "side": "right",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "Right-side pole just after the junction ego crossed at ~f1030 | f1030-1075 frames"
+   },
+   "code_confidence": "low",
+   "code_alt": "P.130",
+   "confidence": "low",
+   "note": "NEW (t14). Blue disc with red ring on red-white pole at the right corner after the f1030 junction: a new same-type sign starting a new zone. Pole base leaves bottom ~f1100.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E1",
+   "end": {
+    "clip": "MOVI1548",
+    "frame": 1680,
+    "reason": "intersection",
+    "evidence": "junction with crosswalk and cross traffic at f1664-1690; no junction seen in sampled frames f1100-1635"
+   },
+   "needs_human": true
+  },
+  {
+   "id": "s2",
+   "sign": "P.123a",
+   "sign_frame": 1664,
+   "frame_start": 1685,
+   "pass_source": "model",
+   "pole": "p3",
+   "position": "top",
+   "side": "right",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "Disc on right corner pole facing ego before the junction | f1630-1664: red ring, bent left arrow"
+   },
+   "code_confidence": "medium",
+   "code_alt": "P.124c",
+   "confidence": "medium",
+   "note": "NEW (t16,t21). Below it a yellow triangle (W, not recorded). Ego goes straight.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E1",
+   "junction": {
+    "clip": "MOVI1548",
+    "frame": 1685,
+    "evidence": "ego crosses crosswalk/junction f1672-1690"
+   },
+   "ego_maneuver": "straight"
+  },
+  {
+   "id": "s3",
+   "sign": "P.106a",
+   "sign_frame": 2690,
+   "frame_start": 2725,
+   "pass_source": "model",
+   "pole": "p5",
+   "position": "top",
+   "side": "median",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "unsure",
+    "evidence": "Disc sits directly over a blue LAN XE QUAY DAU guide plate, so it probably governs the U-turn lane, not ego road | f2650-2730"
+   },
+   "code_confidence": "high",
+   "code_alt": null,
+   "confidence": "medium",
+   "note": "NEW (t64). Red ring with truck icon (no trucks).",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E1",
+   "faces": "U-turn lane (LAN XE QUAY DAU) at the median opening: trucks forbidden"
+  },
+  {
+   "id": "s4",
+   "sign": "P.131a",
+   "sign_frame": 3478,
+   "frame_start": 3500,
+   "pass_source": "model",
+   "pole": "p6",
+   "position": "2nd (bottom disc)",
+   "side": "right",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "same pole as p6 top"
+   },
+   "code_confidence": "low",
+   "code_alt": "P.130",
+   "confidence": "low",
+   "note": "NEW second disc of pole p6 (t72/t67). Possibly a P.130/P.131a pair.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E1",
+   "end": {
+    "clip": "MOVI1548",
+    "frame": 3530,
+    "reason": "intersection",
+    "evidence": "as p6 top"
+   },
+   "needs_human": true,
+   "possible_duplicate_of": [
+    "m1"
+   ]
+  },
+  {
+   "id": "s5",
+   "sign": "P.131a",
+   "sign_frame": 3712,
+   "frame_start": 3740,
+   "pass_source": "model",
+   "pole": "p7",
+   "position": "2nd (bottom disc)",
+   "side": "right",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "same pole as p7 top"
+   },
+   "code_confidence": "low",
+   "code_alt": "P.130",
+   "confidence": "low",
+   "note": "NEW second disc of p7.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E1",
+   "end": {
+    "clip": "MOVI1548",
+    "frame": 3870,
+    "reason": "intersection",
+    "evidence": "as p7 top"
+   },
+   "needs_human": true,
+   "possible_duplicate_of": [
+    "m2"
+   ]
+  },
+  {
+   "id": "s6",
+   "sign": "P.130",
+   "sign_frame": 3920,
+   "frame_start": 3955,
+   "pass_source": "model",
+   "pole": "p8",
+   "position": "top",
+   "side": "left",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "unsure",
+    "evidence": "Disc on left-side pole above a blue 4-panel lane board, facing ego road | f3880-3944"
+   },
+   "code_confidence": "low",
+   "code_alt": "P.131a",
+   "confidence": "low",
+   "note": "NEW (t86). Blue disc with red ring; board below shows 4 panels with round emblems and vehicles (guide, not recorded).",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E1",
+   "end": {
+    "clip": "MOVI1548",
+    "frame": 4350,
+    "reason": "intersection",
+    "evidence": "side street at right and corner at f4270-4340 (sampled)"
+   },
+   "needs_human": true
+  },
+  {
+   "id": "s7",
+   "sign": "P.131a",
+   "sign_frame": 4300,
+   "frame_start": 4345,
+   "pass_source": "model",
+   "pole": "p9",
+   "position": "top",
+   "side": "left",
+   "supplements_observed": [
+    "small white plate with bus silhouette (applies to buses / bus lane)"
+   ],
+   "applies_to_ego_road": {
+    "value": "unsure",
+    "evidence": "Pole ahead facing ego (t89-t92) | f4270-4336"
+   },
+   "code_confidence": "low",
+   "code_alt": "P.130",
+   "confidence": "low",
+   "note": "NEW (t89,t90,t91,t92). Disc, bus plate, second disc as p6/p7. Side not certain.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E1",
+   "end": {
+    "clip": "MOVI1548",
+    "frame": 4400,
+    "reason": "intersection",
+    "evidence": "crosswalk at f4420; junction corner at f4340"
+   },
+   "needs_human": true
+  },
+  {
+   "id": "s8",
+   "sign": "P.131a",
+   "sign_frame": 4300,
+   "frame_start": 4345,
+   "pass_source": "model",
+   "pole": "p9",
+   "position": "2nd (bottom disc)",
+   "side": "left",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "unsure",
+    "evidence": "same pole as p9 top"
+   },
+   "code_confidence": "low",
+   "code_alt": "P.130",
+   "confidence": "low",
+   "note": "NEW second disc of p9.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E1",
+   "end": {
+    "clip": "MOVI1548",
+    "frame": 4400,
+    "reason": "intersection",
+    "evidence": "as p9 top"
+   },
+   "needs_human": true,
+   "possible_duplicate_of": [
+    "s7"
+   ]
   }
  ],
- "events": []
+ "events": [],
+ "inventory": {
+  "false_candidates": [
+   "t27",
+   "t40",
+   "t43",
+   "t44",
+   "t57",
+   "t70",
+   "t76",
+   "t79",
+   "t80",
+   "t24",
+   "t32"
+  ],
+  "other_signs_seen": [
+   "f2354 top disc of board b1 \"10?\" (maybe weight limit 10T, outside ontology) and bottom no-pedestrian disc",
+   "f1922 blue lane-allocation board; f3920 4-panel blue board",
+   "f2714 blue guide plate LAN XE QUAY DAU",
+   "f1664 yellow triangle under p3"
+  ],
+  "notes": "t29/t32/t44 are all board b1. Poles p6/p7/p9 look like repeated P.130+P.131a combos with a bus plate; which disc is which could not be read. Ends partly from existing labels and sampled frames; side streets between 3700-4400 not exhaustively checked."
+ }
 }

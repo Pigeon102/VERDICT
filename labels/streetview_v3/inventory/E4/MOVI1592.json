@@ -1,0 +1,27 @@
+{"clip":"MOVI1592","signs":[
+{"code":"P.102","existing_id":"r1","pole":"pA","position":"top","side":"left",
+ "sign_frame":1530,"pass_frame":1636,"supplements":"none; a blue round mandatory diagonal-arrow disk sits directly below (not recorded)",
+ "applies_to_ego_road":{"value":"no","reason":"no-entry disk at the far-left corner of the junction marks the one-way street branching to the left; ego goes straight (existing human note)","evidence":"f1440-1530"},
+ "extent":{"faces":"left side street at the junction (wrong-way entry)"},
+ "confidence":"high","note":"matches existing r1"},
+{"code":"P.131a","code_confidence":"low","code_alt":"P.130","existing_id":null,"pole":"pB","position":"top","side":"left",
+ "sign_frame":1582,"pass_frame":1650,"supplements":"none seen; a yellow notice board hangs at the pole foot (not a plate)",
+ "applies_to_ego_road":{"value":"yes","reason":"disks on a pole on the left kerb in front of the red building, facing ego's lane just after the junction","evidence":"f1560-1608 crops"},
+ "extent":{"end":{"clip":"MOVI1592","frame":1660,"reason":"intersection","evidence":"low confidence: zebra crossing with a side road opening on the right at f1650-1700"}},
+ "confidence":"low","note":"Top disk of pole pB: blue face with red rim; the slash is not resolvable (single slash = P.131a, cross = P.130). Resolution too poor."},
+{"code":"P.130","code_confidence":"low","code_alt":"P.131a","existing_id":null,"pole":"pB","position":"2nd","side":"left",
+ "sign_frame":1582,"pass_frame":1650,"supplements":"none seen",
+ "applies_to_ego_road":{"value":"yes","reason":"same pole as the disk above","evidence":"f1560-1608 crops"},
+ "extent":{"end":{"clip":"MOVI1592","frame":1660,"reason":"intersection","evidence":"same as top disk, low confidence"}},
+ "confidence":"low","note":"Second disk below the blue one: red ring, pale face with dark diagonal strokes; detector t18 said P.130. Could be a different prohibition."},
+{"code":"P.123a","code_confidence":"low","code_alt":"P.123b","existing_id":null,"pole":"pC","position":"top","side":"left",
+ "sign_frame":1626,"pass_frame":1655,"supplements":"none",
+ "applies_to_ego_road":{"value":"unsure","reason":"no-left-turn disk on a grey pole at the corner of the red building, facing ego just after the big junction; there is a one-way street on the left (P.102 on pole pA) so a left-turn ban fits, but the next opening on the left at f1640+ is only a gate","evidence":"f1608-1634 crops; arrow shape with head to the left, blurred"},
+ "extent":{"junction":{"clip":"MOVI1592","frame":1450,"evidence":"ego passes the crosswalk and enters the big junction (cross traffic f1380-1600)"},"ego_maneuver":"straight"},
+ "confidence":"low","note":"Detector said P.123b; arrow looks like a left-pointing arrow, so P.123a is the better guess. Ego goes straight so the sign is not triggered."}
+],
+"corrections_to_existing":[
+ {"id":"m1","field":"note","new_value":"sign confirmed: single P.131a disk plus plate (unreadable) on the right corner pole, with a blue guide board (3 arrows) and a street-name board below; sign_frame 2335 / pass_frame 2383 look right","evidence":"f2270-2400 crops"}],
+"false_candidates":["t1","t13","t22"],
+"other_signs_seen":["f1256-1266 (t1) blue round mandatory arrow (diagonal) on a pole at the right of the junction (mandatory, not recorded); another one under P.102 on pole pA, f1440-1530","f1380-1530 overhead blue direction gantry at the junction (guide)","f1594-1640 blue street-name boards on the red building wall","f2110 (t22) orange warning triangle with yellow board on a right pole (W)","f2270-2400 blue guide board with three arrows and a street-name board under the P.131a on the right pole","t13 = blue mandatory diagonal arrow disk under the P.102 (not a prohibition)","t26,t27,t28,t29 = tracks of the m1 P.131a pole (not false); t17 = existing r1 P.102; t18 = pole pB; t21 = pole pC"],
+"notes":"f0-1350 ego waits behind a truck at the junction; no signs near except far gantry. f2400-4496 behind truck/HOA MAI bus in a narrow street, no regulatory signs seen (sampled every 75-100 frames). m1's end is judged in MOVI1593."}

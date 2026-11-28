@@ -37,7 +37,10 @@
    "pass_frame_confidence": "medium",
    "label_source": "sonnet-proposal (needs human check)",
    "pass_frame_leave_image": 3195,
-   "pass_source": "leave_image"
+   "pass_source": "leave_image",
+   "pole": "p1",
+   "position": "top",
+   "side": "median"
   },
   {
    "id": "r2",
@@ -89,8 +92,58 @@
     }
    ],
    "pass_frame_leave_image": 3392,
-   "pass_source": "human"
+   "pass_source": "human",
+   "pole": "g1",
+   "position": "board A (2nd from left)",
+   "side": "overhead"
+  },
+  {
+   "id": "s1",
+   "sign": "P.127",
+   "sign_frame": 3376,
+   "frame_start": 3395,
+   "pass_source": "model",
+   "pole": "g1",
+   "position": "board B (4th from left)",
+   "side": "overhead",
+   "supplements_observed": [
+    "2 vehicle-type silhouettes under the number, unreadable"
+   ],
+   "applies_to_ego_road": {
+    "value": "unsure",
+    "evidence": "Second speed board on the same gantry, one lane further right; boards are per lane group (blue lane boards between). Lane of ego vs board not resolved | f3350-3376 zoom: gantry shows blue,P.127,blue,P.127,blue,blue,blue,blue"
+   },
+   "code_confidence": "high",
+   "code_alt": null,
+   "confidence": "medium",
+   "note": "NEW: second P.127 board on gantry g1 (not labelled). Number ~60 (blurry). Same end as r2 if applicable. Human note on 1544 r1 about lanes suggests per-lane handling.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E1",
+   "end": {
+    "clip": "MOVI1544",
+    "frame": 262,
+    "reason": "intersection",
+    "evidence": "per existing r2 (signalised junction, stop line ~f262); not re-verified"
+   },
+   "possible_duplicate_of": [
+    "r2"
+   ],
+   "needs_human": true
   }
  ],
- "events": []
+ "events": [],
+ "inventory": {
+  "false_candidates": [
+   "t5",
+   "t12",
+   "t14",
+   "t15",
+   "t20"
+  ],
+  "other_signs_seen": [
+   "t20 = blue arrow on pole p1 (arrow of r1)",
+   "gantry g1 carries 6 blue lane-direction boards with vehicle symbols (not recorded as regulatory codes here)"
+  ],
+  "notes": "Green lights ignored. Only two P.127 boards identified on gantry g1; the far right part of the gantry (3 more blue boards) was blue only."
+ }
 }

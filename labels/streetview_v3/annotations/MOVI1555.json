@@ -44,7 +44,10 @@
     "end_ok": "",
     "applies_ok": "y",
     "fix_note": "thiếu biển"
-   }
+   },
+   "pole": "p8",
+   "position": "top",
+   "side": "left"
   },
   {
    "id": "r2",
@@ -79,7 +82,10 @@
    "pass_frame_confidence": "medium",
    "label_source": "sonnet-proposal (needs human check)",
    "pass_frame_leave_image": 1715,
-   "pass_source": "human"
+   "pass_source": "human",
+   "pole": "p7",
+   "position": "top (70)",
+   "side": "right"
   },
   {
    "id": "r3",
@@ -122,7 +128,10 @@
     }
    ],
    "pass_frame_leave_image": 1715,
-   "pass_source": "human"
+   "pass_source": "human",
+   "pole": "p7",
+   "position": "2nd (blue disc)",
+   "side": "right"
   },
   {
    "id": "r4",
@@ -172,7 +181,10 @@
     "end_ok": "y",
     "applies_ok": "y",
     "fix_note": ""
-   }
+   },
+   "pole": "p3",
+   "position": "top (blue disc)",
+   "side": "right"
   },
   {
    "id": "n1",
@@ -213,7 +225,10 @@
     "end_ok": "",
     "applies_ok": "y",
     "fix_note": ""
-   }
+   },
+   "pole": "p2",
+   "position": "top",
+   "side": "left"
   },
   {
    "id": "n2",
@@ -313,7 +328,10 @@
     "end_ok": "n",
     "applies_ok": "y",
     "fix_note": ""
-   }
+   },
+   "pole": "g1",
+   "position": "board (70), over road",
+   "side": "overhead"
   },
   {
    "id": "n4",
@@ -360,7 +378,10 @@
     "end_ok": "y",
     "applies_ok": "y",
     "fix_note": ""
-   }
+   },
+   "pole": "p9",
+   "position": "top (blue disc)",
+   "side": "right"
   },
   {
    "id": "m1",
@@ -400,8 +421,203 @@
     "reason": "added by agent D from q4_review group; checked against stills"
    },
    "pass_frame_leave_image": 850,
-   "pass_source": "human"
+   "pass_source": "human",
+   "pole": "p5",
+   "position": "top (blue disc)",
+   "side": "right"
+  },
+  {
+   "id": "s1",
+   "sign": "P.106a",
+   "sign_frame": 106,
+   "frame_start": 150,
+   "pass_source": "model",
+   "pole": "p1",
+   "position": "only",
+   "side": "right",
+   "supplements_observed": [
+    "white plate under disc with text, unreadable"
+   ],
+   "applies_to_ego_road": {
+    "value": "unsure",
+    "evidence": "Disc on corner pole at far right, f100-114; ego continues past the corner | f100-112 frames"
+   },
+   "code_confidence": "high",
+   "code_alt": null,
+   "confidence": "low",
+   "note": "NEW (t1). Red ring with truck on a pole at the corner right of ego, next to a yellow shop sign; pass approx.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E1",
+   "faces": "street at the corner ahead on the right (trucks forbidden); ego road unclear",
+   "needs_human": true
+  },
+  {
+   "id": "s2",
+   "sign": "P.130",
+   "sign_frame": 770,
+   "frame_start": 785,
+   "pass_source": "model",
+   "pole": "p4",
+   "position": "top (blue disc)",
+   "side": "right",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "unsure",
+    "evidence": "Red-white pole at right edge at the corner (t8), seen only f758-774 | f740-800 frames"
+   },
+   "code_confidence": "low",
+   "code_alt": "P.131a",
+   "confidence": "low",
+   "note": "NEW? (t8). Blue disc on red-white pole at the far-right corner; may be a separate pole from p5 or the same corner. pass approx.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E1",
+   "end": {
+    "clip": "MOVI1555",
+    "frame": 1100,
+    "reason": "intersection",
+    "evidence": "per existing m1 end (corner street ~f1080-1100)"
+   },
+   "needs_human": true
+  },
+  {
+   "id": "s3",
+   "sign": "P.106a",
+   "sign_frame": 1234,
+   "frame_start": 1270,
+   "pass_source": "model",
+   "pole": "p6",
+   "position": "only",
+   "side": "right",
+   "supplements_observed": [
+    "text plate under disc, unreadable"
+   ],
+   "applies_to_ego_road": {
+    "value": "unsure",
+    "evidence": "Pole at right corner beside a shop in a narrow street; ego passes it ~f1250-1270 (t15) | f1200-1290 frames"
+   },
+   "code_confidence": "high",
+   "code_alt": null,
+   "confidence": "low",
+   "note": "NEW (t15; detector said P.127). Red ring with truck silhouette; no slash visible at this resolution.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E1",
+   "faces": "narrow street ahead on the right / ego street at the corner (trucks forbidden)",
+   "needs_human": true
+  },
+  {
+   "id": "s4",
+   "sign": "P.106a",
+   "sign_frame": 1692,
+   "frame_start": 1740,
+   "pass_source": "model",
+   "pole": "p7",
+   "position": "3rd (red-ring disc with slash)",
+   "side": "right",
+   "supplements_observed": [
+    "red plate CAM + 2nd line of text, unreadable"
+   ],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "Disc is on the same pole facing ego"
+   },
+   "code_confidence": "low",
+   "code_alt": "P.104",
+   "confidence": "low",
+   "note": "NEW (t18,t13-like). Disc has a red slash over two vehicle silhouettes; plate below \"CAM ...\". Detector votes P.106a / No two-or-three-wheelers; P.104 or P.107 also possible. Same triplet repeats in MOVI1556.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E1",
+   "faces": "ego road ahead: vehicle class shown on disc forbidden",
+   "needs_human": true
+  },
+  {
+   "id": "s5",
+   "sign": "P.106a",
+   "sign_frame": 3540,
+   "frame_start": 3568,
+   "pass_source": "model",
+   "pole": "p9",
+   "position": "2nd (red-ring disc with slash)",
+   "side": "right",
+   "supplements_observed": [
+    "red plate, unreadable"
+   ],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "Same pole as n4"
+   },
+   "code_confidence": "low",
+   "code_alt": "P.104",
+   "confidence": "low",
+   "note": "NEW. Same slash + vehicles disc + red plate as p7 (t59 f3544 shows it at right edge).",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E1",
+   "faces": "ego road ahead",
+   "needs_human": true
+  },
+  {
+   "id": "s6",
+   "sign": "P.117",
+   "sign_frame": 4075,
+   "frame_start": 4095,
+   "pass_source": "model",
+   "pole": "p10",
+   "position": "top (4.x m)",
+   "side": "right",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "Pole at right of ego carriageway just before the underpass"
+   },
+   "code_confidence": "high",
+   "code_alt": null,
+   "confidence": "medium",
+   "note": "NEW (t62 f4086 mislabelled P.130). Top disc: red ring, vertical-arrows height symbol with number ~4.5 m (same as tunnel in MOVI1556 f40).",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E1",
+   "faces": "ego road ahead (underpass / tunnel with 4.x m clearance)"
+  },
+  {
+   "id": "s7",
+   "sign": "P.127",
+   "sign_frame": 4075,
+   "frame_start": 4095,
+   "pass_source": "model",
+   "pole": "p10",
+   "position": "2nd (50)",
+   "side": "right",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "Same pole as p10 top"
+   },
+   "code_confidence": "high",
+   "code_alt": null,
+   "confidence": "medium",
+   "note": "NEW. Reads 50. Existing n3 end note mentions this new 50 sign at f4090 as an alternative end for n3 (same family).",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E1",
+   "end": {
+    "clip": "MOVI1556",
+    "frame": 1722,
+    "reason": "intersection",
+    "evidence": "first signalised junction with crosswalk after tunnel (MOVI1556 f1715-1725); stretch f100-1100 of MOVI1556 not scanned, may be earlier"
+   }
   }
  ],
- "events": []
+ "events": [],
+ "inventory": {
+  "false_candidates": [
+   "t2",
+   "t46",
+   "t54",
+   "t56"
+  ],
+  "other_signs_seen": [
+   "t2,t56 blue keep-right arrows below P.102",
+   "t46/t54 blue \"one way\" board on gantry (guide)",
+   "gantry g1: blue lane arrow boards",
+   "f4050 right-side pole with no-pedestrian disc over blue board and yellow triangle (no ontology code)"
+  ],
+  "notes": "Overlaps: n2 is merged duplicate of n1. Third no-vehicle disc on poles p7/p9 uncertain between P.106a / P.104 / P.107."
+ }
 }

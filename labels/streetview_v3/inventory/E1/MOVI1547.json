@@ -1,0 +1,108 @@
+{
+ "clip": "MOVI1547",
+ "signs": [
+  {
+   "code": "P.131a",
+   "existing_id": "m1",
+   "pole": "p1",
+   "position": "only",
+   "side": "right",
+   "sign_frame": 1752,
+   "pass_frame": 1797,
+   "supplements": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "Right-side pole on ego street",
+    "evidence": ""
+   },
+   "extent": {
+    "kind": "segment",
+    "end": {
+     "clip": "MOVI1547",
+     "frame": 1935,
+     "reason": "intersection",
+     "evidence": "per existing m1 (crosswalk/side street f1890-1950); not re-verified"
+    }
+   },
+   "confidence": "medium",
+   "note": "Existing m1; agree. Blue disc with red ring (t13,t15); P.131a vs P.130 not resolvable here. Blue banner under it (not a sign).",
+   "code_confidence": "medium",
+   "code_alt": "P.130"
+  },
+  {
+   "code": "P.131a",
+   "existing_id": "m2",
+   "pole": "p2",
+   "position": "top (blue disc)",
+   "side": "right",
+   "sign_frame": 3226,
+   "pass_frame": 3377,
+   "supplements": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "Right-side pole on ego street, ego creeping in traffic",
+    "evidence": ""
+   },
+   "extent": {
+    "kind": "segment",
+    "end": {
+     "clip": "MOVI1547",
+     "frame": 3410,
+     "reason": "intersection",
+     "evidence": "per existing m2; not re-verified"
+    }
+   },
+   "confidence": "medium",
+   "note": "Existing m2; agree (tracks t34..t59, f2954-3302). Yellow child/pedestrian warning triangle (W) below the disc on same pole. Pole leaves right edge ~f3305; existing pass 3377 = base reaching bottom while creeping.",
+   "code_confidence": "medium",
+   "code_alt": "P.130"
+  },
+  {
+   "code": "P.131a",
+   "existing_id": null,
+   "pole": "p3",
+   "position": "only",
+   "side": "right",
+   "sign_frame": 3628,
+   "pass_frame": 3640,
+   "supplements": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "Right-side pole on ego street",
+    "evidence": "f3600-3628 zoom"
+   },
+   "extent": {
+    "kind": "segment",
+    "end": {
+     "clip": "MOVI1548",
+     "frame": 155,
+     "reason": "intersection",
+     "evidence": "signalised junction: ego crosses stop line ~f150-160 of MOVI1548 (green light, crosswalk at f160); no junction between f3640 of MOVI1547 and then seen in sampled frames f3700-4500"
+    }
+   },
+   "confidence": "low",
+   "note": "NEW (t61). Blue disc with red ring on pole at right in busy street; dark/blurry, slash not visible; could be P.130. Pole gone by f3645. End is in the next clip.",
+   "code_confidence": "low",
+   "code_alt": "P.130"
+  }
+ ],
+ "corrections_to_existing": [],
+ "false_candidates": [
+  "t30",
+  "t36",
+  "t42",
+  "t43",
+  "t47",
+  "t48",
+  "t51",
+  "t52",
+  "t53",
+  "t54",
+  "t56",
+  "t57"
+ ],
+ "other_signs_seen": [
+  "yellow warning triangle (children) under p2 disc, f2916-3298"
+ ],
+ "notes": "Traffic lights ignored. t30,t36,t42,t43,t48,t52,t57 are \"intersection/pedestrian\" detector classes = the yellow W triangle under p2 (listed as false). t47,t51,t53,t54,t56 and t49,t59 are the p2 disc tracks (not false candidates; listed here only because they duplicate p2) - treat as same pole p2."
+}

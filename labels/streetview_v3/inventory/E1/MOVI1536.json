@@ -1,0 +1,10 @@
+{
+ "clip": "MOVI1536",
+ "signs": [],
+ "corrections_to_existing": [],
+ "false_candidates": [
+  "t35"
+ ],
+ "other_signs_seen": [],
+ "notes": "t4 is a red traffic light (ignored). t35 Low Clearance = glare/building, not a sign. No regulatory signs found among candidates; only detector-driven coverage."
+}

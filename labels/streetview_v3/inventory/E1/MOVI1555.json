@@ -1,0 +1,409 @@
+{
+ "clip": "MOVI1555",
+ "signs": [
+  {
+   "code": "P.106a",
+   "existing_id": null,
+   "pole": "p1",
+   "position": "only",
+   "side": "right",
+   "sign_frame": 106,
+   "pass_frame": 150,
+   "supplements": [
+    "white plate under disc with text, unreadable"
+   ],
+   "applies_to_ego_road": {
+    "value": "unsure",
+    "reason": "Disc on corner pole at far right, f100-114; ego continues past the corner",
+    "evidence": "f100-112 frames"
+   },
+   "extent": {
+    "kind": "road_entry",
+    "faces": "street at the corner ahead on the right (trucks forbidden); ego road unclear"
+   },
+   "confidence": "low",
+   "note": "NEW (t1). Red ring with truck on a pole at the corner right of ego, next to a yellow shop sign; pass approx."
+  },
+  {
+   "code": "P.102",
+   "existing_id": "n1",
+   "pole": "p2",
+   "position": "top",
+   "side": "left",
+   "sign_frame": 136,
+   "pass_frame": 175,
+   "supplements": [],
+   "applies_to_ego_road": {
+    "value": "no",
+    "reason": "P.102 on a median head faces the opposite-direction carriageway; paired blue keep-right arrow below",
+    "evidence": "red no-entry disc over blue round arrow on median-end pole, left of ego road"
+   },
+   "extent": {
+    "kind": "road_entry",
+    "faces": "opposite carriageway entrance across the median opening (wrong-way entry)"
+   },
+   "confidence": "high",
+   "note": "Existing n1 (n2 is a merged duplicate of the same pole). P.102 over blue keep-right arrow (t2,t3)."
+  },
+  {
+   "code": "P.131a",
+   "existing_id": "r4",
+   "pole": "p3",
+   "position": "top (blue disc)",
+   "side": "right",
+   "sign_frame": 216,
+   "pass_frame": 247,
+   "supplements": [
+    "white plate with text (time ranges?), unreadable",
+    "a red plate CAM DO... lower on same pole"
+   ],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "Right-side pole on ego street",
+    "evidence": ""
+   },
+   "extent": {
+    "kind": "segment",
+    "end": {
+     "clip": "MOVI1555",
+     "frame": 640,
+     "reason": "intersection",
+     "evidence": "per existing r4 (wide cross street, crosswalk ~f650)"
+    }
+   },
+   "confidence": "medium",
+   "note": "Existing r4 (t4, f196-226). Blue disc, white text plate, red CAM DO plate below at f205-240.",
+   "code_confidence": "medium",
+   "code_alt": "P.130"
+  },
+  {
+   "code": "P.130",
+   "existing_id": null,
+   "pole": "p4",
+   "position": "top (blue disc)",
+   "side": "right",
+   "sign_frame": 770,
+   "pass_frame": 785,
+   "supplements": [],
+   "applies_to_ego_road": {
+    "value": "unsure",
+    "reason": "Red-white pole at right edge at the corner (t8), seen only f758-774",
+    "evidence": "f740-800 frames"
+   },
+   "extent": {
+    "kind": "segment",
+    "end": {
+     "clip": "MOVI1555",
+     "frame": 1100,
+     "reason": "intersection",
+     "evidence": "per existing m1 end (corner street ~f1080-1100)"
+    }
+   },
+   "confidence": "low",
+   "note": "NEW? (t8). Blue disc on red-white pole at the far-right corner; may be a separate pole from p5 or the same corner. pass approx.",
+   "code_confidence": "low",
+   "code_alt": "P.131a"
+  },
+  {
+   "code": "P.131a",
+   "existing_id": "m1",
+   "pole": "p5",
+   "position": "top (blue disc)",
+   "side": "right",
+   "sign_frame": 840,
+   "pass_frame": 860,
+   "supplements": [
+    "white text plate",
+    "white plate with bus/tram pictogram"
+   ],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "Corner pole at GS25 corner, ego road",
+    "evidence": ""
+   },
+   "extent": {
+    "kind": "segment",
+    "end": {
+     "clip": "MOVI1555",
+     "frame": 1100,
+     "reason": "intersection",
+     "evidence": "per existing m1 (corner street ~f1080-1100, low confidence)"
+    }
+   },
+   "confidence": "medium",
+   "note": "Existing m1 (t6,t7). Disc with text plate and pictogram plate, seen f750-840.",
+   "code_confidence": "medium",
+   "code_alt": "P.130"
+  },
+  {
+   "code": "P.106a",
+   "existing_id": null,
+   "pole": "p6",
+   "position": "only",
+   "side": "right",
+   "sign_frame": 1234,
+   "pass_frame": 1270,
+   "supplements": [
+    "text plate under disc, unreadable"
+   ],
+   "applies_to_ego_road": {
+    "value": "unsure",
+    "reason": "Pole at right corner beside a shop in a narrow street; ego passes it ~f1250-1270 (t15)",
+    "evidence": "f1200-1290 frames"
+   },
+   "extent": {
+    "kind": "road_entry",
+    "faces": "narrow street ahead on the right / ego street at the corner (trucks forbidden)"
+   },
+   "confidence": "low",
+   "note": "NEW (t15; detector said P.127). Red ring with truck silhouette; no slash visible at this resolution."
+  },
+  {
+   "code": "P.127",
+   "existing_id": "r2",
+   "pole": "p7",
+   "position": "top (70)",
+   "side": "right",
+   "sign_frame": 1692,
+   "pass_frame": 1730,
+   "supplements": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "Pole at right edge of ego carriageway after the gantry, f1640-1708",
+    "evidence": ""
+   },
+   "extent": {
+    "kind": "segment",
+    "end": {
+     "clip": "MOVI1555",
+     "frame": 2290,
+     "reason": "intersection",
+     "evidence": "per existing r2/r3: signalised junction, stop line ~f2290 (not re-verified)"
+    }
+   },
+   "confidence": "high",
+   "note": "Existing r2. Reads 70 km/h at f1685. Blue lane boards above on the same pole (not recorded)."
+  },
+  {
+   "code": "P.130",
+   "existing_id": "r3",
+   "pole": "p7",
+   "position": "2nd (blue disc)",
+   "side": "right",
+   "sign_frame": 1692,
+   "pass_frame": 1740,
+   "supplements": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "same pole as r2",
+    "evidence": ""
+   },
+   "extent": {
+    "kind": "segment",
+    "end": {
+     "clip": "MOVI1555",
+     "frame": 2290,
+     "reason": "intersection",
+     "evidence": "per existing r2/r3: signalised junction, stop line ~f2290 (not re-verified)"
+    }
+   },
+   "confidence": "medium",
+   "note": "Existing r3 (t16,t21). Blue disc, red ring.",
+   "code_confidence": "medium",
+   "code_alt": "P.131a"
+  },
+  {
+   "code": "P.106a",
+   "existing_id": null,
+   "pole": "p7",
+   "position": "3rd (red-ring disc with slash)",
+   "side": "right",
+   "sign_frame": 1692,
+   "pass_frame": 1740,
+   "supplements": [
+    "red plate CAM + 2nd line of text, unreadable"
+   ],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "Disc is on the same pole facing ego",
+    "evidence": ""
+   },
+   "extent": {
+    "kind": "road_entry",
+    "faces": "ego road ahead: vehicle class shown on disc forbidden"
+   },
+   "confidence": "low",
+   "note": "NEW (t18,t13-like). Disc has a red slash over two vehicle silhouettes; plate below \"CAM ...\". Detector votes P.106a / No two-or-three-wheelers; P.104 or P.107 also possible. Same triplet repeats in MOVI1556.",
+   "code_confidence": "low",
+   "code_alt": "P.104"
+  },
+  {
+   "code": "P.102",
+   "existing_id": "r1",
+   "pole": "p8",
+   "position": "top",
+   "side": "left",
+   "sign_frame": 3522,
+   "pass_frame": 3548,
+   "supplements": [],
+   "applies_to_ego_road": {
+    "value": "no",
+    "reason": "P.102 on a median head faces the opposite-direction carriageway; paired blue keep-right arrow below",
+    "evidence": "red no-entry disc over blue round arrow on median-end pole, left of ego road"
+   },
+   "extent": {
+    "kind": "road_entry",
+    "faces": "opposite carriageway entrance across the median opening (wrong-way entry)"
+   },
+   "confidence": "high",
+   "note": "Existing r1 (t56,t57): P.102 over blue arrow on a left pole at the junction. Human note says missing signs: see gantry g1 and pole p9."
+  },
+  {
+   "code": "P.127",
+   "existing_id": "n3",
+   "pole": "g1",
+   "position": "board (70), over road",
+   "side": "overhead",
+   "sign_frame": 3490,
+   "pass_frame": 3515,
+   "supplements": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "Round 70 disc hangs on the lane gantry over ego carriageway between blue lane-arrow boards",
+    "evidence": "f3440-3505 zoom"
+   },
+   "extent": {
+    "kind": "segment",
+    "end": {
+     "clip": "MOVI1555",
+     "frame": 3920,
+     "reason": "intersection",
+     "evidence": "per existing n3: ramp merge from right ~f3900-3990 (not re-verified)"
+    }
+   },
+   "confidence": "medium",
+   "note": "Existing n3. Reads 70. Gantry leaves top edge ~f3510-3520 (existing pass 3565 likely refers to the pole p9). Gantry carries ~6 blue lane-direction boards (not recorded)."
+  },
+  {
+   "code": "P.130",
+   "existing_id": "n4",
+   "pole": "p9",
+   "position": "top (blue disc)",
+   "side": "right",
+   "sign_frame": 3540,
+   "pass_frame": 3568,
+   "supplements": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "Right pole before the junction",
+    "evidence": ""
+   },
+   "extent": {
+    "kind": "segment",
+    "end": {
+     "clip": "MOVI1555",
+     "frame": 3920,
+     "reason": "intersection",
+     "evidence": "per existing n3: ramp merge from right ~f3900-3990 (not re-verified)"
+    }
+   },
+   "confidence": "medium",
+   "note": "Existing n4 (t59). Blue disc on top, no-vehicle disc below with red plate.",
+   "code_confidence": "medium",
+   "code_alt": "P.131a"
+  },
+  {
+   "code": "P.106a",
+   "existing_id": null,
+   "pole": "p9",
+   "position": "2nd (red-ring disc with slash)",
+   "side": "right",
+   "sign_frame": 3540,
+   "pass_frame": 3568,
+   "supplements": [
+    "red plate, unreadable"
+   ],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "Same pole as n4",
+    "evidence": ""
+   },
+   "extent": {
+    "kind": "road_entry",
+    "faces": "ego road ahead"
+   },
+   "confidence": "low",
+   "note": "NEW. Same slash + vehicles disc + red plate as p7 (t59 f3544 shows it at right edge).",
+   "code_confidence": "low",
+   "code_alt": "P.104"
+  },
+  {
+   "code": "P.117",
+   "existing_id": null,
+   "pole": "p10",
+   "position": "top (4.x m)",
+   "side": "right",
+   "sign_frame": 4075,
+   "pass_frame": 4095,
+   "supplements": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "Pole at right of ego carriageway just before the underpass",
+    "evidence": ""
+   },
+   "extent": {
+    "kind": "road_entry",
+    "faces": "ego road ahead (underpass / tunnel with 4.x m clearance)"
+   },
+   "confidence": "medium",
+   "note": "NEW (t62 f4086 mislabelled P.130). Top disc: red ring, vertical-arrows height symbol with number ~4.5 m (same as tunnel in MOVI1556 f40)."
+  },
+  {
+   "code": "P.127",
+   "existing_id": null,
+   "pole": "p10",
+   "position": "2nd (50)",
+   "side": "right",
+   "sign_frame": 4075,
+   "pass_frame": 4095,
+   "supplements": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "Same pole as p10 top",
+    "evidence": ""
+   },
+   "extent": {
+    "kind": "segment",
+    "end": {
+     "clip": "MOVI1556",
+     "frame": 1722,
+     "reason": "intersection",
+     "evidence": "first signalised junction with crosswalk after tunnel (MOVI1556 f1715-1725); stretch f100-1100 of MOVI1556 not scanned, may be earlier"
+    }
+   },
+   "confidence": "medium",
+   "note": "NEW. Reads 50. Existing n3 end note mentions this new 50 sign at f4090 as an alternative end for n3 (same family)."
+  }
+ ],
+ "corrections_to_existing": [
+  {
+   "id": "n3",
+   "field": "pass_frame",
+   "new_value": 3515,
+   "evidence": "gantry leaves top edge at ~f3510-3520; f3565 matches pole p9 (n4) instead"
+  }
+ ],
+ "false_candidates": [
+  "t2",
+  "t46",
+  "t54",
+  "t56"
+ ],
+ "other_signs_seen": [
+  "t2,t56 blue keep-right arrows below P.102",
+  "t46/t54 blue \"one way\" board on gantry (guide)",
+  "gantry g1: blue lane arrow boards",
+  "f4050 right-side pole with no-pedestrian disc over blue board and yellow triangle (no ontology code)"
+ ],
+ "notes": "Overlaps: n2 is merged duplicate of n1. Third no-vehicle disc on poles p7/p9 uncertain between P.106a / P.104 / P.107."
+}

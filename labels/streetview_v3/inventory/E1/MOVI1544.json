@@ -1,0 +1,306 @@
+{
+ "clip": "MOVI1544",
+ "signs": [
+  {
+   "code": "P.130",
+   "existing_id": "r2",
+   "pole": "p0",
+   "position": "1st (top, blue disc)",
+   "side": "right",
+   "sign_frame": 150,
+   "pass_frame": 175,
+   "supplements": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "On ego road, right side, before signalised junction",
+    "evidence": ""
+   },
+   "extent": {
+    "kind": "segment",
+    "end": {
+     "clip": "MOVI1544",
+     "frame": 262,
+     "reason": "intersection",
+     "evidence": "per existing r2 (signalised junction, stop line ~f262); not re-verified"
+    }
+   },
+   "confidence": "medium",
+   "note": "Existing r2; agree on position (blue disc with red ring at top of 4-disc pole, f130-165). P.130 vs P.131a not resolvable."
+  },
+  {
+   "code": "P.123a",
+   "existing_id": null,
+   "pole": "p0",
+   "position": "2nd",
+   "side": "right",
+   "sign_frame": 158,
+   "pass_frame": 175,
+   "supplements": [
+    "small white plate under disc, unreadable"
+   ],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "No-left-turn disc on the pole before the junction faces ego",
+    "evidence": "f150-158 zoom: red ring, bent arrow pointing left"
+   },
+   "extent": {
+    "kind": "at_junction",
+    "junction": {
+     "clip": "MOVI1544",
+     "frame": 262,
+     "evidence": "signalised junction; ego crosses stop line ~f262 (per existing r2 evidence)"
+    },
+    "ego_maneuver": "straight"
+   },
+   "confidence": "medium",
+   "note": "NEW. Disc with bent left arrow (turn-left arrow + slash not clearly visible at this res); could be a different P.12x. Ego goes straight.",
+   "code_confidence": "medium",
+   "code_alt": "P.124a"
+  },
+  {
+   "code": "P.104",
+   "existing_id": null,
+   "pole": "p0",
+   "position": "3rd",
+   "side": "right",
+   "sign_frame": 158,
+   "pass_frame": 175,
+   "supplements": [
+    "red rectangular plate under disc, white text unreadable"
+   ],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "Faces ego on ego road; vehicle class motorbike (ego is a car)",
+    "evidence": "f150-158"
+   },
+   "extent": {
+    "kind": "road_entry",
+    "faces": "ego road ahead (entry onto the bridge approach road): motorbikes forbidden"
+   },
+   "confidence": "medium",
+   "note": "NEW. White disc, red ring, slash, motorbike icon (detector No Two or Three-wheeled). Red plate below it.",
+   "code_confidence": "medium"
+  },
+  {
+   "code": "P.123a",
+   "existing_id": null,
+   "pole": "q1",
+   "position": "only",
+   "side": "right",
+   "sign_frame": 262,
+   "pass_frame": 282,
+   "supplements": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "Single disc on a pole at the junction, faces ego",
+    "evidence": "f240-274 zoom: red ring, bent left arrow, pole at right moving out right by f290"
+   },
+   "extent": {
+    "kind": "at_junction",
+    "junction": {
+     "clip": "MOVI1544",
+     "frame": 262,
+     "evidence": "signalised junction; ego crosses stop line ~f262 (per existing r2 evidence)"
+    },
+    "ego_maneuver": "straight"
+   },
+   "confidence": "medium",
+   "note": "NEW (detector t3 \"Roundabout\" f262-270). Second no-left-turn disc at the junction itself.",
+   "code_confidence": "medium",
+   "code_alt": "P.124a"
+  },
+  {
+   "code": "P.102",
+   "existing_id": null,
+   "pole": "p2",
+   "position": "top",
+   "side": "median",
+   "sign_frame": 434,
+   "pass_frame": 450,
+   "supplements": [],
+   "applies_to_ego_road": {
+    "value": "no",
+    "reason": "P.102 on a median head faces the opposite-direction carriageway; paired blue keep-right arrow below",
+    "evidence": "red no-entry disc over blue round arrow on median-end pole, left of ego road"
+   },
+   "extent": {
+    "kind": "road_entry",
+    "faces": "opposite carriageway entrance across the median opening (wrong-way entry)"
+   },
+   "confidence": "medium",
+   "note": "NEW. Median-head pole on the far side of the signalised junction at left, P.102 over blue arrow (t7). Seen small at f410-434; pass approx (pole at left edge by f456)."
+  },
+  {
+   "code": "P.130",
+   "existing_id": "r3",
+   "pole": "p3",
+   "position": "1st (top, blue disc)",
+   "side": "right",
+   "sign_frame": 468,
+   "pass_frame": 495,
+   "supplements": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "On ego road, right side, before the bridge approach",
+    "evidence": ""
+   },
+   "extent": {
+    "kind": "segment",
+    "end": {
+     "clip": "MOVI1544",
+     "frame": 2490,
+     "reason": "intersection",
+     "evidence": "per existing r3 (fork at bridge ramp f2420-2500); not re-verified"
+    }
+   },
+   "confidence": "medium",
+   "note": "Existing r3; agree. Pole carries blue disc, P.104 and red plate (f440-478)."
+  },
+  {
+   "code": "P.104",
+   "existing_id": null,
+   "pole": "p3",
+   "position": "2nd",
+   "side": "right",
+   "sign_frame": 468,
+   "pass_frame": 495,
+   "supplements": [
+    "red rectangular plate under disc, white text unreadable"
+   ],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "Faces ego on ego road; vehicle class motorbike",
+    "evidence": "f468,478 zoom"
+   },
+   "extent": {
+    "kind": "road_entry",
+    "faces": "ego road ahead (bridge approach): motorbikes forbidden"
+   },
+   "confidence": "medium",
+   "note": "NEW. Detected as t10/t14 (P.130 / No Two or Three-wheeled). Disc shows slash + motorbike icon(s).",
+   "code_confidence": "medium"
+  },
+  {
+   "code": "P.127",
+   "existing_id": "r1",
+   "pole": "g2",
+   "position": "board A (2nd from left)",
+   "side": "overhead",
+   "sign_frame": 504,
+   "pass_frame": 529,
+   "supplements": [
+    "2 vehicle silhouettes under number, unreadable"
+   ],
+   "applies_to_ego_road": {
+    "value": "unsure",
+    "reason": "Gantry with per-lane boards; lane of ego not resolved (ego lane ~ under board B)",
+    "evidence": "f490-506"
+   },
+   "extent": {
+    "kind": "segment",
+    "end": {
+     "clip": "MOVI1544",
+     "frame": 2490,
+     "reason": "intersection",
+     "evidence": "per existing r3 (fork at bridge ramp f2420-2500); not re-verified"
+    }
+   },
+   "confidence": "medium",
+   "note": "Existing r1 maps to one of the two boards (t15 x631=B, t16 x428=A); assigned to A arbitrarily - lead decide. Number reads ~60. Gantry leaves top edge ~f525-530 (existing pass 629 is much later: it matches pole p4 below). Blue lane boards between boards; right-most 3 blue boards have a round symbol."
+  },
+  {
+   "code": "P.127",
+   "existing_id": null,
+   "pole": "g2",
+   "position": "board B (4th from left)",
+   "side": "overhead",
+   "sign_frame": 506,
+   "pass_frame": 529,
+   "supplements": [
+    "2 vehicle silhouettes under number, unreadable"
+   ],
+   "applies_to_ego_road": {
+    "value": "unsure",
+    "reason": "Likely the board over ego lane (ego heading toward vanishing point near x~680; board B x~650 at f500)",
+    "evidence": "f500 zoom"
+   },
+   "extent": {
+    "kind": "segment",
+    "end": {
+     "clip": "MOVI1544",
+     "frame": 2490,
+     "reason": "intersection",
+     "evidence": "per existing r3 (fork at bridge ramp f2420-2500); not re-verified"
+    }
+   },
+   "confidence": "medium",
+   "note": "NEW second P.127 board on gantry g2. Number ~60."
+  },
+  {
+   "code": "P.130",
+   "existing_id": null,
+   "pole": "p4",
+   "position": "1st (top, blue disc)",
+   "side": "right",
+   "sign_frame": 600,
+   "pass_frame": 628,
+   "supplements": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "Same arrangement as p3, repeated after the gantry",
+    "evidence": ""
+   },
+   "extent": {
+    "kind": "segment",
+    "end": {
+     "clip": "MOVI1544",
+     "frame": 2490,
+     "reason": "intersection",
+     "evidence": "per existing r3 (fork at bridge ramp f2420-2500); not re-verified"
+    }
+   },
+   "confidence": "medium",
+   "note": "NEW (not in existing). Blue disc with red ring above P.104 and red plate (f580-618). A new P.130 of the same type -> the earlier zone can be considered continued; end same as r3. pass ~f628 (pole gone by f636); existing r1 pass 629 may refer to this pole."
+  },
+  {
+   "code": "P.104",
+   "existing_id": null,
+   "pole": "p4",
+   "position": "2nd",
+   "side": "right",
+   "sign_frame": 600,
+   "pass_frame": 628,
+   "supplements": [
+    "red rectangular plate under disc, white text unreadable"
+   ],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "Faces ego on ego road; vehicle class motorbike",
+    "evidence": "f600 zoom"
+   },
+   "extent": {
+    "kind": "road_entry",
+    "faces": "ego road ahead (bridge): motorbikes forbidden"
+   },
+   "confidence": "medium",
+   "note": "NEW. Detected t17/t18/t19 (P.130/No Two or Three-wheeled/P.123a mislabel).",
+   "code_confidence": "medium"
+  }
+ ],
+ "corrections_to_existing": [
+  {
+   "id": "r1",
+   "field": "pass_frame",
+   "new_value": "check",
+   "evidence": "r1 P.127 gantry is at f504; its pass (top edge) is ~f525-530, not 629. 629 matches the pole p4 (P.130+P.104) which leaves at ~f628. Possible confusion of two signs under one label."
+  }
+ ],
+ "false_candidates": [
+  "t21"
+ ],
+ "other_signs_seen": [
+  "blue lane boards on gantry g2 (6, with vehicle symbols; 3 right ones have a round emblem)",
+  "blue guide board CAU ... LOI (f580-640)"
+ ],
+ "notes": "t21 f2436 is a yellow warning triangle (W). Ends of r2/r3 and speed value not re-verified. Two P.127 boards on gantry g2; existing r1 covers one. Poles p0,p3,p4 carry blue disc + (123a) + P.104 + red plate(s)."
+}

@@ -1,0 +1,94 @@
+{
+ "clip": "MOVI1565",
+ "signs": [
+  {
+   "id": "s1",
+   "code": "P.123a",
+   "code_confidence": "high",
+   "existing_id": null,
+   "pole": "p1",
+   "position": null,
+   "side": "right",
+   "sign_frame": 3000,
+   "pass_frame": 3050,
+   "supplements": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "no-left-turn ring on the right sidewalk wall facing ego in the queue; applies at the signalised junction ahead",
+    "evidence": "no-left-turn ring on the right sidewalk wall facing ego in the queue; applies at the signalised junction ahead"
+   },
+   "extent": {
+    "junction": {
+     "clip": "MOVI1565",
+     "frame": 4165,
+     "evidence": "ego crosses the stop line / crosswalk at the signalised junction f4150-4170 and carries on straight to f4240"
+    },
+    "ego_maneuver": "straight"
+   },
+   "confidence": "medium",
+   "note": "Detector said P.124a (wrong): arrow is a plain left bent arrow with slash. Sign is ~1100 frames before the junction (slow queue); the junction attribution is an assumption, no cross street seen in between (f3040-4100)."
+  },
+  {
+   "id": "s2",
+   "code": "P.131a",
+   "code_confidence": "medium",
+   "code_alt": "P.130",
+   "existing_id": null,
+   "pole": "p2",
+   "position": null,
+   "side": "right",
+   "sign_frame": 4150,
+   "pass_frame": 4195,
+   "supplements": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "blue/red disc on the traffic-light pole at the far-right corner of the junction, facing ego",
+    "evidence": "blue/red disc on the traffic-light pole at the far-right corner of the junction, facing ego"
+   },
+   "extent": {
+    "end": {
+     "clip": "MOVI1565",
+     "frame": 4290,
+     "reason": "intersection",
+     "evidence": "next junction after the f4165 crossing: ego turns right at f4290 (crosswalk and cross street at f4240-4300)"
+    }
+   },
+   "confidence": "medium",
+   "note": "Single diagonal slash visible in f4150-4165; orange flag/tag below. Not in detector list (tracked as Green Light cands t45/t46 neighbours)."
+  },
+  {
+   "id": "s3",
+   "code": "P.123a",
+   "code_confidence": "medium",
+   "existing_id": null,
+   "pole": "p3",
+   "position": null,
+   "side": "left",
+   "sign_frame": 4262,
+   "pass_frame": 4300,
+   "supplements": [],
+   "applies_to_ego_road": {
+    "value": "no",
+    "reason": "no-left-turn ring on the far-left corner pole at the next junction; ego turns RIGHT there (f4290-4330)",
+    "evidence": "no-left-turn ring on the far-left corner pole at the next junction; ego turns RIGHT there (f4290-4330)"
+   },
+   "extent": {
+    "junction": {
+     "clip": "MOVI1565",
+     "frame": 4290,
+     "evidence": "ego turns right at f4290-4330"
+    },
+    "ego_maneuver": "right"
+   },
+   "confidence": "medium",
+   "note": "Ring with arrow bending left + slash, plate above a blue lane-arrow panel (guide). A blue/red disc is partly hidden behind it (P.130/P.131a unreadable). Possibly facing the cross road rather than ego."
+  }
+ ],
+ "corrections_to_existing": [],
+ "false_candidates": [],
+ "other_signs_seen": [
+  "f4240-4270 blue rectangular lane-arrow guide panel on the p3 pole",
+  "f3300-3900 red round shop logo on Pure Joy hotel wall (not a sign)"
+ ],
+ "notes": "Clip starts in garage then private grounds (f0-2000), city street f2000-end. t8=s1 (re-coded). Ego turns right at ~f4290 onto a side street; zones continue into MOVI1566 only if the road continues (it does not for p3). Signs on the far-left pole (p3) include a hidden disc."
+}

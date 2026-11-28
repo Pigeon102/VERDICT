@@ -51,7 +51,10 @@
     }
    ],
    "pass_frame_leave_image": 2858,
-   "pass_source": "human"
+   "pass_source": "human",
+   "pole": "p1",
+   "position": "top",
+   "side": "right"
   },
   {
    "id": "m1",
@@ -91,8 +94,169 @@
     "reason": "added from q4_review (ego_road_missed) after viewing frames"
    },
    "pass_frame_leave_image": 3838,
-   "pass_source": "human"
+   "pass_source": "human",
+   "pole": "p3",
+   "position": "top",
+   "side": "right"
+  },
+  {
+   "id": "s1",
+   "sign": "P.124a",
+   "sign_frame": 1040,
+   "frame_start": 1090,
+   "pass_source": "model",
+   "pole": "p0",
+   "position": "top",
+   "side": "median",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "on the fence/median left of ego, face towards ego, for the big signalised junction ahead | f1000-1040 zoom: red ring, U-turn style symbol (same glyph as MOVI1578 f2430-2500 and f1830)"
+   },
+   "code_confidence": "low",
+   "code_alt": "P.124b",
+   "confidence": "low",
+   "note": "Glyph blurry. The pair of round signs seen from behind at f1300-1950 on the far median (grey backs) face away from ego, not recorded.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E3",
+   "junction": {
+    "clip": "MOVI1580",
+    "frame": 2300,
+    "evidence": "ego queues at red light f1300-2250 and crosses the stop line at f~2290 (crosswalk f2330)"
+   },
+   "ego_maneuver": "straight",
+   "needs_human": true
+  },
+  {
+   "id": "s2",
+   "sign": "P.131a",
+   "sign_frame": 2846,
+   "frame_start": 2901,
+   "pass_source": "model",
+   "pole": "p1",
+   "position": "2nd",
+   "side": "right",
+   "supplements_observed": "second time plate under this disk, 2 lines, unreadable",
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "same pole as r1 | f2838-2866"
+   },
+   "code_confidence": "low",
+   "code_alt": "P.130",
+   "confidence": "low",
+   "note": "Single thin slash seen on this disk (f2856-2866) so P.131a; seen larger and clearly single-slash with plate in MOVI1581 f3616 P.131a. detector votes P.130.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E3",
+   "end": {
+    "clip": "MOVI1580",
+    "frame": 3158,
+    "reason": "intersection",
+    "evidence": "same as r1"
+   },
+   "needs_human": true
+  },
+  {
+   "id": "s3",
+   "sign": "P.130",
+   "sign_frame": 3190,
+   "frame_start": 3240,
+   "pass_source": "model",
+   "pole": "p2",
+   "position": "top",
+   "side": "right",
+   "supplements_observed": "time plate, unreadable",
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "right kerb at Kaico coffee, new zone after junction | f3170-3205"
+   },
+   "code_confidence": "low",
+   "code_alt": "P.131a",
+   "confidence": "low",
+   "note": "Not in existing labels.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E3",
+   "end": {
+    "clip": "MOVI1580",
+    "frame": 3720,
+    "reason": "intersection",
+    "evidence": "straight street f3240-3600; crosswalk of a cross street at f3650-3730 (street opens left and right), ego crosses ~f3720; another no-park pole (m1) right after it"
+   },
+   "needs_human": true
+  },
+  {
+   "id": "s4",
+   "sign": "P.130",
+   "sign_frame": 3190,
+   "frame_start": 3240,
+   "pass_source": "model",
+   "pole": "p2",
+   "position": "2nd",
+   "side": "right",
+   "supplements_observed": "time plate, unreadable",
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "same pole | f3190"
+   },
+   "code_confidence": "low",
+   "code_alt": "P.131a",
+   "confidence": "low",
+   "note": "two disks each with own plate",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E3",
+   "end": {
+    "clip": "MOVI1580",
+    "frame": 3720,
+    "reason": "intersection",
+    "evidence": "same as p2 top"
+   },
+   "needs_human": true,
+   "possible_duplicate_of": [
+    "s3"
+   ]
+  },
+  {
+   "id": "s5",
+   "sign": "P.130",
+   "sign_frame": 3830,
+   "frame_start": 3880,
+   "pass_source": "model",
+   "pole": "p3",
+   "position": "2nd",
+   "side": "right",
+   "supplements_observed": "time plate, unreadable",
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "same pole as m1 | f3830"
+   },
+   "code_confidence": "low",
+   "code_alt": "P.131a",
+   "confidence": "low",
+   "note": "second disk",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E3",
+   "end": {
+    "clip": "MOVI1581",
+    "frame": 615,
+    "reason": "intersection",
+    "evidence": "same as m1"
+   },
+   "needs_human": true
   }
  ],
- "events": []
+ "events": [],
+ "inventory": {
+  "false_candidates": [
+   "t3",
+   "t5",
+   "t11",
+   "t15",
+   "t16",
+   "t20"
+  ],
+  "other_signs_seen": [
+   "f1300-1950 back of two round signs on a far median pole, face away",
+   "f2250-2550 blue overhead direction signs"
+  ],
+  "notes": "Sign pole disks are ~20 px tall in the best frames; code distinction P.130 vs P.131a is low confidence for 2nd disks. Candidate ids t22-t25 belong to p1, t27-t28 to p2, t30-t39 to p3. I did not dense-scan f0-1000 and f1100-2800 (stride 300 only)."
+ }
 }

@@ -44,8 +44,121 @@
     "end_ok": "",
     "applies_ok": "y",
     "fix_note": ""
-   }
+   },
+   "pole": "p2",
+   "position": "top",
+   "side": "median"
+  },
+  {
+   "id": "s1",
+   "sign": "P.124a",
+   "sign_frame": 62,
+   "frame_start": 80,
+   "pass_source": "model",
+   "pole": "p1",
+   "position": "only",
+   "side": "right",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "Disc faces ego on right side of narrow one-way street before the junction | f20-75 zoom: red ring, U-turn arrow + slash"
+   },
+   "code_confidence": "high",
+   "code_alt": null,
+   "confidence": "medium",
+   "note": "NEW (t2). No-U-turn disc on red-white pole at right; pole at right edge by f75-80. Junction frame/maneuver approximate (ego appears to turn right onto main road).",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E1",
+   "junction": {
+    "clip": "MOVI1546",
+    "frame": 115,
+    "evidence": "narrow street ends at T-junction with the wide divided road at f110-120; ego emerges and turns right"
+   },
+   "ego_maneuver": "right"
+  },
+  {
+   "id": "s2",
+   "sign": "P.102",
+   "sign_frame": 944,
+   "frame_start": 962,
+   "pass_source": "model",
+   "pole": "p3",
+   "position": "top",
+   "side": "right",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "no",
+    "evidence": "P.102 on a median head faces the opposite-direction carriageway; paired blue keep-right arrow below | red no-entry disc over blue round arrow on median-end pole, left of ego road"
+   },
+   "code_confidence": "high",
+   "code_alt": null,
+   "confidence": "medium",
+   "note": "NEW (t8,t9). P.102 over blue arrow on a T-bracket pole at the right front of the cross street while ego waits at junction (f752-954) and then turns left; pass approx (pole exits right ~f960).",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E1",
+   "faces": "opposite carriageway entrance across the median opening (wrong-way entry)"
+  },
+  {
+   "id": "s3",
+   "sign": "P.106a",
+   "sign_frame": 1070,
+   "frame_start": 1100,
+   "pass_source": "model",
+   "pole": "p4",
+   "position": "only",
+   "side": "right",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "Disc faces ego on the street ego enters (corner pole) | f975-1096"
+   },
+   "code_confidence": "high",
+   "code_alt": null,
+   "confidence": "medium",
+   "note": "NEW (t14). Red ring no-trucks disc. The street is narrow (possibly a hem): lead may drop. Pole exits right ~f1100.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E1",
+   "faces": "narrow street entered by ego after the left turn (trucks forbidden); disc first seen far at f975"
+  },
+  {
+   "id": "s4",
+   "sign": "P.123b",
+   "sign_frame": 2870,
+   "frame_start": 2892,
+   "pass_source": "model",
+   "pole": "p5",
+   "position": "only",
+   "side": "right",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "Corner pole on right of ego road before the junction | f2830-2885"
+   },
+   "code_confidence": "medium",
+   "code_alt": null,
+   "confidence": "medium",
+   "note": "NEW (t23). Red ring, bent arrow to the right + slash, small car symbol at the bottom inside the disc (no right turn for cars). Ego appears to continue straight; pass approx.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E1",
+   "junction": {
+    "clip": "MOVI1546",
+    "frame": 2900,
+    "evidence": "ego enters the cross-street area at f2885-2900; crosswalk at f2930"
+   },
+   "ego_maneuver": "straight"
   }
  ],
- "events": []
+ "events": [],
+ "inventory": {
+  "false_candidates": [
+   "t3",
+   "t4"
+  ],
+  "other_signs_seen": [
+   "f98-110 blue disc with white up arrow (mandatory straight) t3,t4",
+   "blue keep-right arrows below P.102 (t5,t9)",
+   "f20-110 blue round sign far left (mandatory)"
+  ],
+  "notes": "t3 detector \"One way street\" = blue mandatory disc. Between f120 and f324 no regulatory signs seen in sampled frames."
+ }
 }

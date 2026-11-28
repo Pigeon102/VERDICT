@@ -36,7 +36,10 @@
    },
    "label_source": "sonnet-proposal (needs human check)",
    "pass_frame_leave_image": 892,
-   "pass_source": "leave_image"
+   "pass_source": "leave_image",
+   "pole": "pMedA",
+   "position": "top",
+   "side": "median"
   },
   {
    "id": "r2",
@@ -79,7 +82,10 @@
     }
    ],
    "pass_frame_leave_image": 1782,
-   "pass_source": "leave_image+28"
+   "pass_source": "leave_image+28",
+   "pole": "pR10",
+   "position": "top",
+   "side": "right"
   },
   {
    "id": "r3",
@@ -120,7 +126,10 @@
     "value": "yes",
     "confidence": "medium",
     "evidence": "Biển P.131a kèm biển phụ xanh nằm ở góc xa-phải của ngã tư đèn lớn (f560-700, nhìn từ xa phía bên kia nút giao), cùng phía làn xe sau khi qua nút giao. sign_frame 582 là lần thấy từ xa; xe còn phải qua nút giao rồi mới tới biển."
-   }
+   },
+   "pole": "pR6",
+   "position": "top",
+   "side": "right"
   },
   {
    "id": "m1",
@@ -160,7 +169,10 @@
     "reason": "added from q4_review (ego_road_missed) after viewing frames"
    },
    "pass_frame_leave_image": 2322,
-   "pass_source": "leave_image+28"
+   "pass_source": "leave_image+28",
+   "pole": "pR14",
+   "position": "top",
+   "side": "right"
   },
   {
    "id": "m2",
@@ -207,8 +219,337 @@
     "end_ok": "y",
     "applies_ok": "y",
     "fix_note": ""
+   },
+   "pole": "pR15",
+   "position": "top",
+   "side": "right"
+  },
+  {
+   "id": "s1",
+   "sign": "P.102",
+   "sign_frame": 772,
+   "frame_start": 800,
+   "pass_source": "model",
+   "pole": "pIsl",
+   "position": "top",
+   "side": "right",
+   "supplements_observed": "none; blue keep-right arrow under it (not recorded)",
+   "applies_to_ego_road": {
+    "value": "no",
+    "evidence": "no-entry disk on a refuge/island at the far right corner of the junction (orange bollards); forbids entry into the cross carriageway there; ego goes straight | f700-790 crops"
+   },
+   "code_confidence": "high",
+   "code_alt": null,
+   "confidence": "medium",
+   "note": "t39 (blue arrow), t41 (P.102), first seen from f488. Leaves the right edge at about f790.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E4",
+   "faces": "entry into the cross street / slip lane at the right corner"
+  },
+  {
+   "id": "s2",
+   "sign": "P.131a",
+   "sign_frame": 1325,
+   "frame_start": 1335,
+   "pass_source": "model",
+   "pole": "pR7",
+   "position": "top",
+   "side": "right",
+   "supplements_observed": "white plate under the disk, text unreadable",
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "disk with plate on the right kerb pole, facing ego, after the end of the bridge | f1250-1345 crops"
+   },
+   "code_confidence": "high",
+   "code_alt": null,
+   "confidence": "medium",
+   "note": "t68 (f1276-1342); t71 is the plate. NEW sign, not in the existing labels.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E4",
+   "end": {
+    "clip": "MOVI1595",
+    "frame": 1696,
+    "reason": "intersection",
+    "evidence": "next crossing with zebra (f1655-1730); same end as existing r3"
    }
+  },
+  {
+   "id": "s3",
+   "sign": "P.106a",
+   "sign_frame": 1446,
+   "frame_start": 1455,
+   "pass_source": "model",
+   "pole": "pR8",
+   "position": "top",
+   "side": "right",
+   "supplements_observed": "none seen",
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "red-ring white disk with a black truck silhouette on the right kerb pole, facing ego; street closed to trucks (ego is a car) | f1425-1452 crops, zoom f1446"
+   },
+   "code_confidence": "medium",
+   "code_alt": "P.107",
+   "confidence": "medium",
+   "note": "t74,t75. Silhouette is a truck (flat bed, cab on the right).",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E4",
+   "faces": "this street (no trucks), repeated after every junction"
+  },
+  {
+   "id": "s4",
+   "sign": "P.137",
+   "sign_frame": 1575,
+   "frame_start": 1592,
+   "pass_source": "model",
+   "pole": "pR9",
+   "position": "top",
+   "side": "right",
+   "supplements_observed": "plate under the disk, two lines of text (time plate?), unreadable",
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "T-shaped arrow with red strike on the right kerb pole before the crossing at f1690-1750; no left or right turn | f1555-1578 crops"
+   },
+   "code_confidence": "high",
+   "code_alt": null,
+   "confidence": "medium",
+   "note": "t77, t78. About 120 frames before the junction.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E4",
+   "junction": {
+    "clip": "MOVI1595",
+    "frame": 1696,
+    "evidence": "zebra crossing and cross street at f1655-1730"
+   },
+   "ego_maneuver": "straight"
+  },
+  {
+   "id": "s5",
+   "sign": "P.102",
+   "sign_frame": 1744,
+   "frame_start": 1770,
+   "pass_source": "model",
+   "pole": "pMedB",
+   "position": "top",
+   "side": "median",
+   "supplements_observed": "none; blue keep-right arrow below (not recorded)",
+   "applies_to_ego_road": {
+    "value": "no",
+    "evidence": "no-entry disk on the median nose at the junction | f1730-1756 crops"
+   },
+   "code_confidence": "high",
+   "code_alt": null,
+   "confidence": "high",
+   "note": "t81 (arrow), t83, t86.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E4",
+   "faces": "entry into the opposite carriageway behind the median fence"
+  },
+  {
+   "id": "s6",
+   "sign": "P.106a",
+   "sign_frame": 1782,
+   "frame_start": 1800,
+   "pass_source": "model",
+   "pole": "pR11",
+   "position": "top",
+   "side": "right",
+   "supplements_observed": "none seen",
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "truck-ban disk on a separate pole right after the P.131a pole | f1770-1790 crops"
+   },
+   "code_confidence": "medium",
+   "code_alt": "P.107",
+   "confidence": "medium",
+   "note": "pole with an orange-white base, next to a tent.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E4",
+   "faces": "this street (no trucks)"
+  },
+  {
+   "id": "s7",
+   "sign": "P.106a",
+   "sign_frame": 1998,
+   "frame_start": 2015,
+   "pass_source": "model",
+   "pole": "pR12",
+   "position": "top",
+   "side": "right",
+   "supplements_observed": "none seen",
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "truck-ban disk on the right kerb pole just before the zebra crossing | f1985-2010 crops"
+   },
+   "code_confidence": "medium",
+   "code_alt": "P.107",
+   "confidence": "medium",
+   "note": "t105 (detector P.106a).",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E4",
+   "faces": "this street (no trucks)"
+  },
+  {
+   "id": "s8",
+   "sign": "P.106a",
+   "sign_frame": 2260,
+   "frame_start": 2275,
+   "pass_source": "model",
+   "pole": "pR13",
+   "position": "top",
+   "side": "right",
+   "supplements_observed": "none seen",
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "truck-ban disk on the right kerb pole after the zebra crossing | f2235-2260 crops"
+   },
+   "code_confidence": "medium",
+   "code_alt": "P.107",
+   "confidence": "medium",
+   "note": "no detector track.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E4",
+   "faces": "this street (no trucks)"
+  },
+  {
+   "id": "s9",
+   "sign": "P.102",
+   "sign_frame": 2472,
+   "frame_start": 2500,
+   "pass_source": "model",
+   "pole": "pMedC",
+   "position": "top",
+   "side": "median",
+   "supplements_observed": "none; blue keep-right arrow under it (not recorded)",
+   "applies_to_ego_road": {
+    "value": "no",
+    "evidence": "no-entry disk on the median nose at the junction | f2380-2490 crops"
+   },
+   "code_confidence": "high",
+   "code_alt": null,
+   "confidence": "high",
+   "note": "t114 (arrow), t116.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E4",
+   "faces": "entry into the opposite carriageway behind the median fence"
+  },
+  {
+   "id": "s10",
+   "sign": "P.102",
+   "sign_frame": 2064,
+   "frame_start": 2090,
+   "pass_source": "model",
+   "pole": "pMedD",
+   "position": "top",
+   "side": "median",
+   "supplements_observed": "none; blue keep-right arrow under it (not recorded)",
+   "applies_to_ego_road": {
+    "value": "no",
+    "evidence": "no-entry disk on the median nose before the zebra crossing | f1992-2076 tile"
+   },
+   "code_confidence": "high",
+   "code_alt": null,
+   "confidence": "medium",
+   "note": "t96 (P.102), t97 (arrow).",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E4",
+   "faces": "entry into the opposite carriageway behind the median fence"
+  },
+  {
+   "id": "s11",
+   "sign": "P.102",
+   "sign_frame": 3368,
+   "frame_start": 3390,
+   "pass_source": "model",
+   "pole": "pMedE",
+   "position": "top",
+   "side": "median",
+   "supplements_observed": "none; blue keep-right arrow under it (not recorded)",
+   "applies_to_ego_road": {
+    "value": "no",
+    "evidence": "no-entry disk on the median nose at the junction | f3360 tile"
+   },
+   "code_confidence": "high",
+   "code_alt": null,
+   "confidence": "medium",
+   "note": "t140, t141.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E4",
+   "faces": "entry into the opposite carriageway behind the median fence"
+  },
+  {
+   "id": "s12",
+   "sign": "P.102",
+   "sign_frame": 3588,
+   "frame_start": 3610,
+   "pass_source": "model",
+   "pole": "pMedF",
+   "position": "top",
+   "side": "median",
+   "supplements_observed": "none; blue keep-right arrow under it (not recorded)",
+   "applies_to_ego_road": {
+    "value": "no",
+    "evidence": "no-entry disk on the median nose at the junction | f3520-3600 tile"
+   },
+   "code_confidence": "high",
+   "code_alt": null,
+   "confidence": "medium",
+   "note": "t150 (arrow), t151.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E4",
+   "faces": "entry into the opposite carriageway behind the median fence"
+  },
+  {
+   "id": "s13",
+   "sign": "P.137",
+   "sign_frame": 3760,
+   "frame_start": 3790,
+   "pass_source": "model",
+   "pole": "pR16",
+   "position": "top",
+   "side": "right",
+   "supplements_observed": "plate under the disk with a black vehicle silhouette (bus or truck, type-of-vehicle plate)",
+   "applies_to_ego_road": {
+    "value": "unsure",
+    "evidence": "T-shaped no-left/no-right-turn disk on the right pole in front of a red-fenced compound gate; plate may restrict it to one vehicle type. Next cross street is probably the junction at MOVI1596 f~1030 | f3715-3790 crops"
+   },
+   "code_confidence": "medium",
+   "code_alt": null,
+   "confidence": "low",
+   "note": "t166 (P.137), t168 (detector P.106a on the same disk), t169.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E4",
+   "junction": {
+    "clip": "MOVI1596",
+    "frame": 1030,
+    "evidence": "junction where ego queued and crossed the crosswalk (existing m2 end); not independently verified here"
+   },
+   "ego_maneuver": "straight",
+   "needs_human": true
   }
  ],
- "events": []
+ "events": [],
+ "inventory": {
+  "false_candidates": [
+   "t98",
+   "t100",
+   "t101",
+   "t104",
+   "t109",
+   "t110",
+   "t112",
+   "t123",
+   "t127",
+   "t148",
+   "t160",
+   "t161",
+   "t163"
+  ],
+  "other_signs_seen": [
+   "f1930-1960 blue square U-turn-allowed sign and bus-stop sign on the right (guide)",
+   "f2210-2260 orange warning triangles (school/children) on right poles (W)",
+   "f2916-3170 grey backs of round signs on junction poles facing away",
+   "f2380-2440 blue pedestrian crossing sign (guide)"
+  ],
+  "notes": "Sampled every ~40 frames over the whole clip, with right-side crops for f1000-3800. After the bridge the avenue repeats truck-ban disks and P.131a disks after each junction. t3-t30 far views are of median pole r1 and of the right island pole."
+ }
 }

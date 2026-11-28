@@ -1,0 +1,17 @@
+{
+ "format": "verdict-annotations/2",
+ "ontology_version": "0.3",
+ "video": {
+  "file": "MOVI1559.mp4"
+ },
+ "annotator": "sonnet-inventory-E",
+ "regulations": [],
+ "events": [],
+ "inventory": {
+  "false_candidates": [
+   "t4"
+  ],
+  "other_signs_seen": [],
+  "notes": "Private building grounds then parking garage; no regulatory signs seen in 15 sampled frames (every 300). Only detector hit is a red light."
+ }
+}

@@ -51,8 +51,37 @@
     }
    ],
    "pass_frame_leave_image": 1332,
-   "pass_source": "human"
+   "pass_source": "human",
+   "pole": "p1",
+   "position": "top",
+   "side": "right"
   }
  ],
- "events": []
+ "events": [],
+ "inventory": {
+  "false_candidates": [
+   "t6",
+   "t23",
+   "t25",
+   "t29",
+   "t32",
+   "t33",
+   "t37",
+   "t40",
+   "t41",
+   "t43",
+   "t49",
+   "t52",
+   "t9",
+   "t12",
+   "t14",
+   "t15",
+   "t18"
+  ],
+  "other_signs_seen": [
+   "f1230-1330 on a farther pole behind r1: orange warning triangle (W, pedestrian/bump type) above a blue square one-way arrow (guide), left of the P.131a pole",
+   "t6,t23-t52: taillights of the white Mazda ahead (car queue f380-1030 and f1896-4515)"
+  ],
+  "notes": "Clip mostly stuck behind a white Mazda in traffic (red light f200-1100, queue f1896-4515). Sampled every 100 frames over the whole clip; no other regulatory signs. t10 is the same physical sign as r1 (not a false candidate, track duplicate)."
+ }
 }

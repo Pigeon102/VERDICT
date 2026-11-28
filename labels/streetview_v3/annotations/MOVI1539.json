@@ -37,8 +37,136 @@
    "pass_frame_confidence": "low",
    "label_source": "sonnet-proposal (needs human check)",
    "pass_frame_leave_image": 1755,
-   "pass_source": "leave_image"
+   "pass_source": "leave_image",
+   "pole": "p1",
+   "position": "top",
+   "side": "median"
+  },
+  {
+   "id": "s1",
+   "sign": "P.102",
+   "sign_frame": 2300,
+   "frame_start": 2345,
+   "pass_source": "model",
+   "pole": "p2",
+   "position": "top",
+   "side": "median",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "no",
+    "evidence": "P.102 on a median head faces the opposite-direction carriageway; paired blue keep-right arrow below | red no-entry disc over blue round arrow on median-end pole, left of ego road"
+   },
+   "code_confidence": "high",
+   "code_alt": null,
+   "confidence": "high",
+   "note": "Median head on far side of the junction after ego turned left/entered divided road; P.102 over arrow; pole gone left by ~f2350",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E1",
+   "faces": "opposite carriageway entrance across the median opening (wrong-way entry)"
+  },
+  {
+   "id": "s2",
+   "sign": "P.102",
+   "sign_frame": 2678,
+   "frame_start": 2705,
+   "pass_source": "model",
+   "pole": "p3",
+   "position": "top",
+   "side": "median",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "no",
+    "evidence": "P.102 on a median head faces the opposite-direction carriageway; paired blue keep-right arrow below | red no-entry disc over blue round arrow on median-end pole, left of ego road"
+   },
+   "code_confidence": "high",
+   "code_alt": null,
+   "confidence": "high",
+   "note": "P.102 over blue arrow median head (t23,t24); pass approx",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E1",
+   "faces": "opposite carriageway entrance across the median opening (wrong-way entry)"
+  },
+  {
+   "id": "s3",
+   "sign": "P.102",
+   "sign_frame": 3016,
+   "frame_start": 3036,
+   "pass_source": "model",
+   "pole": "p4",
+   "position": "top",
+   "side": "median",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "no",
+    "evidence": "P.102 on a median head faces the opposite-direction carriageway; paired blue keep-right arrow below | red no-entry disc over blue round arrow on median-end pole, left of ego road"
+   },
+   "code_confidence": "high",
+   "code_alt": null,
+   "confidence": "medium",
+   "note": "P.102 over arrow, left (t28); pass approx",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E1",
+   "faces": "opposite carriageway entrance across the median opening (wrong-way entry)"
+  },
+  {
+   "id": "s4",
+   "sign": "P.102",
+   "sign_frame": 3569,
+   "frame_start": 3590,
+   "pass_source": "model",
+   "pole": "p5",
+   "position": "top",
+   "side": "median",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "no",
+    "evidence": "P.102 on a median head faces the opposite-direction carriageway; paired blue keep-right arrow below | red no-entry disc over blue round arrow on median-end pole, left of ego road"
+   },
+   "code_confidence": "high",
+   "code_alt": null,
+   "confidence": "high",
+   "note": "P.102 over arrow (t32); pole gone left by f3586-3596",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E1",
+   "faces": "opposite carriageway entrance across the median opening (wrong-way entry)"
+  },
+  {
+   "id": "s5",
+   "sign": "P.102",
+   "sign_frame": 4210,
+   "frame_start": 4235,
+   "pass_source": "model",
+   "pole": "p6",
+   "position": "top",
+   "side": "median",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "no",
+    "evidence": "P.102 on a median head faces the opposite-direction carriageway; paired blue keep-right arrow below | red no-entry disc over blue round arrow on median-end pole, left of ego road"
+   },
+   "code_confidence": "high",
+   "code_alt": null,
+   "confidence": "high",
+   "note": "P.102 over arrow (t37,t38); pole left by f4232",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E1",
+   "faces": "opposite carriageway entrance across the median opening (wrong-way entry)"
   }
  ],
- "events": []
+ "events": [],
+ "inventory": {
+  "false_candidates": [
+   "t1",
+   "t9",
+   "t14",
+   "t15",
+   "t16",
+   "t17"
+  ],
+  "other_signs_seen": [
+   "blue keep-right arrows under each P.102",
+   "t14-t17 yellow warning triangles / pedestrian sign among flags f2006-2078 (W.*, not recorded)"
+  ],
+  "notes": "t1 = shop sign (P.124c false). t9 = billboard. t14-17 warning signs behind Vietnamese flags."
+ }
 }

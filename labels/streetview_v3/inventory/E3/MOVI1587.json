@@ -1,0 +1,204 @@
+{
+ "clip": "MOVI1587",
+ "signs": [
+  {
+   "code": "P.131a",
+   "existing_id": "m1",
+   "pole": "p1",
+   "position": "top",
+   "side": "right",
+   "sign_frame": 650,
+   "pass_frame": 690,
+   "supplements": "plate under each disc, unreadable",
+   "applies_to_ego_road": {
+    "value": "unsure",
+    "reason": "near-side right corner pole at the junction, faces ego",
+    "evidence": "f640-676 zoom: two stacked discs, blue street plates beside"
+   },
+   "extent": {
+    "end": {
+     "clip": "MOVI1587",
+     "frame": 1712,
+     "reason": "intersection",
+     "evidence": "if it governs ego road: next junction after pole = stop line at f~1712 (same as r2)"
+    }
+   },
+   "confidence": "low",
+   "note": "existing m1 (existing says applies=no, human kept it). Pole stands at the junction corner right where ego crosses; it may govern the cross street. Two stacked discs each with plate, lower one probably also P.131a."
+  },
+  {
+   "code": "P.131a",
+   "existing_id": null,
+   "pole": "p1",
+   "position": "2nd",
+   "side": "right",
+   "sign_frame": 650,
+   "pass_frame": 690,
+   "supplements": "plate, unreadable",
+   "applies_to_ego_road": {
+    "value": "unsure",
+    "reason": "second disc on the same pole",
+    "evidence": "f660 zoom"
+   },
+   "extent": {
+    "end": {
+     "clip": "MOVI1587",
+     "frame": 1712,
+     "reason": "intersection",
+     "evidence": "as above"
+    }
+   },
+   "confidence": "low",
+   "note": "second stacked disc; code unresolved (P.131a vs P.130)",
+   "code_confidence": "low",
+   "code_alt": "P.130"
+  },
+  {
+   "code": "P.131a",
+   "existing_id": "r2",
+   "pole": "p2",
+   "position": "top",
+   "side": "right",
+   "sign_frame": 768,
+   "pass_frame": 799,
+   "supplements": "6:00-22:00",
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "right kerb at far corner, ego road",
+    "evidence": "f730-768 zoom: single slash, plate 6:00-22:00"
+   },
+   "extent": {
+    "end": {
+     "clip": "MOVI1587",
+     "frame": 1712,
+     "reason": "intersection",
+     "evidence": "existing r2/r3: stop line of the signalised junction at f~1712 (crosswalk f1680-1750)"
+    }
+   },
+   "confidence": "high",
+   "note": "existing r2; r3 (sf 144) is the same pole seen from far (merged in existing). Plate 6:00-22:00 readable."
+  },
+  {
+   "code": "P.123a",
+   "existing_id": null,
+   "pole": "p3",
+   "position": "top",
+   "side": "right",
+   "sign_frame": 1630,
+   "pass_frame": 1675,
+   "supplements": null,
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "right kerb before the signalised junction",
+    "evidence": "f1596-1632 zoom: red ring, arrow bending left with slash"
+   },
+   "extent": {
+    "junction": {
+     "clip": "MOVI1587",
+     "frame": 1712,
+     "evidence": "stop line/crosswalk of the junction at f~1712"
+    },
+    "ego_maneuver": "straight"
+   },
+   "confidence": "medium",
+   "note": "detector gave P.103a/P.123a/P.137/P.124a/P.127 (all the same disc). Not in existing.",
+   "code_confidence": "medium",
+   "code_alt": "P.123a"
+  },
+  {
+   "code": "P.131a",
+   "existing_id": "m2",
+   "pole": "p4",
+   "position": "top",
+   "side": "right",
+   "sign_frame": 2904,
+   "pass_frame": 2935,
+   "supplements": "6:00-22:00",
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "right kerb pole with school-children warning triangle below",
+    "evidence": "t144 sheet f2904: disc + plate 6:00-22:00 + W triangle"
+   },
+   "extent": {
+    "end": {
+     "clip": "MOVI1587",
+     "frame": 3200,
+     "reason": "intersection",
+     "evidence": "existing m2 end; side street at right f3200"
+    }
+   },
+   "confidence": "high",
+   "note": "existing m2. Pole is visible from f1672 (t94 track, ego queued at the red light f1700-2560) and passed ~f2935."
+  },
+  {
+   "code": "P.123b",
+   "existing_id": null,
+   "pole": "p5",
+   "position": "top",
+   "side": "right",
+   "sign_frame": 3406,
+   "pass_frame": 3440,
+   "supplements": null,
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "right kerb at the blue-wall corner before signalised junction",
+    "evidence": "f3406 t186: red ring, right-bent arrow with slash"
+   },
+   "extent": {
+    "junction": {
+     "clip": "MOVI1588",
+     "frame": 230,
+     "evidence": "ego queues at red f3500-1588 f150 and crosses the zebra/stop line at MOVI1588 f~200-240"
+    },
+    "ego_maneuver": "straight"
+   },
+   "confidence": "high",
+   "note": "t176/t180 = same pole from afar. Not in existing."
+  },
+  {
+   "code": "P.131a",
+   "existing_id": "MOVI1588:r1/r2",
+   "pole": "p6",
+   "position": "top",
+   "side": "right",
+   "sign_frame": 4000,
+   "pass_frame": 4500,
+   "supplements": "plate, unreadable",
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "right kerb across the junction (far corner)",
+    "evidence": "t196/t201 sheets: disc + plate"
+   },
+   "extent": {
+    "end": {
+     "clip": "MOVI1588",
+     "frame": 745,
+     "reason": "intersection",
+     "evidence": "existing MOVI1588 r1/r2 end"
+    }
+   },
+   "confidence": "medium",
+   "note": "Continues into MOVI1588: existing MOVI1588 r1 (sf 0) / r2 (sf 282, pf 368). Seen from f3558 through f4498 (ego waits at red light); pass frame is in MOVI1588 f365."
+  }
+ ],
+ "corrections_to_existing": [],
+ "false_candidates": [
+  "t98",
+  "t101",
+  "t115",
+  "t124",
+  "t148",
+  "t158",
+  "t161",
+  "t163",
+  "t164",
+  "t190",
+  "t88",
+  "t99"
+ ],
+ "other_signs_seen": [
+  "f1850,f2904 yellow school-children warning triangle below the P.131a (t164, t163)",
+  "f3420 f3700 back of round grey signs on left pole (face away)"
+ ],
+ "notes": "Fixed candidate groups: t33/t21/t64/t65 (r2 pole), t58/t60 (pole p1), t67/t69/t70/t78/t79/t84/t85 (P.123a pole p3), t94/t99/t104/t107/t113/t114/t117/t122/t129/t136/t137/t140/t141/t144 (p4), t176/t180/t186 (p5), t196/t201 (p6). I list the sub-tracks that are the same sign as false only in the sense 'not additional signs'. t94-t141 are far views of the p4 pole (ego queued f1700-2560). Chain 1586->1587->1588 continuous."
+}

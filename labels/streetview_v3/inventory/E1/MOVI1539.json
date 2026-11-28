@@ -1,0 +1,145 @@
+{
+ "clip": "MOVI1539",
+ "signs": [
+  {
+   "code": "P.102",
+   "existing_id": "r1",
+   "pole": "p1",
+   "position": "top",
+   "side": "median",
+   "sign_frame": 1674,
+   "pass_frame": 1755,
+   "supplements": [],
+   "applies_to_ego_road": {
+    "value": "no",
+    "reason": "P.102 on a median head faces the opposite-direction carriageway; paired blue keep-right arrow below",
+    "evidence": "red no-entry disc over blue round arrow on median-end pole, left of ego road"
+   },
+   "extent": {
+    "kind": "road_entry",
+    "faces": "opposite carriageway entrance across the median opening (wrong-way entry)"
+   },
+   "confidence": "high",
+   "note": "Existing r1; agree (pole base leaves left f1745-1755, checked)"
+  },
+  {
+   "code": "P.102",
+   "existing_id": null,
+   "pole": "p2",
+   "position": "top",
+   "side": "median",
+   "sign_frame": 2300,
+   "pass_frame": 2345,
+   "supplements": [],
+   "applies_to_ego_road": {
+    "value": "no",
+    "reason": "P.102 on a median head faces the opposite-direction carriageway; paired blue keep-right arrow below",
+    "evidence": "red no-entry disc over blue round arrow on median-end pole, left of ego road"
+   },
+   "extent": {
+    "kind": "road_entry",
+    "faces": "opposite carriageway entrance across the median opening (wrong-way entry)"
+   },
+   "confidence": "high",
+   "note": "Median head on far side of the junction after ego turned left/entered divided road; P.102 over arrow; pole gone left by ~f2350"
+  },
+  {
+   "code": "P.102",
+   "existing_id": null,
+   "pole": "p3",
+   "position": "top",
+   "side": "median",
+   "sign_frame": 2678,
+   "pass_frame": 2705,
+   "supplements": [],
+   "applies_to_ego_road": {
+    "value": "no",
+    "reason": "P.102 on a median head faces the opposite-direction carriageway; paired blue keep-right arrow below",
+    "evidence": "red no-entry disc over blue round arrow on median-end pole, left of ego road"
+   },
+   "extent": {
+    "kind": "road_entry",
+    "faces": "opposite carriageway entrance across the median opening (wrong-way entry)"
+   },
+   "confidence": "high",
+   "note": "P.102 over blue arrow median head (t23,t24); pass approx"
+  },
+  {
+   "code": "P.102",
+   "existing_id": null,
+   "pole": "p4",
+   "position": "top",
+   "side": "median",
+   "sign_frame": 3016,
+   "pass_frame": 3036,
+   "supplements": [],
+   "applies_to_ego_road": {
+    "value": "no",
+    "reason": "P.102 on a median head faces the opposite-direction carriageway; paired blue keep-right arrow below",
+    "evidence": "red no-entry disc over blue round arrow on median-end pole, left of ego road"
+   },
+   "extent": {
+    "kind": "road_entry",
+    "faces": "opposite carriageway entrance across the median opening (wrong-way entry)"
+   },
+   "confidence": "medium",
+   "note": "P.102 over arrow, left (t28); pass approx"
+  },
+  {
+   "code": "P.102",
+   "existing_id": null,
+   "pole": "p5",
+   "position": "top",
+   "side": "median",
+   "sign_frame": 3569,
+   "pass_frame": 3590,
+   "supplements": [],
+   "applies_to_ego_road": {
+    "value": "no",
+    "reason": "P.102 on a median head faces the opposite-direction carriageway; paired blue keep-right arrow below",
+    "evidence": "red no-entry disc over blue round arrow on median-end pole, left of ego road"
+   },
+   "extent": {
+    "kind": "road_entry",
+    "faces": "opposite carriageway entrance across the median opening (wrong-way entry)"
+   },
+   "confidence": "high",
+   "note": "P.102 over arrow (t32); pole gone left by f3586-3596"
+  },
+  {
+   "code": "P.102",
+   "existing_id": null,
+   "pole": "p6",
+   "position": "top",
+   "side": "median",
+   "sign_frame": 4210,
+   "pass_frame": 4235,
+   "supplements": [],
+   "applies_to_ego_road": {
+    "value": "no",
+    "reason": "P.102 on a median head faces the opposite-direction carriageway; paired blue keep-right arrow below",
+    "evidence": "red no-entry disc over blue round arrow on median-end pole, left of ego road"
+   },
+   "extent": {
+    "kind": "road_entry",
+    "faces": "opposite carriageway entrance across the median opening (wrong-way entry)"
+   },
+   "confidence": "high",
+   "note": "P.102 over arrow (t37,t38); pole left by f4232"
+  }
+ ],
+ "corrections_to_existing": [],
+ "false_candidates": [
+  "t1",
+  "t9",
+  "t14",
+  "t15",
+  "t16",
+  "t17"
+ ],
+ "other_signs_seen": [
+  "blue keep-right arrows under each P.102",
+  "t14-t17 yellow warning triangles / pedestrian sign among flags f2006-2078 (W.*, not recorded)"
+ ],
+ "notes": "t1 = shop sign (P.124c false). t9 = billboard. t14-17 warning signs behind Vietnamese flags."
+}

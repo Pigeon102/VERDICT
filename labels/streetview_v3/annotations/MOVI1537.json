@@ -37,8 +37,110 @@
    "pass_frame_confidence": "medium",
    "label_source": "sonnet-proposal (needs human check)",
    "pass_frame_leave_image": 2380,
-   "pass_source": "leave_image"
+   "pass_source": "leave_image",
+   "pole": "p3",
+   "position": "top",
+   "side": "median"
+  },
+  {
+   "id": "s1",
+   "sign": "P.102",
+   "sign_frame": 72,
+   "frame_start": 136,
+   "pass_source": "model",
+   "pole": "p1",
+   "position": "top",
+   "side": "median",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "no",
+    "evidence": "P.102 on a median head faces the opposite-direction carriageway; paired blue keep-right arrow below | red no-entry disc over blue round arrow on median-end pole, left of ego road"
+   },
+   "code_confidence": "high",
+   "code_alt": null,
+   "confidence": "medium",
+   "note": "Median-head pole across the junction at clip start (blurry, behind traffic). Red disc with white bar over blue arrow. pass = pole leaves left edge (f134-140).",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E1",
+   "faces": "opposite carriageway entrance across the median opening (wrong-way entry)"
+  },
+  {
+   "id": "s2",
+   "sign": "P.102",
+   "sign_frame": 954,
+   "frame_start": 992,
+   "pass_source": "model",
+   "pole": "p2",
+   "position": "top",
+   "side": "median",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "no",
+    "evidence": "P.102 on a median head faces the opposite-direction carriageway; paired blue keep-right arrow below | red no-entry disc over blue round arrow on median-end pole, left of ego road"
+   },
+   "code_confidence": "high",
+   "code_alt": null,
+   "confidence": "high",
+   "note": "Median-head pole, P.102 over blue keep-right arrow; pass approx (last det 974 + ~18)",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E1",
+   "faces": "opposite carriageway entrance across the median opening (wrong-way entry)"
+  },
+  {
+   "id": "s3",
+   "sign": "P.102",
+   "sign_frame": 3472,
+   "frame_start": 3500,
+   "pass_source": "model",
+   "pole": "p4",
+   "position": "top",
+   "side": "median",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "no",
+    "evidence": "P.102 on a median head faces the opposite-direction carriageway; paired blue keep-right arrow below | red no-entry disc over blue round arrow on median-end pole, left of ego road"
+   },
+   "code_confidence": "high",
+   "code_alt": null,
+   "confidence": "high",
+   "note": "Median-head pole, P.102 over blue arrow; pole gone by f3504",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E1",
+   "faces": "opposite carriageway entrance across the median opening (wrong-way entry)"
+  },
+  {
+   "id": "s4",
+   "sign": "P.102",
+   "sign_frame": 3975,
+   "frame_start": 4017,
+   "pass_source": "model",
+   "pole": "p5",
+   "position": "top",
+   "side": "median",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "no",
+    "evidence": "P.102 on a median head faces the opposite-direction carriageway; paired blue keep-right arrow below | red no-entry disc over blue round arrow on median-end pole, left of ego road"
+   },
+   "code_confidence": "high",
+   "code_alt": null,
+   "confidence": "high",
+   "note": "Median-head pole, P.102 over blue arrow; pole base leaves left edge ~f4017 (checked)",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E1",
+   "faces": "opposite carriageway entrance across the median opening (wrong-way entry)"
   }
  ],
- "events": []
+ "events": [],
+ "inventory": {
+  "false_candidates": [],
+  "other_signs_seen": [
+   "f54-110 blue round keep-right arrow below P.102 (pole p1) t1,t3",
+   "f954-996 blue arrow on pole p2 (t4)",
+   "f2354 blue arrow pole p3 (t10)",
+   "f3490 blue arrow pole p4 (t16)",
+   "f3998 blue arrow pole p5 (t18)"
+  ],
+  "notes": "Detector TurnRightOnly tracks are the blue keep-right arrows under each P.102 on median heads; P.102 above is cut off the box. Candidate t2,t17 (P.130/P.102 detector) are the P.102 discs of p1 and p4."
+ }
 }

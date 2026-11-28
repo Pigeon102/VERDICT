@@ -1,0 +1,172 @@
+{
+ "clip": "MOVI1569",
+ "signs": [
+  {
+   "id": "s1",
+   "code": "P.123b",
+   "code_confidence": "medium",
+   "code_alt": "P.123a",
+   "existing_id": null,
+   "pole": "p1",
+   "position": "top",
+   "side": "right",
+   "sign_frame": 2314,
+   "pass_frame": 2336,
+   "supplements": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "ring with L-shaped arrow turning right + slash on a pole at the near-right corner of the junction, next to a traffic light; faces ego",
+    "evidence": "ring with L-shaped arrow turning right + slash on a pole at the near-right corner of the junction, next to a traffic light; faces ego"
+   },
+   "extent": {
+    "junction": {
+     "clip": "MOVI1569",
+     "frame": 2360,
+     "evidence": "ego crosses the crosswalk/stop line of the signalised junction at f2340-2380 (green light at f2290-2330)"
+    },
+    "ego_maneuver": "straight"
+   },
+   "confidence": "high",
+   "note": "Reviewer example. Arrow stem goes up and the hook points right. Seen f2290-2326, sign leaves right edge ~f2330. Detector t13/t14 split P.123a/P.123b. Left twin on the median/opposite corner: only back of a round sign (f2330-2345) visible, no front."
+  },
+  {
+   "id": "s2",
+   "code": "P.130",
+   "code_confidence": "high",
+   "existing_id": "r1",
+   "pole": "p2",
+   "position": "top",
+   "side": "right",
+   "sign_frame": 2420,
+   "pass_frame": 2490,
+   "supplements": [
+    "plate, unreadable (two lines of times)"
+   ],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "blue disc with red X, white time plate below it (two lines), on the right-corner pole after the junction",
+    "evidence": "blue disc with red X, white time plate below it (two lines), on the right-corner pole after the junction"
+   },
+   "extent": {
+    "end": {
+     "clip": "MOVI1570",
+     "frame": 3270,
+     "reason": "intersection",
+     "evidence": "existing end: stop line of the signalised junction at MOVI1570 ~f3270"
+    }
+   },
+   "confidence": "high",
+   "note": "Pole visible far ahead as blue discs from f2240; sign clearest f2420-2440. sign_frame in existing (2376) is early (disc is unresolved at that time). Existing pass_frame 2518 seems late: pole leaves the right edge ~f2465, base passes ~f2490-2500."
+  },
+  {
+   "id": "s3",
+   "code": "P.131a",
+   "code_confidence": "high",
+   "existing_id": "r2",
+   "pole": "p2",
+   "position": "2nd",
+   "side": "right",
+   "sign_frame": 2444,
+   "pass_frame": 2490,
+   "supplements": [
+    "plate, unreadable (two lines of times)"
+   ],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "blue disc with single red slash, second time plate below, on the same pole",
+    "evidence": "blue disc with single red slash, second time plate below, on the same pole"
+   },
+   "extent": {
+    "end": {
+     "clip": "MOVI1570",
+     "frame": 3270,
+     "reason": "intersection",
+     "evidence": "existing end: stop line of the signalised junction at MOVI1570 ~f3270"
+    }
+   },
+   "confidence": "high",
+   "note": "Existing sign_frame 2454 is fine."
+  },
+  {
+   "id": "s4",
+   "code": "R.415a",
+   "code_confidence": "medium",
+   "code_alt": "R.412",
+   "existing_id": null,
+   "pole": "p2",
+   "position": "3rd",
+   "side": "right",
+   "sign_frame": 2444,
+   "pass_frame": 2490,
+   "supplements": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "blue rectangular panel under the two discs: car | (motorbike) | (bus) icons, lane-allocation by vehicle type",
+    "evidence": "blue rectangular panel under the two discs: car | (motorbike) | (bus) icons, lane-allocation by vehicle type"
+   },
+   "extent": {
+    "end": {
+     "clip": "MOVI1570",
+     "frame": 3270,
+     "reason": "intersection",
+     "evidence": "existing end: stop line of the signalised junction at MOVI1570 ~f3270"
+    }
+   },
+   "confidence": "medium",
+   "note": "Cells: a car front view, and two stacked vehicle silhouettes with a sloped-triangle icon. Lane numbers/direction arrows not readable. Might be R.412 variants or R.411."
+  },
+  {
+   "id": "s5",
+   "code": "P.131a",
+   "code_confidence": "low",
+   "code_alt": "P.130",
+   "existing_id": null,
+   "pole": "p3",
+   "position": "top",
+   "side": "left",
+   "sign_frame": 2385,
+   "pass_frame": 2430,
+   "supplements": [],
+   "applies_to_ego_road": {
+    "value": "unsure",
+    "reason": "blue disc (red rim) on a left-side pole beyond the junction, with a blue lane panel below; face seen from far away",
+    "evidence": "blue disc (red rim) on a left-side pole beyond the junction, with a blue lane panel below; face seen from far away"
+   },
+   "extent": {
+    "end": {
+     "clip": "MOVI1570",
+     "frame": 3270,
+     "reason": "intersection",
+     "evidence": "existing end: stop line of the signalised junction at MOVI1570 ~f3270"
+    }
+   },
+   "confidence": "low",
+   "note": "Disc just visible at top of pole in f2365-2405; likely same type as the right pole but on the opposite side of the road (zone shared). Pass frame ~f2445 (pole leaves left edge). Also in f2330-2345 a large round sign BACK face on the left pole (ignored)."
+  }
+ ],
+ "corrections_to_existing": [
+  {
+   "id": "r1",
+   "field": "sign_frame",
+   "new_value": 2430,
+   "evidence": "at f2376 the disc is only a tiny blue dot; the X is readable from ~f2420"
+  },
+  {
+   "id": "r1",
+   "field": "pass_frame",
+   "new_value": 2490,
+   "evidence": "pole leaves right edge ~f2465, base reaches the bottom ~f2490 (existing 2518 may be late; low confidence)"
+  }
+ ],
+ "false_candidates": [
+  "t2",
+  "t9",
+  "t23"
+ ],
+ "other_signs_seen": [
+  "f2290-2330 distant traffic lights (green) on right",
+  "f2240-2400 blue street-name plates and a blue square lane/guide sign on left corner pole",
+  "f2330 BACK of a large round sign on the left (faces away)"
+ ],
+ "notes": "Dups: t4/t18/t24 = s2+s3 (+s4 panel); t13/t14 = s1. Bus blocks the right side from f3300 to the end of clip, also queue; no further signs seen in samples at f2550-4500 (every 150-200 frames), f0-2200 is a traffic jam under trees with no sign visible on the right (sampled every 250)."
+}

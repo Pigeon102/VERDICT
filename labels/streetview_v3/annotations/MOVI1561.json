@@ -1,0 +1,15 @@
+{
+ "format": "verdict-annotations/2",
+ "ontology_version": "0.3",
+ "video": {
+  "file": "MOVI1561.mp4"
+ },
+ "annotator": "sonnet-inventory-E",
+ "regulations": [],
+ "events": [],
+ "inventory": {
+  "false_candidates": [],
+  "other_signs_seen": [],
+  "notes": "Parked in a garage (stationary), no signs; sampled 9-15 frames across the clip."
+ }
+}

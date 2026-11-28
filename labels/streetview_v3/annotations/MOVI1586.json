@@ -36,7 +36,10 @@
    },
    "label_source": "sonnet-proposal (needs human check)",
    "pass_frame_leave_image": 3122,
-   "pass_source": "leave_image"
+   "pass_source": "leave_image",
+   "pole": "p4",
+   "position": "top",
+   "side": "median"
   },
   {
    "id": "r3",
@@ -79,7 +82,10 @@
     }
    ],
    "pass_frame_leave_image": 1538,
-   "pass_source": "human"
+   "pass_source": "human",
+   "pole": "p1",
+   "position": "top",
+   "side": "right"
   },
   {
    "id": "m1",
@@ -119,7 +125,10 @@
     "reason": "added from q4_review (ego_road_missed) after viewing frames"
    },
    "pass_frame_leave_image": 1925,
-   "pass_source": "human"
+   "pass_source": "human",
+   "pole": "p2",
+   "position": "top",
+   "side": "right"
   },
   {
    "id": "m2",
@@ -159,7 +168,10 @@
     "reason": "added from q4_review (ego_road_missed) after viewing frames"
    },
    "pass_frame_leave_image": 2383,
-   "pass_source": "human"
+   "pass_source": "human",
+   "pole": "p3",
+   "position": "top",
+   "side": "right"
   },
   {
    "id": "m3",
@@ -206,8 +218,106 @@
     "end_ok": "y",
     "applies_ok": "y",
     "fix_note": "thiếu biển"
-   }
+   },
+   "pole": "p6",
+   "position": "2nd",
+   "side": "right"
+  },
+  {
+   "id": "s1",
+   "sign": "P.124c",
+   "sign_frame": 3166,
+   "frame_start": 3195,
+   "pass_source": "model",
+   "pole": "p5",
+   "position": "top",
+   "side": "right",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "right kerb corner pole before the signalised junction at f3335 | f3140-3166 zoom: red ring, black arrow turning left plus U-turn arrow"
+   },
+   "code_confidence": "medium",
+   "code_alt": "P.124b",
+   "confidence": "medium",
+   "note": "detector gave P.124b/P.123a/P.124c; glyph = left-turn arrow + U-turn => P.124c. Not in existing.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E3",
+   "junction": {
+    "clip": "MOVI1586",
+    "frame": 3335,
+    "evidence": "zebra and signal stop line crossed at f~3335"
+   },
+   "ego_maneuver": "straight"
+  },
+  {
+   "id": "s2",
+   "sign": "P.106a",
+   "sign_frame": 3438,
+   "frame_start": 3480,
+   "pass_source": "model",
+   "pole": "p6",
+   "position": "top",
+   "side": "right",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "right kerb at Petrolimex station | f3400-3438 zoom: red ring, black truck silhouette crossed by a diagonal slash"
+   },
+   "code_confidence": "low",
+   "code_alt": "P.107",
+   "confidence": "low",
+   "note": "Not in existing. Silhouette is a single truck-like shape with a slash. Could also be an end-of-ban sign (DP.*) or P.107/P.107a. Only a top disc; resolution poor.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E3",
+   "faces": "truck ban, segment-like (ontology P.106a is road_entry)",
+   "needs_human": true
+  },
+  {
+   "id": "s3",
+   "sign": "P.102",
+   "sign_frame": 3480,
+   "frame_start": 3530,
+   "pass_source": "model",
+   "pole": "p7",
+   "position": "top",
+   "side": "median",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "second median-head no-entry sign with blue diagonal arrow below, ~370 frames after r1 | f3400-3530 zoom; pole reaches the image edge ~f3530 (partly behind a bus)"
+   },
+   "code_confidence": "high",
+   "code_alt": null,
+   "confidence": "medium",
+   "note": "Not in existing. t93/t94/t98 tracks.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E3",
+   "faces": "opposite carriageway entry at median head"
   }
  ],
- "events": []
+ "events": [],
+ "inventory": {
+  "false_candidates": [
+   "t8",
+   "t9",
+   "t10",
+   "t12",
+   "t14",
+   "t20",
+   "t22",
+   "t23",
+   "t29",
+   "t38",
+   "t52",
+   "t59",
+   "t68",
+   "t72"
+  ],
+  "other_signs_seen": [
+   "f3114-3530 blue round diagonal arrow (keep-right) on both median poles (t37,t40,t93)",
+   "f3510 pair of round grey signs on a far pole, backs (face away)"
+  ],
+  "notes": "Chain 1585->1586 continuous. t1 f358 and t8-t23 are the far approach of p1 (r3). t52/t59/t68 are the far approach of the p5 P.124c pole (low res). t26/t28/t32/t33/t35 are p1/p2/p3. 1586 f3600-4498 and f2400-3100 only stride-scanned: no further signs found."
+ }
 }

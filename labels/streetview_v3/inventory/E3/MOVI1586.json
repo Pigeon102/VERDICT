@@ -1,0 +1,219 @@
+{
+ "clip": "MOVI1586",
+ "signs": [
+  {
+   "code": "P.131a",
+   "existing_id": "r3",
+   "pole": "p1",
+   "position": "top",
+   "side": "right",
+   "sign_frame": 1492,
+   "pass_frame": 1553,
+   "supplements": "plate, unreadable at this size",
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "right kerb, SAIGON building",
+    "evidence": "t7/t26 sheets, f1492-1532"
+   },
+   "extent": {
+    "end": {
+     "clip": "MOVI1586",
+     "frame": 1750,
+     "reason": "intersection",
+     "evidence": "existing r3: crossing/junction f1750"
+    }
+   },
+   "confidence": "medium",
+   "note": "existing r3 (its sign_frame 504 is only the first far detection; sign is clear at f1492-1532)"
+  },
+  {
+   "code": "P.131a",
+   "existing_id": "m1",
+   "pole": "p2",
+   "position": "top",
+   "side": "right",
+   "sign_frame": 1900,
+   "pass_frame": 1954,
+   "supplements": null,
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "right kerb at Kinh Nam Viet shop, after the crosswalk at f1880-1900",
+    "evidence": "f1890-1908 zoom: blue disc, slash, blue small plate"
+   },
+   "extent": {
+    "end": {
+     "clip": "MOVI1586",
+     "frame": 2383,
+     "reason": "intersection",
+     "evidence": "existing m1 end"
+    }
+   },
+   "confidence": "medium",
+   "note": "existing m1; blue small plate under (street/ward plate)"
+  },
+  {
+   "code": "P.130",
+   "existing_id": "m2",
+   "pole": "p3",
+   "position": "top",
+   "side": "right",
+   "sign_frame": 2350,
+   "pass_frame": 2420,
+   "supplements": "red plate with white text, unreadable",
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "right kerb at corner of 3T's Steak",
+    "evidence": "f2350-2370 zoom: disc with cross, red plate under with white text"
+   },
+   "extent": {
+    "end": {
+     "clip": "MOVI1586",
+     "frame": 3335,
+     "reason": "intersection",
+     "evidence": "existing m2 end: signalised junction crossing f3335"
+    }
+   },
+   "confidence": "medium",
+   "note": "existing m2. Red plate with white text below (probably time/exception, unreadable).",
+   "code_confidence": "medium",
+   "code_alt": "P.131a"
+  },
+  {
+   "code": "P.102",
+   "existing_id": "r1",
+   "pole": "p4",
+   "position": "top",
+   "side": "median",
+   "sign_frame": 2600,
+   "pass_frame": 3122,
+   "supplements": null,
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "no-entry sign at the median head, on a pole with a blue round diagonal arrow below it",
+    "evidence": "f2600-3122 zoom; blue arrow points down-right (keep right)"
+   },
+   "extent": {
+    "faces": "opposite carriageway entry at median head"
+   },
+   "confidence": "high",
+   "note": "existing r1. Real pole is clearly seen from f2600 and reaches the top edge ~f3122. existing sign_frame 2424 is the first far detection."
+  },
+  {
+   "code": "P.124c",
+   "existing_id": null,
+   "pole": "p5",
+   "position": "top",
+   "side": "right",
+   "sign_frame": 3166,
+   "pass_frame": 3195,
+   "supplements": null,
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "right kerb corner pole before the signalised junction at f3335",
+    "evidence": "f3140-3166 zoom: red ring, black arrow turning left plus U-turn arrow"
+   },
+   "extent": {
+    "junction": {
+     "clip": "MOVI1586",
+     "frame": 3335,
+     "evidence": "zebra and signal stop line crossed at f~3335"
+    },
+    "ego_maneuver": "straight"
+   },
+   "confidence": "medium",
+   "note": "detector gave P.124b/P.123a/P.124c; glyph = left-turn arrow + U-turn => P.124c. Not in existing.",
+   "code_confidence": "medium",
+   "code_alt": "P.124b"
+  },
+  {
+   "code": "P.106a",
+   "existing_id": null,
+   "pole": "p6",
+   "position": "top",
+   "side": "right",
+   "sign_frame": 3438,
+   "pass_frame": 3480,
+   "supplements": null,
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "right kerb at Petrolimex station",
+    "evidence": "f3400-3438 zoom: red ring, black truck silhouette crossed by a diagonal slash"
+   },
+   "extent": {
+    "faces": "truck ban, segment-like (ontology P.106a is road_entry)",
+    "faces_road": "ego road after the junction"
+   },
+   "confidence": "low",
+   "note": "Not in existing. Silhouette is a single truck-like shape with a slash. Could also be an end-of-ban sign (DP.*) or P.107/P.107a. Only a top disc; resolution poor.",
+   "code_confidence": "low",
+   "code_alt": "P.107"
+  },
+  {
+   "code": "P.131a",
+   "existing_id": "m3",
+   "pole": "p6",
+   "position": "2nd",
+   "side": "right",
+   "sign_frame": 3420,
+   "pass_frame": 3480,
+   "supplements": null,
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "blue disc with single slash below the red-ring disc",
+    "evidence": "f3420-3438"
+   },
+   "extent": {
+    "end": {
+     "clip": "MOVI1586",
+     "frame": 3985,
+     "reason": "intersection",
+     "evidence": "existing m3 end: crosswalk/junction at f~3985"
+    }
+   },
+   "confidence": "medium",
+   "note": "existing m3"
+  },
+  {
+   "code": "P.102",
+   "existing_id": null,
+   "pole": "p7",
+   "position": "top",
+   "side": "median",
+   "sign_frame": 3480,
+   "pass_frame": 3530,
+   "supplements": null,
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "second median-head no-entry sign with blue diagonal arrow below, ~370 frames after r1",
+    "evidence": "f3400-3530 zoom; pole reaches the image edge ~f3530 (partly behind a bus)"
+   },
+   "extent": {
+    "faces": "opposite carriageway entry at median head"
+   },
+   "confidence": "medium",
+   "note": "Not in existing. t93/t94/t98 tracks."
+  }
+ ],
+ "corrections_to_existing": [],
+ "false_candidates": [
+  "t8",
+  "t9",
+  "t10",
+  "t12",
+  "t14",
+  "t20",
+  "t22",
+  "t23",
+  "t29",
+  "t38",
+  "t52",
+  "t59",
+  "t68",
+  "t72"
+ ],
+ "other_signs_seen": [
+  "f3114-3530 blue round diagonal arrow (keep-right) on both median poles (t37,t40,t93)",
+  "f3510 pair of round grey signs on a far pole, backs (face away)"
+ ],
+ "notes": "Chain 1585->1586 continuous. t1 f358 and t8-t23 are the far approach of p1 (r3). t52/t59/t68 are the far approach of the p5 P.124c pole (low res). t26/t28/t32/t33/t35 are p1/p2/p3. 1586 f3600-4498 and f2400-3100 only stride-scanned: no further signs found."
+}

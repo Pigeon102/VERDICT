@@ -36,7 +36,10 @@
    },
    "label_source": "sonnet-proposal (needs human check)",
    "pass_frame_leave_image": 1312,
-   "pass_source": "leave_image"
+   "pass_source": "leave_image",
+   "pole": "pMed1",
+   "position": "top",
+   "side": "median"
   },
   {
    "id": "r3",
@@ -71,7 +74,10 @@
    },
    "label_source": "sonnet-proposal (needs human check)",
    "pass_frame_leave_image": 3456,
-   "pass_source": "leave_image+28"
+   "pass_source": "leave_image+28",
+   "pole": "pR4",
+   "position": "2nd",
+   "side": "right"
   },
   {
    "id": "m1",
@@ -111,7 +117,10 @@
     "reason": "added from q4_review (ego_road_missed) after viewing frames"
    },
    "pass_frame_leave_image": 1400,
-   "pass_source": "leave_image+28"
+   "pass_source": "leave_image+28",
+   "pole": "pR1",
+   "position": "2nd",
+   "side": "right"
   },
   {
    "id": "m2",
@@ -158,8 +167,256 @@
     "end_ok": "y",
     "applies_ok": "y",
     "fix_note": ""
-   }
+   },
+   "pole": "pR6",
+   "position": "top",
+   "side": "right"
+  },
+  {
+   "id": "s1",
+   "sign": "P.106a",
+   "sign_frame": 1385,
+   "frame_start": 1428,
+   "pass_source": "model",
+   "pole": "pR1",
+   "position": "top",
+   "side": "right",
+   "supplements_observed": "none seen",
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "truck-ban disk on the top of the same pole as the existing P.131a, facing ego on the right kerb | f1360-1392 crops/zoom: red-ring disk with a black truck silhouette"
+   },
+   "code_confidence": "medium",
+   "code_alt": "P.107",
+   "confidence": "medium",
+   "note": "2nd on the pole is the blue P.131a disk (m1), 3rd a blue board. This is the 'missing sign' of m1.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E4",
+   "faces": "this street (no trucks)"
+  },
+  {
+   "id": "s2",
+   "sign": "P.102",
+   "sign_frame": 2440,
+   "frame_start": 2490,
+   "pass_source": "model",
+   "pole": "pMed2",
+   "position": "top",
+   "side": "median",
+   "supplements_observed": "none; blue keep-right arrow under it (not recorded)",
+   "applies_to_ego_road": {
+    "value": "no",
+    "evidence": "no-entry disk on the median nose at the junction (f2420-2490) | f2420-2490 tiles"
+   },
+   "code_confidence": "high",
+   "code_alt": null,
+   "confidence": "medium",
+   "note": "t57 (P.130 vote, is the arrow disk), t58 (arrow), t60 (P.102). Also a similar median pole is visible at f2060-2150 but only from behind.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E4",
+   "faces": "entry into the opposite carriageway behind the median fence"
+  },
+  {
+   "id": "s3",
+   "sign": "P.131a",
+   "sign_frame": 2470,
+   "frame_start": 2500,
+   "pass_source": "model",
+   "pole": "pR2",
+   "position": "top",
+   "side": "right",
+   "supplements_observed": "blue board below (guide); no time plate seen",
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "blue/red no-parking disk on a gate pillar at the right corner beyond the junction | f2440-2470 zoom"
+   },
+   "code_confidence": "high",
+   "code_alt": null,
+   "confidence": "low",
+   "note": "t62 (f2456-2464). Next to the pole pR3 with two truck-ban disks.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E4",
+   "end": {
+    "clip": "MOVI1596",
+    "frame": 2520,
+    "reason": "unsure",
+    "evidence": "low confidence: no clear end checked; ego is in the junction queue here"
+   },
+   "needs_human": true
+  },
+  {
+   "id": "s4",
+   "sign": "P.106a",
+   "sign_frame": 2500,
+   "frame_start": 2525,
+   "pass_source": "model",
+   "pole": "pR3",
+   "position": "top",
+   "side": "right",
+   "supplements_observed": "plate under the 2nd disk (small white, unreadable)",
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "two red-ring disks with truck/bus silhouettes on a right-corner pole, facing ego | f2456-2515 zoom"
+   },
+   "code_confidence": "low",
+   "code_alt": "P.107",
+   "confidence": "low",
+   "note": "Top disk looks like a truck silhouette (P.106a); silhouette is blurry.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E4",
+   "faces": "this street (no trucks)",
+   "needs_human": true
+  },
+  {
+   "id": "s5",
+   "sign": "P.107",
+   "sign_frame": 2500,
+   "frame_start": 2525,
+   "pass_source": "model",
+   "pole": "pR3",
+   "position": "2nd",
+   "side": "right",
+   "supplements_observed": "white plate under it, unreadable",
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "second disk on the same pole | f2485-2515 zoom"
+   },
+   "code_confidence": "low",
+   "code_alt": "P.106a",
+   "confidence": "low",
+   "note": "Could be a duplicate truck disk (P.106a again) or the bus+truck P.107; unresolvable.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E4",
+   "faces": "this street",
+   "needs_human": true
+  },
+  {
+   "id": "s6",
+   "sign": "P.106a",
+   "sign_frame": 3410,
+   "frame_start": 3484,
+   "pass_source": "model",
+   "pole": "pR4",
+   "position": "top",
+   "side": "right",
+   "supplements_observed": "none seen",
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "truck-ban disk on top of the pole of existing r3, below it the P.131a disk then a blue lane board | f3340-3440 crops"
+   },
+   "code_confidence": "high",
+   "code_alt": null,
+   "confidence": "high",
+   "note": "t83, t86 detector tracks. This is the 'missing sign' of r3.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E4",
+   "faces": "this street (no trucks)"
+  },
+  {
+   "id": "s7",
+   "sign": "P.123b",
+   "sign_frame": 3646,
+   "frame_start": 3670,
+   "pass_source": "model",
+   "pole": "pR5",
+   "position": "top",
+   "side": "right",
+   "supplements_observed": "time plate, two lines of text (unreadable)",
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "no-right-turn disk (arrow up then bending right, red strike) on the right kerb pole in front of the LUG.vn shop, 80 frames before the signalised crossing | f3590-3650 crops and zoom f3646"
+   },
+   "code_confidence": "high",
+   "code_alt": null,
+   "confidence": "medium",
+   "note": "t94 (detector P.106a, wrong). The existing r3 note says a no-parking sign with LUG was ignored: it is this P.123b, not a parking sign.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E4",
+   "junction": {
+    "clip": "MOVI1596",
+    "frame": 3725,
+    "evidence": "stop line f3720-3734, cross street f3790-3874"
+   },
+   "ego_maneuver": "straight"
+  },
+  {
+   "id": "s8",
+   "sign": "P.131a",
+   "sign_frame": 3852,
+   "frame_start": null,
+   "pass_source": "model",
+   "pole": "pL1",
+   "position": "top",
+   "side": "left",
+   "supplements_observed": "blue board below (guide)",
+   "applies_to_ego_road": {
+    "value": "unsure",
+    "evidence": "blue/red no-parking disk on the far-left corner pole beyond the cross street; it faces ego but sits across the junction on the median/left side | f3852 zoom, t109"
+   },
+   "code_confidence": "low",
+   "code_alt": null,
+   "confidence": "low",
+   "note": "t109 (P.130 vote). pass_frame not observed.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E4",
+   "end": {
+    "clip": "MOVI1596",
+    "frame": null,
+    "reason": "not determined",
+    "evidence": "left side, not followed"
+   },
+   "needs_human": true
+  },
+  {
+   "id": "s9",
+   "sign": "P.102",
+   "sign_frame": 3920,
+   "frame_start": 3955,
+   "pass_source": "model",
+   "pole": "pMed3",
+   "position": "top",
+   "side": "median",
+   "supplements_observed": "none; blue keep-right arrow under it (not recorded)",
+   "applies_to_ego_road": {
+    "value": "no",
+    "evidence": "no-entry disk on the median nose right after the junction | f3870-3960 tiles"
+   },
+   "code_confidence": "high",
+   "code_alt": null,
+   "confidence": "high",
+   "note": "t114 (P.102), t115 (arrow).",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E4",
+   "faces": "entry into the opposite carriageway behind the median fence"
   }
  ],
- "events": []
+ "events": [],
+ "inventory": {
+  "false_candidates": [
+   "t9",
+   "t47",
+   "t51",
+   "t71",
+   "t120",
+   "t126",
+   "t130",
+   "t132",
+   "t133",
+   "t140",
+   "t141",
+   "t144",
+   "t145",
+   "t147",
+   "t106"
+  ],
+  "other_signs_seen": [
+   "f1240-1320 blue keep-right arrow under the median P.102 (mandatory)",
+   "f2440-2630 orange warning triangles on right poles (W), blue pedestrian crossing (guide), overhead blue direction boards (guide)",
+   "f3410-3480 blue lane-usage board (cars/motorbikes) under the P.131a pole (guide)",
+   "f3960 orange warning triangle on a right pillar (W)",
+   "f4040-4110 round brown/red disk on a shop front = shop signboard (false)",
+   "t126,t130,t132,t133,t141,t144,t145 warning signs (children/crossing/danger), t147 bus stop: false"
+  ],
+  "notes": "Sampled every 30-60 frames over the whole clip. f0-900 queued behind a white SUV; f2060-2150 grey backs of round signs on the median pole facing away. The two truck-ban disks at f2500 are blurry. t106 was a blue arrow at the right edge."
+ }
 }

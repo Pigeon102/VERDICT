@@ -1,0 +1,177 @@
+{
+ "clip": "MOVI1583",
+ "signs": [
+  {
+   "code": "P.127",
+   "code_confidence": "medium",
+   "existing_id": null,
+   "pole": "p1",
+   "position": "top",
+   "side": "left",
+   "sign_frame": 3476,
+   "pass_frame": 3510,
+   "supplements": "blue plate below with text lines (street/zone name?), unreadable",
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "left kerb of ego carriageway (canal side), face towards ego",
+    "evidence": "f3440-3488 zoom: red ring with 2-digit speed '?8' like 18/50 (blurry), blue plate underneath"
+   },
+   "extent": {
+    "end": {
+     "clip": "MOVI1583",
+     "frame": 4160,
+     "reason": "intersection (assumed, speed zone end not seen)",
+     "evidence": "next junction after pole is the signalised one at f4160"
+    }
+   },
+   "confidence": "low",
+   "note": "speed value unreadable (looks like 50 or 40). Detector t44 P.127."
+  },
+  {
+   "code": "P.131a",
+   "existing_id": "r2",
+   "pole": "p2",
+   "position": "top",
+   "side": "right",
+   "sign_frame": 3516,
+   "pass_frame": 3556,
+   "supplements": "time plate under disk (probably 6:00-22:00), unreadable here",
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "right kerb pole",
+    "evidence": "t41/t42 sheets"
+   },
+   "extent": {
+    "end": {
+     "clip": "MOVI1583",
+     "frame": 4160,
+     "reason": "intersection",
+     "evidence": "existing r2 end: signalised junction, ego enters at f~4140-4180 (stop line f4120-4180, crosswalk f4250)"
+    }
+   },
+   "confidence": "medium",
+   "note": "existing r2; sign clearest f3468-3516"
+  },
+  {
+   "code": "R.415a",
+   "code_confidence": "low",
+   "code_alt": "R.412a-h",
+   "existing_id": null,
+   "pole": "p2",
+   "position": "2nd",
+   "side": "right",
+   "sign_frame": 3490,
+   "pass_frame": 3556,
+   "supplements": null,
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "blue vehicle/lane panel (2 columns, car + motorbike icons) under the P.131a",
+    "evidence": "t42 sheet f3468, t44 f3488"
+   },
+   "extent": {
+    "end": {
+     "clip": "MOVI1583",
+     "frame": 4160,
+     "reason": "intersection",
+     "evidence": "assumed same as paired P.131a"
+    }
+   },
+   "confidence": "low",
+   "note": "icons small"
+  },
+  {
+   "code": "P.131a",
+   "existing_id": null,
+   "pole": "p3",
+   "position": "top",
+   "side": "right",
+   "sign_frame": 3800,
+   "pass_frame": 3850,
+   "supplements": "6:00-22:00 (partly readable)",
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "right kerb pole",
+    "evidence": "f3800 zoom: single slash, plate '6:00-22:00'"
+   },
+   "extent": {
+    "end": {
+     "clip": "MOVI1583",
+     "frame": 4160,
+     "reason": "intersection",
+     "evidence": "existing r2 end: signalised junction, ego enters at f~4140-4180 (stop line f4120-4180, crosswalk f4250)"
+    }
+   },
+   "confidence": "medium",
+   "note": "not in existing labels; repeat sign after the p2 pole"
+  },
+  {
+   "code": "R.411",
+   "code_confidence": "low",
+   "code_alt": "R.415a",
+   "existing_id": null,
+   "pole": "p3",
+   "position": "2nd",
+   "side": "right",
+   "sign_frame": 3800,
+   "pass_frame": 3850,
+   "supplements": null,
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "blue panel with lane arrows (straight, straight+right?) under the P.131a",
+    "evidence": "f3800 zoom: columns with up arrow and T-shaped arrows"
+   },
+   "extent": {
+    "end": {
+     "clip": "MOVI1583",
+     "frame": 4160,
+     "reason": "intersection",
+     "evidence": "assumed; lane arrow panel is for the junction ahead"
+    }
+   },
+   "confidence": "low",
+   "note": "lane-direction panel, probably R.411"
+  },
+  {
+   "code": "P.102",
+   "existing_id": null,
+   "pole": "p4",
+   "position": "top",
+   "side": "left",
+   "sign_frame": 4185,
+   "pass_frame": 4260,
+   "supplements": null,
+   "applies_to_ego_road": {
+    "value": "no",
+    "reason": "no-entry sign on a corner pole of the cross street, faces ego approaching the junction, forbids entering that street",
+    "evidence": "f4170-4255 zoom, red disc with white bar on pole at corner next to 'Mat kinh Hai Gia' shop"
+   },
+   "extent": {
+    "faces": "cross street at corner of the junction (f4160-4250)"
+   },
+   "confidence": "medium",
+   "note": "side uncertain (pole drifts to left in f4185->f4240)"
+  }
+ ],
+ "corrections_to_existing": [],
+ "false_candidates": [
+  "t5",
+  "t6",
+  "t14",
+  "t17",
+  "t23",
+  "t27",
+  "t32",
+  "t36",
+  "t39",
+  "t49",
+  "t50",
+  "t52"
+ ],
+ "other_signs_seen": [
+  "t5/t6/t14/t17 f750-1072 warning triangle(s) with red text on right (warning family)",
+  "t23/t27/t50 shop logos (My..., Highland/Coffee) not signs",
+  "t51 f3810 same pole as p3",
+  "f4120-4250 traffic signals"
+ ],
+ "notes": "Chain 1582->1583 continuous. f0-3400 mostly stuck behind a bus; stride scan found no regulatory sign. t45/t49 = p2, t42/t41 = p2, t51 = p3 (t52 'Roundabout' = p3 disk)."
+}

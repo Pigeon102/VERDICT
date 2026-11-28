@@ -1,0 +1,41 @@
+{
+ "clip": "MOVI1554",
+ "signs": [
+  {
+   "code": "P.127",
+   "existing_id": "r1",
+   "pole": "t1",
+   "position": "only",
+   "side": "left",
+   "sign_frame": 3164,
+   "pass_frame": 3200,
+   "supplements": [
+    "text on disc reads 5 km/h"
+   ],
+   "applies_to_ego_road": {
+    "value": "unsure",
+    "reason": "Temporary 5 km/h disc on a red tripod stand at the lot exit, left of ego path, faces ego",
+    "evidence": "f3120-3200 frames"
+   },
+   "extent": {
+    "kind": "segment",
+    "end": {
+     "clip": "MOVI1554",
+     "frame": 3240,
+     "reason": "intersection",
+     "evidence": "per existing r1 (leaving the lot onto public road); not a real junction"
+    }
+   },
+   "confidence": "medium",
+   "note": "Existing r1 (decision exclude). Detector t4/t6 (P.106a/P.124a) are this same tripod disc. It is a movable/temporary sign, not on a pole; pass = leaves view ~f3200."
+  }
+ ],
+ "corrections_to_existing": [],
+ "false_candidates": [
+  "t15"
+ ],
+ "other_signs_seen": [
+  "t15 f4158-4198 blue lane-allocation board (guide)"
+ ],
+ "notes": "t4,t6 = tripod 5km/h disc (listed under sign t1, not false). Lead decides whether a temporary tripod sign counts."
+}

@@ -36,7 +36,10 @@
    },
    "label_source": "sonnet-proposal (needs human check)",
    "pass_frame_leave_image": 780,
-   "pass_source": "leave_image"
+   "pass_source": "leave_image",
+   "pole": "p3",
+   "position": "top",
+   "side": "median"
   },
   {
    "id": "r3",
@@ -71,7 +74,10 @@
    },
    "label_source": "sonnet-proposal (needs human check)",
    "pass_frame_leave_image": 758,
-   "pass_source": "human"
+   "pass_source": "human",
+   "pole": "p1",
+   "position": "top",
+   "side": "right"
   },
   {
    "id": "m1",
@@ -111,7 +117,10 @@
     "reason": "added by agent D from q4_review group; checked against stills"
    },
    "pass_frame_leave_image": 1395,
-   "pass_source": "human"
+   "pass_source": "human",
+   "pole": "p7",
+   "position": "top",
+   "side": "right"
   },
   {
    "id": "m2",
@@ -151,7 +160,10 @@
     "reason": "added by agent D from q4_review group; checked against stills"
    },
    "pass_frame_leave_image": 2048,
-   "pass_source": "human"
+   "pass_source": "human",
+   "pole": "p10",
+   "position": "top",
+   "side": "right"
   },
   {
    "id": "m3",
@@ -191,8 +203,438 @@
     "reason": "added by agent D from q4_review group; checked against stills"
    },
    "pass_frame_leave_image": 3365,
-   "pass_source": "human"
+   "pass_source": "human",
+   "pole": "p15",
+   "position": "top",
+   "side": "right"
+  },
+  {
+   "id": "s1",
+   "sign": "P.104",
+   "sign_frame": 744,
+   "frame_start": 783,
+   "pass_source": "model",
+   "pole": "p1",
+   "position": "2nd",
+   "side": "right",
+   "supplements_observed": [
+    "red plate Cam ... with times, unreadable"
+   ],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "ring with motorbike silhouette + slash under the disc, red plate with time text below | ring with motorbike silhouette + slash under the disc, red plate with time text below"
+   },
+   "code_confidence": "low",
+   "code_alt": "P.124c",
+   "confidence": "low",
+   "note": "Glyph (dark diagonal strokes on white) is the same as the 2nd ring of the later poles which show the motorbike pictogram clearly (f3356-3420).",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E2",
+   "faces": "ego road (no motorbikes), road_entry",
+   "needs_human": true
+  },
+  {
+   "id": "s2",
+   "sign": "P.106a",
+   "sign_frame": 700,
+   "frame_start": 735,
+   "pass_source": "model",
+   "pole": "p2",
+   "position": "top",
+   "side": "right",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "no-truck ring on the nearer right pole in front of the red building with a blue square plate under it | no-truck ring on the nearer right pole in front of the red building with a blue square plate under it"
+   },
+   "code_confidence": "medium",
+   "code_alt": "P.103a",
+   "confidence": "medium",
+   "note": "Pole leaves the right edge ~f735. Ego is a car.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E2",
+   "faces": "ego road (no trucks), road_entry"
+  },
+  {
+   "id": "s3",
+   "sign": "P.131a",
+   "sign_frame": 976,
+   "frame_start": 1005,
+   "pass_source": "model",
+   "pole": "p4",
+   "position": null,
+   "side": "right",
+   "supplements_observed": [
+    "plate, unreadable"
+   ],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "blue disc (slash not resolved) with a small white plate on a right pole at a lane/alley entrance | blue disc (slash not resolved) with a small white plate on a right pole at a lane/alley entrance"
+   },
+   "code_confidence": "low",
+   "code_alt": "P.130",
+   "confidence": "low",
+   "note": "Detector t36 P.130 / t37 P.131a.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E2",
+   "end": {
+    "clip": "MOVI1572",
+    "frame": 1110,
+    "reason": "intersection",
+    "evidence": "crosswalk of junction at f1110 (same as r3 end region)"
+   },
+   "needs_human": true
+  },
+  {
+   "id": "s4",
+   "sign": "P.102",
+   "sign_frame": 1136,
+   "frame_start": 1165,
+   "pass_source": "model",
+   "pole": "p5",
+   "position": "top",
+   "side": "median",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "no",
+    "evidence": "no-entry disc + blue round arrow on a median-head pole after the junction | no-entry disc + blue round arrow on a median-head pole after the junction"
+   },
+   "code_confidence": "high",
+   "code_alt": null,
+   "confidence": "medium",
+   "note": "t39 Turn Right Only / t40 P.102 at f1076-1146, partly hidden by the van.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E2",
+   "faces": "median opening / opposite carriageway"
+  },
+  {
+   "id": "s5",
+   "sign": "P.131a",
+   "sign_frame": 1160,
+   "frame_start": 1190,
+   "pass_source": "model",
+   "pole": "p6",
+   "position": null,
+   "side": "right",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "blue disc with slash on a right pole next to a blue shopfront, after the junction | blue disc with slash on a right pole next to a blue shopfront, after the junction"
+   },
+   "code_confidence": "low",
+   "code_alt": "P.130",
+   "confidence": "low",
+   "note": "Seen f1140-1185, glyph small.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E2",
+   "end": {
+    "clip": "MOVI1572",
+    "frame": 1475,
+    "reason": "intersection",
+    "evidence": "next junction at f1475 (same as m1 end)"
+   },
+   "needs_human": true
+  },
+  {
+   "id": "s6",
+   "sign": "P.124a",
+   "sign_frame": 1474,
+   "frame_start": 1486,
+   "pass_source": "model",
+   "pole": "p8",
+   "position": null,
+   "side": "left",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "no-U-turn ring (U arrow + slash) on a left pole at the island head before the junction | no-U-turn ring (U arrow + slash) on a left pole at the island head before the junction"
+   },
+   "code_confidence": "medium",
+   "code_alt": null,
+   "confidence": "medium",
+   "note": "Seen f1440-1474 at the top left, pole above the cross gantry.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E2",
+   "junction": {
+    "clip": "MOVI1572",
+    "frame": 1480,
+    "evidence": "ego crosses the junction at f1475-1490 and goes straight"
+   },
+   "ego_maneuver": "straight"
+  },
+  {
+   "id": "s7",
+   "sign": "P.102",
+   "sign_frame": 1578,
+   "frame_start": 1600,
+   "pass_source": "model",
+   "pole": "p9",
+   "position": "top",
+   "side": "median",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "no",
+    "evidence": "no-entry disc over a blue round arrow on the median head after the junction | no-entry disc over a blue round arrow on the median head after the junction"
+   },
+   "code_confidence": "high",
+   "code_alt": null,
+   "confidence": "medium",
+   "note": "t61/t62.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E2",
+   "faces": "median opening / opposite carriageway"
+  },
+  {
+   "id": "s8",
+   "sign": "P.131a",
+   "sign_frame": 2000,
+   "frame_start": 2075,
+   "pass_source": "model",
+   "pole": "p10",
+   "position": "2nd",
+   "side": "right",
+   "supplements_observed": [
+    "time plate, unreadable"
+   ],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "lower disc (plain blue/slash) of the same double-disc pole with its own time plate | lower disc (plain blue/slash) of the same double-disc pole with its own time plate"
+   },
+   "code_confidence": "low",
+   "code_alt": "P.130",
+   "confidence": "medium",
+   "note": "Same layout as the discs at f3330.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E2",
+   "end": {
+    "clip": "MOVI1572",
+    "frame": 3075,
+    "reason": "intersection",
+    "evidence": "same as s11"
+   },
+   "needs_human": true
+  },
+  {
+   "id": "s9",
+   "sign": "P.106a",
+   "sign_frame": 1986,
+   "frame_start": 2035,
+   "pass_source": "model",
+   "pole": "p11",
+   "position": "top",
+   "side": "right",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "no-truck ring on a second pole just behind the double-disc pole | no-truck ring on a second pole just behind the double-disc pole"
+   },
+   "code_confidence": "high",
+   "code_alt": "P.103a",
+   "confidence": "high",
+   "note": "Truck pictogram clear in f1986.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E2",
+   "faces": "ego road (no trucks)"
+  },
+  {
+   "id": "s10",
+   "sign": "P.104",
+   "sign_frame": 1986,
+   "frame_start": 2035,
+   "pass_source": "model",
+   "pole": "p11",
+   "position": "2nd",
+   "side": "right",
+   "supplements_observed": [
+    "red plate Cam ... with times, unreadable"
+   ],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "ring with motorbike pictogram + slash under the truck ring, red text plate below | ring with motorbike pictogram + slash under the truck ring, red text plate below"
+   },
+   "code_confidence": "medium",
+   "code_alt": "P.106a",
+   "confidence": "medium",
+   "note": "Pictogram blurred here; clear in the identical stack at f3356-3420.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E2",
+   "faces": "ego road (no motorbikes)"
+  },
+  {
+   "id": "s11",
+   "sign": "P.124c",
+   "sign_frame": 2990,
+   "frame_start": 3040,
+   "pass_source": "model",
+   "pole": "p12",
+   "position": "top",
+   "side": "left",
+   "supplements_observed": [
+    "plate, unreadable"
+   ],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "ring with left-bent arrow + U-turn arrow + slash on a left pole before the junction, white plate below | ring with left-bent arrow + U-turn arrow + slash on a left pole before the junction, white plate below"
+   },
+   "code_confidence": "low",
+   "code_alt": "P.124a",
+   "confidence": "medium",
+   "note": "Seen f2930-3030 at 50-60px.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E2",
+   "junction": {
+    "clip": "MOVI1572",
+    "frame": 3075,
+    "evidence": "ego crosses the stop line of the signalised junction at ~f3075"
+   },
+   "ego_maneuver": "straight",
+   "needs_human": true
+  },
+  {
+   "id": "s12",
+   "sign": "P.124c",
+   "sign_frame": 3040,
+   "frame_start": 3085,
+   "pass_source": "model",
+   "pole": "p13",
+   "position": "top",
+   "side": "right",
+   "supplements_observed": [
+    "plate, unreadable"
+   ],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "same ring (left arrow + U arrow + slash) on the right-corner pole at the junction, with a plate | same ring (left arrow + U arrow + slash) on the right-corner pole at the junction, with a plate"
+   },
+   "code_confidence": "medium",
+   "code_alt": "P.124a",
+   "confidence": "medium",
+   "note": "Detector t105 P.124c.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E2",
+   "junction": {
+    "clip": "MOVI1572",
+    "frame": 3075,
+    "evidence": "ego crosses the stop line at ~f3075"
+   },
+   "ego_maneuver": "straight"
+  },
+  {
+   "id": "s13",
+   "sign": "P.102",
+   "sign_frame": 3340,
+   "frame_start": 3440,
+   "pass_source": "model",
+   "pole": "p14",
+   "position": "top",
+   "side": "median",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "no",
+    "evidence": "no-entry disc + blue round arrow on the median head after the junction | no-entry disc + blue round arrow on the median head after the junction"
+   },
+   "code_confidence": "high",
+   "code_alt": null,
+   "confidence": "high",
+   "note": "t115 P.102 / t114 Turn Right Only f3170-3430.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E2",
+   "faces": "median opening / opposite carriageway"
+  },
+  {
+   "id": "s14",
+   "sign": "P.131a",
+   "sign_frame": 3330,
+   "frame_start": 3460,
+   "pass_source": "model",
+   "pole": "p15",
+   "position": "2nd",
+   "side": "right",
+   "supplements_observed": [
+    "time plate, unreadable"
+   ],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "plain blue/red disc below the X disc, with its own time plate | plain blue/red disc below the X disc, with its own time plate"
+   },
+   "code_confidence": "low",
+   "code_alt": "P.130",
+   "confidence": "medium",
+   "note": "",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E2",
+   "end": {
+    "clip": "MOVI1573",
+    "frame": 2620,
+    "reason": "same_family_sign",
+    "evidence": "same as s18"
+   },
+   "needs_human": true
+  },
+  {
+   "id": "s15",
+   "sign": "P.106a",
+   "sign_frame": 3356,
+   "frame_start": 3440,
+   "pass_source": "model",
+   "pole": "p16",
+   "position": "top",
+   "side": "right",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "no-truck ring on a second right pole after the double-disc pole | no-truck ring on a second right pole after the double-disc pole"
+   },
+   "code_confidence": "high",
+   "code_alt": "P.103a",
+   "confidence": "high",
+   "note": "",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E2",
+   "faces": "ego road (no trucks)"
+  },
+  {
+   "id": "s16",
+   "sign": "P.104",
+   "sign_frame": 3356,
+   "frame_start": 3440,
+   "pass_source": "model",
+   "pole": "p16",
+   "position": "2nd",
+   "side": "right",
+   "supplements_observed": [
+    "red plate Cam ... with times, unreadable"
+   ],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "ring with motorbike pictogram + slash under the truck ring, red text plate below | ring with motorbike pictogram + slash under the truck ring, red text plate below"
+   },
+   "code_confidence": "medium",
+   "code_alt": "P.106a",
+   "confidence": "high",
+   "note": "Detector calls it No Two or Three-wheeled Vehicles (t149/t153/t156).",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E2",
+   "faces": "ego road (no motorbikes)"
   }
  ],
- "events": []
+ "events": [],
+ "inventory": {
+  "false_candidates": [
+   "t38",
+   "t67",
+   "t79",
+   "t110",
+   "t148",
+   "t155",
+   "t159"
+  ],
+  "other_signs_seen": [
+   "f1500-1590 blue round arrows under the median P.102 (mandatory direction)",
+   "f1360-1400 pedestrian-prohibition ring (P.112) under the m1 disc",
+   "f2090-2120 blue lane-arrow plates and LED gantry (info)",
+   "f3180-3300 gantry-mounted lane-arrow guide boards (info)"
+  ],
+  "notes": "Pass frames not in the existing list are estimates (base of the pole mostly hidden by traffic). t26/t29/t31 = s3/s2 area. Frames f1590-1900 and f2130-2900 sampled every 100-300 frames: no signs seen (traffic jam up to the junction). t66 P.130 at f1574 (right edge) too small to read, ignored."
+ }
 }

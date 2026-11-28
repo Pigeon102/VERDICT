@@ -37,7 +37,10 @@
    "pass_frame_confidence": "low",
    "label_source": "sonnet-proposal (needs human check)",
    "pass_frame_leave_image": 935,
-   "pass_source": "leave_image"
+   "pass_source": "leave_image",
+   "pole": "p2",
+   "position": "top",
+   "side": "median"
   },
   {
    "id": "r2",
@@ -72,7 +75,10 @@
    "pass_frame_confidence": "medium",
    "label_source": "sonnet-proposal (needs human check)",
    "pass_frame_leave_image": 1568,
-   "pass_source": "human"
+   "pass_source": "human",
+   "pole": "p4",
+   "position": "2nd",
+   "side": "median"
   },
   {
    "id": "r3",
@@ -113,8 +119,318 @@
     "value": "yes",
     "confidence": "medium",
     "evidence": "Biển P.130 (đỏ gạch chéo) + biển xanh trên cột ở góc phải ngay sau đường ngang, quay mặt về xe tới trên đường thẳng ta đi tiếp (xe đi thẳng qua f2300-2500)."
+   },
+   "pole": "p6",
+   "position": "3rd",
+   "side": "right"
+  },
+  {
+   "id": "s1",
+   "sign": "P.131a",
+   "sign_frame": 320,
+   "frame_start": null,
+   "pass_source": "model",
+   "pole": "p1",
+   "position": null,
+   "side": "right",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "no-parking disc on the right sidewalk wall, ego drives next to a bus lane (bus ahead on the right) | no-parking disc on the right sidewalk wall, ego drives next to a bus lane (bus ahead on the right)"
+   },
+   "code_confidence": "medium",
+   "code_alt": "P.130",
+   "confidence": "low",
+   "note": "Tiny (25px) and then hidden behind the bus; pass_frame not observable. Detector t1 only.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E2",
+   "end": {
+    "clip": "MOVI1558",
+    "frame": 945,
+    "reason": "intersection",
+    "evidence": "wide cross street opens f930-1030 after median head; no other junction seen f390-930"
+   },
+   "needs_human": true
+  },
+  {
+   "id": "s2",
+   "sign": "P.124a",
+   "sign_frame": 908,
+   "frame_start": 930,
+   "pass_source": "model",
+   "pole": "p3",
+   "position": "top",
+   "side": "median",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "unsure",
+    "evidence": "ring sign next to the P.102 on a second median pole; ego continues straight through the junction | ring sign next to the P.102 on a second median pole; ego continues straight through the junction"
+   },
+   "code_confidence": "low",
+   "code_alt": "P.123b",
+   "confidence": "low",
+   "note": "Pictogram is an inverted-U arrow with a slash (looks like no U-turn, near a U-turn area guide sign at f790); detector says P.123b. Pedestrian ban (P.112, not in ontology) also possible. Rear of another disc visible under it.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E2",
+   "junction": {
+    "clip": "MOVI1558",
+    "frame": 950,
+    "evidence": "wide cross street opens at f930-1000, ego crosses it"
+   },
+   "ego_maneuver": "straight",
+   "needs_human": true
+  },
+  {
+   "id": "s3",
+   "sign": "P.130",
+   "sign_frame": 1898,
+   "frame_start": 1935,
+   "pass_source": "model",
+   "pole": "p5",
+   "position": null,
+   "side": "right",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "disc on right sidewalk pole in shadow | disc on right sidewalk pole in shadow"
+   },
+   "code_confidence": "low",
+   "code_alt": "P.131a",
+   "confidence": "low",
+   "note": "Dark/blurred; detector splits P.130 5.0 vs P.131a 4.6. pass_frame estimated (pole leaves right edge ~f1910).",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E2",
+   "end": {
+    "clip": "MOVI1558",
+    "frame": 2262,
+    "reason": "intersection",
+    "evidence": "same junction as s4 end (f2255-2270), no other junction seen f1583-2255"
+   },
+   "needs_human": true
+  },
+  {
+   "id": "s4",
+   "sign": "P.106a",
+   "sign_frame": 2448,
+   "frame_start": 2483,
+   "pass_source": "model",
+   "pole": "p6",
+   "position": "top",
+   "side": "right",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "no",
+    "evidence": "corner pole after the crosswalk; ego (car) turns right at ~f2440 so the road it governs is not ego path | corner pole after the crosswalk; ego (car) turns right at ~f2440 so the road it governs is not ego path"
+   },
+   "code_confidence": "medium",
+   "code_alt": "P.103a",
+   "confidence": "medium",
+   "note": "Ring with horizontal truck silhouette + slash; t49 detector P.106a 40 votes.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E2",
+   "end": {
+    "clip": "MOVI1558",
+    "frame": 2440,
+    "reason": "ego_turned_off",
+    "evidence": "ego turns right at the junction right after the pole"
+   }
+  },
+  {
+   "id": "s5",
+   "sign": "P.123a",
+   "sign_frame": 2448,
+   "frame_start": 2483,
+   "pass_source": "model",
+   "pole": "p6",
+   "position": "2nd",
+   "side": "right",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "no",
+    "evidence": "no-left-turn at this junction; ego turns right (not prohibited) | no-left-turn at this junction; ego turns right (not prohibited)"
+   },
+   "code_confidence": "medium",
+   "code_alt": "P.124c",
+   "confidence": "medium",
+   "note": "Bent arrow turning left with slash.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E2",
+   "junction": {
+    "clip": "MOVI1558",
+    "frame": 2440,
+    "evidence": "ego turns right at the corner where the pole stands"
+   },
+   "ego_maneuver": "right"
+  },
+  {
+   "id": "s6",
+   "sign": "P.131a",
+   "sign_frame": 2950,
+   "frame_start": 2995,
+   "pass_source": "model",
+   "pole": "p7",
+   "position": null,
+   "side": "right",
+   "supplements_observed": [
+    "plate, unreadable"
+   ],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "blue/red disc on right sidewalk pole, small plate below | blue/red disc on right sidewalk pole, small plate below"
+   },
+   "code_confidence": "medium",
+   "code_alt": "P.130",
+   "confidence": "medium",
+   "note": "t72 P.131a 5.8 vs P.130 0.8. Leaves right edge ~f2985.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E2",
+   "end": {
+    "clip": "MOVI1558",
+    "frame": 3165,
+    "reason": "intersection",
+    "evidence": "signalised junction, stop line at ~f3165"
+   }
+  },
+  {
+   "id": "s7",
+   "sign": "P.130",
+   "sign_frame": 3066,
+   "frame_start": 3095,
+   "pass_source": "model",
+   "pole": "p8",
+   "position": "top",
+   "side": "right",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "blue disc with red X on right corner pole facing ego | blue disc with red X on right corner pole facing ego"
+   },
+   "code_confidence": "high",
+   "code_alt": null,
+   "confidence": "medium",
+   "note": "Red X visible in f3066.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E2",
+   "end": {
+    "clip": "MOVI1558",
+    "frame": 3165,
+    "reason": "intersection",
+    "evidence": "signalised junction, stop line at ~f3165"
+   }
+  },
+  {
+   "id": "s8",
+   "sign": "P.131a",
+   "sign_frame": 3124,
+   "frame_start": 3150,
+   "pass_source": "model",
+   "pole": "p9",
+   "position": "top",
+   "side": "right",
+   "supplements_observed": [
+    "plate, unreadable"
+   ],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "right corner pole at the junction | right corner pole at the junction"
+   },
+   "code_confidence": "low",
+   "code_alt": "P.130",
+   "confidence": "medium",
+   "note": "Single dark slash in f3118; detector t88 P.131a 6.8 vs P.130 2.2. Plate with small text under it.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E2",
+   "end": {
+    "clip": "MOVI1558",
+    "frame": 3165,
+    "reason": "intersection",
+    "evidence": "stop line ~f3165"
+   },
+   "needs_human": true
+  },
+  {
+   "id": "s9",
+   "sign": "P.106a",
+   "sign_frame": 3124,
+   "frame_start": 3150,
+   "pass_source": "model",
+   "pole": "p9",
+   "position": "2nd",
+   "side": "right",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "ring with truck silhouette and slash on pole at junction | ring with truck silhouette and slash on pole at junction"
+   },
+   "code_confidence": "medium",
+   "code_alt": "P.103a",
+   "confidence": "medium",
+   "note": "Ego is a car; ban is for trucks.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E2",
+   "end": {
+    "clip": "MOVI1558",
+    "frame": 3165,
+    "reason": "intersection",
+    "evidence": "stop line ~f3165"
+   }
+  },
+  {
+   "id": "s10",
+   "sign": "R.415a",
+   "sign_frame": 3134,
+   "frame_start": 3150,
+   "pass_source": "model",
+   "pole": "p9",
+   "position": "3rd",
+   "side": "right",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "blue rectangular lane-allocation panel by vehicle type (cars | motorbikes ...) mounted on the same pole | blue rectangular lane-allocation panel by vehicle type (cars | motorbikes ...) mounted on the same pole"
+   },
+   "code_confidence": "medium",
+   "code_alt": "R.412",
+   "confidence": "medium",
+   "note": "Three panels with car / motorbike icons; lane numbers not readable.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E2",
+   "end": {
+    "clip": "MOVI1558",
+    "frame": 3165,
+    "reason": "intersection",
+    "evidence": "stop line ~f3165"
+   },
+   "review": {
+    "decision": "exclude",
+    "reason": "lane-level sign (future work)",
+    "by": "inventory-merge"
    }
   }
  ],
- "events": []
+ "events": [],
+ "inventory": {
+  "false_candidates": [
+   "t7",
+   "t10",
+   "t16",
+   "t19",
+   "t32",
+   "t46",
+   "t52",
+   "t66",
+   "t68",
+   "t70",
+   "t84",
+   "t78"
+  ],
+  "other_signs_seen": [
+   "f780-806 blue square U-turn-area guide sign on left (not regulatory)",
+   "f854-926 blue round turn-right-only on median pole under P.102 (mandatory direction)",
+   "f1530-1566 ring pedestrian-prohibition (P.112) on the s4 pole top (not in ontology)",
+   "f1530 overhead guide gantry (lane arrows) left top",
+   "f2326-2356 blue square straight arrow / one-way sign on right corner pole"
+  ],
+  "notes": "Duplicate tracks: t1=s1, t15=s3, t17/t26=s2, t33/t37=s4, t38=s5, t49/t56=s6, t64=s7, t44=s8, t72/t74=s9, t81=s10, t88=s11, t82/t87/t93=s12, t95=s13. Left poles f790-822 show only rear faces. s1 pass frame not observable (bus hides it)."
+ }
 }

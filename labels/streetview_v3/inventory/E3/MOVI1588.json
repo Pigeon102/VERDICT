@@ -1,0 +1,259 @@
+{
+ "clip": "MOVI1588",
+ "signs": [
+  {
+   "code": "P.131a",
+   "existing_id": "r1",
+   "pole": "p0",
+   "position": "top",
+   "side": "right",
+   "sign_frame": 0,
+   "pass_frame": 300,
+   "supplements": "plate, unreadable",
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "pole across the junction on the far right corner, seen from MOVI1587 f3558 on (same sign as MOVI1587 p6)",
+    "evidence": "MOVI1587 t196/t201, MOVI1588 f0-200 frames: disc + plate"
+   },
+   "extent": {
+    "end": {
+     "clip": "MOVI1588",
+     "frame": 745,
+     "reason": "intersection",
+     "evidence": "existing r1: signalised junction at f~745"
+    }
+   },
+   "confidence": "medium",
+   "note": "existing r1 (merged into r2 in the existing labels). Pass frame is an estimate (pole leaves at right ~f280-340). Ego waited at the red light f0-120 and crossed ~f200."
+  },
+  {
+   "code": "P.131a",
+   "existing_id": "r2",
+   "pole": "p1",
+   "position": "top",
+   "side": "right",
+   "sign_frame": 272,
+   "pass_frame": 368,
+   "supplements": "plate, unreadable",
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "right kerb after the crosswalk, ego road",
+    "evidence": "t0 f272 zoom: disc with single slash + plate"
+   },
+   "extent": {
+    "end": {
+     "clip": "MOVI1588",
+     "frame": 745,
+     "reason": "intersection",
+     "evidence": "existing r2: junction f~745 (stop line f700-745, cross traffic f800-1100)"
+    }
+   },
+   "confidence": "high",
+   "note": "existing r2"
+  },
+  {
+   "code": "P.123b",
+   "existing_id": null,
+   "pole": "p2",
+   "position": "top",
+   "side": "right",
+   "sign_frame": 588,
+   "pass_frame": 640,
+   "supplements": null,
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "right kerb, before signalised junction at f745",
+    "evidence": "t13 f588 / t14 f580: red ring, right-bent arrow with slash"
+   },
+   "extent": {
+    "junction": {
+     "clip": "MOVI1588",
+     "frame": 745,
+     "evidence": "stop line f~700-745, cross street f745-1100"
+    },
+    "ego_maneuver": "straight"
+   },
+   "confidence": "high",
+   "note": "not in existing (detector t14 'P.137'); pass frame is an estimate. Twin on left/median not seen."
+  },
+  {
+   "code": "P.103a",
+   "existing_id": null,
+   "pole": "p3",
+   "position": "top",
+   "side": "right",
+   "sign_frame": 1960,
+   "pass_frame": 2003,
+   "supplements": null,
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "right kerb, two discs stacked above a blue lane-arrow panel",
+    "evidence": "f1940-1960 zoom: red ring with dark car silhouette crossed by a diagonal slash"
+   },
+   "extent": {
+    "faces": "road entry for cars (ego is a car and drove on, so it probably refers to something else, e.g. this lane/time)"
+   },
+   "confidence": "low",
+   "note": "Silhouette looks like a sedan (rounded roof) so P.103a, but detector said P.106a (0.9). Low confidence in both code and applicability. Not in existing.",
+   "code_confidence": "low",
+   "code_alt": "P.106a"
+  },
+  {
+   "code": "P.131a",
+   "existing_id": "m1",
+   "pole": "p3",
+   "position": "2nd",
+   "side": "right",
+   "sign_frame": 1960,
+   "pass_frame": 2003,
+   "supplements": null,
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "second disc, blue with cross-like slash(es)",
+    "evidence": "f1960 zoom: blue disc with red X-like strike"
+   },
+   "extent": {
+    "end": {
+     "clip": "MOVI1588",
+     "frame": 3000,
+     "reason": "intersection",
+     "evidence": "existing m1 end: signalised junction, stop line f~3000"
+    }
+   },
+   "confidence": "medium",
+   "note": "existing m1. Disc looks like crossed slashes (X) which would be P.130; detector says P.130 (t16 0.92 'P.130', t20). Keep existing P.131a but low code confidence.",
+   "code_confidence": "low",
+   "code_alt": "P.130"
+  },
+  {
+   "code": "R.411",
+   "existing_id": null,
+   "pole": "p3",
+   "position": "3rd",
+   "side": "right",
+   "sign_frame": 1960,
+   "pass_frame": 2003,
+   "supplements": null,
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "blue lane-direction panel (straight arrow | straight arrow + right-turn arrow) under the discs",
+    "evidence": "f1940-1960 zoom"
+   },
+   "extent": {
+    "note": "lane panel"
+   },
+   "confidence": "low",
+   "note": "t16/t18 detector tracks; lane panel not a prohibition.",
+   "code_confidence": "low",
+   "code_alt": "R.415a"
+  },
+  {
+   "code": "P.124c",
+   "existing_id": null,
+   "pole": "p4",
+   "position": "top",
+   "side": "right",
+   "sign_frame": 2736,
+   "pass_frame": 2780,
+   "supplements": null,
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "right side at the Petrolimex kiosk, junction ahead",
+    "evidence": "t53/t62 f2736-2758: red ring, up arrow bending left (+ possibly U-turn hook)"
+   },
+   "extent": {
+    "junction": {
+     "clip": "MOVI1588",
+     "frame": 3000,
+     "evidence": "ego queues f2600-3000 behind motorbikes and crosses the stop line ~f3000"
+    },
+    "ego_maneuver": "unknown"
+   },
+   "confidence": "low",
+   "note": "detector gave P.124a/P.124c/P.123a; resolution not enough to tell P.123a (left only) from P.124c (left + U-turn).",
+   "code_confidence": "low",
+   "code_alt": "P.123a"
+  },
+  {
+   "code": "P.131a",
+   "existing_id": "m2",
+   "pole": "p5",
+   "position": "top",
+   "side": "left",
+   "sign_frame": 3130,
+   "pass_frame": 3193,
+   "supplements": "plate, unreadable",
+   "applies_to_ego_road": {
+    "value": "unsure",
+    "reason": "far-side left pole with lane-direction panel below",
+    "evidence": "f3130-3160 frames and t78 sheet: blue disc + plate + blue panel with arrows"
+   },
+   "extent": {
+    "end": null
+   },
+   "confidence": "low",
+   "note": "existing m2: human note says sign is for the straight lane but ego turns right at this junction (ego leaves this road at f~3150-3200). End unresolved; follows into MOVI1589 (not mine).",
+   "code_confidence": "low",
+   "code_alt": "P.130"
+  },
+  {
+   "code": "R.411",
+   "existing_id": null,
+   "pole": "p5",
+   "position": "2nd",
+   "side": "left",
+   "sign_frame": 3130,
+   "pass_frame": 3193,
+   "supplements": null,
+   "applies_to_ego_road": {
+    "value": "unsure",
+    "reason": "blue panel with two lane arrows below the disc",
+    "evidence": "t78 f3160 zoom"
+   },
+   "extent": {
+    "note": "lane panel"
+   },
+   "confidence": "low",
+   "note": "",
+   "code_confidence": "low",
+   "code_alt": "R.415a"
+  }
+ ],
+ "corrections_to_existing": [
+  {
+   "id": "m2",
+   "field": "end",
+   "new_value": "unresolved (ego turns right at the junction f~3150; follow in MOVI1589)",
+   "evidence": "f3130-3200 frames: road changes after the junction"
+  }
+ ],
+ "false_candidates": [
+  "t10",
+  "t17",
+  "t23",
+  "t26",
+  "t31",
+  "t33",
+  "t36",
+  "t37",
+  "t38",
+  "t43",
+  "t60",
+  "t63",
+  "t65",
+  "t75",
+  "t76",
+  "t86",
+  "t88",
+  "t90",
+  "t91",
+  "t18"
+ ],
+ "other_signs_seen": [
+  "f1964 blue lane-arrow panel (t16,t18)",
+  "f2020 yellow warning triangle",
+  "f2112-2134 raised pedestrian crossing (marking)",
+  "f3060-3130 overhead blue direction gantry"
+ ],
+ "notes": "t0/t3 = r2 pole; t13/t14 = p2; t16/t18/t20 = p3 (t20 f2072, t23, t41, t26 = trees/rubbish); t53/t60/t62/t63/t65 = p4 (t65 P.106a at f2776 is the kiosk/gas pricing sign); t75/t76/t78 = p5. t86-t91 are brake lights. t10 f540 far red-ring sign near [848,210] not resolved (maybe P.123b pole earlier view). 1588 f3200-4498 only coarsely scanned (no signs found, stuck behind SUV)."
+}

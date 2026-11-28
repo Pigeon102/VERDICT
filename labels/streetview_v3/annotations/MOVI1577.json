@@ -56,7 +56,10 @@
     }
    ],
    "pass_frame_leave_image": 8,
-   "pass_source": "human"
+   "pass_source": "human",
+   "pole": "p1",
+   "position": "2nd",
+   "side": "left"
   },
   {
    "id": "m1",
@@ -96,8 +99,19 @@
     "reason": "airport area (same scope decision as MOVI1577 r1); end lies in MOVI1578 (nosign clip), not checked"
    },
    "pass_frame_leave_image": 4366,
-   "pass_source": "human"
+   "pass_source": "human",
+   "pole": "p2",
+   "position": "top",
+   "side": "right"
   }
  ],
- "events": []
+ "events": [],
+ "inventory": {
+  "false_candidates": [],
+  "other_signs_seen": [
+   "f0 blue sign above P.130 on airport pole (top cut off)",
+   "f4450 white arrow lane markings, lane fork gore at left"
+  ],
+  "notes": "1577 is airport forecourt then ramp then a dual carriageway (right side lane next to grass verge). No other regulatory signs seen in strips; only candidates t0,t5 which are both the existing signs. I only looked at frames near sign events (f0-25, f4340-4497); mid clip (ramp f3700-4250) not densely scanned."
+ }
 }
