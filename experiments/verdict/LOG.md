@@ -173,3 +173,19 @@ Mỗi dòng ghi một việc đã làm thật: ngày, id việc trong [PLAN.md](
   - **Sửa:** với RoadBuddy, biển theo đoạn được gán "áp = có" (nhãn v2 chỉ liệt kê quy định của đường xe đang đi, `lane_scope` đều là ALL); P.102 để trống (không đoán). Đặc trưng hình học chia theo kích thước thật của frame (video RoadBuddy lớn hơn 720p).
   - Bộ chính thức: `hub_{text,enc,serial,mlp}_rb2` (đã xếp hàng, chờ file đánh dấu `REBUILT_V2`).
 - **[X3] `hub_text_rb`** (= không RoadBuddy, seed 0): loss val tốt nhất 0,135 ở epoch 3. Val: Zone IoU đầu–cuối 0,519, đúng ở IoU ≥ 0,5 là 0,565, trong ±3 s 0,444, sớm 0,333, BA 1,00; xác nhận nút giao BA 0,735 (ngưỡng 0,15). So với pilot `hub_text_s0` (cùng dữ liệu, cùng seed, khác lần chạy): IoU 0,535, BA nút giao 0,756. Chênh lệch giữa hai lần chạy cho thấy phải chạy ≥ 3 seed thì so sánh mới có nghĩa.
+- **[X1, Qwen3.8-27B-NVFP4, test]** (bỏ qua dò kernel; mỗi run vài phút):
+  - Không ontology: recall 0,29, Zone IoU đầu–cuối 0,03, đúng ở IoU ≥ 0,5 là 0,02, BA 0,76 (coverage 0,34).
+  - Có ontology: recall 0,22, IoU 0,09, đúng ở IoU ≥ 0,5 là 0,13, BA 0,88 (coverage 0,29).
+  - **Đã đủ hàng VLM đơn** (3 model × 2 biến thể) trên test.
+- **[sai sót phương pháp]** Ngưỡng P(intersection) = 0,15 được chọn cho model zero-shot nhưng bị áp nguyên cho các model đã LoRA. Model LoRA tự tin hơn hẳn: `hub_enc_rb` ở ngưỡng 0,15 gọi mọi ứng viên là nút giao (specificity 0).
+  - **Sửa:** `select_thr.py` chọn ngưỡng **riêng cho từng run trên val**, theo balanced accuracy của xác nhận nút giao (35 ứng viên có nhãn), rồi áp đúng ngưỡng đó cho test (`--apply_test`). Zero-shot v3 qua cùng tiêu chí vẫn ra 0,15.
+- **[X3, seed 0, val, ngưỡng riêng]:**
+  - text không RoadBuddy (2 lần chạy): ngưỡng 0,7 / 0,5, IoU 0,542 / 0,576;
+  - latent encoder không RoadBuddy: 0,3, IoU 0,485;
+  - latent MLP không RoadBuddy: 0,2, IoU 0,521;
+  - text + RoadBuddy (224 form): 0,6, IoU 0,534;
+  - latent MLP + RoadBuddy: 0,4, IoU 0,534.
+  - Kênh latent chưa hơn kênh văn bản. Chênh lệch giữa hai lần chạy cùng cấu hình (0,542 và 0,576) lớn ngang chênh lệch giữa các biến thể → **cần 3 seed**.
+- **Cấu hình đã khóa cho bảng:** 4 biến thể (text, text viết thành chữ, latent encoder, latent MLP), tất cả + RoadBuddy, seed 0/1/2; ngưỡng chọn trên val; infer test một lần.
+  - Đã xếp hàng trên 2 GPU: 8 run seed 1–2, mỗi run train → infer val → infer test; cùng zero-shot v3 trên test và infer test cho các run seed 0.
+- **[audit C1a]** Agent xem lại 51 vị trí bị dừng vì giới hạn Sonnet (hết lúc 4:50); sẽ cho chạy tiếp.
