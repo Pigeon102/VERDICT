@@ -73,15 +73,17 @@ def cer(a, b):
 
 def evaluate(a):
     import cv2
-    from perception_plates import split_of_group
+    from perception_plates import plate_groups, split_of_group
     pred = reader(a.weights)
     cand = {c["id"]: c for c in json.load(open("labels/supp_star092304/candidates_f.json"))}
     rows = [r for r in csv.DictReader(open("labels/supp_star092304/labels_all.csv", encoding="utf-8-sig"))
             if r["readable"] == "yes" and r["lang"] == "vi" and r["text"] and r["plate"] == "yes" and r["id"] in cand]
+    allrows = list(csv.DictReader(open("labels/supp_star092304/labels_all.csv", encoding="utf-8-sig")))
+    group = plate_groups(allrows, json.load(open("labels/supp_star092304/dup_map.json")))
     root = "data/00_raw/vn_bbox_star092304/dataset"
     out, by_text = [], defaultdict(list)
     for r in rows:
-        if split_of_group("text:" + r["text"].strip().upper()) != a.split:
+        if split_of_group(group[r["id"]]) != a.split:
             continue
         c = cand[r["id"]]
         im = cv2.imread(os.path.join(root, c["image"]))

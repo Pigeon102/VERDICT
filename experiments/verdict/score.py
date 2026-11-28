@@ -70,7 +70,10 @@ def main():
     ap.add_argument("--run", required=True)
     ap.add_argument("--split", required=True)
     ap.add_argument("--boot", type=int, default=2000)
+    ap.add_argument("--gate", type=float, default=5.0, help="matching gate in s (sensitivity analysis: 15)")
     a = ap.parse_args()
+    global GATE_S
+    GATE_S = a.gate
     d = os.path.join("results/verdict", a.run)
     zone, nozone, ignore, applies, (t_lo, t_hi) = golds_for(a.split)
     preds = [p for p in json.load(open(os.path.join(d, "preds.json")))
@@ -106,7 +109,9 @@ def main():
         ci["applies_balanced_acc"] = vm.bootstrap_ci(ap_pairs, ba, vm.clip_of, a.boot)
     out = {"run": a.run, "split": a.split, "n_preds_in_split": len(preds), "zone": zs, "false_zones": fz,
            "applies": bs, "ci95": ci}
-    json.dump(out, open(os.path.join(d, f"metrics_{a.split}.json"), "w"), indent=1)
+    out["gate_s"] = GATE_S
+    suffix = "" if GATE_S == 5.0 else f"_gate{int(GATE_S)}"
+    json.dump(out, open(os.path.join(d, f"metrics_{a.split}{suffix}.json"), "w"), indent=1)
     keys = ["n_gold", "n_pred", "recall", "precision", "zone_iou_decided", "zone_iou_e2e", "correct_at_iou",
             "end_within_tol", "end_early", "code_acc_matched"]
     print(json.dumps({k: zs.get(k) for k in keys}), "| false_zones", f"{fz['false_zones']}/{fz['n']}",

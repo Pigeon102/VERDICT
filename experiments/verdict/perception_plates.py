@@ -47,9 +47,33 @@ def split_of_group(g):
     return "train" if h < 70 else ("val" if h < 85 else "test")
 
 
+def plate_groups(rows, dup):
+    """Union-find over crops: same duplicate representative OR same readable text -> one physical-plate group.
+    v1 grouped readable crops by text and the others by duplicate representative, so one plate seen sharp in one frame
+    and blurred in another could fall into two splits (leak); the union closes that (audit 29/11)."""
+    parent = {}
+
+    def find(x):
+        parent.setdefault(x, x)
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+
+    def union(a, b):
+        parent[find(a)] = find(b)
+
+    for r in rows:
+        union("id:" + r["id"], "dup:" + str(dup.get(r["id"], r["id"])))
+        if r["readable"] == "yes" and r["lang"] == "vi" and r["text"]:
+            union("id:" + r["id"], "text:" + r["text"].strip().upper())
+    return {r["id"]: find("id:" + r["id"]) for r in rows}
+
+
 def build_public():
     rows = list(csv.DictReader(open("labels/supp_star092304/labels_all.csv", encoding="utf-8-sig")))
     dup = json.load(open("labels/supp_star092304/dup_map.json"))
+    group = plate_groups(rows, dup)
     n = Counter()
     for r in rows:
         if r["plate"] == "no":
@@ -58,11 +82,7 @@ def build_public():
             c = KIND[r["kind"]]
         else:
             continue
-        if r["readable"] == "yes" and r["lang"] == "vi" and r["text"]:
-            g = "text:" + r["text"].strip().upper()
-        else:
-            g = "dup:" + str(dup.get(r["id"], r["id"]))
-        s = split_of_group(g)
+        s = split_of_group(group[r["id"]])
         src = os.path.join("data/supp_mining/crops", r["id"] + ".png")
         if not os.path.exists(src):
             continue
