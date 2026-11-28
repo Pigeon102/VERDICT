@@ -53,6 +53,8 @@ def main():
     ap.add_argument("--quantization", default=None)
     ap.add_argument("--thinking", action="store_true")
     ap.add_argument("--max_tokens", type=int, default=1024)
+    ap.add_argument("--max_num_seqs", type=int, default=8, help="windows run one at a time; small value frees cache "
+                                                                    "for big models (27B: Mamba cache blocks)")
     ap.add_argument("--limit_windows", type=int, default=0, help="debug: stop after N windows")
     a = ap.parse_args()
 
@@ -81,7 +83,8 @@ def main():
 
     from vllm import LLM, SamplingParams
     llm = LLM(a.model, max_model_len=a.max_model_len, tensor_parallel_size=a.tp, quantization=a.quantization,
-              limit_mm_per_prompt={"image": a.max_frames + 2}, gpu_memory_utilization=0.88, seed=0)
+              limit_mm_per_prompt={"image": a.max_frames + 2}, gpu_memory_utilization=0.9, seed=0,
+              max_num_seqs=a.max_num_seqs)
     sp = SamplingParams(temperature=0, max_tokens=a.max_tokens)
 
     all_preds, k = [], 0
