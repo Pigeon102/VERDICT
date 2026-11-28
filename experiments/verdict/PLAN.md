@@ -153,3 +153,41 @@ Mọi run đều: chỉnh trên val, chạy test một lần, ghi kết quả th
 | X3 | Kênh latent so với text + LoRA | như trên | [ ] |
 | X4 | Ablation | như trên | [ ] |
 | F1 | Tổng hợp: bảng và kết luận claim nào đúng, claim nào sai | `RESULTS.md` | [ ] |
+
+## 8. Ablation theo từng perception: thêm / bớt từng bộ (yêu cầu 29/11)
+
+**Câu hỏi:** mỗi bộ perception mang lại gì, phải trả gì, và có lợi thật hay chỉ là đánh đổi.
+
+**Cách làm:**
+- **Nền:** kênh văn bản zero-shot (`run_vlm_perception.py`, Qwen3.5-4B, ngưỡng chọn trên val). Ablation không cần train, nên rẻ và kiểm soát được.
+- **Bớt (leave-one-out):** bỏ từng bộ khỏi hệ đầy đủ.
+- **Thêm (add-one):** thêm từng bộ chưa có trong hệ cơ bản (P5, OCR, P7).
+- **Kênh latent:** dùng token rỗng cho từng bộ lúc suy luận.
+- Mọi biến thể chạy trên val để đọc xu hướng, rồi chạy test một lần.
+
+| Bộ | Biến thể "bớt" | Biến thể "thêm" |
+| --- | --- | --- |
+| P2 phân loại mã | mã lấy từ detector | — |
+| P3 điểm đi ngang | độ lệch 0 (frame cuối còn thấy) và bắt đầu từ lúc thấy biển | — |
+| P4 ứng viên nút giao (segmentation) | không có segmentation: ứng viên lấy đều mỗi 2 s trong 120 s sau điểm đi ngang, VLM tự phán | — |
+| Gợi ý segmentation trong prompt | bỏ dòng gợi ý | — |
+| P5 loại biển phụ | — | thêm loại biển phụ (kèm xác suất) vào gói biển |
+| P5b OCR nháp | — | thêm bản nháp OCR (kèm độ tin cậy) vào gói biển |
+| P7 giao thông hỗn hợp | — | nối các mảnh track biển bị xe che + tóm tắt giao thông quanh biển trong gói |
+
+**Đo cho mỗi biến thể** (cùng một script):
+
+| Nhóm | Metric |
+| --- | --- |
+| Độ chính xác | Zone IoU đầu–cuối, đúng ở IoU ≥ 0,5, kết thúc sớm, BA "áp cho đường mình", độ chính xác mã, độ chính xác loại biển phụ (với P5) |
+| Chi phí | số lần gọi VLM, tổng token đầu vào, thời gian GPU cho VLM (giây), số mốc biển (P7 làm thay đổi số này) |
+| Độ tin cậy | tỉ lệ bằng chứng bịa (id không có trong gói), tỉ lệ VLM trả lời ngược perception (ví dụ đổi mã khi P2 rất chắc), tỉ lệ ASP abstain |
+
+**Kết luận cho mỗi bộ** theo quy tắc cố định, dựa trên khoảng tin cậy paired bootstrap:
+- **"Lợi thật":** tăng độ chính xác (CI không chứa 0) và chi phí không tăng, **hoặc** độ chính xác không giảm mà chi phí giảm.
+- **"Đánh đổi":** tăng độ chính xác nhưng tăng chi phí, hoặc ngược lại.
+- **"Không đo được":** CI chứa 0 và chi phí như nhau.
+
+**Kết quả:** `experiments/verdict/ABLATION_PERCEPTION.md`, sinh bởi `make_ablation_perception.py` từ các run `abl_*`.
+
+**Trạng thái:** [ ] cài cờ cho runner; [ ] chạy val; [ ] chạy test; [ ] bảng và kết luận.
