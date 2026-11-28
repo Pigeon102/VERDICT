@@ -189,3 +189,7 @@ Mỗi dòng ghi một việc đã làm thật: ngày, id việc trong [PLAN.md](
 - **Cấu hình đã khóa cho bảng:** 4 biến thể (text, text viết thành chữ, latent encoder, latent MLP), tất cả + RoadBuddy, seed 0/1/2; ngưỡng chọn trên val; infer test một lần.
   - Đã xếp hàng trên 2 GPU: 8 run seed 1–2, mỗi run train → infer val → infer test; cùng zero-shot v3 trên test và infer test cho các run seed 0.
 - **[audit C1a]** Agent xem lại 51 vị trí bị dừng vì giới hạn Sonnet (hết lúc 4:50); sẽ cho chạy tiếp.
+- **[F1] `make_tables.py`:** sinh `RESULTS_TABLES.md` và `results.json` **chỉ từ run đã lưu**; run nào thiếu thì ghi "missing", không ước lượng.
+  - T1 (VLM đơn, test) đã đủ, có CI bootstrap theo clip. Zone IoU đầu–cuối: 4B 0,012 / 0,059; 9B 0,032 / 0,074; 27B 0,032 / 0,093 (không / có ontology).
+  - T3 ablation tính offline từ câu trả lời đã lưu: không ASP, bắt đầu từ lúc thấy biển, không abstain. "Không quy tắc quan hệ" **không đổi vùng** trên dữ liệu này (0 ca bác bỏ; chồng lấp / bổ sung không cắt vùng), nên bảng ghi như vậy thay vì một con số. Đã xóa nhánh code giả vừa viết.
+- **Đã xếp thêm** đối chứng của kênh latent trên test: token rỗng và xáo đặc trưng, cho 3 seed của hub encoder.
