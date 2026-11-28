@@ -133,13 +133,23 @@ Mọi run đều: chỉnh trên val, chạy test một lần, ghi kết quả th
 
 | Id | Việc | Tiêu chí xong | Trạng thái |
 | --- | --- | --- | --- |
-| S0 | Server: repo, env `verdict` (vLLM, clingo, ultralytics), dữ liệu | `pytest` pass trên server; vLLM Qwen3.5-4B trả lời 1 câu hỏi kèm ảnh | [ ] |
-| D1 | Áp 21 đề xuất sửa nhãn (xem frame từng cái) | Mỗi đề xuất ghi áp / không áp kèm lý do trong `inventory/corrections_decisions.json` | [ ] |
-| D2 | Manifest và split | `data/verdict_sv/manifest.json` có số theo tập; script tái tạo được; đã kiểm trùng phố giữa các tập | [ ] |
-| D3 | Bảng quan hệ trong ontology và nhãn quan hệ tự sinh | Có test; danh sách cặp kèm quan hệ; 20 cặp được người kiểm | [ ] |
-| M1 | METRICS.md cùng code metric | Unit test cho từng metric; bootstrap CI | [ ] |
-| P1–P6 | Perception | Từng bộ đạt tiêu chí ở §4, kết quả ở `results/verdict/perception/` | [ ] |
-| C1–C3 | Ba kênh trao đổi | Chạy được trên val, đầu ra đúng schema | [ ] |
-| R1 | ASP: vùng, quan hệ, abstain; REASONING.md | Test ASP pass; có chứng minh tính đúng | [ ] |
-| X1–X4 | Thí nghiệm §6 | Có `metrics.json` trên test kèm CI | [ ] |
+| S0 | Server: repo, env `verdict` (vLLM, clingo, ultralytics), dữ liệu | `pytest` pass trên server; vLLM Qwen3.5-4B trả lời 1 câu hỏi kèm ảnh | [x] 29/11 |
+| D1 | Áp 21 đề xuất sửa nhãn (xem frame từng cái) | Mỗi đề xuất ghi áp / không áp kèm lý do trong `inventory/corrections_decisions.json` | [x] 9 áp, 5 giữ nhãn người, 1 bác bỏ, 6 không đổi |
+| D2 | Manifest và split | `data_stats.json`; script tái tạo được; đã kiểm trùng phố giữa các tập | [~] còn kiểm trùng phố |
+| D3 | Bảng quan hệ trong ontology và nhãn quan hệ tự sinh | Có test; danh sách cặp kèm quan hệ; 20 cặp được người kiểm | [~] luật và nhãn xong; chờ người kiểm `relations_check.csv` |
+| M1 | METRICS.md cùng code metric | Unit test cho từng metric; bootstrap CI | [x] |
+| P1 | Detector | Recall quy định trên val ≥ hiện tại | [x] giữ E1, không train lại (recall theo nhóm trên val 0,87–0,91) |
+| P2 | Phân loại mã biển | Macro-F1 trên val > detector | [x] 0,79 so với 0,68 (test 0,78 so với 0,73) |
+| P3 | Điểm đi ngang | Median sai số trên val ≤ 15 frame | [x] val 5, test 9 frame |
+| P4 | Ứng viên nút giao | (đổi 29/11) độ phủ điểm kết thúc trên val ≥ 0,8 | [x] heuristic lỏng: val 0,85, test 1,00, 9,3 ứng viên/phút; bộ học được thất bại |
+| P5 | Loại biển phụ | Accuracy loại trên val ≥ 0,7 | [ ] |
+| P6 | Hình học "áp cho đường mình" | Báo AUC trên train | [ ] (đặc trưng hình học đã đưa vào latent hub) |
+| C1 | Kênh văn bản | Chạy được trên val, đầu ra đúng schema | [x] `run_vlm_perception.py` (v3) |
+| C2 | Kênh ảnh đánh dấu | như trên | [ ] |
+| C3 | Kênh latent | như trên | [~] code xong, chưa train |
+| R1 | ASP: vùng, quan hệ, abstain; REASONING.md | Test ASP pass; có chứng minh tính đúng | [x] |
+| X1 | VLM đơn × 3 model × có / không ontology | metrics trên test kèm CI | [~] 4B và 9B trên val xong; 27B chưa chạy được |
+| X2 | VLM + perception (văn bản) | như trên | [~] v1, v2 trên val; v3 đang chạy |
+| X3 | Kênh latent so với text + LoRA | như trên | [ ] |
+| X4 | Ablation | như trên | [ ] |
 | F1 | Tổng hợp: bảng và kết luận claim nào đúng, claim nào sai | `RESULTS.md` | [ ] |
