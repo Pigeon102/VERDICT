@@ -115,3 +115,7 @@ Mỗi dòng ghi một việc đã làm thật: ngày, id việc trong [PLAN.md](
   - bộ perception giao thông trong hub (sau khi P7 chạy xong);
   - 3 seed;
   - đối chứng đổi chỗ token.
+- **[feedback 29/11, đã ghi vào memory và áp dụng]**
+  - (a) RoadBuddy: chỉ dùng **clip** (24 clip có nhãn vùng, chỉ đưa vào train). **Không** dùng 1.490 QA vì khác domain. Đã gỡ khỏi DESIGN; stage 1 của hub dùng QA mô tả đặc trưng sinh từ perception trên clip của ta.
+  - (b) OCR = **PP-OCRv6 small det** (tìm dòng chữ, DB post-process + unclip 1,5 + gộp dòng) **+ VietOCR chỉ để nhận dạng**. Code `src/verdict/perception/ocr_det.py`; `perception_ocr.py` đã đổi. Thử trên crop 00002: tìm đúng 2 dòng "CHÚ Ý / QUAN SÁT". Server: đã upload `ppv6/small_det_inference.onnx`, cài onnxruntime 1.32 bản CPU.
+  - (c) Mỗi GPU một job (đã áp dụng từ trước).
