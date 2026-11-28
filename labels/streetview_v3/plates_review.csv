@@ -1,0 +1,116 @@
+﻿item,sign,proposed,agent_note,human_type,text_read,status
+MOVI1540|s4,P.124b,S.508,"plate under disc, 2 lines of text (time ranges?), unreadable (backlit)",S.508,,ok
+MOVI1543|r2,P.127,unknown,"plate present, text unreadable",S.505a,,ok
+MOVI1543|s1,P.127,S.505a,"2 vehicle-type silhouettes under the number, unreadable",S.505a,,ok
+MOVI1544|r1,P.127,unknown,"plate present, text unreadable",S.505a,,ok
+MOVI1544|r2,P.130,unknown,"plate present, text unreadable",S.505a,,ok
+MOVI1544|r3,P.130,unknown,"plate present, text unreadable",S.509,,ok
+MOVI1544|s1,P.123a,unknown,"small white plate under disc, unreadable",other,,ok
+MOVI1544|s2,P.104,S.509,"red rectangular plate under disc, white text unreadable",other,,ok
+MOVI1544|s5,P.104,S.509,"red rectangular plate under disc, white text unreadable",S.509,,ok
+MOVI1544|s6,P.127,S.505a,"2 vehicle silhouettes under number, unreadable",S.505a,,ok
+MOVI1544|s8,P.104,S.509,"red rectangular plate under disc, white text unreadable",S.509,,ok
+MOVI1545|s1,P.123b,S.505a,plate under disc with truck and bus silhouettes (applies to trucks/buses),S.505a,,ok
+MOVI1545|s2,P.106a,S.508,"white board with 2 text lines (zone / time?), unreadable",S.508,,ok
+MOVI1548|r2,P.130,unknown,"plate present, text unreadable",S.505a,,ok
+MOVI1548|s7,P.131a,S.505a,small white plate with bus silhouette (applies to buses / bus lane),S.505a,,ok
+MOVI1555|r3,P.130,unknown,CẤM ...,S.509,,ok
+MOVI1555|r4,P.131a,S.508,"6.00 - ??.00 (khung giờ, không đọc rõ)",S.508,,ok
+MOVI1555|s1,P.106a,unknown,"white plate under disc with text, unreadable",S.508,,ok
+MOVI1555|s3,P.106a,unknown,"text plate under disc, unreadable",other,,ok
+MOVI1555|s4,P.106a,S.509,"red plate CAM + 2nd line of text, unreadable",S.509,,ok
+MOVI1555|s5,P.106a,S.509,"red plate, unreadable",S.509,,ok
+MOVI1556|s1,P.117,unknown,"white plate beside it, unreadable",none,,ok
+MOVI1556|s4,P.106a,S.509,red plate CAM + text,S.509,,ok
+MOVI1556|s6,P.106a,S.509,red plate CAM + text,S.509,,ok
+MOVI1556|s7,P.123b,S.501,"plate ""120 m"" (distance to the junction)",S.501,,ok
+MOVI1557|s1,P.123a,S.501,plate under disc (120 m seen in MOVI1556 f3764),,,unsure
+MOVI1557|s3,P.123a,S.505a,white plate with truck silhouette and 2 text lines (applies to trucks?),S.505a,có thể là loại xe và khoảng cách,ok
+MOVI1558|s6,P.131a,unknown,"plate, unreadable",S.508,,ok
+MOVI1558|s8,P.131a,unknown,"plate, unreadable",S.508,,ok
+MOVI1566|r3,P.130,S.508,6:00 - ?2:00,S.508,,ok
+MOVI1566|r4,P.131a,unknown,"plate present, text unreadable",S.503,"biển trắng k đọc được, biển xanh chỉ hướng",ok
+MOVI1566|s2,P.106a,unknown,"plate, unreadable",none,,ok
+MOVI1566|s3,P.106a,unknown,"plate, unreadable",S.508,,ok
+MOVI1566|s4,P.130,unknown,"plate, unreadable",S.508,,ok
+MOVI1568|s2,P.123b,S.505a,"plate with left arrow and vehicle silhouette, unreadable",S.505a,,ok
+MOVI1568|s5,P.131a,unknown,"plate, unreadable",S.503,,ok
+MOVI1568|s6,P.131a,unknown,"plate, unreadable",S.503,,ok
+MOVI1568|s7,P.131a,unknown,"plate, unreadable",S.503,,ok
+MOVI1571|r4,P.131a,unknown,"plate present, text unreadable",S.508,,ok
+MOVI1571|s4,P.137,S.509,"red plate with text, unreadable",S.509,,ok
+MOVI1571|s7,P.131a,unknown,"plate, unreadable",S.505a,,ok
+MOVI1572|s1,P.104,S.508,"red plate Cam ... with times, unreadable",S.509,,ok
+MOVI1572|s3,P.131a,unknown,"plate, unreadable",none,,ok
+MOVI1572|s8,P.131a,S.508,"time plate, unreadable",S.508,,ok
+MOVI1572|s10,P.104,S.508,"red plate Cam ... with times, unreadable",,có cả thời gian và thuyết minh,skip
+MOVI1572|s11,P.124c,unknown,"plate, unreadable",S.508,,ok
+MOVI1572|s12,P.124c,unknown,"plate, unreadable",S.508,,ok
+MOVI1572|s14,P.131a,S.508,"time plate, unreadable",S.508,,ok
+MOVI1572|s16,P.104,S.508,"red plate Cam ... with times, unreadable",S.509,,ok
+MOVI1573|r2,P.130,unknown,"6h - 9h / 16h - 19h (không chắc, chữ số mờ)",,k thấy gì,skip
+MOVI1576|r3,P.130,unknown,"plate present, text unreadable",S.508,,ok
+MOVI1577|r1,P.130,unknown,DỪNG XE / KHÔNG QUÁ 3 PHÚT,,"DỪNG XE KHÔNG QUÁ 1 PHÚT, vừa là thời gian vừa là thuyết minh",skip
+MOVI1580|r1,P.130,S.508,khung giờ dạng 'số - số / số - số' (không đọc được chữ số),S.508,,ok
+MOVI1580|s2,P.131a,S.508,"second time plate under this disk, 2 lines, unreadable",S.508,,ok
+MOVI1580|s3,P.130,S.508,"time plate, unreadable",S.508,,ok
+MOVI1580|s4,P.130,S.508,"time plate, unreadable",S.508,,ok
+MOVI1580|s5,P.130,S.508,"time plate, unreadable",S.508,,ok
+MOVI1581|r2,P.130,S.508,khung giờ hai dòng trên và hai dòng dưới (không đọc được chữ số),S.508,,ok
+MOVI1581|s1,P.130,S.508,"second time plate under this disk, unreadable",S.508,,ok
+MOVI1582|s2,P.131a,S.508,"time plate, unreadable at this size",S.508,,ok
+MOVI1582|s4,P.131a,S.508,"time plate, unreadable at this size",S.508,,ok
+MOVI1582|s6,P.131a,S.508,"time plate, unreadable at this size",S.508,,ok
+MOVI1582|s8,P.131a,S.508,"time plate, unreadable at this size",S.508,,ok
+MOVI1583|s1,P.127,unknown,"blue plate below with text lines (street/zone name?), unreadable",S.509,,ok
+MOVI1583|s3,P.131a,S.508,6:00-22:00 (partly readable),S.508,,ok
+MOVI1584|r1,P.131a,unknown,"plate present, text unreadable",S.508,,ok
+MOVI1584|r2,P.131a,unknown,"plate present, text unreadable",S.508,,ok
+MOVI1584|s4,P.131a,S.508,"time plate, unreadable",none,,ok
+MOVI1585|r2,P.131a,unknown,"plate present, text unreadable",S.508,,ok
+MOVI1585|s1,P.123b,S.505a,"plate with vehicle silhouette, unreadable",S.505a,,ok
+MOVI1585|s2,P.131a,S.508,"time plate, unreadable",S.508,,ok
+MOVI1585|s7,P.131a,S.508,"time plate, unreadable",S.508,,ok
+MOVI1586|r3,P.131a,unknown,"plate present, text unreadable",none,,ok
+MOVI1587|r2,P.131a,S.508,6:00 - ?2:00,S.508,,ok
+MOVI1587|r3,P.131a,unknown,"plate present, text unreadable",S.508,,ok
+MOVI1587|s1,P.131a,unknown,"plate, unreadable",S.508,,ok
+MOVI1587|s4,P.131a,unknown,"plate, unreadable",S.508,,ok
+MOVI1588|r2,P.131a,unknown,"plate present, text unreadable",other,,ok
+MOVI1589|r1,P.131a,unknown,"plate present, text unreadable",other,,ok
+MOVI1592|s1,P.131a,,none seen; a yellow notice board hangs at the pole foot (not a plate),S.509,,ok
+MOVI1592|s2,P.130,,none seen,S.509,,ok
+MOVI1592|s3,P.123a,,none,none,,ok
+MOVI1593|r3,P.131a,unknown,"plate present, text unreadable",S.508,,ok
+MOVI1593|s1,P.102,,"none; a blue round mandatory arrow (pointing down-right, keep right) is mounted directly under it (not recorded)",none,,ok
+MOVI1593|s2,P.124a,S.508,"time plate, two lines; second line 16:00-19:00, first line starts with an unreadable digit then ':00-9:00' (probably 6:00-9:00)",S.508,,ok
+MOVI1593|s3,P.123b,,none,none,,ok
+MOVI1593|s4,P.131a,,none visible; a blue street-name board sits below,S.508,,ok
+MOVI1593|s5,P.102,,none; blue keep-right arrow below (not recorded),none,,ok
+MOVI1594|r2,P.131a,S.508,6:00 - 24:00,S.508,,ok
+MOVI1594|s1,P.102,,none; the same barricade carries a blue left arrow disk and an orange road-works warning triangle (not recorded),none,,ok
+MOVI1594|s2,P.102,,none; blue keep-right arrow under it (not recorded),none,,ok
+MOVI1595|r2,P.131a,unknown,"plate present, text unreadable",other,,ok
+MOVI1595|s1,P.102,,none; blue keep-right arrow under it (not recorded),other,,ok
+MOVI1595|s2,P.131a,unknown,"white plate under the disk, text unreadable",S.508,,ok
+MOVI1595|s3,P.106a,,none seen,none,,ok
+MOVI1595|s4,P.137,S.508,"plate under the disk, two lines of text (time plate?), unreadable",S.508,,ok
+MOVI1595|s5,P.102,,none; blue keep-right arrow below (not recorded),none,,ok
+MOVI1595|s6,P.106a,,none seen,none,,ok
+MOVI1595|s7,P.106a,,none seen,none,,ok
+MOVI1595|s8,P.106a,,none seen,other,,ok
+MOVI1595|s9,P.102,,none; blue keep-right arrow under it (not recorded),none,,ok
+MOVI1595|s10,P.102,,none; blue keep-right arrow under it (not recorded),none,,ok
+MOVI1595|s11,P.102,,none; blue keep-right arrow under it (not recorded),none,,ok
+MOVI1595|s12,P.102,,none; blue keep-right arrow under it (not recorded),none,,ok
+MOVI1595|s13,P.137,S.505a,"plate under the disk with a black vehicle silhouette (bus or truck, type-of-vehicle plate)",S.505a,,ok
+MOVI1596|s1,P.106a,,none seen,none,,ok
+MOVI1596|s2,P.102,,none; blue keep-right arrow under it (not recorded),none,,ok
+MOVI1596|s3,P.131a,S.508,blue board below (guide); no time plate seen,other,,ok
+MOVI1596|s4,P.106a,unknown,"plate under the 2nd disk (small white, unreadable)",other,,ok
+MOVI1596|s5,P.107,unknown,"white plate under it, unreadable",other,,ok
+MOVI1596|s6,P.106a,,none seen,none,,ok
+MOVI1596|s7,P.123b,S.508,"time plate, two lines of text (unreadable)",S.508,,ok
+MOVI1596|s8,P.131a,unknown,blue board below (guide),none,,ok
+MOVI1596|s9,P.102,,none; blue keep-right arrow under it (not recorded),none,,ok
+MOVI1597|r3,P.131a,S.508,6:00 - 2?:00,S.508,,ok

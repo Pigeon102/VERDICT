@@ -75,3 +75,10 @@ Kết quả dùng làm số "độ đồng thuận giữa nhãn mô hình và nh
 - **Chưa xong:** MOVI1573–1576 (agent bị giới hạn lượt gọi; sẽ chạy tiếp).
 - **Cần người xem** (`needs_human: true`, khoảng 95 biển): mã hoặc toàn bộ độ tin cậy thấp, thiếu frame đi ngang, hoặc `possible_duplicate_of` (cạnh nhãn cùng mã trong 40 frame; thường là biển thứ hai thật trên giàn hoặc cột bên kia, đôi khi là trùng).
 - **Đề xuất sửa nhãn cũ:** [inventory/corrections.json](inventory/corrections.json), 19 mục, **chưa áp**. Cần xem frame trước khi áp.
+
+## Biển phụ (28/11)
+
+- **Đề xuất:** 115 biển mà agent lượt 4 có ghi chú về biển phụ (`plates/items.json`, ảnh cắt trong `plates/crops/`). Loại biển phụ đoán từ từ khóa trong ghi chú. Phát hiện bằng luật hình học / màu đã thử và bỏ vì tìm được 0 trên 20 biển phụ rõ ràng (biển phụ chỉ rộng 20 đến 60 px, cùng tông với giàn và tường).
+- **Người duyệt:** Nhân, 111 mục xác nhận, 3 bỏ qua, 1 chưa chắc; kết quả trong [plates_review.csv](plates_review.csv). Đề xuất khớp người 100/111 về có hay không có biển phụ, và 42/46 về loại khi đề xuất có loại cụ thể. Chữ trên biển chỉ đọc được ở 2 mục, nên OCR không khả thi trên bộ này.
+- **Giới hạn:** chỉ phủ 115 biển; 230 biển còn lại chưa ai xem biển phụ.
+- **Tool:** `scripts/streetview_plate_tool.py` (`prepare`, `serve`).
