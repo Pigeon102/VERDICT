@@ -16,7 +16,8 @@ Tài liệu trả lời các mục trong [goal.md](../../goal.md). Ở đây ghi
 | Biển phụ streetview | Crop biển phụ dưới biển chính | 115 đề xuất, 111 Nhân đã duyệt loại | Loại (giờ / loại xe / chữ / khác); chữ hầu như không đọc được ở 720p | P5 (loại biển phụ) | Theo split streetview | Chưa dùng |
 | star092304 detection (HF, CC-BY-4.0) | Ảnh biển giao thông VN có box | 10.157 ảnh (8.125 / 1.016 / 1.016), 82 lớp | Box và lớp | Train detector E1 (trước đây); crop cho P2 | Split gốc của dataset | Đã dùng cho P2 |
 | star092304 biển phụ (`labels/supp_star092304`) | Crop vùng dưới biển | 2.772 crop; 35 nội dung tiếng Việt đọc được (theo biển, sau gộp trùng) | Chữ, đọc được hay không, loại | Thí nghiệm đọc chữ biển phụ (perception) | Theo biển, 70/15/15 (dự kiến) | Chưa chạy |
-| RoadBuddy (CC-BY-NC-4.0) | 24 clip ngắn 4–12 s | 24 clip, nhãn v2 | Vùng (chưa duyệt đủ) | Chỉ được dùng làm train (license); kết quả sơ bộ cũ | Toàn bộ vào train | **Chưa dùng** trong thực nghiệm mới |
+| RoadBuddy public test (CC-BY-NC-4.0) | 24 clip ngắn 4–12 s | 24 clip, nhãn vùng v2 (Sonnet) | Vùng, áp cho đường mình | Thêm vào train cho form biển / nút giao (LoRA, latent hub) | Toàn bộ vào train | Đang tích hợp (29/11) |
+| RoadBuddy train (CC-BY-NC-4.0) | 549 clip × 7 frame | 1.490 câu hỏi đáp về làn, hướng, biển chỉ dẫn, tốc độ | Câu trả lời có lập luận | Dữ liệu phụ cho LoRA (đa nhiệm, hiểu luật giao thông VN); QA mô tả cho stage 1 của hub | Toàn bộ vào train | Đã tải QA (`data/00_raw/roadbuddy_train/qa.json`); ảnh chưa tải |
 
 **Cách chia streetview** (`configs/datasets/streetview_splits.yaml`). Chia theo đoạn liên tiếp của chuyến đi, để không có biển hay đoạn đường nào xuất hiện ở hai tập. Chỉ tính các mã trong phạm vi:
 
@@ -46,7 +47,8 @@ Tài liệu trả lời các mục trong [goal.md](../../goal.md). Ở đây ghi
 | P2. Phân loại mã | P.102 / P.130 / P.131a / P.127 / khác, trên crop | yolo11s-cls (pretrained ImageNet), 30 epoch, imgsz 128, batch 256, seed 0; checkpoint tốt nhất trên crop streetview val | Train: crop star092304 + crop streetview train (11.513 ảnh). Val: 286 crop / 40 biển. Test: 589 crop / 85 biển | Mã của mốc biển (dữ kiện loại H; VLM không được đổi) | Acc theo biển 0,80 / 0,80, so với detector 0,73 / 0,64; macro-F1 0,79 / 0,78, so với 0,68 / 0,73 | Xong |
 | P3. Điểm đi ngang | Frame xe đi ngang chân cột | Frame cuối của track + độ lệch; độ lệch = median trên train | 29 frame đi ngang do người gán ở train | `t_pass` của mốc biển | Sai số median 5 / 9 frame (0,2 / 0,4 s) | Xong |
 | P4. Ứng viên nút giao | Các thời điểm có thể là nút giao | Heuristic trên P0 (vạch qua đường ≥ 0,02, hoặc mặt đường chạm mép trái/phải ≥ 0,5; gộp 3 s). Đã thử bộ học được (gradient boosting): overfit, thua heuristic | Nhãn tự sinh từ vùng: dương = điểm kết thúc, âm = bên trong vùng | Danh sách ứng viên có id (`J7`), mỗi ứng viên 3 frame và gợi ý ("có vạch qua đường", "khoảng mở bên hông") | Độ phủ điểm kết thúc trong ±3 s: 0,85 / 1,00, với khoảng 9,3 ứng viên mỗi phút | Xong (đổi vai trò 29/11) |
-| P5. Loại biển phụ | Có / không, loại | Chưa làm | star092304 biển phụ + 111 crop streetview | Loại kèm crop | — | **Chưa làm** |
+| P5. Biển phụ: loại + OCR nháp | Có / không và loại (S.508 giờ, S.505a loại xe, S.501 khoảng cách, S.503 hướng, S.509 chữ); OCR đọc chữ làm **bản nháp** cho VLM | yolo11s-cls imgsz 160, 40 epoch; OCR VietOCR (pretrained, rồi fine-tune) | star092304: 2.772 crop, chia theo nhóm nội dung; streetview: 111 crop Nhân duyệt (chỉ dùng đánh giá), cắt lại bằng chính hàm của pipeline | Loại kèm xác suất; "OCR đọc: '…' (độ tin cậy)" → VLM xác nhận / sửa; ontology kiểm tra biển phụ có hợp lệ với mã biển | — | Code xong (`perception_plates.py`), chờ GPU |
+| P7. Giao thông hỗn hợp | Phát hiện + theo vết xe máy, ô tô, buýt, tải, người | YOLO11-m COCO + ByteTrack, mỗi 2 frame, imgsz 960 (không fine-tune) | — | Nối mốc biển bị xe che; loại xe mà luật áp dụng; bộ perception "giao thông" cho hub | — | Code xong (`perception_vehicles.py`), đã xếp hàng GPU1 |
 | P6. Hình học "áp cho đường mình" | Vị trí, quỹ đạo của biển trong ảnh | Tính trực tiếp từ track (không train) | — | Đưa vào latent hub (12 số hình học) | Chưa đo AUC riêng | Một phần |
 
 **Ghi chú về setup train.** goal.md gợi ý học cách setup của unsloth và các paper. Hiện P2 dùng setup mặc định đã kiểm chứng của ultralytics (AdamW tự chọn lr, augmentation mặc định). LoRA của latent hub dùng transformers + peft thay vì unsloth, vì cần hook vào lớp embedding (xem §4). **Chưa** dò siêu tham số.
@@ -71,6 +73,9 @@ Code: `experiments/verdict/run_vlm_perception.py`, phiên bản v3.
 | v3 | Thêm logprob và gợi ý perception | Đang chạy |
 
 ## 4. Latent hub (kênh latent, thí nghiệm 3)
+
+> **Cập nhật 29/11:** theo yêu cầu dùng encoder thay cho MLP nhỏ, đã tổng hợp tài liệu ở [LATENT_HUB_RESEARCH.md](LATENT_HUB_RESEARCH.md). Thiết kế **v2**: mỗi bộ perception = token phần tử → encoder 2 lớp (d = 256) → K query cross-attention → Linear + LayerNorm + cổng; giữ token MLP tóm tắt của v1. Train 2 stage: căn chỉnh hub, rồi LoRA. Có 9 đối chứng, trong đó quan trọng nhất là "đầu ra perception viết thành chữ" và "xáo đặc trưng". Bảng dưới là **v1** (MLP), giữ lại để so với v2 cùng K.
+
 
 Code: `experiments/verdict/latent_hub.py`. **Trạng thái:** code xong, chưa build dữ liệu và chưa train; bước build bị dừng khi server sập.
 

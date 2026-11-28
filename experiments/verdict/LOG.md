@@ -85,3 +85,17 @@ Mỗi dòng ghi một việc đã làm thật: ngày, id việc trong [PLAN.md](
   - **Quy tắc từ giờ (theo chỉ đạo):** tối đa 2 job, mỗi GPU một job, chạy tuần tự qua hàng đợi `~/projects/verdict_x/gpuq.sh <gpu>`. Lệnh ở `queue_gpu<g>.txt`, lịch sử ở `done_gpu<g>.txt`, log ở `logs/`. Biến môi trường chung: `MAX_JOBS=2` (giới hạn biên dịch song song), `VLLM_USE_FLASHINFER_SAMPLER=0`, `CUDA_HOME` trỏ vào env.
   - Đã xếp hàng: GPU0 chạy v3 4B val; GPU1 chạy 27B "VLM đơn" không ontology, val.
 - **[doc]** Viết `experiments/verdict/DESIGN.md` theo yêu cầu trong goal.md: toàn bộ nguồn dữ liệu kèm số lượng và cách chia; từng bộ perception (nhiệm vụ, model, setup train, dữ liệu, cách cung cấp cho VLM, kết quả); cách VLM xử lý gói bằng chứng; thiết kế latent hub và đối chứng text + LoRA; danh sách thí nghiệm kèm trạng thái. PLAN.md trỏ tới DESIGN.md.
+- **[X2 v3, Qwen3.5-4B, val]**
+  - Bộ xác nhận nút giao: balanced accuracy theo ngưỡng 0,1 → 0,593; 0,2 → 0,682; 0,3 → 0,591.
+  - Zone IoU đầu–cuối theo ngưỡng: 0,1 → 0,398; **0,15 → 0,497**; 0,2 → 0,488; 0,3 → 0,334.
+  - **Chốt ngưỡng 0,15 (chọn trên val):** IoU đầu–cuối 0,50, đúng ở IoU ≥ 0,5 là 0,57, kết thúc sớm 0,06, "áp cho đường mình" BA 1,00. So với "Perception + luật": 0,49 / 0,48 / 0,21 / 0,50.
+  - Test của VERDICT để tới khi khóa phương pháp (sắp thêm P5, P7, latent hub); test của "VLM đơn" chạy ngay vì không có gì để chỉnh.
+- **[X1, 27B]** Lỗi link `cannot find -lcuda` → cài `cuda-driver-dev`, `LIBRARY_PATH=$CONDA_PREFIX/lib/stubs` (đã thêm vào `gpuq.sh`).
+- **Hàng đợi:**
+  - GPU0: VLM đơn 4B / 9B × không / có ontology trên test.
+  - GPU1: 27B không / có ontology trên val, rồi P7.
+- **[yêu cầu 29/11] Việc mới:**
+  - (1) Dùng RoadBuddy: 24 clip có nhãn đưa vào train; 1.490 QA (549 clip) làm dữ liệu phụ cho LoRA và stage 1 của hub. Đã tải `qa.json`.
+  - (2) P5 biển phụ + OCR làm bản nháp cho VLM: `perception_plates.py` (loại biển phụ); OCR viết sau.
+  - (3) P7 giao thông hỗn hợp: `perception_vehicles.py`.
+  - (4) Latent hub dùng encoder: research xong → `LATENT_HUB_RESEARCH.md` (thiết kế v2, train 2 stage, 9 đối chứng).
