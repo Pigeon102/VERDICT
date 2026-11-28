@@ -47,7 +47,7 @@ def probe_videos(cfg: Mapping[str, Any], root: str = ".") -> Dict[str, Tuple[flo
     import cv2
     meta = {}
     for d in cfg["video_dirs"]:
-        for p in glob.glob(os.path.join(root, d, "MOVI*.mp4")):
+        for p in glob.glob(os.path.join(root, d, "*.mp4")):
             cap = cv2.VideoCapture(p)
             meta[os.path.basename(p)[:-4]] = (float(cap.get(cv2.CAP_PROP_FPS)), int(cap.get(cv2.CAP_PROP_FRAME_COUNT)))
             cap.release()
