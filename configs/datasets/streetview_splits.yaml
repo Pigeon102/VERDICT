@@ -1,0 +1,11 @@
+# Train / val / test split of the streetview drive (experiments/verdict/PLAN.md §2, task D2).
+# Contiguous stretches of the drive, so that no sign or road stretch is shared between splits.
+# Tuning only on val; test is read once per frozen method. RoadBuddy clips go to train only (licence: not a test set).
+train: [MOVI1536, MOVI1537, MOVI1538, MOVI1539, MOVI1540, MOVI1541, MOVI1542, MOVI1543, MOVI1544, MOVI1545, MOVI1546,
+        MOVI1547, MOVI1548, MOVI1549, MOVI1550, MOVI1551, MOVI1552, MOVI1553, MOVI1554, MOVI1555, MOVI1556, MOVI1557,
+        MOVI1558, MOVI1559, MOVI1561, MOVI1562, MOVI1563, MOVI1565, MOVI1566, MOVI1567, MOVI1568, MOVI1569, MOVI1570,
+        MOVI1571]
+val: [MOVI1572, MOVI1573, MOVI1574, MOVI1575, MOVI1576, MOVI1577, MOVI1578, MOVI1579]
+test: [MOVI1580, MOVI1581, MOVI1582, MOVI1583, MOVI1584, MOVI1585, MOVI1586, MOVI1587, MOVI1588, MOVI1589, MOVI1590,
+       MOVI1591, MOVI1592, MOVI1593, MOVI1594, MOVI1595, MOVI1596, MOVI1597, MOVI1598]
+# A zone that starts in one split and ends in the next belongs to the split of its sign (pass point).
