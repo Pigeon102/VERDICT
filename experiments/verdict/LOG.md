@@ -30,3 +30,9 @@ Mỗi dòng ghi một việc đã làm thật: ngày, id việc trong [PLAN.md](
   - `scripts/verdict_gold_relations.py` → `experiments/verdict/gold_relations.json`: 59 quan hệ, gồm 45 chồng lấp và 14 bổ sung, **0 bác bỏ**. Theo tập: train 19 / 11, val 11 / 1, test 15 / 2. Metric quan hệ trên test mỏng (chỉ 2 ca bổ sung) và không có ca bác bỏ để đo; paper phải ghi rõ.
   - Mẫu 16 cặp cho người kiểm: `experiments/verdict/relations_check.csv` (chưa ai kiểm).
   - Phát hiện: cả 60 mục ontology đều `verified: false` (chưa đối chiếu văn bản QCVN). Cần Nhân kiểm ít nhất P.102, P.127, P.130, P.131a trước khi viết claim C2.
+- **[S0]** Xong.
+  - Env `verdict` trên server: vLLM 0.34.0, torch 2.14 + cu130, clingo, ultralytics.
+  - Code đồng bộ bằng `sync_code.sh` (bundle); server đang ở commit a267880.
+  - `pytest` trên server: 212 pass, 5 skip.
+  - Smoke vLLM Qwen3.5-4B trên 1 frame MOVI1569 f2440: trả lời đúng 2 đĩa cấm đỗ và biển xanh phân làn; nạp model 286 s (lần đầu), sinh 0,7 s. Lưu ý: script vLLM phải có khối `if __name__ == "__main__"` (engine dùng spawn).
+  - Đang chạy nền: tải Qwen3.5-9B và Qwen3.8-27B-NVFP4 (`dl_models.log`), dataset detector star092304 (`dl_d1.log`), upload video (40/191 file).
