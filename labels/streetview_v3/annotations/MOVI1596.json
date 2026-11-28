@@ -13,8 +13,8 @@
   {
    "id": "r1",
    "sign": "P.102",
-   "sign_frame": 1308,
-   "frame_start": 1312,
+   "sign_frame": 1280,
+   "frame_start": 1340,
    "start_before_clip": false,
    "frame_end": null,
    "end_open": false,
@@ -36,10 +36,33 @@
    },
    "label_source": "sonnet-proposal (needs human check)",
    "pass_frame_leave_image": 1312,
-   "pass_source": "leave_image",
+   "pass_source": "model",
    "pole": "pMed1",
    "position": "top",
-   "side": "median"
+   "side": "median",
+   "corrections_applied": [
+    {
+     "field": "frame_start",
+     "old": 1312,
+     "new": 1340,
+     "source": "inventory E4",
+     "why": "P.102 pass frame was 'leave image' only 4 frames after sign_frame; pole base gone by f1350"
+    },
+    {
+     "field": "pass_source",
+     "old": "leave_image",
+     "new": "model",
+     "source": "inventory E4",
+     "why": "P.102 pass frame was 'leave image' only 4 frames after sign_frame; pole base gone by f1350"
+    },
+    {
+     "field": "sign_frame",
+     "old": 1308,
+     "new": 1280,
+     "source": "inventory E4",
+     "why": "clearest view"
+    }
+   ]
   },
   {
    "id": "r3",

@@ -45,7 +45,7 @@
   {
    "id": "r2",
    "sign": "P.130",
-   "sign_frame": 1572,
+   "sign_frame": 1552,
    "frame_start": 1583,
    "start_before_clip": false,
    "frame_end": null,
@@ -78,12 +78,21 @@
    "pass_source": "human",
    "pole": "p4",
    "position": "2nd",
-   "side": "median"
+   "side": "median",
+   "corrections_applied": [
+    {
+     "field": "sign_frame",
+     "old": 1572,
+     "new": 1552,
+     "source": "inventory E2",
+     "why": "clearest view; old frame is when the sign leaves the image"
+    }
+   ]
   },
   {
    "id": "r3",
    "sign": "P.130",
-   "sign_frame": 2364,
+   "sign_frame": 2448,
    "frame_start": 2483,
    "start_before_clip": false,
    "frame_end": null,
@@ -122,7 +131,16 @@
    },
    "pole": "p6",
    "position": "3rd",
-   "side": "right"
+   "side": "right",
+   "corrections_applied": [
+    {
+     "field": "sign_frame",
+     "old": 2364,
+     "new": 2448,
+     "source": "inventory E2",
+     "why": "pole not visible at the old frame"
+    }
+   ]
   },
   {
    "id": "s1",

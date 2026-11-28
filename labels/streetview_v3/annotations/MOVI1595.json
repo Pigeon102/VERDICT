@@ -13,7 +13,7 @@
   {
    "id": "r1",
    "sign": "P.102",
-   "sign_frame": 666,
+   "sign_frame": 848,
    "frame_start": 892,
    "start_before_clip": false,
    "frame_end": null,
@@ -39,7 +39,16 @@
    "pass_source": "leave_image",
    "pole": "pMedA",
    "position": "top",
-   "side": "median"
+   "side": "median",
+   "corrections_applied": [
+    {
+     "field": "sign_frame",
+     "old": 666,
+     "new": 848,
+     "source": "inventory E4",
+     "why": "old frame is the first sighting"
+    }
+   ]
   },
   {
    "id": "r2",

@@ -44,7 +44,7 @@
   {
    "id": "r3",
    "sign": "P.131a",
-   "sign_frame": 750,
+   "sign_frame": 730,
    "frame_start": 783,
    "start_before_clip": false,
    "frame_end": 1135,
@@ -77,7 +77,16 @@
    "pass_source": "human",
    "pole": "p1",
    "position": "top",
-   "side": "right"
+   "side": "right",
+   "corrections_applied": [
+    {
+     "field": "sign_frame",
+     "old": 750,
+     "new": 730,
+     "source": "inventory E2",
+     "why": "clearest view"
+    }
+   ]
   },
   {
    "id": "m1",

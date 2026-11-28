@@ -195,7 +195,13 @@
    "frame_end": null,
    "end_open": false,
    "end_reason": null,
-   "end": null,
+   "end": {
+    "clip": "MOVI1585",
+    "frame": 3965,
+    "reason": "intersection",
+    "confidence": "medium",
+    "evidence": "inventory E3: cross street at f3930-3965"
+   },
    "supplements": [],
    "lane_scope": [
     "ALL"
@@ -233,7 +239,22 @@
    },
    "pole": "p11",
    "position": "top",
-   "side": "right"
+   "side": "right",
+   "corrections_applied": [
+    {
+     "field": "end",
+     "old": null,
+     "new": {
+      "clip": "MOVI1585",
+      "frame": 3965,
+      "reason": "intersection",
+      "confidence": "medium",
+      "evidence": "inventory E3: cross street at f3930-3965"
+     },
+     "source": "inventory E3",
+     "why": "end was missing; next cross street (applies is 'unsure', not scored)"
+    }
+   ]
   },
   {
    "id": "s1",
