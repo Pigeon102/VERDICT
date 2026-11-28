@@ -683,6 +683,24 @@
     "verdict.validator.validate"
    ]
   },
+  "verdict.sv.vlm_window": {
+   "path": "src/verdict/sv/vlm_window.py",
+   "kind": "module",
+   "summary": "Experiment \"VLM alone\" (experiments/verdict/PLAN.md §6, #1): a VLM watches the drive window by window.",
+   "imports": [],
+   "defines": [
+    "ontology_rules",
+    "system_prompt",
+    "State",
+    "parse_json",
+    "update",
+    "preds_no_ontology",
+    "asp_facts",
+    "preds_from_asp",
+    "window_plan"
+   ],
+   "imported_by": []
+  },
   "verdict.utils.cache": {
    "path": "src/verdict/utils/cache.py",
    "kind": "module",
