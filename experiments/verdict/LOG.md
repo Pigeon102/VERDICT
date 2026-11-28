@@ -225,3 +225,4 @@ Mỗi dòng ghi một việc đã làm thật: ngày, id việc trong [PLAN.md](
   - Có test: token chỉ chèn ở placeholder; cổng 0 thì đầu ra không đổi. Toàn bộ 227 test pass.
   - Xếp hàng: `hub_v3_rb2` (không chưng cất) lên đầu GPU0 để sớm phát hiện lỗi khi chạy thật; `hub_v3d_rb2` (có chưng cất) ở GPU1, chờ model thầy `hub_serial2_rb2`.
   - So kênh bằng AUROC / NLL nút giao (theo từng ứng viên) cộng paired bootstrap; Zone IoU là phụ. Nếu v3 có tín hiệu trên val thì chạy thêm seed, rồi test một lần.
+- **[C3 v3, lỗi 1]** `hub_v3_rb2` lỗi sau 18 s: CheckpointError, vì token bị xóa trước backward nên lúc gradient checkpointing tính lại thiếu bước chèn ở các lớp. Sửa: giữ token tới lời gọi kế tiếp. Đã xếp lại lên đầu GPU0.
