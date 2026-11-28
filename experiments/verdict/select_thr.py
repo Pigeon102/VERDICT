@@ -1,0 +1,78 @@
+"""Per-run threshold for P(intersection), chosen on VAL, then applied unchanged to test (AUDIT B4).
+
+A fixed threshold is wrong across models: LoRA-tuned models are far more confident than the zero-shot model
+(0.15 was chosen for zero-shot v3; on hub_enc_rb it calls every candidate an intersection). Criterion: balanced accuracy
+of the junction verdicts against the gold-derived candidate labels on val (35 labelled candidates; more stable than
+Zone IoU on 23 zones, and not the final metric). Ties -> the higher threshold.
+
+    python experiments/verdict/select_thr.py --run hub_text_rb2      # reads results/verdict/<run>_val/
+Writes results/verdict/<run>_val/thr.json {"thr", "grid"} and re-assembles <run>_val/preds.json at that threshold.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import sys
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+sys.path.insert(0, os.path.join(ROOT, "src"))
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+sys.path.insert(0, os.path.dirname(__file__))
+
+from junction_check import labels_for  # noqa: E402
+from score import golds_for  # noqa: E402
+
+GRID = [0.05, 0.1, 0.15, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 0.95]
+
+
+def reassemble(d, events, cands, thr):
+    import run_vlm_perception as RV
+    from verdict.sv import vlm_window as W
+    sign_forms = {}
+    for l in open(os.path.join(d, "raw_sign.jsonl")):
+        r = json.loads(l)
+        sign_forms[r["id"]] = W.parse_json(r["answer"]) or {}
+    pint = {json.loads(l)["id"]: json.loads(l)["p"] for l in open(os.path.join(d, "raw_junction.jsonl"))}
+    preds = RV.assemble(events, sign_forms, RV.junction_events(cands, pint, thr), d)
+    json.dump(preds, open(os.path.join(d, "preds.json"), "w"), indent=1)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--run", required=True, help="run name; reads <run>_val (or the run dir itself with --dir)")
+    ap.add_argument("--dir", default=None)
+    ap.add_argument("--hub_packets", default="results/verdict/hub/val/packets.json")
+    ap.add_argument("--apply_test", default=None, help="test run dir: re-assemble it with the threshold chosen on val")
+    a = ap.parse_args()
+    if a.apply_test:
+        d = a.dir or os.path.join("results/verdict", f"{a.run}_val")
+        thr = json.load(open(os.path.join(d, "thr.json")))["thr"]
+        pk = json.load(open("results/verdict/hub/test/packets.json"))
+        reassemble(a.apply_test, pk["events"], pk["junction_candidates"], thr)
+        json.dump({"thr": thr, "chosen_on": d}, open(os.path.join(a.apply_test, "thr.json"), "w"), indent=1)
+        print(a.apply_test, "re-assembled at val threshold", thr)
+        return
+    d = a.dir or os.path.join("results/verdict", f"{a.run}_val")
+    pk = json.load(open(a.hub_packets))
+    cands = pk["junction_candidates"]
+    pint = {json.loads(l)["id"]: json.loads(l)["p"].get("intersection", 0.0)
+            for l in open(os.path.join(d, "raw_junction.jsonl"))}
+    zone, *_ = golds_for("val")
+    lab = labels_for(cands, zone)
+    pos = [k for k, v in lab.items() if v == "intersection"]
+    neg = [k for k, v in lab.items() if v == "not"]
+    grid = {}
+    for t in GRID:
+        tpr = sum(pint.get(k, 0) >= t for k in pos) / len(pos)
+        tnr = sum(pint.get(k, 0) < t for k in neg) / len(neg)
+        grid[t] = round((tpr + tnr) / 2, 4)
+    best = max(GRID, key=lambda t: (grid[t], t))
+    json.dump({"thr": best, "criterion": "junction balanced accuracy on val", "grid": grid},
+              open(os.path.join(d, "thr.json"), "w"), indent=1)
+    reassemble(d, pk["events"], cands, best)
+    print(a.run, "thr", best, "BA", grid[best])
+
+
+if __name__ == "__main__":
+    main()
