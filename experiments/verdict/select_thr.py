@@ -44,7 +44,30 @@ def main():
     ap.add_argument("--dir", default=None)
     ap.add_argument("--hub_packets", default="results/verdict/hub/val/packets.json")
     ap.add_argument("--apply_test", default=None, help="test run dir: re-assemble it with the threshold chosen on val")
+    ap.add_argument("--mode", choices=["val", "prior"], default="val",
+                    help="prior = label-free: threshold at the quantile that calls the TRAIN intersection rate of this "
+                         "run's own candidates (primary protocol from 29/11, chosen before any final hub test result)")
+    ap.add_argument("--dir_any", default=None, help="with --mode prior: the run dir to re-assemble (val or test)")
     a = ap.parse_args()
+    if a.mode == "prior":
+        d = a.dir_any
+        tr = [json.loads(l) for l in open("results/verdict/hub/train/samples.jsonl")]
+        lab = [s["target"] for s in tr if s["kind"] == "junction" and s["target"] is not None]
+        rate = sum(t == "intersection" for t in lab) / len(lab)
+        ps = sorted((json.loads(l)["p"].get("intersection", 0.0) for l in open(os.path.join(d, "raw_junction.jsonl"))),
+                    reverse=True)
+        k = max(1, int(round(rate * len(ps))))
+        thr = ps[k - 1]
+        split = "test" if d.rstrip("/").endswith(("_test", "_test_v3")) else "val"
+        own = os.path.join(d, "packets.json")
+        pk = json.load(open(own))
+        if "events" not in pk:
+            pk = json.load(open(f"results/verdict/hub/{split}/packets.json"))
+        reassemble(d, pk["events"], pk["junction_candidates"], thr)
+        json.dump({"thr": thr, "mode": "prior", "train_rate": round(rate, 4), "k": k, "n": len(ps)},
+                  open(os.path.join(d, "thr.json"), "w"), indent=1)
+        print(d, "prior-matched thr", round(thr, 4), "rate", round(rate, 3), f"{k}/{len(ps)}")
+        return
     if a.apply_test:
         d = a.dir or os.path.join("results/verdict", f"{a.run}_val")
         thr = json.load(open(os.path.join(d, "thr.json")))["thr"]

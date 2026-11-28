@@ -211,3 +211,9 @@ Mỗi dòng ghi một việc đã làm thật: ngày, id việc trong [PLAN.md](
   - **"Áp cho đường mình" chỉ dùng đặc trưng:** BA test 0,923; thêm embedding crop: 0,930 (+0,007) → embedding gần như không thêm thông tin, không đưa vào kênh latent.
   - **Hệ quả cho quy trình:** val (35 ứng viên, 23 vùng) quá nhỏ để chọn tham số đáng tin; ngưỡng P(intersection) chọn trên val có cùng rủi ro. **Đề xuất:** chọn ngưỡng và w bằng cross-validation theo cụm clip trên train + val gộp; test giữ nguyên. Cần áp như nhau cho mọi phương pháp.
   - **Hệ quả cho latent v3:** đưa đặc trưng segmentation vào sâu trong LLM có nguy cơ học theo tín hiệu overfit → bắt buộc có dropout đặc trưng và đối chứng xáo đặc trưng.
+- **[quy trình chọn ngưỡng, chốt 29/11, TRƯỚC khi xem kết quả test của các run hub chính thức]**
+  - **Quy trình chính = khớp tỉ lệ nền** (`select_thr.py --mode prior --dir_any <run dir>`): ngưỡng là phân vị của P(intersection) trên chính các ứng viên của run, sao cho tỉ lệ được gọi là nút giao bằng tỉ lệ nút giao của train (0,22). **Không dùng nhãn val hay test.**
+  - Lý do: val quá nhỏ (35 ứng viên), lựa chọn trên val bị overfit (bằng chứng: late fusion và bộ phân loại đặc trưng).
+  - Quy trình "chọn trên val" vẫn được báo song song.
+  - Kiểm tra hợp lý trên val: zero-shot v3 0,153 (chọn trên val: 0,15), IoU 0,497; hub_text_rb2 0,706 (chọn trên val: 0,6), IoU 0,505; hub_mlp_rb2 0,562 (chọn trên val: 0,4), IoU 0,508.
+  - **Bước bắt buộc trước `make_tables.py`:** chạy `select_thr --mode prior` cho mọi thư mục `*_val` / `*_test` của kênh VLM + perception.
