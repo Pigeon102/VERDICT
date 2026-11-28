@@ -42,6 +42,7 @@ def reader(weights):
 
 
 DET = None
+MIN_LINE_P = 0.0          # lines read with a lower VietOCR probability are dropped (threshold chosen on val)
 
 
 def read(pred, img):
@@ -54,7 +55,7 @@ def read(pred, img):
             continue
         crop = img[y0:y1, x0:x1]
         t, p = pred.predict(Image.fromarray(cv2.cvtColor(crop, cv2.COLOR_BGR2RGB)), return_prob=True)
-        if t.strip():
+        if t.strip() and float(p) >= MIN_LINE_P:
             texts.append(t.strip()); probs.append(float(p))
     return " / ".join(texts), (float(np.mean(probs)) if probs else 0.0)
 
@@ -89,7 +90,7 @@ def evaluate(a):
         sx1, sy1, sx2, sy2 = c["sign_box"]
         px1, py1, px2, py2 = c["plate_box"]
         x1, x2 = max(0, min(sx1, px1) - 4), min(im.shape[1], max(sx2, px2) + 4)
-        y1, y2 = max(0, sy2), min(im.shape[0], py2 + 4)
+        y1, y2 = max(0, sy2), min(im.shape[0], py2 + 2)     # v2: stop at the plate box bottom
         if y2 - y1 < 6:
             continue
         crop = cv2.resize(im[y1:y2, x1:x2], None, fx=3, fy=3, interpolation=cv2.INTER_CUBIC)
@@ -102,7 +103,8 @@ def evaluate(a):
            "exact_per_crop": round(float(np.mean([o["cer"] == 0 for o in out])), 4) if out else None,
            "cer_per_text": round(float(np.mean([np.mean(v) for v in by_text.values()])), 4) if by_text else None}
     os.makedirs("results/verdict/perception", exist_ok=True)
-    json.dump({"summary": res, "rows": out}, open(f"results/verdict/perception/ocr_{a.split}.json", "w"),
+    res["min_line_p"] = MIN_LINE_P
+    json.dump({"summary": res, "rows": out}, open(f"results/verdict/perception/ocr_{a.split}_p{MIN_LINE_P}.json", "w"),
               ensure_ascii=False, indent=1)
     print(json.dumps(res, ensure_ascii=False))
 
@@ -144,8 +146,10 @@ def main():
     ap.add_argument("--weights", required=True)
     ap.add_argument("--split", default="test")
     ap.add_argument("--det", default="../verdict_x/ppv6/small_det_inference.onnx", help="PP-OCRv6 small det ONNX")
+    ap.add_argument("--min_line_p", type=float, default=0.0)
     a = ap.parse_args()
-    global DET
+    global DET, MIN_LINE_P
+    MIN_LINE_P = a.min_line_p
     from verdict.perception.ocr_det import TextDetector
     DET = TextDetector(a.det)
     evaluate(a) if a.cmd == "eval" else drafts(a)
