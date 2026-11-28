@@ -2,6 +2,8 @@
 
     python scripts/sv_bench.py events      # detector tracks -> results/streetview/bench/sign_events.json
     python scripts/sv_bench.py z0          # Z0 predictions (zone = while the sign is visible)
+    python scripts/sv_bench.py z1          # Z1: pass -> next junction event (scripts/sv_junctions.py), every sign
+    python scripts/sv_bench.py b0          # B0: Z1 + QCVN rules (P.102 has no zone), no VLM
     python scripts/sv_bench.py score M...  # score results/streetview/bench/pred_<M>.json for each method M
 
 Sign events (shared by every method that uses perception):
@@ -90,6 +92,39 @@ def cmd_z0(a):
     print(len(preds), "Z0 predictions")
 
 
+def _next_junction(chain, t, junc, after=1.0):
+    nxt = [e["t"] for e in junc if e["chain"] == chain and e["t"] > t + after]
+    return min(nxt) if nxt else None
+
+
+def _zone_preds(rules):
+    ev = json.load(open(os.path.join(OUT, "sign_events.json")))
+    junc = json.load(open(os.path.join(OUT, "junction_events.json")))
+    preds = []
+    for e in ev:
+        p = {"clip_id": e["chain"], "sign": e["code"], "start_s": e["pass_t"], "confidence": e["score"]}
+        if rules and e["code"] == "P.102":            # QCVN: road_entry sign, no zone along ego's road
+            preds.append({**p, "zone": None, "end_type": "road_entry"})
+            continue
+        t1 = _next_junction(e["chain"], e["pass_t"], junc)
+        preds.append({**p, "zone": [e["pass_t"], t1], "end_type": "intersection" if t1 is not None else "open"})
+    return preds
+
+
+def cmd_z1(a):
+    """Z1: every detected sign opens a zone from the pass to the next junction event (no sign semantics)."""
+    preds = _zone_preds(rules=False)
+    json.dump(preds, open(os.path.join(OUT, "pred_Z1.json"), "w"), indent=0)
+    print(len(preds), "Z1 predictions")
+
+
+def cmd_b0(a):
+    """B0: perception + QCVN rules, no VLM: P.102 has no zone; segment signs run from the pass to the next junction."""
+    preds = _zone_preds(rules=True)
+    json.dump(preds, open(os.path.join(OUT, "pred_B0.json"), "w"), indent=0)
+    print(len(preds), "B0 predictions")
+
+
 def drop_ignored(preds, ignore):
     return [p for p in preds if not any(p["clip_id"] == g["clip_id"] and p.get("sign") == g["sign"]
                                         and abs(p["start_s"] - g["start_s"]) <= GATE_S for g in ignore)]
@@ -118,10 +153,10 @@ def main():
     sub = ap.add_subparsers(dest="cmd", required=True)
     e = sub.add_parser("events"); e.add_argument("--dets", default="results/streetview/dets_gpu")
     e.add_argument("--min_score", type=float, default=0.25)
-    sub.add_parser("z0")
+    sub.add_parser("z0"); sub.add_parser("z1"); sub.add_parser("b0")
     s = sub.add_parser("score"); s.add_argument("methods", nargs="+"); s.add_argument("--keep_p102", action="store_true")
     a = ap.parse_args()
-    {"events": cmd_events, "z0": cmd_z0, "score": cmd_score}[a.cmd](a)
+    {"events": cmd_events, "z0": cmd_z0, "z1": cmd_z1, "b0": cmd_b0, "score": cmd_score}[a.cmd](a)
 
 
 if __name__ == "__main__":
