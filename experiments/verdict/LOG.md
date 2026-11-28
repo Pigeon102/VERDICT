@@ -142,3 +142,11 @@ Mỗi dòng ghi một việc đã làm thật: ngày, id việc trong [PLAN.md](
   - GPU0: 9B có ontology trên test → P5 v2 → OCR (eval test/val + bản nháp) → perception RoadBuddy + build → hub `text` → hub `latent` encoder → `text_serial` (cả 3 đều `--with_rb`).
   - GPU1: 27B không / có ontology trên test → P7 → hub `latent` MLP (`--with_rb`).
   - `hub_text_s0` (không RoadBuddy) để chạy nốt làm bước kiểm tra pipeline train; không đưa vào bảng.
+- **[X1, 9B có ontology, test]** Lỗi lần 2: `KeyError: 'AVIF'` (vietocr đã hạ Pillow xuống 10.2). Đã nâng Pillow lên 13.0 (avif có); vietocr và vLLM import được. Xếp lại lần 3.
+- **[P5 v2]** star092304 test: loại đúng 0,945, có/không đúng 0,970 (n = 364). **Streetview test: loại đúng 0,435, có/không đúng 0,848** (n = 46; v1: 0,26 / 0,28).
+  - Lỗi còn lại: biển phụ giờ (S.508) → loại xe (S.505a) 10/26; ở 720p chữ không đọc được.
+  - Tiêu chí ≥ 0,7 cho loại biển phụ: **chưa đạt**. Có/không thì dùng được.
+- **[X3 pilot] `hub_text_s0`** (LoRA kênh văn bản, chưa có RoadBuddy, 194 form): dừng sớm, loss val tốt nhất 0,138 ở epoch 4.
+  - Val: Zone IoU đầu–cuối **0,535**, đúng ở IoU ≥ 0,5 là 0,565, trong ±3 s 0,556, sớm 0,222, "áp cho đường mình" BA 1,00.
+  - Xác nhận nút giao: BA **0,756** (recall 0,64, specificity 0,88), so với zero-shot v3 là 0,682.
+  - So với "Perception + luật" (0,49) và zero-shot v3 (0,50). Đây là pilot để kiểm pipeline, không đưa vào bảng; bảng dùng các run `*_rb`.
