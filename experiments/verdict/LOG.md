@@ -205,3 +205,9 @@ Mỗi dòng ghi một việc đã làm thật: ngày, id việc trong [PLAN.md](
   - (2) "Áp cho đường mình" đã 1,00 ở mọi kênh → so kênh bằng **AUROC / NLL của xác nhận nút giao**, Zone IoU chỉ là phụ.
   - (3) Qwen3.5-4B chỉ có 8/32 lớp full attention (còn lại là Gated DeltaNet) → đề xuất chèn ở lớp giữa (residual có cổng, khởi tạo 0) và late fusion làm đối chứng.
   - Val AUROC nút giao hiện tại: text LoRA 0,79–0,80, latent 0,70–0,74, zero-shot 0,78 → latent v2 chưa hơn.
+- **[P0 của latent v3] `feature_ceiling.py`** → `feature_ceiling.json`:
+  - **Nút giao chỉ dùng đặc trưng** (logistic C = 0,01, train + RoadBuddy, 109 mẫu): AUROC val **0,91**, test **0,72** → overfit vào val. VLM: LoRA text val 0,79 / test 0,79; zero-shot val 0,78 / test **0,83**. VLM tổng quát hóa tốt hơn hẳn đặc trưng.
+  - **Late fusion** (logit VLM + w · logit đặc trưng, w chọn trên val): val 0,89 nhưng test 0,74 (thấp hơn VLM đơn) → w overfit vào 35 ứng viên của val.
+  - **"Áp cho đường mình" chỉ dùng đặc trưng:** BA test 0,923; thêm embedding crop: 0,930 (+0,007) → embedding gần như không thêm thông tin, không đưa vào kênh latent.
+  - **Hệ quả cho quy trình:** val (35 ứng viên, 23 vùng) quá nhỏ để chọn tham số đáng tin; ngưỡng P(intersection) chọn trên val có cùng rủi ro. **Đề xuất:** chọn ngưỡng và w bằng cross-validation theo cụm clip trên train + val gộp; test giữ nguyên. Cần áp như nhau cho mọi phương pháp.
+  - **Hệ quả cho latent v3:** đưa đặc trưng segmentation vào sâu trong LLM có nguy cơ học theo tín hiệu overfit → bắt buộc có dropout đặc trưng và đối chứng xáo đặc trưng.

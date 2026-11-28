@@ -1,0 +1,49 @@
+{
+ "junction_feature_only": {
+  "model": "logreg C=0.01",
+  "train_n": 109,
+  "val_auroc": 0.9091,
+  "test_auroc": 0.7166
+ },
+ "sign_governs_feature_only": {
+  "train_n": 115,
+  "val_ba": 0.9643,
+  "test_ba": 0.923
+ },
+ "sign_governs_feature_only_with_emb": {
+  "train_n": 115,
+  "val_ba": 1.0,
+  "test_ba": 0.9303
+ },
+ "late_fusion_hub_text_rb2": {
+  "vlm_only_val": 0.7936,
+  "w_on_val": 4.0,
+  "fused_val": 0.8939,
+  "vlm_only_test": 0.7921,
+  "fused_test": 0.7367
+ },
+ "late_fusion_hub_mlp_rb2": {
+  "vlm_only_val": 0.7367,
+  "w_on_val": 4.0,
+  "fused_val": 0.8788,
+  "vlm_only_test": 0.7722,
+  "fused_test": 0.7398
+ },
+ "late_fusion_hub_enc_rb": {
+  "vlm_only_val": 0.714,
+  "w_on_val": 2.0,
+  "fused_val": 0.9015
+ },
+ "late_fusion_hub_text_rb": {
+  "vlm_only_val": 0.7992,
+  "w_on_val": 4.0,
+  "fused_val": 0.8902
+ },
+ "late_fusion_vlm_perc_text_q4b": {
+  "vlm_only_val": 0.7765,
+  "w_on_val": 4.0,
+  "fused_val": 0.9053,
+  "vlm_only_test": 0.8332,
+  "fused_test": 0.7398
+ }
+}
