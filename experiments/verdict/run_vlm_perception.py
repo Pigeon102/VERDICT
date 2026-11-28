@@ -164,6 +164,26 @@ def asp_facts(events, sign_forms, intersections, applies_default=None):
     return facts
 
 
+def assemble(events, sign_forms, conf_events, out, applies_default=None):
+    """Facts -> ASP -> prediction rows, per chain. conf_events: [(id, t, type, chain)] of confirmed junction events."""
+    preds = []
+    for ch in dict.fromkeys(e["chain"] for e in events):
+        evs = [e for e in events if e["chain"] == ch]
+        inter = [(i, t, ty) for i, t, ty, c in conf_events if c == ch]
+        facts = asp_facts(evs, sign_forms, inter, applies_default=applies_default)
+        model = solve(["asp/zone.lp", "asp/relations.lp", "ontology/build/facts.lp"], facts)
+        open(os.path.join(out, f"asp_model_{ch}.txt"), "w").write("\n".join(sorted(model)))
+        state = W.State()
+        for e in evs:
+            g = applies_default or (sign_forms.get(e["id"]) or {}).get("governs_my_road", "unsure")
+            state.regs[e["id"].lower()] = {"code": e["code"], "t_pass": e["pass_t"], "governs": g}
+        for p in W.preds_from_asp(state, ch, model):
+            p["confidence"] = round(next(e["score"] for e in evs if e["id"].lower() == p["rid"]), 3)
+            p["vlm_code"] = (sign_forms.get(p["rid"].upper()) or {}).get("code")
+            preds.append(p)
+    return preds
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--vlm", required=True, help="model id, or 'none' for Perception + rules")
@@ -234,21 +254,7 @@ def main():
         typ = {"intersection": "intersection", "alley": "minor_access"}
         conf_events = [(j["id"], j["t"], typ[verdicts[j["id"]]], j["chain"]) for j in cands
                        if verdicts.get(j["id"]) in typ]
-    preds = []
-    for ch in dict.fromkeys(e["chain"] for e in events):
-        evs = [e for e in events if e["chain"] == ch]
-        inter = [(i, t, ty) for i, t, ty, c in conf_events if c == ch]
-        facts = asp_facts(evs, sign_forms, inter, applies_default="yes" if a.vlm == "none" else None)
-        model = solve(["asp/zone.lp", "asp/relations.lp", "ontology/build/facts.lp"], facts)
-        open(os.path.join(out, f"asp_model_{ch}.txt"), "w").write("\n".join(sorted(model)))
-        state = W.State()
-        for e in evs:
-            g = "yes" if a.vlm == "none" else (sign_forms.get(e["id"]) or {}).get("governs_my_road", "unsure")
-            state.regs[e["id"].lower()] = {"code": e["code"], "t_pass": e["pass_t"], "governs": g}
-        for p in W.preds_from_asp(state, ch, model):
-            p["confidence"] = round(next(e["score"] for e in evs if e["id"].lower() == p["rid"]), 3)
-            p["vlm_code"] = (sign_forms.get(p["rid"].upper()) or {}).get("code")
-            preds.append(p)
+    preds = assemble(events, sign_forms, conf_events, out, applies_default="yes" if a.vlm == "none" else None)
     json.dump(preds, open(os.path.join(out, "preds.json"), "w"), indent=1)
     print("RUN_DONE", len(events), "sign events", len(conf_events), "confirmed events", len(preds), "predictions")
 
