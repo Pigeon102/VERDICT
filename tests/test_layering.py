@@ -8,7 +8,7 @@ LAYER = {
     "perception": 2, "geometry": 2, "events": 2,
     "scene": 3, "packet": 3,
     "mllm": 4, "validator": 4, "reasoning": 4,
-    "pipeline": 5, "eval": 5,
+    "pipeline": 5, "eval": 5, "sv": 5,
 }
 PKG = Path(__file__).resolve().parents[1] / "src" / "verdict"
 
