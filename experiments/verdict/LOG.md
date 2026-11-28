@@ -79,3 +79,8 @@ Mỗi dòng ghi một việc đã làm thật: ngày, id việc trong [PLAN.md](
 - **[X3]** Viết xong `experiments/verdict/latent_hub.py`: projector cho từng bộ perception → soft token qua hook ở lớp embedding; đối chứng text + LoRA cùng dữ liệu và prompt. Đã bắt đầu bước build trên server.
 - **[!]** Khoảng 18:05 UTC server ngừng trả banner SSH (TCP vẫn kết nối được), nhiều khả năng do hết RAM: 27B biên dịch FP4 (ninja + nvcc), vLLM 4B v3 và bước build đọc video chạy cùng lúc. Đang chờ server hồi lại.
   - Bài học: trên server này không chạy song song việc biên dịch kernel với việc khác; giới hạn số job compile (`MAX_JOBS`).
+- **[S0] Sự cố server, đã xử lý** (khoảng 18:05–18:27 UTC).
+  - Nguyên nhân xác nhận: tiến trình `nvcc` của 27B bị OOM-kill (`Killed` trong log), vì chạy cùng lúc với vLLM 4B và bước build. Cả ba job đều hỏng.
+  - Run v3 4B hỏng vì một lý do khác: sau khi cài `nvcc`, flashinfer cố biên dịch kernel sampling và lỗi ở bước link. Sửa bằng `VLLM_USE_FLASHINFER_SAMPLER=0`.
+  - **Quy tắc từ giờ (theo chỉ đạo):** tối đa 2 job, mỗi GPU một job, chạy tuần tự qua hàng đợi `~/projects/verdict_x/gpuq.sh <gpu>`. Lệnh ở `queue_gpu<g>.txt`, lịch sử ở `done_gpu<g>.txt`, log ở `logs/`. Biến môi trường chung: `MAX_JOBS=2` (giới hạn biên dịch song song), `VLLM_USE_FLASHINFER_SAMPLER=0`, `CUDA_HOME` trỏ vào env.
+  - Đã xếp hàng: GPU0 chạy v3 4B val; GPU1 chạy 27B "VLM đơn" không ontology, val.
