@@ -711,6 +711,20 @@
    ],
    "imported_by": []
   },
+  "verdict.sv.hub": {
+   "path": "src/verdict/sv/hub.py",
+   "kind": "module",
+   "summary": "Latent hub v2 (experiments/verdict/LATENT_HUB_RESEARCH.md): perception experts -> soft tokens for the VLM.",
+   "imports": [],
+   "defines": [
+    "n_tokens",
+    "ExpertEncoder",
+    "Hub",
+    "Injector",
+    "serialise"
+   ],
+   "imported_by": []
+  },
   "verdict.sv.vlm_window": {
    "path": "src/verdict/sv/vlm_window.py",
    "kind": "module",

@@ -1,19 +1,18 @@
-"""Experiment "VERDICT, latent channel" and its text control (PLAN.md §6 #3).
+"""Experiment "VERDICT, latent channel" and its controls (PLAN.md §6 #3, LATENT_HUB_RESEARCH.md).
 
-Both variants fine-tune Qwen3.5-4B with LoRA on the SAME train-split forms (targets from the gold labels,
-verdict.sv.forms), with the same prompts and images; the only difference is the channel:
-  text     prompt (JSON packet with ids) + images
-  latent   the same + a "latent hub": per perception expert an MLP projector maps the expert's features to K soft
-           tokens that replace placeholder tokens right after the item's id in the prompt:
-             sign expert      P2 classifier class probabilities + penultimate embedding (mean over crops) + track
-                              geometry (box position / size at first, best, last frame; duration; detector score)
-             junction expert  segmentation features with context at the candidate (perception_junction features)
-Inference writes the same files as run_vlm_perception (raw_sign.jsonl, raw_junction.jsonl with P(intersection)), and the
-zones come from the same assemble() (ASP). Threshold for P(intersection) chosen on val.
+All variants fine-tune Qwen3.5-4B with LoRA on the SAME train forms (gold-derived, verdict.sv.forms), same prompts, same
+images, same hyper-parameters. Channels:
+  text          JSON packet with ids + images (the zero-shot text channel of run_vlm_perception, now with LoRA)
+  text_serial   text + the experts' outputs written as rounded text (verdict.sv.hub.serialise)   <- key control
+  latent        text + hub soft tokens (verdict.sv.hub, encoder or mlp kind)
+Training: stage 1 (latent only): hub alone, LLM + LoRA frozen, on auto-generated feature-caption QA (text only, so
+the answer can only come from the tokens); stage 2: LoRA + hub on the task forms, early stopping on val loss.
+Inference feature modes (latent): normal | null (expert tokens replaced by the learned null) | shuffle (features
+permuted across items) -> controls 5 and 6 of the research note.
 
     python experiments/verdict/latent_hub.py build --split train|val|test
-    python experiments/verdict/latent_hub.py train --variant text|latent --run hub_text_q4b
-    python experiments/verdict/latent_hub.py infer --run hub_text_q4b --split val [--thr 0.5]
+    python experiments/verdict/latent_hub.py train --channel latent --hub encoder --run hub_enc_s0 [--seed 0]
+    python experiments/verdict/latent_hub.py infer --run hub_enc_s0 --split val [--feat normal|null|shuffle]
 """
 from __future__ import annotations
 
@@ -42,13 +41,13 @@ from verdict.eval.streetview import load_config  # noqa: E402
 from verdict.ontology.loader import load_ontology  # noqa: E402
 from verdict.sv import evidence as EV  # noqa: E402
 from verdict.sv import forms as FM  # noqa: E402
+from verdict.sv import hub as H  # noqa: E402
 from verdict.sv import vlm_window as W  # noqa: E402
 
 MODEL = "Qwen/Qwen3.5-4B"
-HUB = "results/verdict/hub"
-PERC = "<|perc|>"
-K_SIGN, K_JUNC = 4, 2
+HUBDIR = "results/verdict/hub"
 CLS_W = "runs/classify/results/verdict/perception/cls/weights/best.pt"
+CLASS_NAMES = ("P.102", "P.127", "P.130", "P.131a", "other")
 SIGN_FORM = ('Fill this form for the sign. Reply with JSON only: {"code": "<P.130|P.131a|P.127|P.102|other>", '
              '"governs_my_road": "<yes|no|unsure>", "evidence": ["<ids>"]}. governs_my_road: does this sign regulate '
              'the carriageway the car is driving on (yes), or a side road, the other direction, a lane the car is not in, '
@@ -63,7 +62,7 @@ def build(split):
     from ultralytics import YOLO
     onto = load_ontology("ontology")
     cfg = load_config("configs/datasets/streetview.yaml")
-    _, (idx, tot) = B._index()
+    _, (idx, _) = B._index()
     clips = yaml.safe_load(open("configs/datasets/streetview_splits.yaml"))[split]
     events = EV.sign_events(idx, clips, "results/streetview/dets_gpu", onto.class_map(), build_tracks)
     codes = json.load(open("results/verdict/perception/event_codes.json"))
@@ -73,60 +72,54 @@ def build(split):
     cands = RV.needed_candidates(events, junc)
     labels = [r for r in sv.load_labels(B.LABELS, idx, {c: onto.extent_kind(c) for c in onto.main_codes()})
               if r["clip"] in set(clips) and r["decision"] == "keep" and r["sign"] in EV.SCOPE]
-    d = os.path.join(HUB, split)
+    d = os.path.join(HUBDIR, split)
     os.makedirs(os.path.join(d, "img"), exist_ok=True)
     vid = RV.Video(cfg)
     frames_idx = json.load(open("results/verdict/frames_2fps/index.json"))
     cls = YOLO(CLS_W)
     emb = {}
-    head = cls.model.model[-1]
-    head.linear.register_forward_hook(lambda m, i, o: emb.__setitem__("x", i[0].detach().cpu().numpy()))
-    samples, sfeat, jfeat = [], {}, {}
-    # sign samples
+    cls.model.model[-1].linear.register_forward_hook(lambda m, i, o: emb.__setitem__("x", i[0].detach().cpu().numpy()))
+    samples, feats = [], {}
     for e in events:
-        parts = RV.sign_images(vid, e)
         paths = []
-        for k, (cap, img) in enumerate(parts):
+        for k, (cap, img) in enumerate(RV.sign_images(vid, e)):
             p = os.path.join(d, "img", f"{e['id']}_{k}.jpg")
             cv2.imwrite(p, img)
             paths.append((cap, p))
-        crops = []
+        probs, embs = [], []
         for f in EV.best_frames(e["boxes"], 4):
             im = vid.frame(e["clip"], f)
-            if im is not None:
-                x1, y1, x2, y2 = e["boxes"][str(f)]
-                crops.append(im[int(y1):int(y2), int(x1):int(x2)])
-        probs, embs = [], []
-        for c in crops:
-            r = cls.predict(c, imgsz=128, verbose=False)[0]
-            probs.append(r.probs.data.cpu().numpy())
-            embs.append(emb["x"][0])
-        probs = np.mean(probs, 0) if probs else np.zeros(5)
-        embs = np.mean(embs, 0) if embs else np.zeros(1280)
+            if im is None:
+                continue
+            x1, y1, x2, y2 = e["boxes"][str(f)]
+            r = cls.predict(im[int(y1):int(y2), int(x1):int(x2)], imgsz=128, verbose=False)[0]
+            probs.append(r.probs.data.cpu().numpy()); embs.append(emb["x"][0])
         fs = sorted(int(f) for f in e["boxes"])
         geo = []
         for f in (fs[0], EV.best_frames(e["boxes"], 1)[0], fs[-1]):
             x1, y1, x2, y2 = e["boxes"][str(f)]
             geo += [(x1 + x2) / 2 / 1280, (y1 + y2) / 2 / 720, (x2 - x1) / 1280, (y2 - y1) / 720]
         geo += [(e["last_t"] - e["first_t"]) / 10, len(fs) / 50, e["score"]]
-        sfeat[e["id"]] = np.concatenate([probs, embs, np.array(geo)]).astype(np.float32)
+        feats[f"s|{e['id']}|crops"] = np.array(embs if embs else [np.zeros(1280)], dtype=np.float32)
+        feats[f"s|{e['id']}|probs"] = np.mean(probs, 0).astype(np.float32) if probs else np.zeros(5, np.float32)
+        feats[f"s|{e['id']}|geo"] = np.array(geo, dtype=np.float32)
         g = FM.match_event(e, labels)
         target = None
         if g is not None and g["applies"] in ("yes", "no"):
             target = json.dumps({"code": g["sign"], "governs_my_road": g["applies"], "evidence": [e["id"]]})
         samples.append({"kind": "sign", "id": e["id"], "chain": e["chain"], "packet": RV.sign_packet(e),
                         "images": paths, "target": target, "gold_key": g["key"] if g else None})
-    # junction samples
     zone = [r for r in labels if r["zone_kind"] == "segment" and r["applies"] == "yes" and r["end_t"] is not None]
     seg = {}
     for j in cands:
         if j["clip"] not in seg:
             z = np.load(os.path.join(SJ.SEG, j["clip"] + ".npz"))
-            seg[j["clip"]] = (z["frames"], PJ.with_context(PJ.frame_features(z["sem"])))
+            seg[j["clip"]] = (z["frames"], PJ.frame_features(z["sem"]))
         fr, F = seg[j["clip"]]
-        jfeat[j["id"]] = np.concatenate([F[int(np.argmin(np.abs(fr - j["frame"])))],
-                                         [float("crosswalk" in j["cues"]), float("side_opening" in j["cues"])]]
-                                        ).astype(np.float32)
+        i = int(np.argmin(np.abs(fr - j["frame"])))
+        feats[f"j|{j['id']}|seq"] = F[np.clip(np.arange(i - 4, i + 5), 0, len(F) - 1)].astype(np.float32)
+        feats[f"j|{j['id']}|flags"] = np.array([float("crosswalk" in j["cues"]), float("side_opening" in j["cues"])],
+                                               np.float32)
         paths = []
         for k, (lab, img) in enumerate(RV.junction_frames(j, frames_idx, "results/verdict/frames_2fps")):
             p = os.path.join(d, "img", f"{j['id']}_{k}.jpg")
@@ -145,183 +138,247 @@ def build(split):
     with open(os.path.join(d, "samples.jsonl"), "w") as fh:
         for s in samples:
             fh.write(json.dumps(s) + "\n")
-    np.savez(os.path.join(d, "feats.npz"), **{f"s_{k}": v for k, v in sfeat.items()},
-             **{f"j_{k}": v for k, v in jfeat.items()})
+    np.savez(os.path.join(d, "feats.npz"), **feats)
     json.dump({"events": [{k: e[k] for k in ("id", "clip", "chain", "code", "detector_code", "score", "first_f",
                                               "pass_t", "first_t", "last_t")} for e in events],
                "junction_candidates": cands}, open(os.path.join(d, "packets.json"), "w"))
-    n_t = sum(s["target"] is not None for s in samples)
-    print(f"{split}: {len(samples)} samples ({sum(s['kind'] == 'sign' for s in samples)} sign), {n_t} with targets")
+    n_t = Counter_targets(samples)
+    print(f"{split}: {len(samples)} samples, targets {n_t}")
 
 
-# ----------------------------------------------------------------------------------------------- model parts
-def messages(s, onto_rules, latent):
+def Counter_targets(samples):
+    from collections import Counter
+    return dict(Counter((s["kind"], (json.loads(s["target"])["governs_my_road"] if s["kind"] == "sign" else s["target"]))
+                        for s in samples if s["target"] is not None))
+
+
+def load_feats(split):
+    z = np.load(os.path.join(HUBDIR, split, "feats.npz"))
+    out = {}
+    for k in z.files:
+        kind, sid, name = k.split("|")
+        out.setdefault((kind, sid), {})[name] = z[k]
+    return out
+
+
+def item_feat(feats, s):
+    if s["kind"] == "sign":
+        return "sign", feats[("s", s["id"])]
+    return "junction", feats[("j", s["id"])]
+
+
+# ----------------------------------------------------------------------------------------------- prompts
+def messages(s, rules, channel, feat):
     from PIL import Image
+    import run_vlm_perception as RV
+    expert, f = feat
+    extra = []
+    if channel == "latent":
+        extra.append({"type": "text", "text": f"Perception latent ({expert} expert) for {s['id']}: "
+                                              + H.PLACEHOLDER[expert] * H.n_tokens(expert)})
+    elif channel == "text_serial":
+        extra.append({"type": "text", "text": f"Perception ({expert} expert) for {s['id']}: " + H.serialise(expert, f)})
     content = []
     if s["kind"] == "sign":
         content.append({"type": "text", "text": "Evidence packet:\n" + json.dumps(s["packet"])})
-        if latent:
-            content.append({"type": "text", "text": f"Perception latent for {s['id']}: " + PERC * K_SIGN})
+        content += extra
         for cap, p in s["images"]:
             content += [{"type": "text", "text": f"{s['id']}: {cap}"}, {"type": "image", "image": Image.open(p)}]
         content.append({"type": "text", "text": SIGN_FORM})
     else:
-        import run_vlm_perception as RV
         for lab, p in s["images"]:
             content += [{"type": "text", "text": lab}, {"type": "image", "image": Image.open(p)}]
-        if latent:
-            content.append({"type": "text", "text": f"Perception latent for {s['id']}: " + PERC * K_JUNC})
+        content += extra
         cues = "; ".join(RV.CUE_TEXT.get(c, c) for c in s["cues"]) or "none"
         content.append({"type": "text", "text": RV.JUNCTION_FORM.format(jid=s["id"], t=s["t"], cues=cues)})
-    return [{"role": "system", "content": [{"type": "text", "text": onto_rules}]}, {"role": "user", "content": content}]
+    return [{"role": "system", "content": [{"type": "text", "text": rules}]}, {"role": "user", "content": content}]
 
 
-class Hub:
-    """Per-expert projectors -> soft tokens; written into the input embeddings by a forward hook."""
-
-    def __init__(self, model, tok, dims, hidden, device, dtype):
-        import torch.nn as nn
-        self.perc_id = tok.convert_tokens_to_ids(PERC)
-        self.proj = nn.ModuleDict({
-            "sign": nn.Sequential(nn.LayerNorm(dims["sign"]), nn.Linear(dims["sign"], 1024), nn.GELU(),
-                                  nn.Linear(1024, hidden * K_SIGN)),
-            "junction": nn.Sequential(nn.LayerNorm(dims["junction"]), nn.Linear(dims["junction"], 1024), nn.GELU(),
-                                      nn.Linear(1024, hidden * K_JUNC))}).to(device=device, dtype=dtype)
-        self.hidden, self.cur = hidden, None
-        model.get_input_embeddings().register_forward_hook(self._hook)
-
-    def _hook(self, module, inputs, output):
-        if self.cur is None:
-            return output
-        ids = inputs[0]
-        mask = ids == self.perc_id
-        if not mask.any():
-            return output
-        kind, feat = self.cur
-        tokens = self.proj[kind](feat).view(-1, self.hidden).to(output.dtype)
-        out = output.clone()
-        out[mask] = tokens[: int(mask.sum())]
-        return out
+def caption_qa(expert, f):
+    """Stage-1 feature captions (answers computed from the features themselves)."""
+    qs = []
+    if expert == "sign":
+        p, g = f["probs"], f["geo"]
+        qs.append(("Which sign class does the sign expert see? Answer with the code.", CLASS_NAMES[int(np.argmax(p))]))
+        qs.append(("At its last sighting, is the sign on the left or the right half of the image?",
+                   "left" if g[8] < 0.5 else "right"))
+        qs.append(("At its last sighting, is the sign in the upper or the lower half of the image?",
+                   "upper" if g[9] < 0.5 else "lower"))
+        qs.append(("For how many whole seconds was the sign visible?", str(int(round(g[12] * 10)))))
+    else:
+        mid = f["seq"][4]
+        qs.append(("Does the segmentation see a crosswalk ahead at this moment? yes or no", "yes" if mid[0] > 0.02 else "no"))
+        qs.append(("Does the road surface reach the right image edge at this moment? yes or no",
+                   "yes" if max(mid[3], mid[8], mid[13]) > 0.5 else "no"))
+        qs.append(("Does the road surface reach the left image edge at this moment? yes or no",
+                   "yes" if max(mid[1], mid[6], mid[11]) > 0.5 else "no"))
+    return qs
 
 
-def load_model(variant, adapter=None):
+# ------------------------------------------------------------------------------------------------- model
+def load(channel, hub_kind, emb_dtype=None):
     import torch
     from transformers import AutoModelForImageTextToText, AutoProcessor
     proc = AutoProcessor.from_pretrained(MODEL)
-    if variant == "latent":
-        proc.tokenizer.add_special_tokens({"additional_special_tokens": [PERC]})
     model = AutoModelForImageTextToText.from_pretrained(MODEL, dtype=torch.bfloat16, device_map="cuda:0")
-    if variant == "latent":
+    hub = inj = None
+    if channel == "latent":
+        proc.tokenizer.add_special_tokens({"additional_special_tokens": list(H.PLACEHOLDER.values())})
         model.resize_token_embeddings(len(proc.tokenizer))
-    return model, proc
+        emb = model.get_input_embeddings().weight
+        emb_norm = float(emb[:-len(H.PLACEHOLDER)].float().norm(dim=1).mean())
+        hub = H.Hub(model.config.text_config.hidden_size, emb_norm, ["sign", "junction"], kind=hub_kind).to("cuda:0")
+        inj = H.Injector(model, proc.tokenizer)
+    return model, proc, hub, inj
 
 
-def feats_of(split):
-    z = np.load(os.path.join(HUB, split, "feats.npz"))
-    return {k: z[k] for k in z.files}
+def encode(proc, msgs, target=None):
+    prompt = proc.apply_chat_template(msgs, add_generation_prompt=True, tokenize=False, enable_thinking=False)
+    imgs = [c["image"] for m in msgs for c in m["content"] if c.get("type") == "image"] or None
+    if target is None:
+        return proc(text=[prompt], images=imgs, return_tensors="pt"), None
+    enc = proc(text=[prompt + target + "<|im_end|>"], images=imgs, return_tensors="pt")
+    n = proc(text=[prompt], images=imgs, return_tensors="pt")["input_ids"].shape[1]
+    labels = enc["input_ids"].clone()
+    labels[:, :n] = -100
+    return enc, labels
 
 
-# ------------------------------------------------------------------------------------------------------ train
+def step_loss(model, proc, hub, inj, s, rules, channel, feat, target, mode):
+    enc, labels = encode(proc, messages(s, rules, channel, feat), target)
+    enc, labels = enc.to("cuda:0"), labels.to("cuda:0")
+    if hub is not None:
+        import torch
+        inj.pending = {feat[0]: hub.tokens(feat[0], feat[1], "cuda:0", torch.bfloat16, mode)}
+    loss = model(**enc, labels=labels).loss
+    if inj is not None:
+        inj.pending = None
+    return loss
+
+
+# ------------------------------------------------------------------------------------------------- train
 def train(a):
     import torch
     from peft import LoraConfig, get_peft_model
-    random.seed(0); torch.manual_seed(0)
+    random.seed(a.seed); np.random.seed(a.seed); torch.manual_seed(a.seed)
     out = os.path.join("results/verdict", a.run)
     os.makedirs(out, exist_ok=True)
     commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()
     json.dump({**vars(a), "commit": commit, "model": MODEL}, open(os.path.join(out, "config.json"), "w"), indent=1)
-    onto_rules = W.TASK + "\n\n" + W.ontology_rules(load_ontology("ontology"))
-    tr = [json.loads(l) for l in open(os.path.join(HUB, "train", "samples.jsonl"))]
-    tr = [s for s in tr if s["target"] is not None]
-    feats = feats_of("train")
-    stats = {k: (np.mean([v for n, v in feats.items() if n[0] == k[0]], 0),
-                 np.std([v for n, v in feats.items() if n[0] == k[0]], 0) + 1e-6) for k in ("sign", "junction")}
-    np.savez(os.path.join(out, "feat_stats.npz"), **{f"{k}_mu": v[0] for k, v in stats.items()},
-             **{f"{k}_sd": v[1] for k, v in stats.items()})
-    model, proc = load_model(a.variant)
+    rules = W.TASK + "\n\n" + W.ontology_rules(load_ontology("ontology"))
+    tr = [json.loads(l) for l in open(os.path.join(HUBDIR, "train", "samples.jsonl"))]
+    va = [json.loads(l) for l in open(os.path.join(HUBDIR, "val", "samples.jsonl"))]
+    ftr, fva = load_feats("train"), load_feats("val")
+    tr_t = [s for s in tr if s["target"] is not None]
+    va_t = [s for s in va if s["target"] is not None]
+    model, proc, hub, inj = load(a.channel, a.hub)
+    log = open(os.path.join(out, "train_log.jsonl"), "w")
+
+    # stage 1: hub only, LLM frozen, text-only caption QA
+    if hub is not None and a.stage1_epochs > 0:
+        for p in model.parameters():
+            p.requires_grad_(False)
+        opt = torch.optim.AdamW(hub.parameters(), lr=3e-4, weight_decay=0.01)
+        qa = []
+        for s in tr:
+            ex, f = item_feat(ftr, s)
+            qa += [(s, ex, f, q, ans) for q, ans in caption_qa(ex, f)]
+        for ep in range(a.stage1_epochs):
+            random.shuffle(qa)
+            tot = 0.0
+            for i, (s, ex, f, q, ans) in enumerate(qa):
+                msgs = [{"role": "user", "content": [{"type": "text", "text": f"Perception latent ({ex} expert): "
+                                                      + H.PLACEHOLDER[ex] * H.n_tokens(ex) + "\n" + q}]}]
+                enc, labels = encode(proc, msgs, ans)
+                inj.pending = {ex: hub.tokens(ex, f, "cuda:0", torch.bfloat16, "normal")}
+                loss = model(**enc.to("cuda:0"), labels=labels.to("cuda:0")).loss
+                inj.pending = None
+                (loss / 8).backward()
+                tot += loss.item()
+                if (i + 1) % 8 == 0:
+                    opt.step(); opt.zero_grad()
+            log.write(json.dumps({"stage": 1, "epoch": ep, "loss": tot / len(qa)}) + "\n"); log.flush()
+            print(f"stage1 epoch {ep}: {tot / len(qa):.4f} ({len(qa)} QA)", flush=True)
+
+    # stage 2: LoRA (+ hub) on the task forms, early stopping on val loss
     model.gradient_checkpointing_enable()
     model.enable_input_require_grads()
     lcfg = LoraConfig(r=16, lora_alpha=32, lora_dropout=0.05, task_type="CAUSAL_LM",
                       target_modules=r".*language_model.*\.(q_proj|k_proj|v_proj|o_proj|gate_proj|up_proj|down_proj)")
     model = get_peft_model(model, lcfg)
-    hub = None
-    params = [p for p in model.parameters() if p.requires_grad]
-    if a.variant == "latent":
-        dims = {"sign": len(next(v for k, v in feats.items() if k.startswith("s_"))),
-                "junction": len(next(v for k, v in feats.items() if k.startswith("j_")))}
-        hub = Hub(model, proc.tokenizer, dims, model.config.text_config.hidden_size, "cuda:0", torch.bfloat16)
-        params += list(hub.proj.parameters())
-    opt = torch.optim.AdamW(params, lr=a.lr, weight_decay=0.0)
-    log = open(os.path.join(out, "train_log.jsonl"), "w")
-    step = 0
-    for ep in range(a.epochs):
-        random.shuffle(tr)
-        tot = 0.0
-        for s in tr:
-            msgs = messages(s, onto_rules, a.variant == "latent")
-            prompt = proc.apply_chat_template(msgs, add_generation_prompt=True, tokenize=False, enable_thinking=False)
-            full = prompt + s["target"] + "<|im_end|>"
-            imgs = [c["image"] for m in msgs for c in m["content"] if c.get("type") == "image"]
-            enc = proc(text=[full], images=imgs or None, return_tensors="pt").to("cuda:0")
-            n_prompt = proc(text=[prompt], images=imgs or None, return_tensors="pt")["input_ids"].shape[1]
-            labels = enc["input_ids"].clone()
-            labels[:, :n_prompt] = -100
-            if hub is not None:
-                kind = "sign" if s["kind"] == "sign" else "junction"
-                f = feats[("s_" if kind == "sign" else "j_") + s["id"]]
-                mu, sd = stats[kind]
-                hub.cur = (kind, torch.tensor((f - mu) / sd, dtype=torch.bfloat16, device="cuda:0")[None])
-            loss = model(**enc, labels=labels).loss / a.accum
-            loss.backward()
-            tot += loss.item() * a.accum
-            step += 1
-            if step % a.accum == 0:
-                torch.nn.utils.clip_grad_norm_(params, 1.0)
-                opt.step(); opt.zero_grad()
-        log.write(json.dumps({"epoch": ep, "mean_loss": tot / len(tr)}) + "\n"); log.flush()
-        print(f"epoch {ep}: loss {tot / len(tr):.4f}", flush=True)
-    model.save_pretrained(os.path.join(out, "lora"))
+    groups = [{"params": [p for p in model.parameters() if p.requires_grad], "lr": 1e-4}]
     if hub is not None:
-        torch.save(hub.proj.state_dict(), os.path.join(out, "hub.pt"))
-    print("TRAIN_DONE", len(tr), "samples")
+        groups.append({"params": list(hub.parameters()), "lr": 2e-4})
+    opt = torch.optim.AdamW(groups, weight_decay=0.0)
+    best, bad = 1e9, 0
+    for ep in range(a.epochs):
+        model.train()
+        if hub is not None:
+            hub.train()
+        random.shuffle(tr_t)
+        tot = 0.0
+        for i, s in enumerate(tr_t):
+            loss = step_loss(model, proc, hub, inj, s, rules, a.channel, item_feat(ftr, s), s["target"], "train")
+            (loss / a.accum).backward()
+            tot += loss.item()
+            if (i + 1) % a.accum == 0:
+                opt.step(); opt.zero_grad()
+        model.eval()
+        if hub is not None:
+            hub.eval()
+        with torch.no_grad():
+            vl = sum(step_loss(model, proc, hub, inj, s, rules, a.channel, item_feat(fva, s), s["target"],
+                               "normal").item() for s in va_t) / len(va_t)
+        log.write(json.dumps({"stage": 2, "epoch": ep, "train_loss": tot / len(tr_t), "val_loss": vl}) + "\n")
+        log.flush()
+        print(f"stage2 epoch {ep}: train {tot / len(tr_t):.4f} val {vl:.4f}", flush=True)
+        if vl < best - 1e-4:
+            best, bad = vl, 0
+            model.save_pretrained(os.path.join(out, "lora"))
+            if hub is not None:
+                torch.save(hub.state_dict(), os.path.join(out, "hub.pt"))
+        else:
+            bad += 1
+            if bad >= 2:
+                break
+    print("TRAIN_DONE", len(tr_t), "train forms; best val loss", round(best, 4))
 
 
-# ------------------------------------------------------------------------------------------------------ infer
+# ------------------------------------------------------------------------------------------------- infer
 def infer(a):
     import torch
     from peft import PeftModel
     import run_vlm_perception as RV
     cfg = json.load(open(os.path.join("results/verdict", a.run, "config.json")))
-    variant = cfg["variant"]
-    model, proc = load_model(variant)
+    model, proc, hub, inj = load(cfg["channel"], cfg["hub"])
     model = PeftModel.from_pretrained(model, os.path.join("results/verdict", a.run, "lora")).eval()
-    hub = None
-    feats = feats_of(a.split)
-    st = np.load(os.path.join("results/verdict", a.run, "feat_stats.npz"))
-    if variant == "latent":
-        dims = {"sign": len(next(v for k, v in feats.items() if k.startswith("s_"))),
-                "junction": len(next(v for k, v in feats.items() if k.startswith("j_")))}
-        hub = Hub(model, proc.tokenizer, dims, model.config.text_config.hidden_size, "cuda:0", torch.bfloat16)
-        hub.proj.load_state_dict(torch.load(os.path.join("results/verdict", a.run, "hub.pt")))
-    onto_rules = W.TASK + "\n\n" + W.ontology_rules(load_ontology("ontology"))
-    samples = [json.loads(l) for l in open(os.path.join(HUB, a.split, "samples.jsonl"))]
-    out = os.path.join("results/verdict", f"{a.run}_{a.split}")
+    if hub is not None:
+        hub.load_state_dict(torch.load(os.path.join("results/verdict", a.run, "hub.pt")))
+        hub.eval()
+    rules = W.TASK + "\n\n" + W.ontology_rules(load_ontology("ontology"))
+    samples = [json.loads(l) for l in open(os.path.join(HUBDIR, a.split, "samples.jsonl"))]
+    feats = load_feats(a.split)
+    if a.feat == "shuffle":                          # permute features across items of the same kind
+        rng = random.Random(0)
+        for kind in ("s", "j"):
+            keys = [k for k in feats if k[0] == kind]
+            vals = [feats[k] for k in keys]
+            rng.shuffle(vals)
+            feats.update(dict(zip(keys, vals)))
+    out = os.path.join("results/verdict", f"{a.run}_{a.split}" + ("" if a.feat == "normal" else f"_{a.feat}"))
     os.makedirs(out, exist_ok=True)
     word_ids = {w: proc.tokenizer.encode(w, add_special_tokens=False)[0] for w in ("intersection", "alley", "none")}
     sign_forms, pint = {}, {}
     fs, fj = open(os.path.join(out, "raw_sign.jsonl"), "w"), open(os.path.join(out, "raw_junction.jsonl"), "w")
     t0 = time.time()
+    mode = "null" if a.feat == "null" else "normal"
     for s in samples:
-        msgs = messages(s, onto_rules, variant == "latent")
-        prompt = proc.apply_chat_template(msgs, add_generation_prompt=True, tokenize=False, enable_thinking=False)
-        imgs = [c["image"] for m in msgs for c in m["content"] if c.get("type") == "image"]
-        enc = proc(text=[prompt], images=imgs or None, return_tensors="pt").to("cuda:0")
-        if hub is not None:
-            kind = "sign" if s["kind"] == "sign" else "junction"
-            f = feats[("s_" if kind == "sign" else "j_") + s["id"]]
-            hub.cur = (kind, torch.tensor((f - st[f"{kind}_mu"]) / st[f"{kind}_sd"], dtype=torch.bfloat16,
-                                          device="cuda:0")[None])
+        feat = item_feat(feats, s)
+        enc, _ = encode(proc, messages(s, rules, cfg["channel"], feat))
+        enc = enc.to("cuda:0")
         with torch.no_grad():
+            if hub is not None:
+                inj.pending = {feat[0]: hub.tokens(feat[0], feat[1], "cuda:0", torch.bfloat16, mode)}
             if s["kind"] == "sign":
                 g = model.generate(**enc, max_new_tokens=96, do_sample=False)
                 txt = proc.tokenizer.decode(g[0, enc["input_ids"].shape[1]:], skip_special_tokens=True)
@@ -335,17 +392,16 @@ def infer(a):
                 p = {w: round(float(v), 4) for w, v in zip(word_ids, pr)}
                 pint[s["id"]] = p
                 fj.write(json.dumps({"id": s["id"], "p": p}) + "\n")
-        if hub is not None:
-            hub.cur = None
+            if inj is not None:
+                inj.pending = None
     fs.close(); fj.close()
-    pk = json.load(open(os.path.join(HUB, a.split, "packets.json")))
-    json.dump({"signs": [], "junction_candidates": pk["junction_candidates"]},
-              open(os.path.join(out, "packets.json"), "w"))
-    events = pk["events"]
+    pk = json.load(open(os.path.join(HUBDIR, a.split, "packets.json")))
+    json.dump({"signs": [], "junction_candidates": pk["junction_candidates"]}, open(os.path.join(out, "packets.json"), "w"))
     conf = RV.junction_events(pk["junction_candidates"], pint, a.thr)
-    preds = RV.assemble(events, sign_forms, conf, out)
+    preds = RV.assemble(pk["events"], sign_forms, conf, out)
     json.dump(preds, open(os.path.join(out, "preds.json"), "w"), indent=1)
-    json.dump({**cfg, "infer_split": a.split, "thr": a.thr}, open(os.path.join(out, "config.json"), "w"), indent=1)
+    json.dump({**cfg, "infer_split": a.split, "thr": a.thr, "feat": a.feat}, open(os.path.join(out, "config.json"), "w"),
+              indent=1)
     print(f"INFER_DONE {len(samples)} samples in {time.time() - t0:.0f}s -> {out}")
 
 
@@ -353,18 +409,17 @@ def main():
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
     b = sub.add_parser("build"); b.add_argument("--split", required=True)
-    t = sub.add_parser("train"); t.add_argument("--variant", choices=["text", "latent"], required=True)
-    t.add_argument("--run", required=True); t.add_argument("--epochs", type=int, default=2)
-    t.add_argument("--lr", type=float, default=1e-4); t.add_argument("--accum", type=int, default=8)
+    t = sub.add_parser("train")
+    t.add_argument("--channel", choices=["text", "text_serial", "latent"], required=True)
+    t.add_argument("--hub", choices=["encoder", "mlp"], default="encoder")
+    t.add_argument("--run", required=True); t.add_argument("--seed", type=int, default=0)
+    t.add_argument("--epochs", type=int, default=6); t.add_argument("--stage1_epochs", type=int, default=3)
+    t.add_argument("--accum", type=int, default=8)
     i = sub.add_parser("infer"); i.add_argument("--run", required=True); i.add_argument("--split", required=True)
-    i.add_argument("--thr", type=float, default=0.5)
+    i.add_argument("--thr", type=float, default=0.15)
+    i.add_argument("--feat", choices=["normal", "null", "shuffle"], default="normal")
     a = ap.parse_args()
-    if a.cmd == "build":
-        build(a.split)
-    elif a.cmd == "train":
-        train(a)
-    else:
-        infer(a)
+    {"build": lambda: build(a.split), "train": lambda: train(a), "infer": lambda: infer(a)}[a.cmd]()
 
 
 if __name__ == "__main__":
