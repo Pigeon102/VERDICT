@@ -80,6 +80,12 @@ def build(split):
     labels = [r for r in sv.load_labels(ds["labels"], idx, {c: onto.extent_kind(c) for c in onto.main_codes()},
                                         pattern=ds["pattern"])
               if r["clip"] in set(clips) and r["decision"] == "keep" and r["sign"] in EV.SCOPE]
+    if split == "rb":
+        # RoadBuddy v2 labels carry no applies_to_ego_road; they list the regulations of the ego road (lane_scope ALL),
+        # so segment signs are taken as applies = yes. P.102 stays unknown (no target): no guessing (LOG 29/11).
+        for r in labels:
+            if r["applies"] is None and r["zone_kind"] == "segment":
+                r["applies"] = "yes"
     d = os.path.join(HUBDIR, split)
     os.makedirs(os.path.join(d, "img"), exist_ok=True)
     vid = RV.Video(cfg)
@@ -103,10 +109,12 @@ def build(split):
             r = cls.predict(im[int(y1):int(y2), int(x1):int(x2)], imgsz=128, verbose=False)[0]
             probs.append(r.probs.data.cpu().numpy()); embs.append(emb["x"][0])
         fs = sorted(int(f) for f in e["boxes"])
+        im0 = vid.frame(e["clip"], fs[-1])
+        FH, FW = (im0.shape[:2] if im0 is not None else (720, 1280))     # normalise by the real frame size
         geo = []
         for f in (fs[0], EV.best_frames(e["boxes"], 1)[0], fs[-1]):
             x1, y1, x2, y2 = e["boxes"][str(f)]
-            geo += [(x1 + x2) / 2 / 1280, (y1 + y2) / 2 / 720, (x2 - x1) / 1280, (y2 - y1) / 720]
+            geo += [(x1 + x2) / 2 / FW, (y1 + y2) / 2 / FH, (x2 - x1) / FW, (y2 - y1) / FH]
         geo += [(e["last_t"] - e["first_t"]) / 10, len(fs) / 50, e["score"]]
         feats[f"s|{e['id']}|crops"] = np.array(embs if embs else [np.zeros(1280)], dtype=np.float32)
         feats[f"s|{e['id']}|probs"] = np.mean(probs, 0).astype(np.float32) if probs else np.zeros(5, np.float32)
