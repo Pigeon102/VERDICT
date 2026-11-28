@@ -197,3 +197,11 @@ Mỗi dòng ghi một việc đã làm thật: ngày, id việc trong [PLAN.md](
   - (1) Ablation **thêm / bớt từng perception**: đo độ chính xác, chi phí (số lần gọi VLM, token, giây GPU) và độ tin cậy (bằng chứng bịa, trả lời ngược perception, abstain), kết luận "lợi thật" hay "đánh đổi" theo quy tắc cố định → PLAN §8. Runner đã có cờ `--code_source/--pass_offset/--start_at_first/--junction_source/--no_cues/--plates/--traffic` và ghi `cost.json`; baseline không đổi (val IoU 0,4929).
   - (2) **Kiểm chứng ontology** (mọi path nhất quán, có ca đi tới, mọi luật được kiểm, ASP trùng bản cài đặt độc lập) → PLAN §9.
   - Agent kiểm C1a đã chạy tiếp sau khi hết giới hạn.
+- **[audit C1a xong]** 51 vị trí: 15 biển thật / 27 biển khác loại / 5 không có gì / 4 không chắc.
+  - Sau khi đối chiếu đáp án: **thiếu nhãn chắc chắn 4** (L5, L9, L21 là P.102; L14 là P.131a), có thể thiếu 3. Đáp án test thiếu khoảng 4–7 trên khoảng 90 biển (≤ 8%), chủ yếu P.102.
+  - Tác động lên Zone IoU tối đa 1–2 trong 55 vùng → kết luận VLM đơn không đổi. Đã ghi vào AUDIT và `questions_for_human.md`.
+- **[latent v3 research xong]** `LATENT_V3_RESEARCH.md`. Phát hiện quan trọng:
+  - (1) **Đối chứng `text_serial` v1 không công bằng:** chữ chỉ có frame giữa và vài số, trong khi latent có đủ 9 frame. Đã sửa `serialise` (v2: bảng 9 × 18, đủ hình học biển + đặc trưng suy ra). Các run chính thức đổi tên `hub_serial2_*` (3 seed); `hub_serial_rb2` (v1) chỉ còn để tham khảo.
+  - (2) "Áp cho đường mình" đã 1,00 ở mọi kênh → so kênh bằng **AUROC / NLL của xác nhận nút giao**, Zone IoU chỉ là phụ.
+  - (3) Qwen3.5-4B chỉ có 8/32 lớp full attention (còn lại là Gated DeltaNet) → đề xuất chèn ở lớp giữa (residual có cổng, khởi tạo 0) và late fusion làm đối chứng.
+  - Val AUROC nút giao hiện tại: text LoRA 0,79–0,80, latent 0,70–0,74, zero-shot 0,78 → latent v2 chưa hơn.

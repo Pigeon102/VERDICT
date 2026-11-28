@@ -1,0 +1,461 @@
+[
+ {
+  "loc": "L1",
+  "verdict": "other_sign",
+  "family": null,
+  "frame": 1031,
+  "side": "median/left",
+  "faces_car_road": "yes",
+  "note": "round sign on tall pole, white disc dark rim with glyph, no red ring visible (hazy, low-res); not a clear speed limit. Low confidence"
+ },
+ {
+  "loc": "L2",
+  "verdict": "other_sign",
+  "family": "P.102 (not reported)",
+  "frame": 1156,
+  "side": "median island",
+  "faces_car_road": "unclear",
+  "note": "VLM said P.127; none seen. A P.102 (red disc white bar) above blue mandatory disc is on the junction pole at f1156; also back-of-sign grey discs and a no-turn sign right"
+ },
+ {
+  "loc": "L3",
+  "verdict": "unsure",
+  "family": null,
+  "frame": 1814,
+  "side": "left",
+  "faces_car_road": "no",
+  "note": "only the grey BACK of a round sign on left pole (f1789-1839) and blue rectangular lane plates; face not visible so type unknowable"
+ },
+ {
+  "loc": "L4",
+  "verdict": "unsure",
+  "family": null,
+  "frame": 3384,
+  "side": "left",
+  "faces_car_road": "no",
+  "note": "only grey back of a round sign on pole with blue banner (f3384) and blue plates; face not visible"
+ },
+ {
+  "loc": "L5",
+  "verdict": "real_sign",
+  "family": "P.102",
+  "frame": 418,
+  "side": "right",
+  "faces_car_road": "oblique (likely faces side road/bridge)",
+  "note": "red disc white bar on pole with blue plate below, seen f343-443, passed ~f450 beside canal/bridge junction; appears as narrow ellipse so angled away from our line"
+ },
+ {
+  "loc": "L6",
+  "verdict": "other_sign",
+  "family": null,
+  "frame": 3275,
+  "side": "right",
+  "faces_car_road": "yes",
+  "note": "blue disc (rim maybe reddish, blurry) on pole with blue guide plates at f3255-3275; no speed-limit; if red ring present it would be P.130/131a-like but unresolved"
+ },
+ {
+  "loc": "L7",
+  "verdict": "other_sign",
+  "family": null,
+  "frame": 3957,
+  "side": "right",
+  "faces_car_road": "n/a",
+  "note": "round white shop/logo sign on shopfront (f3907-4007); no red ring, not a traffic sign"
+ },
+ {
+  "loc": "L8",
+  "verdict": "other_sign",
+  "family": "P.131a/P.130 (not reported)",
+  "frame": 2843,
+  "side": "left and right",
+  "faces_car_road": "yes",
+  "note": "VLM said P.127; none seen. In-scope no-parking type signs instead: blue disc red ring one slash on left pole at f2843 and a blue/red disc with plate on right at f2843"
+ },
+ {
+  "loc": "L9",
+  "verdict": "real_sign",
+  "family": "P.102",
+  "frame": 4401,
+  "side": "left",
+  "faces_car_road": "yes (near face-on)",
+  "note": "red disc white bar on pole with blue plate, seen f4351-4401 and passed ~f4430 at junction. Also a P.131a-type blue disc over a no-truck sign on right (f4301-4351)"
+ },
+ {
+  "loc": "L10",
+  "verdict": "other_sign",
+  "family": null,
+  "frame": 444,
+  "side": "right",
+  "faces_car_road": "yes",
+  "note": "white disc red ring with black arrow = no right turn (f344-444); no speed limit"
+ },
+ {
+  "loc": "L11",
+  "verdict": "other_sign",
+  "family": "P.130/P.131a (not reported)",
+  "frame": 1348,
+  "side": "left and right",
+  "faces_car_road": "yes",
+  "note": "VLM said P.127; none seen. Signs at junction f1273-1348 are blue-disc-red-ring no-parking type (left pole top, and right pole) plus a red-ring white disc with slash (no-entry-for-some-vehicle type). In-scope no-parking family present but not the reported P.127"
+ },
+ {
+  "loc": "L12",
+  "verdict": "other_sign",
+  "family": "P.130/P.131a (not reported)",
+  "frame": 2302,
+  "side": "right",
+  "faces_car_road": "yes",
+  "note": "VLM said P.127; no speed limit. Blue disc red ring (no-parking family) on right pole f2252-2302, plus blue lane-direction plate"
+ },
+ {
+  "loc": "L13",
+  "verdict": "other_sign",
+  "family": null,
+  "frame": 4175,
+  "side": "right",
+  "faces_car_road": "yes",
+  "note": "white disc red ring with arrow = no-turn sign, plus a yield triangle (f4125-4175); no speed limit"
+ },
+ {
+  "loc": "L14",
+  "verdict": "real_sign",
+  "family": "P.131a",
+  "frame": 1078,
+  "side": "right",
+  "faces_car_road": "yes",
+  "note": "blue disc red ring with one diagonal slash on pole at right sidewalk, visible f728-1130, clearly facing the car's road"
+ },
+ {
+  "loc": "L15",
+  "verdict": "real_sign",
+  "family": "P.102",
+  "frame": 2485,
+  "side": "center/median ahead",
+  "faces_car_road": "yes (face-on)",
+  "note": "red disc white bar over blue slash disc on pole at junction ahead, first visible f2396, clear f2446-3026, car reaches it ~f3100 (later than window end). Also at f2346 a blue disc red ring (no-parking family) on right shopfront pole passed ~f2350"
+ },
+ {
+  "loc": "L16",
+  "verdict": "real_sign",
+  "family": "P.102",
+  "frame": 2735,
+  "side": "center/median ahead",
+  "faces_car_road": "yes (face-on)",
+  "note": "same P.102 over blue slash disc, clearly visible f2485-3026, car reaches it ~f3100 (just after +125 window)"
+ },
+ {
+  "loc": "L17",
+  "verdict": "other_sign",
+  "family": null,
+  "frame": 2976,
+  "side": "left/right",
+  "faces_car_road": "yes",
+  "note": "VLM said P.130; seen: blue disc with slash but no red ring (mandatory), no-U-turn sign on right, and P.102 ahead (not reported). The blue-disc-red-ring sign at f2346 was passed before this window"
+ },
+ {
+  "loc": "L18",
+  "verdict": "other_sign",
+  "family": null,
+  "frame": 4042,
+  "side": "left",
+  "faces_car_road": "n/a",
+  "note": "VLM said P.131a; only a blue mandatory disc (no red ring) at kerb f4042 and a round coffee-shop logo; no P.131a"
+ },
+ {
+  "loc": "L19",
+  "verdict": "real_sign",
+  "family": "P.131a",
+  "frame": 249,
+  "side": "right (junction pole)",
+  "faces_car_road": "yes (face-on)",
+  "note": "blue disc red ring one slash with small plate below, on pole at junction ahead, visible f99-324; car waiting at the red light beside it at window end so passing is at/after f324"
+ },
+ {
+  "loc": "L20",
+  "verdict": "other_sign",
+  "family": "P.131a (not reported)",
+  "frame": 1672,
+  "side": "left; right at junction",
+  "faces_car_road": "yes",
+  "note": "VLM said P.102/P.127; none seen. No-left/right-turn sign left f1572-1622; blue-disc-red-ring (P.131a/P.130 family) with warning triangle on junction pole ahead f1672-1697 (not the reported family)"
+ },
+ {
+  "loc": "L21",
+  "verdict": "real_sign",
+  "family": "P.102",
+  "frame": 2832,
+  "side": "left",
+  "faces_car_road": "yes (face-on)",
+  "note": "red disc white bar on pole at left corner with blue street plate below, clear f2807-2832, passed ~f2845. Also P.131a-type blue disc red ring with school warning triangle on right pole ahead f2782-2882"
+ },
+ {
+  "loc": "L22",
+  "verdict": "real_sign",
+  "family": "P.102",
+  "frame": 3525,
+  "side": "right (far corner of junction ahead)",
+  "faces_car_road": "probably (white bar visible, slightly angled)",
+  "note": "red disc white bar on pole at far right corner of the signalised junction, visible f3454-3575, car queued at red light so only approached not passed; also blue disc red ring (no-parking family) on pole ahead-left f3404-3575 and a no-left-turn at f3354-3404. No P.127"
+ },
+ {
+  "loc": "L23",
+  "verdict": "other_sign",
+  "family": "P.130/P.131a (not reported)",
+  "frame": 327,
+  "side": "right then left",
+  "faces_car_road": "yes",
+  "note": "VLM said P.102/P.127; none seen. Seen: no-right-turn (arrow) sign f477-577; blue disc red ring (no-parking family) on right pole at junction f277-327 with blue lane plate (outside reported family)"
+ },
+ {
+  "loc": "L24",
+  "verdict": "other_sign",
+  "family": null,
+  "frame": 2675,
+  "side": "right",
+  "faces_car_road": "yes",
+  "note": "VLM said P.102/P.127; only no-left-turn arrow signs on cabinet/pole f2575-2750 and a blue lane plate; no speed limit or no-entry"
+ },
+ {
+  "loc": "L25",
+  "verdict": "other_sign",
+  "family": "P.130/P.131a (not reported)",
+  "frame": 1270,
+  "side": "right",
+  "faces_car_road": "yes",
+  "note": "VLM said P.127; none seen. Blue disc red ring with small plate on right pole at junction f1220-1300 (no-parking family, not reported family), plus warning triangle and blue arrow"
+ },
+ {
+  "loc": "L26",
+  "verdict": "nothing",
+  "family": null,
+  "frame": 2280,
+  "side": "n/a",
+  "faces_car_road": "n/a",
+  "note": "stationary behind a car next to a utility pillar; only small blue/white plates on the pillar; no P.130/P.131a"
+ },
+ {
+  "loc": "L27",
+  "verdict": "nothing",
+  "family": null,
+  "frame": 2539,
+  "side": "n/a",
+  "faces_car_road": "n/a",
+  "note": "stationary behind a car next to a utility pillar; only small blue plates on pillar; no speed limit"
+ },
+ {
+  "loc": "L28",
+  "verdict": "nothing",
+  "family": null,
+  "frame": 4283,
+  "side": "n/a",
+  "faces_car_road": "n/a",
+  "note": "crawling in traffic along shopfronts; only shop signs and awnings; no P.130"
+ },
+ {
+  "loc": "L29",
+  "verdict": "other_sign",
+  "family": null,
+  "frame": 0,
+  "side": "left",
+  "faces_car_road": "yes",
+  "note": "white disc red ring with black arrow (no-turn type, partly hidden by umbrella) at f0 only; not P.102/P.127"
+ },
+ {
+  "loc": "L30",
+  "verdict": "nothing",
+  "family": null,
+  "frame": 2437,
+  "side": "n/a",
+  "faces_car_road": "n/a",
+  "note": "blue lane-direction plates ahead only; no speed limit"
+ },
+ {
+  "loc": "L31",
+  "verdict": "other_sign",
+  "family": "P.102 (not reported)",
+  "frame": 1484,
+  "side": "left",
+  "faces_car_road": "yes (face-on)",
+  "note": "VLM said P.127; none seen. Instead a P.102 (red disc white bar) over a blue mandatory slash disc on left pole at junction f1434-1534, plus no-turn signs on left f1584-1634"
+ },
+ {
+  "loc": "L32",
+  "verdict": "unsure",
+  "family": null,
+  "frame": 1332,
+  "side": "n/a",
+  "faces_car_road": "n/a",
+  "note": "a bus/lorry fills the view for most of the window; right and left kerbs only partly visible; no speed limit seen but cannot rule out"
+ },
+ {
+  "loc": "L33",
+  "verdict": "other_sign",
+  "family": "P.102 and P.131a/P.130 (not reported)",
+  "frame": 1697,
+  "side": "left (P.102); right (blue-ring disc)",
+  "faces_car_road": "yes",
+  "note": "VLM said P.127; none seen. P.102 over blue slash disc on left pole f1647-1697 and blue disc red ring (no-parking family) on right pole f1647-1747; no-turn at f1897"
+ },
+ {
+  "loc": "L34",
+  "verdict": "other_sign",
+  "family": null,
+  "frame": 2336,
+  "side": "right and left",
+  "faces_car_road": "yes",
+  "note": "VLM said P.102/P.127; only no-right-turn arrow signs f2336 and f2386 and blue guide plates; no no-entry or speed limit"
+ },
+ {
+  "loc": "L35",
+  "verdict": "other_sign",
+  "family": "P.102 (not reported)",
+  "frame": 3708,
+  "side": "left of centre ahead",
+  "faces_car_road": "yes (face-on)",
+  "note": "VLM said P.131a; none seen. P.102 over a blue mandatory slash disc (no red ring) at f3608-3708 beside a blue direction sign; grey backs of round signs at f3758"
+ },
+ {
+  "loc": "L36",
+  "verdict": "other_sign",
+  "family": "P.102 (not reported)",
+  "frame": 4226,
+  "side": "right (barrier), then left pole ahead",
+  "faces_car_road": "yes",
+  "note": "VLM said P.127; none seen. P.102 plus blue arrow disc on a roadworks barrier next to the yellow tanker at f4164-4226 and P.102 over blue disc on left pole ahead f4326-4426"
+ },
+ {
+  "loc": "L37",
+  "verdict": "other_sign",
+  "family": "P.102 (not reported)",
+  "frame": 4426,
+  "side": "left",
+  "faces_car_road": "yes (face-on)",
+  "note": "VLM said P.130; seen P.102 over a blue disc with slash (mandatory, no red ring) at f4376-4426 and a traffic cone; no P.130/P.131a"
+ },
+ {
+  "loc": "L38",
+  "verdict": "other_sign",
+  "family": "P.102 (not reported)",
+  "frame": 827,
+  "side": "left",
+  "faces_car_road": "yes (face-on)",
+  "note": "VLM said P.127; P.102 over blue mandatory slash disc on left pole at f727-877; no speed limit"
+ },
+ {
+  "loc": "L39",
+  "verdict": "other_sign",
+  "family": null,
+  "frame": 1570,
+  "side": "right",
+  "faces_car_road": "yes",
+  "note": "VLM said P.127; seen: no-U-turn sign and a white-disc red-ring sign with a vehicle silhouette (no motorcycles/no-vehicle type) on right pole at f1570, plus distant small blue-disc-red-ring on left f1670+; no speed limit"
+ },
+ {
+  "loc": "L40",
+  "verdict": "unsure",
+  "family": null,
+  "frame": 2111,
+  "side": "left",
+  "faces_car_road": "no",
+  "note": "only grey backs of two round signs on a pole at f2111 (also the median barrier); no face seen so P.130 cannot be confirmed or excluded"
+ },
+ {
+  "loc": "L41",
+  "verdict": "other_sign",
+  "family": "P.102 (not reported)",
+  "frame": 2400,
+  "side": "ahead/right",
+  "faces_car_road": "yes",
+  "note": "VLM said P.127; none seen. P.102 over blue mandatory disc ahead f2350-2400, then no-truck-type vehicle silhouette signs on right pole f2450-2525 and a blue disc red ring (no-parking family) beside them f2450"
+ },
+ {
+  "loc": "L42",
+  "verdict": "other_sign",
+  "family": "P.130/P.131a (not reported)",
+  "frame": 3440,
+  "side": "right",
+  "faces_car_road": "yes",
+  "note": "VLM said P.102/P.127; none seen. No-U-turn at f3390, blue disc red ring (no-parking family) above a blue lane plate at f3440, no-turn sign at f3640"
+ },
+ {
+  "loc": "L43",
+  "verdict": "other_sign",
+  "family": "P.102 and P.131a/P.130 (not reported)",
+  "frame": 1683,
+  "side": "ahead centre; right",
+  "faces_car_road": "yes",
+  "note": "VLM said P.127; none seen. P.102 over blue mandatory disc at f1633-1708 on pole ahead; blue disc red ring with plate on right pole f1683-1708"
+ },
+ {
+  "loc": "L44",
+  "verdict": "nothing",
+  "family": null,
+  "frame": 3144,
+  "side": "n/a",
+  "faces_car_road": "n/a",
+  "note": "narrow side street; only warning triangles and shop signs; no speed limit"
+ },
+ {
+  "loc": "L45",
+  "verdict": "real_sign",
+  "family": "P.131a",
+  "frame": 736,
+  "side": "right",
+  "faces_car_road": "yes (face-on)",
+  "note": "blue disc red ring one diagonal slash on pole at right wall of alley, large and clear f636-761 and still in view f1384; car near-stationary beside it"
+ },
+ {
+  "loc": "L46",
+  "verdict": "real_sign",
+  "family": "P.131a",
+  "frame": 851,
+  "side": "right",
+  "faces_car_road": "yes (face-on)",
+  "note": "same alley P.131a (blue disc, red ring, single slash) clearly visible f601-1009, still in view later"
+ },
+ {
+  "loc": "L47",
+  "verdict": "real_sign",
+  "family": "P.131a",
+  "frame": 1259,
+  "side": "right",
+  "faces_car_road": "yes (face-on, slightly angled)",
+  "note": "same alley P.131a visible f1009-1384, receding but still readable; car near-stationary"
+ },
+ {
+  "loc": "L48",
+  "verdict": "real_sign",
+  "family": "P.131a",
+  "frame": 1668,
+  "side": "right",
+  "faces_car_road": "yes (face-on)",
+  "note": "same alley P.131a (blue disc, red ring, single slash) on right pole; the car is parked/near-stationary so the sign stays in view across the whole window and is never actually passed; clear at f1668"
+ },
+ {
+  "loc": "L49",
+  "verdict": "real_sign",
+  "family": "P.131a",
+  "frame": 1826,
+  "side": "right",
+  "faces_car_road": "yes (face-on)",
+  "note": "same alley P.131a (blue disc, red ring, single slash) on right pole; the car is parked/near-stationary so the sign stays in view across the whole window and is never actually passed; lens haze makes it dim f1976-2201 but disc and ring still discernible"
+ },
+ {
+  "loc": "L50",
+  "verdict": "real_sign",
+  "family": "P.131a",
+  "frame": 2610,
+  "side": "right",
+  "faces_car_road": "yes (face-on)",
+  "note": "same alley P.131a (blue disc, red ring, single slash) on right pole; the car is parked/near-stationary so the sign stays in view across the whole window and is never actually passed; hazy f2235-2485, clearer f2535-2610"
+ },
+ {
+  "loc": "L51",
+  "verdict": "real_sign",
+  "family": "P.131a",
+  "frame": 2890,
+  "side": "right",
+  "faces_car_road": "yes (face-on)",
+  "note": "same alley P.131a (blue disc, red ring, single slash) on right pole; the car is parked/near-stationary so the sign stays in view across the whole window and is never actually passed; clear at f2890"
+ }
+]
