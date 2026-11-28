@@ -217,3 +217,11 @@ Mỗi dòng ghi một việc đã làm thật: ngày, id việc trong [PLAN.md](
   - Quy trình "chọn trên val" vẫn được báo song song.
   - Kiểm tra hợp lý trên val: zero-shot v3 0,153 (chọn trên val: 0,15), IoU 0,497; hub_text_rb2 0,706 (chọn trên val: 0,6), IoU 0,505; hub_mlp_rb2 0,562 (chọn trên val: 0,4), IoU 0,508.
   - **Bước bắt buộc trước `make_tables.py`:** chạy `select_thr --mode prior` cho mọi thư mục `*_val` / `*_test` của kênh VLM + perception.
+- **[C3 v3] Đã code latent v3** theo `LATENT_V3_RESEARCH.md` (`hub.py`: `JunctionAdapterV3`, `LayerInjector`; `latent_hub.py`: kênh `latent3`):
+  - Prompt = chữ đầy đủ thông tin (`text_serial` v2) + 2 token latent **chỉ cho mẫu thời gian của nút giao**. Biển dùng chữ, vì chữ đã đủ và embedding crop không thêm thông tin.
+  - Adapter: MLP (164 → 512 → 2 × 2560), LayerNorm scale theo norm embedding, cổng đầu vào 0,1.
+  - Chèn thêm vào hidden state tại vị trí placeholder ở các lớp full attention 11, 15, 19, mỗi lớp một cổng khởi tạo 0.
+  - Train: dropout đặc trưng 0,3 và dropout ảnh 0,3 cho form nút giao; tùy chọn chưng cất KL từ model thầy `text_serial` (trọng số giảm từ 1 xuống 0,2).
+  - Có test: token chỉ chèn ở placeholder; cổng 0 thì đầu ra không đổi. Toàn bộ 227 test pass.
+  - Xếp hàng: `hub_v3_rb2` (không chưng cất) lên đầu GPU0 để sớm phát hiện lỗi khi chạy thật; `hub_v3d_rb2` (có chưng cất) ở GPU1, chờ model thầy `hub_serial2_rb2`.
+  - So kênh bằng AUROC / NLL nút giao (theo từng ứng viên) cộng paired bootstrap; Zone IoU là phụ. Nếu v3 có tín hiệu trên val thì chạy thêm seed, rồi test một lần.
