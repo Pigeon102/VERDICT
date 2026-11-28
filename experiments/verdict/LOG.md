@@ -119,3 +119,17 @@ Mỗi dòng ghi một việc đã làm thật: ngày, id việc trong [PLAN.md](
   - (a) RoadBuddy: chỉ dùng **clip** (24 clip có nhãn vùng, chỉ đưa vào train). **Không** dùng 1.490 QA vì khác domain. Đã gỡ khỏi DESIGN; stage 1 của hub dùng QA mô tả đặc trưng sinh từ perception trên clip của ta.
   - (b) OCR = **PP-OCRv6 small det** (tìm dòng chữ, DB post-process + unclip 1,5 + gộp dòng) **+ VietOCR chỉ để nhận dạng**. Code `src/verdict/perception/ocr_det.py`; `perception_ocr.py` đã đổi. Thử trên crop 00002: tìm đúng 2 dòng "CHÚ Ý / QUAN SÁT". Server: đã upload `ppv6/small_det_inference.onnx`, cài onnxruntime 1.32 bản CPU.
   - (c) Mỗi GPU một job (đã áp dụng từ trước).
+- **[X1, Qwen3.5-9B, test]**
+  - Không ontology: recall 0,18, Zone IoU đầu–cuối 0,03, đúng ở IoU ≥ 0,5 là 0,04, BA 0,68 (coverage 0,30).
+  - Có ontology: **lỗi** (`EinopsError`). Nguyên nhân: cài `vietocr` đã hạ einops xuống 0.2.0. Đã nâng lại einops 0.8.2 (vietocr vẫn import được; numpy 2.3.5, opencv 5.1, torch 2.14, vLLM 0.34 không đổi). Đã xếp lại run này.
+  - Bài học: trước khi cài thư viện vào env dùng chung, phải xem các gói nó kéo theo.
+- **[P5 v1] Thất bại trên streetview** (`plates_v1.json`): train chỉ trên star092304 → streetview test: loại đúng 0,26, có/không đúng 0,28; 26/26 biển phụ giờ bị đoán "không có". Lệch miền: crop web 640×640 so với crop dashcam 720p mờ.
+  - **v2:** thêm biển phụ streetview của train vào huấn luyện, val streetview vào chọn checkpoint, test streetview giữ lại. Đã xếp hàng.
+- **[X1, 27B]** Mỗi lần khởi động mất khoảng 25 phút dò cấu hình kernel FP4. Run val đang chạy, để nó xong (dùng làm bước kiểm tra pipeline); run "có ontology" trên val được thay bằng 2 run trên test (bảng chỉ cần số test, vì VLM đơn không có gì để chỉnh).
+- **[C3] Dữ liệu hub (build xong):**
+  - train: 332 mẫu, trong đó 194 có đáp án (form biển 49 có / 36 không; form nút giao 24 nút giao / 85 không);
+  - val: 159 mẫu (43 biển, 35 nút giao có đáp án);
+  - test: 406 mẫu (93 biển, 129 nút giao có đáp án).
+  - Train rất nhỏ → cần thêm 24 clip RoadBuddy.
+  - `hub_text_s0` đang train; loss val: 0,188, 0,194, 0,165.
+- **Trả lời câu hỏi "LoRA để làm gì":** dạy VLM làm đúng form (sửa kiểu trả "không phải nút giao" cho mọi ứng viên của 4B zero-shot); bắt buộc cho kênh latent (model phải học đọc soft token); và để so sánh công bằng, vì mọi kênh đều được train như nhau. Mã và vùng vẫn do perception và ASP quyết.
