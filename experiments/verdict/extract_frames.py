@@ -35,8 +35,11 @@ def main():
     for clip, pos in sorted(idx.items(), key=lambda kv: (kv[1].chain, kv[1].order)):
         if clip in index:
             continue
-        vp = next(p for d in cfg["video_dirs"] for p in [os.path.join(a.videos_root, d, clip + ".mp4")]
-                  if os.path.exists(p))
+        vp = next((p for d in cfg["video_dirs"] for p in [os.path.join(a.videos_root, d, clip + ".mp4")]
+                   if os.path.exists(p)), None)
+        if vp is None:                      # not uploaded yet: extracted on the next run
+            print(clip, "missing video, skipped", flush=True)
+            continue
         step = max(1, round(pos.fps / a.fps))
         d = os.path.join(a.out, clip)
         os.makedirs(d, exist_ok=True)
