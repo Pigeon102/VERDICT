@@ -193,3 +193,7 @@ Mỗi dòng ghi một việc đã làm thật: ngày, id việc trong [PLAN.md](
   - T1 (VLM đơn, test) đã đủ, có CI bootstrap theo clip. Zone IoU đầu–cuối: 4B 0,012 / 0,059; 9B 0,032 / 0,074; 27B 0,032 / 0,093 (không / có ontology).
   - T3 ablation tính offline từ câu trả lời đã lưu: không ASP, bắt đầu từ lúc thấy biển, không abstain. "Không quy tắc quan hệ" **không đổi vùng** trên dữ liệu này (0 ca bác bỏ; chồng lấp / bổ sung không cắt vùng), nên bảng ghi như vậy thay vì một con số. Đã xóa nhánh code giả vừa viết.
 - **Đã xếp thêm** đối chứng của kênh latent trên test: token rỗng và xáo đặc trưng, cho 3 seed của hub encoder.
+- **[yêu cầu 29/11]**
+  - (1) Ablation **thêm / bớt từng perception**: đo độ chính xác, chi phí (số lần gọi VLM, token, giây GPU) và độ tin cậy (bằng chứng bịa, trả lời ngược perception, abstain), kết luận "lợi thật" hay "đánh đổi" theo quy tắc cố định → PLAN §8. Runner đã có cờ `--code_source/--pass_offset/--start_at_first/--junction_source/--no_cues/--plates/--traffic` và ghi `cost.json`; baseline không đổi (val IoU 0,4929).
+  - (2) **Kiểm chứng ontology** (mọi path nhất quán, có ca đi tới, mọi luật được kiểm, ASP trùng bản cài đặt độc lập) → PLAN §9.
+  - Agent kiểm C1a đã chạy tiếp sau khi hết giới hạn.

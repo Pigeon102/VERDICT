@@ -48,13 +48,19 @@ def main():
     if a.apply_test:
         d = a.dir or os.path.join("results/verdict", f"{a.run}_val")
         thr = json.load(open(os.path.join(d, "thr.json")))["thr"]
-        pk = json.load(open("results/verdict/hub/test/packets.json"))
+        own = os.path.join(a.apply_test, "packets.json")
+        pk = json.load(open(own))
+        if "events" not in pk:                     # hub runs keep events in the shared hub packets
+            pk = json.load(open("results/verdict/hub/test/packets.json"))
         reassemble(a.apply_test, pk["events"], pk["junction_candidates"], thr)
         json.dump({"thr": thr, "chosen_on": d}, open(os.path.join(a.apply_test, "thr.json"), "w"), indent=1)
         print(a.apply_test, "re-assembled at val threshold", thr)
         return
     d = a.dir or os.path.join("results/verdict", f"{a.run}_val")
-    pk = json.load(open(a.hub_packets))
+    own = os.path.join(d, "packets.json")
+    pk = json.load(open(own)) if os.path.exists(own) else {}
+    if "events" not in pk:                         # hub runs: events live in the shared hub packets
+        pk = json.load(open(a.hub_packets))
     cands = pk["junction_candidates"]
     pint = {json.loads(l)["id"]: json.loads(l)["p"].get("intersection", 0.0)
             for l in open(os.path.join(d, "raw_junction.jsonl"))}

@@ -191,3 +191,24 @@ Mọi run đều: chỉnh trên val, chạy test một lần, ghi kết quả th
 **Kết quả:** `experiments/verdict/ABLATION_PERCEPTION.md`, sinh bởi `make_ablation_perception.py` từ các run `abl_*`.
 
 **Trạng thái:** [ ] cài cờ cho runner; [ ] chạy val; [ ] chạy test; [ ] bảng và kết luận.
+
+## 9. Kiểm chứng ontology: đáng tin, mọi path có ích và đều đi tới được (yêu cầu 29/11)
+
+**Mục tiêu:** chứng minh ontology + ASP đúng và không thừa:
+- mọi path (mã → loại phạm vi → điểm kết thúc / quan hệ → luật ASP) đều nhất quán;
+- mọi path đều được ít nhất một ca đi tới;
+- mọi luật đều thật sự được kiểm;
+- kết luận của ASP trùng với một bản cài đặt độc lập của văn bản luật.
+
+| Bước | Kiểm gì | Cách làm | Tiêu chí đạt |
+| --- | --- | --- | --- |
+| O1. Nhất quán tĩnh | Mọi tham chiếu trong ontology đều tồn tại | Script duyệt YAML: `extent.kind`, `ends_at`, `terminates`, `family`, `action_includes`, `supplements_allowed`, `detector_classes` đều trỏ tới mục đã định nghĩa | 0 tham chiếu treo |
+| O2a. Path có ca kiểm | Mỗi path (mã, loại kết thúc) và mỗi quan hệ có ít nhất một tình huống ASP | Sinh tự động: mỗi cặp (mã trong phạm vi, loại sự kiện kết thúc) → một tình huống (biển + sự kiện) có kết quả mong đợi theo luật. Mỗi quan hệ chồng lấp / bổ sung / bác bỏ → một tình huống | 100% path có ca, mọi ca pass |
+| O2b. Path đi tới được trong dữ liệu thật | Path nào xảy ra trên streetview, path nào không | Đếm trên nhãn và trên dự đoán (lý do kết thúc, quan hệ, abstain theo lý do) | Bảng phủ; path không xuất hiện ghi rõ là "chỉ kiểm bằng tình huống" (ví dụ bác bỏ, biển hết hạn chế) |
+| O2c. Mã đi tới được từ perception | Mã nào detector đề xuất được | `ontology_class_coverage.py` | Mã không có lớp detector ghi là "không quan sát được" |
+| O3a. Mọi luật đều được kiểm | Phá từng luật thì phải có test fail | Mở rộng `asp_mutation_check.py` sang `relations.lp` (mỗi luật quan hệ, no-zone, applies một mutant) | Mutation score 100% (không mutant nào sống sót) |
+| O3b. Kiểm sai khác (differential) | ASP trùng với một bản cài đặt độc lập bằng Python của Điều 26 + quy tắc 28/11 | Sinh ngẫu nhiên N = 5.000 chuỗi biển / sự kiện / quan hệ / "áp cho đường mình"; so vùng, quan hệ, abstain giữa ASP và bản Python | 0 khác biệt; khác biệt nào thì sửa và thêm thành tình huống |
+| O3c. Đúng văn bản luật | Mỗi mục trong phạm vi khớp QCVN 41:2024 | Người (Nhân) đối chiếu điều khoản, ghi `verified: true` kèm trích dẫn | 4 mã trong phạm vi + DP.135 đã kiểm |
+| O4. Báo cáo | | `experiments/verdict/ONTOLOGY_CHECK.md` sinh tự động | Có bảng cho O1–O3 |
+
+**Trạng thái:** [ ] O1  [ ] O2a  [ ] O2b  [ ] O2c  [ ] O3a  [ ] O3b  [ ] O3c (người)  [ ] O4

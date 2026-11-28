@@ -116,12 +116,18 @@ def sign_messages(sys_prompt, pk, parts):
     return [{"role": "system", "content": sys_prompt}, {"role": "user", "content": content}]
 
 
+NO_CUES = False
+
+
 def junction_messages(sys_prompt, j, frames):
     content = []
     for lab, img in frames:
         content += [{"type": "text", "text": lab}, b64(img)]
     cues = "; ".join(CUE_TEXT.get(c, c) for c in j.get("cues", [])) or "none"
-    content.append({"type": "text", "text": JUNCTION_FORM.format(jid=j["id"], t=j["t"], cues=cues)})
+    form = JUNCTION_FORM.format(jid=j["id"], t=j["t"], cues=cues)
+    if NO_CUES:          # ablation: the perception-cue line is removed entirely (not replaced by "none")
+        form = "\n".join(l for l in form.split("\n") if not l.startswith("Perception cues"))
+    content.append({"type": "text", "text": form})
     return [{"role": "system", "content": sys_prompt}, {"role": "user", "content": content}]
 
 
@@ -166,6 +172,95 @@ def asp_facts(events, sign_forms, intersections, applies_default=None):
     for jid, t, typ in intersections:
         facts += [f'event({jid.lower()},"{typ}",{round(t * SCALE)}).', f"event_conf({jid.lower()},90)."]
     return facts
+
+
+# ---------------------------------------------------------------- per-perception ablations (PLAN.md section 8)
+def uniform_candidates(events, idx, frames_idx, step=2.0, horizon=120.0):
+    """No segmentation (P4 removed): a candidate every `step` s in the horizon after each sign; the VLM judges them all."""
+    seen, out, by_chain = set(), [], {}
+    for c, pos in idx.items():
+        by_chain.setdefault(pos.chain, []).append(c)
+    for e in events:
+        if e["code"] == "P.102":
+            continue
+        t = e["pass_t"] + step
+        while t <= e["pass_t"] + horizon:
+            key = (e["chain"], round(t / step))
+            if key not in seen:
+                seen.add(key)
+                clip = max((c for c in by_chain[e["chain"]] if idx[c].t0 <= t), key=lambda c: idx[c].t0)
+                f = int((t - idx[clip].t0) * idx[clip].fps)
+                if clip in frames_idx and f < idx[clip].n_frames:
+                    out.append({"clip": clip, "chain": e["chain"], "frame": f, "t": t, "cues": []})
+            t += step
+    out.sort(key=lambda j: (j["chain"], j["t"]))
+    for i, j in enumerate(out):
+        j["id"] = f"U{i + 1}"
+    return out
+
+
+def traffic_tracks(clip, vdir="results/verdict/vehicles"):
+    p = os.path.join(vdir, clip + ".jsonl")
+    return [json.loads(l) for l in open(p)] if os.path.exists(p) else []
+
+
+def _box_overlap(a, b):
+    return min(a[2], b[2]) > max(a[0], b[0]) and min(a[3], b[3]) > max(a[1], b[1])
+
+
+def traffic_merge(events, idx, max_gap_s=6.0):
+    """P7 (mixed traffic): merge consecutive same-family fragments of one clip when a car / bus / truck covers the
+    sign region during the gap (a sign hidden by a bus is one sign, not two). Adds a traffic summary to every event."""
+    from verdict.eval.verdict_metrics import family
+    cache, out = {}, []
+    for e in sorted(events, key=lambda e: (e["clip"], e["first_f"])):
+        tr = cache.setdefault(e["clip"], traffic_tracks(e["clip"]))
+        m = out[-1] if out else None
+        if m and m["clip"] == e["clip"] and family(m["code"]) == family(e["code"]):
+            pos = idx[e["clip"]]
+            gap = (e["first_f"] - m["last_f"]) / pos.fps
+            lb = m["boxes"][str(max(int(f) for f in m["boxes"]))]
+            w, h = lb[2] - lb[0], lb[3] - lb[1]
+            region = (lb[0] - w, lb[1] - h, lb[2] + w, lb[3] + 2 * h)
+            hidden = any(m["last_f"] < row["f"] < e["first_f"] and
+                         any(_box_overlap(region, t[3:7]) for t in row["t"] if t[1] in ("bus", "truck", "car"))
+                         for row in tr)
+            if 0 < gap <= max_gap_s and hidden:
+                m["last_f"], m["last_t"] = e["last_f"], e["last_t"]
+                m["pass_t"] = max(m["pass_t"], e["pass_t"])
+                m["score"] = max(m["score"], e["score"])
+                m["boxes"].update(e["boxes"])
+                m["occluded_s"] = round(m.get("occluded_s", 0.0) + gap, 1)
+                continue
+        out.append(dict(e))
+    for e in out:
+        ids = {}
+        for r in cache.get(e["clip"], []):
+            if e["first_f"] <= r["f"] <= e["last_f"]:
+                for t in r["t"]:
+                    ids.setdefault(t[1], set()).add(t[0])
+        e["traffic"] = {k: len(v) for k, v in ids.items()}
+        e.setdefault("occluded_s", 0.0)
+    out.sort(key=lambda e: (e["chain"], e["pass_t"]))
+    for i, e in enumerate(out):
+        e["id"] = f"S{i + 1}"
+    return out
+
+
+def plate_info(vid, events, weights, drafts):
+    """P5 (+ P5b): plate type from the classifier on the pipeline close-up, and the OCR draft."""
+    from ultralytics import YOLO
+    m = YOLO(weights)
+    info = {}
+    for e in events:
+        parts = sign_images(vid, e)
+        if not parts:
+            continue
+        r = m.predict(parts[0][1], imgsz=160, verbose=False)[0]
+        d = drafts.get(f"{e['clip']}|{e['first_f']}", {})
+        info[e["id"]] = {"plate_type": m.names[int(r.probs.top1)], "plate_p": round(float(r.probs.top1conf), 2),
+                         "ocr_draft": d.get("text", ""), "ocr_conf": d.get("conf", 0.0)}
+    return info
 
 
 def first_token_probs(output):
@@ -228,7 +323,19 @@ def main():
     ap.add_argument("--thinking", action="store_true")
     ap.add_argument("--junction_thr", type=float, default=0.5, help="P(intersection) threshold (chosen on val)")
     ap.add_argument("--reuse_raw", action="store_true", help="re-assemble from the stored VLM answers (no VLM call)")
+    # per-perception ablations (PLAN.md section 8)
+    ap.add_argument("--code_source", choices=["p2", "detector"], default="p2")
+    ap.add_argument("--pass_offset", type=int, default=None, help="frames after the last sighting (default: P3 fit)")
+    ap.add_argument("--start_at_first", action="store_true", help="zone starts at the first sighting (no pass point)")
+    ap.add_argument("--junction_source", choices=["seg", "uniform"], default="seg")
+    ap.add_argument("--no_cues", action="store_true")
+    ap.add_argument("--plates", default=None, help="P5 plate classifier weights: add plate type + OCR draft")
+    ap.add_argument("--traffic", action="store_true", help="P7: merge occluded fragments + traffic summary")
     a = ap.parse_args()
+    global NO_CUES
+    NO_CUES = a.no_cues
+    if a.pass_offset is not None:
+        EV.PASS_OFFSET = a.pass_offset
     out = os.path.join("results/verdict", a.run)
     os.makedirs(out, exist_ok=True)
     commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()
@@ -239,9 +346,14 @@ def main():
     _, (idx, _) = B._index()
     clips = yaml.safe_load(open("configs/datasets/streetview_splits.yaml"))[a.split]
     events = EV.sign_events(idx, clips, "results/streetview/dets_gpu", onto.class_map(), build_tracks)
-    codes = json.load(open(a.codes)) if a.codes else {}
+    codes = json.load(open(a.codes)) if (a.codes and a.code_source == "p2") else {}
     for e in events:
         e["code"] = codes.get(f"{e['clip']}|{e['first_f']}", e["detector_code"])
+        if a.start_at_first:
+            e["pass_t"] = e["first_t"]
+    if a.traffic:
+        events = traffic_merge(events, idx)
+    cost = {"sign_events": len(events)}
 
     sign_forms, verdicts = {}, {}
     if a.vlm == "none":
@@ -257,26 +369,42 @@ def main():
         conf_events = junction_events(cands, pint, a.junction_thr)
     else:
         from vllm import LLM, SamplingParams
-        junc = EV.junction_candidates(idx, clips, SJ.SEG, SJ.features, SJ.runs)
-        cands = needed_candidates(events, junc)
         frames_idx = json.load(open("results/verdict/frames_2fps/index.json"))
+        if a.junction_source == "seg":
+            junc = EV.junction_candidates(idx, clips, SJ.SEG, SJ.features, SJ.runs)
+            cands = needed_candidates(events, junc)
+        else:
+            cands = uniform_candidates(events, idx, frames_idx)
         vid = Video(cfg)
+        pinfo = plate_info(vid, events, a.plates, json.load(open("results/verdict/perception/ocr_drafts.json"))) \
+            if a.plates else {}
         sys_prompt = W.TASK + "\n\n" + W.ontology_rules(onto)
         s_msgs, pks = [], []
         for e in events:
             pk = sign_packet(e)
+            if e["id"] in pinfo:
+                pk["plate"] = pinfo[e["id"]]
+            if a.traffic:
+                pk["traffic"] = {"road_users_seen_with_the_sign": e["traffic"], "sign_hidden_s": e["occluded_s"]}
             pks.append(pk)
             s_msgs.append(sign_messages(sys_prompt, pk, sign_images(vid, e)))
         j_msgs = [junction_messages(sys_prompt, j, junction_frames(j, frames_idx, "results/verdict/frames_2fps"))
                   for j in cands]
-        json.dump({"signs": pks, "junction_candidates": cands}, open(os.path.join(out, "packets.json"), "w"), indent=0)
+        json.dump({"signs": pks, "junction_candidates": cands,
+                   "events": [{k: e[k] for k in ("id", "clip", "chain", "code", "detector_code", "score", "first_f",
+                                                  "pass_t", "first_t", "last_t")} for e in events]},
+                  open(os.path.join(out, "packets.json"), "w"), indent=0)
         llm = LLM(a.vlm, max_model_len=a.max_model_len, limit_mm_per_prompt={"image": 6},
                   gpu_memory_utilization=0.88, seed=0, max_num_seqs=32)
         kw = {"chat_template_kwargs": {"enable_thinking": a.thinking}}
         t = time.time()
         s_out = llm.chat(s_msgs, SamplingParams(temperature=0, max_tokens=512), **kw)
         j_out = llm.chat(j_msgs, SamplingParams(temperature=0, max_tokens=3, logprobs=20), **kw)
-        print(f"{len(s_out)} sign forms, {len(j_out)} junction forms in {time.time() - t:.0f}s", flush=True)
+        vlm_s = time.time() - t
+        print(f"{len(s_out)} sign forms, {len(j_out)} junction forms in {vlm_s:.0f}s", flush=True)
+        cost.update({"vlm_calls": len(s_out) + len(j_out), "sign_calls": len(s_out), "junction_calls": len(j_out),
+                     "prompt_tokens": sum(len(o.prompt_token_ids) for o in list(s_out) + list(j_out)),
+                     "vlm_seconds": round(vlm_s, 1)})
         with open(os.path.join(out, "raw_sign.jsonl"), "w") as fh:
             for e, o in zip(events, s_out):
                 txt = o.outputs[0].text
@@ -295,6 +423,8 @@ def main():
     if a.vlm != "none":
         json.dump({j: (t, ty) for j, t, ty, _ in conf_events}, open(os.path.join(out, "junction_verdicts.json"), "w"),
                   indent=0)
+    if not a.reuse_raw:
+        json.dump(cost, open(os.path.join(out, "cost.json"), "w"), indent=1)
     preds = assemble(events, sign_forms, conf_events, out, applies_default="yes" if a.vlm == "none" else None)
     json.dump(preds, open(os.path.join(out, "preds.json"), "w"), indent=1)
     print("RUN_DONE", len(events), "sign events", len(conf_events), "confirmed events", len(preds), "predictions")

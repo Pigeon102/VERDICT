@@ -1,0 +1,100 @@
+{
+ "vlm_alone_noonto_q4b_test": {
+  "recall": 0.3818,
+  "precision": 0.3443,
+  "zone_iou_e2e": 0.0117,
+  "correct_at_iou": 0.0,
+  "end_within_tol": 0.0,
+  "end_early": 0.0,
+  "code_acc_matched": 0.381,
+  "false_zones": "0/25",
+  "applies_ba": 0.7045,
+  "applies_mcc": 0.4091,
+  "applies_cov": 0.3875
+ },
+ "vlm_alone_onto_q4b_test": {
+  "recall": 0.2727,
+  "precision": 0.3571,
+  "zone_iou_e2e": 0.0585,
+  "correct_at_iou": 0.0727,
+  "end_within_tol": 0.4545,
+  "end_early": 0.5455,
+  "code_acc_matched": 0.4,
+  "false_zones": "0/25",
+  "applies_ba": 0.9688,
+  "applies_mcc": 0.9186,
+  "applies_cov": 0.3125
+ },
+ "vlm_alone_noonto_q9b_test": {
+  "recall": 0.1818,
+  "precision": 0.2174,
+  "zone_iou_e2e": 0.0318,
+  "correct_at_iou": 0.0364,
+  "end_within_tol": 0.25,
+  "end_early": 0.25,
+  "code_acc_matched": 0.9,
+  "false_zones": "0/25",
+  "applies_ba": 0.6818,
+  "applies_mcc": 0.4862,
+  "applies_cov": 0.3
+ },
+ "vlm_alone_onto_q9b_test": {
+  "recall": 0.2909,
+  "precision": 0.4706,
+  "zone_iou_e2e": 0.0737,
+  "correct_at_iou": 0.0909,
+  "end_within_tol": 0.5,
+  "end_early": 0.4,
+  "code_acc_matched": 0.1875,
+  "false_zones": "0/25",
+  "applies_ba": 0.9706,
+  "applies_mcc": 0.9393,
+  "applies_cov": 0.4
+ },
+ "vlm_alone_noonto_q27b_test": {
+  "recall": 0.2909,
+  "precision": 0.3137,
+  "zone_iou_e2e": 0.0318,
+  "correct_at_iou": 0.0182,
+  "end_within_tol": 0.0,
+  "end_early": 0.0,
+  "code_acc_matched": 0.8125,
+  "false_zones": "0/25",
+  "applies_ba": 0.7647,
+  "applies_mcc": 0.5423,
+  "applies_cov": 0.3375
+ },
+ "vlm_alone_onto_q27b_test": {
+  "recall": 0.2182,
+  "precision": 0.3243,
+  "zone_iou_e2e": 0.0933,
+  "correct_at_iou": 0.1273,
+  "end_within_tol": 0.5556,
+  "end_early": 0.4444,
+  "code_acc_matched": 0.8333,
+  "false_zones": "0/25",
+  "applies_ba": 0.8846,
+  "applies_mcc": 0.7692,
+  "applies_cov": 0.2875
+ },
+ "Perception + lu\u1eadt (kh\u00f4ng VLM)": {
+  "runs": [
+   "perc_rules_cls_test"
+  ],
+  "per_run": {
+   "perc_rules_cls_test": {
+    "recall": 0.8364,
+    "precision": 0.4466,
+    "zone_iou_e2e": 0.5148,
+    "correct_at_iou": 0.5273,
+    "end_within_tol": 0.619,
+    "end_early": 0.2857,
+    "code_acc_matched": 0.6739,
+    "false_zones": "1/25",
+    "applies_ba": 0.5,
+    "applies_mcc": 0.0,
+    "applies_cov": 0.825
+   }
+  }
+ }
+}
