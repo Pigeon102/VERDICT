@@ -193,6 +193,7 @@ flowchart LR
     n_verdict_perception_frames[frames]
     n_verdict_perception_grouping[grouping]
     n_verdict_perception_ocr[ocr]
+    n_verdict_perception_ocr_det[ocr_det]
     n_verdict_perception_ocr_grammar[ocr_grammar]
     n_verdict_perception_prelabel[prelabel]
     n_verdict_perception_supp_candidates[supp_candidates]
@@ -326,6 +327,7 @@ flowchart LR
 | `verdict.perception.frames` | [frames.py](../src/verdict/perception/frames.py) | Read the frames of a clip, whatever its source. | `resolve_source`, `frame_files`, `fps_of`, `iter_frames`, `num_frames`, `crop` | — | `perception.crop_select`, `perception.detect_track`, `pipeline.execute` |
 | `verdict.perception.grouping` | [grouping.py](../src/verdict/perception/grouping.py) | Pair each supplementary sign track with the main sign mounted above it. | `horizontal_overlap`, `is_below`, `pair_ratio`, `group_signs` | `schemas.io` | `pipeline.execute` |
 | `verdict.perception.ocr` | [ocr.py](../src/verdict/perception/ocr.py) | OCR on supplementary sign crops. | `otsu_threshold`, `split_lines`, `VietOcrRecognizer`, `recognize`, `read_supplement` | `perception.crop_select`, `perception.ocr_grammar`, `schemas.io` | `experiments.x2_ocr`, `pipeline.execute` |
+| `verdict.perception.ocr_det` | [ocr_det.py](../src/verdict/perception/ocr_det.py) | Text-line detection with PP-OCRv6 small det (ONNX), for supplementary plates. | `TextDetector`, `merge_lines` | — | — |
 | `verdict.perception.ocr_grammar` | [ocr_grammar.py](../src/verdict/perception/ocr_grammar.py) | Parse OCR text of a supplementary sign into a typed value. | `fold`, `parse_time_ranges`, `parse_weekdays`, `parse_day_parity`, `parse_min_duration`, `parse_s508`, `parse_distance`, `parse` | — | `experiments.x2_ocr`, `perception.ocr` |
 | `verdict.perception.prelabel` | [prelabel.py](../src/verdict/perception/prelabel.py) | Export pre-labels for Person A (interface I3) in YOLO format. | `yolo_line`, `pick_frames`, `load_classes`, `export` | `schemas.io` | `pipeline.execute` |
 | `verdict.perception.supp_candidates` | [supp_candidates.py](../src/verdict/perception/supp_candidates.py) | Supplementary sign candidates for a detector that has no supplement class yet. | `region_below`, `panel_score`, `clip_box`, `propose`, `frames_needed` | `schemas.io` | `pipeline.execute` |

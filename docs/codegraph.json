@@ -425,6 +425,17 @@
     "verdict.pipeline.execute"
    ]
   },
+  "verdict.perception.ocr_det": {
+   "path": "src/verdict/perception/ocr_det.py",
+   "kind": "module",
+   "summary": "Text-line detection with PP-OCRv6 small det (ONNX), for supplementary plates.",
+   "imports": [],
+   "defines": [
+    "TextDetector",
+    "merge_lines"
+   ],
+   "imported_by": []
+  },
   "verdict.perception.ocr_grammar": {
    "path": "src/verdict/perception/ocr_grammar.py",
    "kind": "module",

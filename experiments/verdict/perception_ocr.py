@@ -1,8 +1,8 @@
 """P5b: OCR of supplementary plates as a DRAFT for the VLM (the VLM confirms or corrects; the ontology checks the plate).
 
-Reader: VietOCR (vgg_transformer, pretrained Vietnamese weights; no fine-tuning yet). Lines are found with the Otsu
-projection of verdict.perception.ocr.split_lines; every line is read, lines are joined with " / " (the label format);
-confidence = mean VietOCR probability over lines.
+Pipeline (user instruction 29/11): PP-OCRv6 small det (ONNX, verdict.perception.ocr_det) finds the text lines,
+VietOCR (vgg_transformer, pretrained Vietnamese weights; no fine-tuning yet) only recognises each line. Lines are joined
+with " / " (the label format); confidence = mean VietOCR probability over lines.
 
 eval    star092304 plate crops that are readable Vietnamese, in the TEST groups of perception_plates.split_of_group
         (grouped by text, so a plate text is never in two splits). Plate region = original image around plate_box
@@ -41,16 +41,18 @@ def reader(weights):
     return Predictor(cfg)
 
 
+DET = None
+
+
 def read(pred, img):
     from PIL import Image
-    from verdict.perception.ocr import split_lines
     import cv2
-    lines = split_lines(img) or [(0, img.shape[0])]
+    lines = DET(img)
     texts, probs = [], []
-    for y0, y1 in lines:
-        if y1 - y0 < 6:
+    for x0, y0, x1, y1 in lines:
+        if y1 - y0 < 6 or x1 - x0 < 6:
             continue
-        crop = img[max(0, y0 - 2):y1 + 2]
+        crop = img[y0:y1, x0:x1]
         t, p = pred.predict(Image.fromarray(cv2.cvtColor(crop, cv2.COLOR_BGR2RGB)), return_prob=True)
         if t.strip():
             texts.append(t.strip()); probs.append(float(p))
@@ -141,7 +143,11 @@ def main():
     ap.add_argument("cmd", choices=["eval", "drafts"])
     ap.add_argument("--weights", required=True)
     ap.add_argument("--split", default="test")
+    ap.add_argument("--det", default="../verdict_x/ppv6/small_det_inference.onnx", help="PP-OCRv6 small det ONNX")
     a = ap.parse_args()
+    global DET
+    from verdict.perception.ocr_det import TextDetector
+    DET = TextDetector(a.det)
     evaluate(a) if a.cmd == "eval" else drafts(a)
 
 
