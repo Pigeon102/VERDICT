@@ -160,3 +160,11 @@ Mỗi dòng ghi một việc đã làm thật: ngày, id việc trong [PLAN.md](
   - Lỗi xếp hàng: job chờ file RoadBuddy nằm đầu hàng GPU0, chặn chính job build RoadBuddy phía sau, nên hai bên chờ nhau mãi. Đã dừng job đó và xếp lại: build → text → encoder → text_serial.
   - Bài học: không xếp job chờ phụ thuộc trong cùng hàng với job tạo ra phụ thuộc đó.
 - **[X1, 27B]** Bước dò cấu hình kernel `fp4_gemm` của flashinfer mất hàng giờ (khoảng 2 phút cho mỗi kích thước × nhiều mức số token; 72 phút vẫn chưa xong). Đã dừng run val (không cần cho bảng). Hai run test chạy với `VLLM_FLASHINFER_AUTOTUNE_SKIP_OPS=fp4_gemm` (dùng cấu hình heuristic, không dò).
+- **[audit 29/11]** Theo yêu cầu "đáng tin, không rò rỉ, không bias": viết `experiments/verdict/AUDIT.md`. Tóm tắt:
+  - (A1) Không có đoạn đường chung giữa các tập: độ giống toàn cảnh test–train lớn nhất 0,72, val–train 0,78, thấp hơn mốc train–train 0,81; xem bằng mắt hai cặp giống nhất là các phố khác nhau.
+  - (A3) Biển phụ: gom nhóm v1 rò rỉ 1 nhóm (2 crop) → union-find, 0 rò rỉ; xếp lại P5 + OCR.
+  - (B3) Ngưỡng heuristic nút giao "lỏng": đã lỡ nhìn test khi chọn; chọn lại chỉ bằng val cho cùng bộ tham số.
+  - (C1) **Nhãn được gieo từ detector:** 84/87 biển ở test có track detector mạnh → recall của phương pháp dùng detector bị thổi phồng. Đang cho agent xem lại 51 vị trí mà VLM đơn báo biển nhưng đáp án không có.
+  - (C2) Cổng 15 s (độ nhạy): recall VLM đơn tăng, IoU vẫn ≤ 0,07 → kết luận giữ nguyên. `score.py --gate`.
+- **[sự cố]** Dừng run 27B trên val bằng `kill` tiến trình cha thì tiến trình con EngineCore mồ côi (PID 840428) vẫn giữ 29,9 GB của GPU1. Kéo theo: 2 run 27B test và `hub_mlp_rb` OOM. Đã dừng nó (GPU1 về 2 MiB) và xếp lại: `hub_mlp_rb` → 27B test × 2.
+- **[P7] Xong** (`perception_vehicles.py`, 61 clip, 26 phút, rc 0): `results/verdict/vehicles/`. Chưa phân tích.
