@@ -150,3 +150,13 @@ Mỗi dòng ghi một việc đã làm thật: ngày, id việc trong [PLAN.md](
   - Val: Zone IoU đầu–cuối **0,535**, đúng ở IoU ≥ 0,5 là 0,565, trong ±3 s 0,556, sớm 0,222, "áp cho đường mình" BA 1,00.
   - Xác nhận nút giao: BA **0,756** (recall 0,64, specificity 0,88), so với zero-shot v3 là 0,682.
   - So với "Perception + luật" (0,49) và zero-shot v3 (0,50). Đây là pilot để kiểm pipeline, không đưa vào bảng; bảng dùng các run `*_rb`.
+- **[X1, Qwen3.5-9B có ontology, test]** (lần 3, chạy được): recall 0,29, Zone IoU đầu–cuối 0,07, đúng ở IoU ≥ 0,5 là 0,09, "áp cho đường mình" BA 0,97 (coverage 0,40), độ chính xác mã 0,19.
+- **[P5b OCR v1]** (PP-OCRv6 det + VietOCR):
+  - star092304 test: 33 crop / 5 nội dung, CER theo crop 0,67, theo nội dung 0,51, đúng nguyên văn 0,06. Val: 83 crop / 7 nội dung, CER 0,56.
+  - Lỗi chính: det nhặt thêm chữ của nền hoặc biển khác bên dưới, nên câu trả lời bị nối thêm dòng rác. Dòng chữ của chính biển phụ thì thường đọc gần đúng (ví dụ "06:00-07:30 / 11:30-13:30 / 16:30-19:00", CER 0–0,03).
+  - **Streetview: 309 bản nháp, chỉ 2 đủ tin cậy** (xác suất ≥ 0,8 và ≥ 3 ký tự). Ở 720p, OCR gần như không đọc được biển phụ. Đây là phát hiện cần ghi trong paper.
+  - **v2:** cắt vùng tới đáy box biển phụ, bỏ dòng có xác suất VietOCR thấp; đang quét ngưỡng {0; 0,5; 0,7; 0,85} trên val (đã xếp hàng GPU0).
+- **[RoadBuddy]** Lỗi: `probe_videos` gắn cứng mẫu `MOVI*.mp4`, nên metadata rỗng bị ghi cache. Đã sửa thành `*.mp4` và xóa cache. Detection (24 clip) và segmentation đã chạy xong; đang chạy trích frame và build.
+  - Lỗi xếp hàng: job chờ file RoadBuddy nằm đầu hàng GPU0, chặn chính job build RoadBuddy phía sau, nên hai bên chờ nhau mãi. Đã dừng job đó và xếp lại: build → text → encoder → text_serial.
+  - Bài học: không xếp job chờ phụ thuộc trong cùng hàng với job tạo ra phụ thuộc đó.
+- **[X1, 27B]** Bước dò cấu hình kernel `fp4_gemm` của flashinfer mất hàng giờ (khoảng 2 phút cho mỗi kích thước × nhiều mức số token; 72 phút vẫn chưa xong). Đã dừng run val (không cần cho bảng). Hai run test chạy với `VLLM_FLASHINFER_AUTOTUNE_SKIP_OPS=fp4_gemm` (dùng cấu hình heuristic, không dò).
