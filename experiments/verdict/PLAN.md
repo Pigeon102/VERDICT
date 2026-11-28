@@ -1,6 +1,6 @@
 # VERDICT: kế hoạch thực nghiệm chính
 
-**Nguồn yêu cầu:** [goal.md](../../goal.md). **Bắt đầu:** 28/11/2026. **Nhật ký:** [LOG.md](LOG.md). Mỗi bước làm xong, hoặc làm hỏng, đều ghi vào LOG kèm lệnh đã chạy, commit và đường dẫn kết quả.
+**Nguồn yêu cầu:** [goal.md](../../goal.md). **Thiết kế chi tiết** (dữ liệu, perception, VLM, latent hub): [DESIGN.md](DESIGN.md). **Bắt đầu:** 28/11/2026. **Nhật ký:** [LOG.md](LOG.md). Mỗi bước làm xong, hoặc làm hỏng, đều ghi vào LOG kèm lệnh đã chạy, commit và đường dẫn kết quả.
 
 **Quy tắc:**
 - Một con số chỉ được đưa vào bảng khi có run tương ứng trong `results/verdict/<run>/`, gồm config, commit, log và metrics.
