@@ -1,10 +1,10 @@
-% VERDICT paper draft (Vietnamese). Content notes and sources: docs/paper/draft_vi.md
-% Build: pdflatex verdict.tex (T5 encoding for Vietnamese)
+% VERDICT paper draft (English). Vietnamese working version: verdict_vi.tex; notes and sources: draft_vi.md
+% Build: pdflatex verdict.tex
 % Markers: \todo{...} = missing content or citation; \pending = metric defined, result not yet available.
 % Every number comes from docs/final/ or from the streetview data; none is filled in by guess.
 \documentclass[11pt,a4paper]{article}
 \usepackage[utf8]{inputenc}
-\usepackage[T5]{fontenc}
+\usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage{amsmath}
 \usepackage[a4paper,margin=2.5cm]{geometry}
@@ -14,156 +14,156 @@
 \usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
 
 \newcommand{\todo}[1]{\textcolor{red!70!black}{[TODO: #1]}}
-\newcommand{\pending}{\textcolor{orange!80!black}{[chờ kết quả]}}
+\newcommand{\pending}{\textcolor{orange!80!black}{[pending]}}
 \newcommand{\code}[1]{\texttt{#1}}
 
-\title{VERDICT: Xác định vùng hiệu lực của biển báo theo luật Việt Nam\\từ video dashcam}
-\author{Nhân \and Nhựt \and \todo{bổ sung tác giả}}
-\date{Bản nháp, \today}
+\title{VERDICT: Determining the Zone of Effect of Traffic Signs\\under Vietnamese Law from Dashcam Video}
+\author{Nhân \and Nhựt \and \todo{add authors}}
+\date{Draft, \today}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-Biển báo giao thông không chỉ có hiệu lực tại nơi camera nhìn thấy chúng. Hiệu lực kéo dài sau khi biển đã khuất khỏi khung hình và chỉ chấm dứt tại những điểm do luật quy định, tùy theo loại biển. Bài báo giới thiệu bài toán xác định \emph{vùng hiệu lực} của biển báo theo QCVN 41:2024 từ video của một camera hành trình trong giao thông hỗn hợp ở Việt Nam. Chúng tôi đề xuất một phương pháp trong đó các mô hình perception tạo ra bằng chứng có định danh, mô hình ngôn ngữ-thị giác (VLM) chỉ điền một biểu mẫu dựa trên bằng chứng đó, còn ontology và chương trình logic ASP kiểm tra câu trả lời rồi quyết định vùng hiệu lực, đồng thời từ chối kết luận khi thiếu căn cứ. Chúng tôi công bố ontology của QCVN 41:2024 (53 biển và 7 biển phụ), một bộ dữ liệu dashcam gồm \todo{X} clip, \todo{Y} phút có nhãn vùng hiệu lực, cùng các phương pháp đối chứng. Trên bộ dữ liệu này, kết quả chính là \pending. Trong thử nghiệm sơ bộ, VLM dùng riêng chỉ xác định đúng 1 trong 30 vùng, còn cùng mô hình đó khi đặt trong khung bằng chứng và luật đạt 20 trên 30.
+A traffic sign does not regulate only the place where a camera sees it. Its effect continues after the sign has left the frame and ends at points defined by law, which depend on the type of sign. We introduce the task of determining the \emph{zone of effect} of a traffic sign under the Vietnamese regulation QCVN 41:2024 from single-camera dashcam video in mixed traffic. We propose a method in which perception models produce evidence with stable identifiers, a vision-language model (VLM) only fills in a form based on that evidence, and an ontology together with an answer set programming (ASP) program checks the answers and decides the zone, abstaining when the evidence is insufficient. We release a machine-readable ontology of QCVN 41:2024 (53 signs and 7 supplementary plates), a dashcam dataset of \todo{X} clips (\todo{Y} minutes) with zone-of-effect labels, and a set of baselines. On this dataset, the main result is \pending. In a preliminary experiment, the VLM used alone identified only 1 of 30 zones correctly, while the same model placed inside our evidence-and-rules framework reached 20 of 30.
 \end{abstract}
 
-\section{Giới thiệu}
+\section{Introduction}
 
-Nhận diện biển báo giao thông đã được nghiên cứu nhiều. Điều ít được giải quyết hơn là câu hỏi mà người lái xe phải trả lời mỗi ngày: biển này có hiệu lực ở đoạn đường nào, hiệu lực chấm dứt ở đâu, và áp dụng cho làn nào, loại xe nào. Một biển cấm đỗ xe (P.131a) vẫn còn hiệu lực khi đã khuất khỏi khung hình, và chỉ hết hiệu lực ở nút giao kế tiếp. Một biển cấm đi vào (P.102) đặt ở đầu dải phân cách có thể không áp dụng cho đường mà xe đang chạy. Một hệ thống chỉ xét từng khung hình sẽ sai ở cả hai tình huống.
+Traffic sign recognition has been studied extensively. A question that has received much less attention is the one a driver must answer every day: over which stretch of road does this sign apply, where does its effect end, and which lanes and vehicle types does it concern? A no-parking sign (P.131a) remains in force after it has left the frame and ends only at the next intersection. A no-entry sign (P.102) placed at the head of a median may not apply to the road the vehicle is driving on. A system that reasons frame by frame gets both cases wrong.
 
-Bài toán này khó vì ba lý do. Thứ nhất, vùng hiệu lực do luật quyết định chứ không do thị giác: điểm kết thúc, các ngoại lệ và biển phụ đều được quy định trong văn bản QCVN 41:2024. Thứ hai, nhiều quy định chỉ áp dụng cho một làn hoặc một nhóm phương tiện, kể cả khi biển được đặt bên lề đường. Thứ ba, giao thông hỗn hợp với nhiều xe máy làm biển thường bị che khuất một phần.
+The task is difficult for three reasons. First, the zone is determined by law rather than by vision: termination points, exceptions, and supplementary plates are all specified in the text of QCVN 41:2024. Second, many rules apply only to a particular lane or group of vehicles, even when the sign is mounted at the roadside. Third, mixed traffic with many motorbikes frequently occludes signs.
 
-Các công trình hiện có chưa lấp được khoảng trống này. MapDR gán luật cho làn trên bản đồ độ phân giải cao nhưng không xác định hiệu lực kéo dài tới đâu. Benchmark VLM trong arXiv 2503.21505 đặt câu hỏi trên từng ảnh riêng lẻ. DashCop nghiên cứu vi phạm của xe hai bánh mà không xét biển báo. \todo{bổ sung trích dẫn đầy đủ}
+Existing work does not close this gap. MapDR attaches rules to lanes on a high-definition map but does not determine how far a rule extends. The VLM benchmark of arXiv 2503.21505 poses questions on isolated images. DashCop studies violations by two-wheelers without considering signs. \todo{add full citations}
 
-Đóng góp của bài báo gồm bốn phần:
+Our contributions are:
 \begin{enumerate}[label=\textbf{C\arabic*.},leftmargin=*]
-  \item Một \textbf{ontology} của QCVN 41:2024 ở dạng máy đọc được, mô tả kiểu vùng, sự kiện kết thúc, biển phụ và các ngoại lệ.
-  \item Một \textbf{bộ dữ liệu} dashcam Việt Nam có nhãn vùng hiệu lực.
-  \item Một \textbf{phương pháp} kết hợp perception và VLM cho luật giao thông Việt Nam, trong đó perception tạo bằng chứng có định danh, VLM chỉ điền biểu mẫu từ bằng chứng đó, ontology kiểm tra và ASP quyết định vùng hiệu lực, có thể từ chối khi thiếu căn cứ.
-  \item Các \textbf{phương pháp đối chứng và benchmark} để các nghiên cứu sau có thể so sánh.
+  \item A machine-readable \textbf{ontology} of QCVN 41:2024 that describes zone types, termination events, supplementary plates, and exceptions.
+  \item A \textbf{dataset} of Vietnamese dashcam video with zone-of-effect labels.
+  \item A \textbf{method} that combines perception and a VLM for Vietnamese traffic law: perception produces evidence with identifiers, the VLM only fills in a form from that evidence, the ontology validates the form, and ASP decides the zone, abstaining when evidence is lacking.
+  \item \textbf{Baselines and a benchmark} so that later work can be compared.
 \end{enumerate}
 
-Thông điệp của bài không phải là VLM giải quyết được bài toán. Kết quả sơ bộ cho thấy điều ngược lại: VLM dùng riêng đưa ra bằng chứng không tồn tại (1/30 vùng đúng), phải có perception và luật bao quanh mới dùng được (20/30), và vẫn chưa vượt detector ở việc xác định mã biển. Giá trị còn lại của VLM cần được chứng minh trên những dữ kiện mà detector không cung cấp được, như biển phụ, phân biệt nút giao với ngõ hẻm, và biển có áp dụng cho đường của xe hay không. Benchmark của chúng tôi nhắm vào những dữ kiện này.
+Our message is not that VLMs solve this task. Our preliminary results point the other way: a VLM used alone produces evidence that does not exist (1 of 30 zones correct), it becomes usable only when surrounded by perception and rules (20 of 30), and it still does not surpass the detector at identifying the sign code. The remaining value of the VLM must be demonstrated on facts a detector cannot supply, such as supplementary plates, telling an intersection from an alley, and whether a sign applies to the vehicle's own road. Our benchmark targets these facts.
 
-\todo{Hình 1: khung hình dashcam có vùng hiệu lực vẽ lên mặt đường; có thể dùng demo \code{results/zone\_videos/VERDICT\_demo\_full.mp4}}
+\todo{Figure 1: a dashcam frame with the zone of effect drawn on the road surface; the demo \code{results/zone\_videos/VERDICT\_demo\_full.mp4} can be used.}
 
-\section{Công trình liên quan}
+\section{Related Work}
 
-\todo{Viết đầy đủ.} Các nhóm cần điểm qua gồm: nhận diện biển báo; luật giao thông và làn đường (MapDR); VLM cho lái xe tự động và các benchmark liên quan (DriveLM, DDL, arXiv 2503.21505); đưa đầu ra của perception vào mô hình ngôn ngữ (dạng chữ, token, Q-Former); logic hình thức cho luật giao thông; theo dõi và phát hiện vi phạm trong giao thông hỗn hợp (DashCop). Cuối phần này nên có một bảng so sánh theo bốn tiêu chí: hiệu lực theo thời gian, suy luận luật, giao thông hỗn hợp, và chỉ dùng một camera.
+\todo{Write in full.} The groups to cover are: traffic sign recognition; traffic rules and lanes (MapDR); VLMs for autonomous driving and related benchmarks (DriveLM, DDL, arXiv 2503.21505); feeding perception outputs to language models (as text, as tokens, via a Q-Former); formal logic for traffic rules; and tracking and violation detection in mixed traffic (DashCop). The section should end with a comparison table over four criteria: effect over time, rule reasoning, mixed traffic, and single-camera input.
 
-\section{Bài toán}
+\section{Problem Definition}
 
-Đầu vào là video từ một camera hành trình, chỉ có ảnh RGB. Với mỗi quy định $r=(\text{code},\theta)$ xuất hiện trong video, hệ thống phải trả về điểm xe đi ngang biển, điểm kết thúc cùng lý do, và làn cũng như loại xe được áp dụng. Nếu video kết thúc trước khi vùng chấm dứt, hệ thống đánh dấu quy định là \code{open} (dữ liệu bị cắt cụt). Với các hành vi vi phạm thuộc phạm vi, hệ thống đưa ra kết luận \code{Violation}, \code{Compliant} hoặc \code{Abstain} kèm bằng chứng.
+The input is video from a single dashcam, RGB only. For each regulation $r=(\text{code},\theta)$ that appears in the video, the system must return the point where the vehicle passes the sign, the termination point with its reason, and the lanes and vehicle types to which the regulation applies. If the video ends before the zone does, the regulation is marked \code{open} (the observation is censored). For in-scope violations, the system outputs \code{Violation}, \code{Compliant}, or \code{Abstain} together with its evidence.
 
-Chúng tôi định nghĩa vùng hiệu lực và tập sự kiện kết thúc $\mathrm{Term}(\text{code})$ theo từng mã biển. Có ba điểm cần nhấn mạnh. Vùng bắt đầu tại nơi xe đi ngang biển chứ không phải nơi camera nhìn thấy biển lần đầu. Ngõ hẻm không thuộc $\mathrm{Term}$ (Điều 26.9), còn biển P.101 và P.102 không tạo ra vùng mà chỉ đặt ràng buộc tại điểm đi vào (Điều 26.3). Cuối cùng, hệ thống có tính chất từ chối an toàn: nếu mọi fact được khẳng định đều đúng thì mọi kết luận được đưa ra đều đúng, và xác suất kết luận sai bị chặn trên bởi tổng xác suất sai của các tiền đề được khẳng định, với giả thiết các ngưỡng được hiệu chỉnh trên tập hiệu chỉnh và phân phối tập kiểm tra tương đương.
+We define the zone of effect and the set of termination events $\mathrm{Term}(\text{code})$ per sign code. Three points deserve emphasis. The zone starts where the vehicle passes the sign, not where the camera first sees it. Alleys are not part of $\mathrm{Term}$ (Article 26.9), and signs P.101 and P.102 create no zone but only constrain the point of entry (Article 26.3). Finally, the system has a safe-abstention property: if every asserted fact is true, every conclusion it emits is true, and the probability of a wrong conclusion is bounded above by the sum of the error probabilities of the asserted premises, assuming that thresholds are calibrated on a calibration set and that the test distribution is equivalent.
 
-Phạm vi mã biển gồm P.127, DP.134, P.125, DP.133, DP.135, P.101, P.102, P.130 và P.131a, cùng P.127b/c và R.412 cho các quy định theo làn và loại xe. Vi phạm tốc độ nằm ngoài phạm vi vì không có nguồn tốc độ đáng tin cậy. Ngoại lệ ngõ hẻm có trong ontology, nhưng việc tự động phân biệt ngõ hẻm với nút giao và đo riêng phần này được để lại cho công việc sau.
+The scope covers the codes P.127, DP.134, P.125, DP.133, DP.135, P.101, P.102, P.130, and P.131a, plus P.127b/c and R.412 for lane- and vehicle-specific rules. Speed violations are out of scope because no reliable speed source is available. The alley exception is encoded in the ontology, but automatic discrimination between alleys and intersections, and its separate evaluation, is left to future work.
 
 \section{Ontology}
 
-Ontology dựa trên QCVN 41:2024/BGTVT. Mỗi biển là một mục YAML ghi mã, tên, kiểu vùng (đoạn đường, điểm đi vào, vạch hoặc mốc,~\dots), các sự kiện kết thúc cho phép, các biển phụ cho phép và điều khoản gốc. Các mục này được biên dịch thành bảng ánh xạ từ lớp của detector sang mã QCVN. Ontology hiện có 53 biển và 7 biển phụ, đi kèm bộ luật ASP với 48 bài kiểm tra. Để biểu diễn biển theo làn, chúng tôi thêm hai trường: \code{panels} (ô thứ $i$ áp dụng cho làn thứ $i$) và \code{reserved\_for} (loại xe được phép đi). Các mục theo làn hiện chưa được đối chiếu hết với văn bản gốc. Hai ngoại lệ được mã hóa trực tiếp là Điều 26.3 và Điều 26.9.
+The ontology is based on QCVN 41:2024/BGTVT. Each sign is a YAML entry recording its code, name, zone type (road segment, entry point, marking or landmark, \dots), permitted termination events, permitted supplementary plates, and the source article. These entries are compiled into a table that maps detector classes to QCVN codes. The ontology currently has 53 signs and 7 supplementary plates, together with an ASP rule set backed by 48 tests. To represent lane-specific signs we add two fields: \code{panels} (panel $i$ applies to lane $i$) and \code{reserved\_for} (the vehicle types allowed). The lane-specific entries have not yet been fully checked against the source text. Two exceptions are encoded directly: Article 26.3 and Article 26.9.
 
-\todo{Thêm bảng ví dụ một mục đầy đủ, thống kê theo nhóm biển, và quy trình kiểm chứng với văn bản gốc.}
+\todo{Add a table showing one complete entry, statistics by sign group, and the verification procedure against the source text.}
 
-\section{Bộ dữ liệu}
+\section{Dataset}
 
-\subsection{Nguồn dữ liệu}
+\subsection{Sources}
 
-Chúng tôi dùng ba nguồn. RoadBuddy gồm các clip ngắn từ 4 đến 12 giây, trong đó 24 clip có nhãn phiên bản 2; nguồn này dùng để phát triển perception và kiểm tra ước lượng khoảng cách nhờ có GPS. Streetview là video do nhóm tự quay bằng dashcam tại TP.HCM ngày 09/09/2026, từ 11:45 đến 14:45, độ phân giải $1280\times720$, khoảng 24,9 khung hình mỗi giây; nguồn này dùng để đánh giá vùng hiệu lực trên video dài. Nguồn thứ ba là 315 video YouTube thu ở vòng 2, dự kiến bổ sung cảnh ban đêm, biển phụ và biển hết hiệu lực; nguồn này chưa nằm trong kho mã hiện tại \todo{mô tả khi đã xử lý}.
+We use three sources. RoadBuddy consists of short clips of 4 to 12 seconds, of which 24 carry version-2 labels; we use it to develop perception and to check distance estimates, since it has GPS. Streetview is video recorded by our team with a dashcam in Ho Chi Minh City on 9 September 2026, from 11:45 to 14:45, at $1280\times720$ and about 24.9 frames per second; we use it to evaluate zones of effect on long video. The third source is 315 YouTube videos collected in round 2, intended to add night scenes, supplementary plates, and end-of-restriction signs; it is not yet in the current repository \todo{describe once processed}.
 
-Video dài là cần thiết vì trong 24 clip RoadBuddy chỉ có một vùng kết thúc \emph{bên trong} clip trên tổng số 42 vùng, nên không đủ để đo điểm kết thúc.
+Long video is necessary because, among the 42 zones in the 24 RoadBuddy clips, only one ends \emph{inside} its clip, which is not enough to measure termination points.
 
 \subsection{Streetview}
 
-Bộ streetview gồm 45 clip dài 3 phút, tổng cộng 135,6 phút, tạo thành 7 chuỗi liên tục dài 30, 3, 15, 27, 6, 33 và 21 phút. Các khoảng hở giữa chuỗi là 16 clip không có biển thuộc phạm vi và 5 clip quay trong hầm, đã bị loại. Hiện có 75 quy định được gán nhãn: P.102 có 27, P.131a có 24, P.130 có 19 và P.127 có 5.
+The streetview set contains 45 clips of 3 minutes each, 135.6 minutes in total, forming 7 continuous sequences of 30, 3, 15, 27, 6, 33, and 21 minutes. The gaps between sequences are 16 clips with no in-scope sign and 5 clips recorded in tunnels, all of which were discarded. There are 75 labelled regulations: 27 of P.102, 24 of P.131a, 19 of P.130, and 5 of P.127.
 
-Quy trình gán nhãn gồm bốn bước. Đầu tiên, detector biển chạy ở 4 khung hình mỗi giây với ngưỡng 0,35 để tự sinh bản nháp, lấy khung hình phát hiện đầu tiên làm \code{sign\_frame}. Tiếp theo, người gán xem từng ảnh cắt và loại các biển sai hoặc trùng, đưa số quy định từ 114 xuống 83. Sau đó, 37 ảnh cắt quá mờ được người gán chọn lại bằng tay từ các khung hình phóng to, trong đó 8 quy định bị xóa và 8 quy định đổi mã. Cuối cùng, \code{sign\_frame} được dời sang khung hình có biển lớn nhất trong 3 giây kế tiếp. Kết quả là 46 quy định khớp rõ ràng và 29 quy định phải chọn tay từ ảnh mờ.
+Labelling had four steps. First, the sign detector ran at 4 frames per second with a threshold of 0.35 to generate a draft, using the first frame with a detection as \code{sign\_frame}. Second, annotators inspected each crop and removed wrong or duplicate signs, reducing the number of regulations from 114 to 83. Third, 37 crops that were too blurry were re-picked by hand from enlarged frames, which removed 8 regulations and changed the code of 8 others. Finally, \code{sign\_frame} was moved to the frame in which the sign appears largest within the following 3 seconds. The result is 46 regulations with a clear match and 29 picked by hand from blurry crops.
 
-\subsection{Nhãn đang được bổ sung}
+\subsection{Labels in Progress}
 
-Lượt gán đầu tiên bổ sung năm loại thông tin: khung hình xe đi ngang biển, điểm kết thúc cùng lý do, biển có áp dụng cho đường của xe hay không, biển phụ, và ánh xạ giữa ô biển với làn. Khoảng 20\% số mục sẽ được gán lặp bởi người thứ hai để đo độ đồng thuận. Chúng tôi không gán mọi chỗ mở dọc đường trên toàn bộ dữ liệu. Thay vào đó, người gán dùng một quy tắc đơn giản: nút giao là chỗ có đường cắt ngang đủ rộng cho ô tô đi qua, còn lại là ngõ hoặc lối vào nhà; chỉ các chỗ mở nằm bên trong vùng hiệu lực mới được gắn cờ ngõ. Bảng thống kê cuối cùng sẽ gồm số quy định theo mã, số kết thúc nằm trong clip so với \code{open}, số biển theo làn, số biển phụ và hệ số kappa giữa hai người gán. \todo{cập nhật khi có số liệu}
+The first labelling pass adds five kinds of information: the frame at which the vehicle passes the sign, the termination point and its reason, whether the sign applies to the vehicle's own road, supplementary plates, and the mapping between sign panels and lanes. About 20\% of items will be labelled a second time by another annotator to measure agreement. We do not label every opening along the road across the whole dataset. Instead, annotators use a simple rule: an intersection is an opening with a crossing road wide enough for a car to pass, and anything else is an alley or a driveway; only openings inside a zone are flagged as alleys. The final statistics will include the number of regulations per code, the number of terminations inside the clip versus \code{open}, the number of lane-specific signs, the number of supplementary plates, and Cohen's kappa between annotators. \todo{update when the numbers are available}
 
-\section{Phương pháp}
+\section{Method}
 
-Phương pháp xử lý video qua năm bước: perception tạo bằng chứng có định danh, VLM điền biểu mẫu, validator kiểm tra theo ontology, ASP suy ra vùng, và cuối cùng là kết luận kèm lý do. \todo{Hình kiến trúc.}
+The method processes video in five stages: perception produces evidence with identifiers, a VLM fills in a form, a validator checks it against the ontology, ASP derives the zone, and the final output is a conclusion with its reason. \todo{Architecture figure.}
 
-\paragraph{Perception.} Chúng tôi dùng YOLO26-M để phát hiện biển (mAP50:95 đạt 0,86, 36 ms mỗi ảnh) kết hợp ByteTrack để theo dõi. OCR đọc số trên biển, một luật gộp các phát hiện trùng nhau, và một bước ước lượng vị trí xe đi ngang biển trên trục quãng đường $s$. Mỗi dữ kiện thu được là một mục có định danh để có thể truy ngược về khung hình gốc.
+\paragraph{Perception.} We use YOLO26-M for sign detection (mAP50:95 of 0.86, 36 ms per image) with ByteTrack for tracking. OCR reads numbers on signs, a rule merges duplicate detections, and a further step estimates where the vehicle passes the sign along the travelled-distance axis $s$. Every resulting fact is an item with an identifier so that it can be traced back to its source frame.
 
-\paragraph{VLM điền biểu mẫu.} Với mỗi biển ứng viên, VLM chỉ trả về một JSON gồm mã biển, tham số, sự kiện kết thúc và các định danh bằng chứng đã dùng. VLM chỉ được hỏi những câu mà mã chương trình và các mô hình chuyên biệt không trả lời được. Chúng tôi chia các fact thành ba loại: tất định (D), có mô hình chuyên biệt (H) và cần VLM (I); cách chia này quyết định VLM được phép quyết định điều gì.
+\paragraph{VLM form filling.} For each candidate sign, the VLM returns only a JSON object containing the sign code, parameters, the termination event, and the identifiers of the evidence it used. It is asked only the questions that program code and specialised models cannot answer. We divide facts into three types: deterministic (D), obtainable from a specialised model (H), and requiring a VLM (I). This division determines what the VLM is allowed to decide.
 
-\paragraph{Validator và ASP.} Validator kiểm tra lần lượt bốn điều kiện: mã có trong ontology, biển phụ hợp lệ, sự kiện kết thúc phù hợp với loại biển, và định danh bằng chứng có thật. Sau đó chương trình ASP (clingo) suy ra vùng, áp dụng các ngoại lệ, và trả về \code{Abstain} kèm lý do khi thiếu tiền đề. Trong thử nghiệm sơ bộ, cả 14 lần VLM đổi mã biển của detector đều sai, và validator đã chặn tất cả.
+\paragraph{Validator and ASP.} The validator checks four conditions in order: the code exists in the ontology, the supplementary plate is valid, the termination event is compatible with the sign type, and the evidence identifiers refer to real items. An ASP program (clingo) then derives the zone, applies the exceptions, and returns \code{Abstain} with a reason when a premise is missing. In the preliminary experiment, all 14 cases in which the VLM changed the detector's sign code were wrong, and the validator blocked every one of them.
 
-\paragraph{Hướng mở rộng.} Một hướng khác là đưa bằng chứng từ các mô hình chuyên biệt vào VLM qua kênh latent. Chúng tôi chỉ đưa hướng này vào bài nếu có kết quả; nếu không, nó sẽ thành hướng phát triển.
+\paragraph{Possible extension.} A different direction is to inject evidence from specialised models into the VLM through a latent channel. We include this in the paper only if it yields results; otherwise it becomes future work.
 
-\todo{Thêm một ví dụ chạy từ đầu đến cuối trên một clip streetview, ví dụ MOVI1598 với ngõ hẻm có biển P.131a.}
+\todo{Add an end-to-end example on one streetview clip, for example MOVI1598, an alley with a P.131a sign.}
 
-\section{Thực nghiệm}
+\section{Experiments}
 
-\subsection{Các phương pháp đối chứng}
+\subsection{Baselines}
 
 \begin{center}
 \begin{tabularx}{\linewidth}{@{}l X X@{}}
 \toprule
-Tên & Phương pháp & Câu hỏi cần trả lời \\
+Name & Method & Question answered \\
 \midrule
-Z0 & Vùng gồm các khung hình thấy biển & Mức sàn \\
-Z1 & Từ biển đến chỗ mở kế tiếp, không phân biệt ngõ hẻm, không biết biển hết hiệu lực & Luật QCVN đóng góp bao nhiêu \\
-I0 & VLM đọc khung hình thô, không có perception & Có cần perception không \\
-B0 & Perception và luật; fact loại I lấy giá trị mặc định hoặc từ chối & Có cần VLM không \\
-VERDICT & Perception, VLM, validator và ASP & Phương pháp đề xuất \\
-MapDR-style & Trích luật và gán làn, không suy luận vùng theo thời gian & So với công trình gần nhất (dựng lại theo bài báo) \\
-I0-lớn & I0 với VLM lớn (Gemini hoặc từ 30B tham số) & Loại trừ ý kiến rằng baseline VLM quá yếu khi chỉ dùng Qwen3.5-4B \\
+Z0 & The zone is the set of frames in which the sign is visible & Floor \\
+Z1 & From the sign to the next opening, without distinguishing alleys and without knowing that a sign can end & How much the QCVN rules contribute \\
+I0 & A VLM reads raw frames, with no perception & Whether perception is needed \\
+B0 & Perception and rules; type-I facts take a default value or the system abstains & Whether the VLM is needed \\
+VERDICT & Perception, VLM, validator, and ASP & Proposed method \\
+MapDR-style & Extract rules and assign lanes, with no temporal zone reasoning & Comparison with the closest prior work (reimplemented from the paper) \\
+I0-large & I0 with a large VLM (Gemini or at least 30B parameters) & Rules out the objection that the VLM baseline is too weak when only Qwen3.5-4B is used \\
 \bottomrule
 \end{tabularx}
 \end{center}
 
-\subsection{Độ đo}
+\subsection{Metrics}
 
-Chúng tôi đo độ đúng của quy định (mã và tham số), trạng thái kết thúc (\code{open} hoặc khớp nhãn), tỷ lệ kết thúc nhầm, sai số điểm bắt đầu và điểm kết thúc, Zone IoU, và đường cong coverage-risk cho cơ chế từ chối. Streetview không có GPS hay tốc độ, nên sai số tính bằng mét chỉ báo cáo trên RoadBuddy; trên streetview, sai số tính theo khung hình hoặc giây.
+We measure regulation correctness (code and parameters), termination status (\code{open} or matching the label), the rate of false terminations, the error of the start and end points, Zone IoU, and the coverage-risk curve for abstention. Streetview has no GPS or speed, so errors in metres are reported only on RoadBuddy; on streetview the error is in frames or seconds.
 
-\subsection{Kết quả sơ bộ trên 24 clip RoadBuddy}
+\subsection{Preliminary Results on 24 RoadBuddy Clips}
 
 \begin{center}
 \begin{tabularx}{\linewidth}{@{}l X@{}}
 \toprule
-Thí nghiệm & Kết quả \\
+Experiment & Result \\
 \midrule
-E3, perception & Tìm đúng biển tăng từ 22 lên 27 trên 30; đọc đúng số tốc độ từ 0 lên 6 trên 8; kết thúc nhầm giảm từ 1 xuống 0 \\
-E4, vùng end-to-end & 27/30 vùng đúng; quyết định kết thúc đúng 26/27 (trục $s$ dùng tốc độ hằng số 8 m/s) \\
-E5, telemetry & Quãng đường lệch 8\% (trung vị) so với GPS trên 17 clip \\
-E6, VLM & I0 đúng 1/30 vùng, I1 đúng 6/30, I4 đúng 20/30; B0 với perception mới đúng 27/30 \\
+E3, perception & Signs found correctly rise from 22 to 27 of 30; speed numbers read correctly rise from 0 to 6 of 8; false terminations fall from 1 to 0 \\
+E4, end-to-end zones & 27 of 30 zones correct; termination decision correct in 26 of 27 (axis $s$ uses a constant speed of 8 m/s) \\
+E5, telemetry & Travelled distance deviates 8\% (median) from GPS on 17 clips \\
+E6, VLM & I0 gets 1 of 30 zones correct, I1 gets 6 of 30, I4 gets 20 of 30; B0 with the new perception gets 27 of 30 \\
 \bottomrule
 \end{tabularx}
 \end{center}
 
-Cần lưu ý rằng các ngưỡng của E3 (ngưỡng 0,15 và quy tắc ``biển cùng họ cách nhau ít nhất 3 giây'') được chỉnh trên chính 24 clip này, và nhãn phiên bản 2 chưa được người xác nhận toàn bộ. Vì vậy các số trên chỉ mang tính sơ bộ, và cần đo lại trên một tập giữ riêng trước khi trình bày như kết quả chính.
+The E3 thresholds (a threshold of 0.15 and the rule that signs of the same family are at least 3 seconds apart) were tuned on these same 24 clips, and the version-2 labels have not been fully verified by a human. These numbers are therefore preliminary and must be re-measured on a held-out set before they are presented as main results.
 
-\subsection{Kết quả chính}
+\subsection{Main Results}
 
-Các kết quả sau \pending: bảng so sánh Z0, Z1, I0, B0 và VERDICT trên streetview (cùng RoadBuddy giữ riêng) theo từng mã biển; benchmark VLM trên các dữ kiện loại I (biển phụ, nút giao so với ngõ hẻm, biển có áp dụng cho đường của xe hay không); phân tích loại bỏ từng thành phần (perception, VLM, validator, ASP, cơ chế từ chối); và đường cong coverage-risk.
+The following results are \pending: a comparison of Z0, Z1, I0, B0, and VERDICT on streetview (and on held-out RoadBuddy) by sign code; a VLM benchmark on type-I facts (supplementary plates, intersection versus alley, whether a sign applies to the vehicle's own road); an ablation of each component (perception, VLM, validator, ASP, abstention); and the coverage-risk curve.
 
-\section{Phân tích lỗi}
+\section{Error Analysis}
 
-\todo{Viết đầy đủ khi có kết quả chính.} Các hiện tượng đã quan sát được: khi rà nhãn, 5 trong 7 điểm kết thúc nằm ở nút giao đứng \emph{trước} chỗ xe đi ngang biển; VLM tin vào chữ hơn là ảnh (E6); VLM hay nhầm P.130 với P.131a trên ảnh mờ và thường chọn P.130; và biển P.102 đặt trên đầu dải phân cách khó xác định có áp dụng cho đường của xe hay không.
+\todo{Write in full once the main results are available.} Observed so far: during label review, 5 of 7 termination points were at an intersection located \emph{before} the place where the vehicle passes the sign; the VLM trusts text more than the image (E6); the VLM often confuses P.130 with P.131a on blurry images and tends to choose P.130; and it is hard to decide whether a P.102 placed at the head of a median applies to the vehicle's own road.
 
-\section{Hạn chế}
+\section{Limitations}
 
-Chúng tôi chưa có bộ phát hiện tự động nút giao và ngõ hẻm, nên chưa đo riêng được phần ngõ hẻm; vì nhãn ngõ chỉ được gắn cờ bên trong vùng, số mẫu sẽ nhỏ. Bộ streetview chỉ có một camera, một ngày quay, ban ngày, và mới có 4 mã biển. Streetview không có tốc độ hay GPS. Nhãn điểm kết thúc và làn vẫn đang được gán. Trong 75 nhãn mã biển, 29 nhãn được chọn tay từ ảnh mờ. Baseline VLM hiện còn nhỏ, và các kết quả sơ bộ được đo trên tập đã dùng để chỉnh ngưỡng.
+We do not yet have an automatic detector for intersections and alleys, so the alley case is not measured separately; because alley labels are flagged only inside zones, the sample will be small. The streetview set has one camera, one day of recording, daytime only, and only 4 sign codes. It has no speed or GPS. Termination and lane labels are still being collected. Of the 75 sign-code labels, 29 were picked by hand from blurry crops. The VLM baseline is still small, and the preliminary results were measured on the set used to tune thresholds.
 
-\section{Kết luận}
+\section{Conclusion}
 
-\todo{Viết sau khi có kết quả chính.}
+\todo{Write after the main results are available.}
 
-\section*{Ghi chú nội bộ (xóa trước khi nộp)}
+\section*{Internal Notes (remove before submission)}
 
-Các điểm nhóm cần chốt trước khi viết tiếp:
+Points the team needs to settle before writing further:
 \begin{enumerate}[leftmargin=*]
-  \item Phần ngõ hẻm (detector P8, câu Q5, gán mọi chỗ mở) đã được hoãn từ 27/11. Z1 giữ vai trò baseline ``mọi chỗ mở đều kết thúc vùng''; lợi thế so với Z1 chỉ báo cáo trên các chỗ mở bên trong vùng đã gắn cờ.
-  \item Thống nhất số liệu của 24 clip RoadBuddy. Một tài liệu ghi chỉ 1/42 vùng có điểm kết thúc trong clip, còn bản nhãn của bộ \code{subset\_for\_test} có 7/30 vùng. Hai con số thuộc hai phiên bản nhãn khác nhau; cần chọn một và ghi rõ nguồn.
-  \item P.101 và P.102: chấm như ràng buộc tại điểm đi vào, hay đưa ra ngoài phạm vi vùng. Quyết định này ảnh hưởng 27 trong 75 quy định của streetview.
-  \item Nơi đăng và ngôn ngữ cuối cùng (báo cáo môn học hay hội nghị, tạp chí).
-  \item Có thêm VLM lớn cho I0 hay không. Đề xuất là có, vì chi phí thấp và chặn được ý kiến cho rằng baseline VLM yếu.
+  \item The alley component (detector P8, question Q5, labelling every opening) has been postponed since 27 November. Z1 stays as the baseline ``every opening ends the zone''; the advantage over Z1 is reported only on openings inside zones that were flagged.
+  \item Reconcile the figures for the 24 RoadBuddy clips. One document says only 1 of 42 zones has a termination inside its clip, while the label set of \code{subset\_for\_test} has 7 of 30. The two numbers belong to two different label versions; one must be chosen and its source stated.
+  \item P.101 and P.102: score them as constraints at the entry point, or take them out of the zone scope. This decision affects 27 of the 75 streetview regulations.
+  \item Venue and final language (course report, or conference or journal).
+  \item Whether to add a large VLM for I0. We suggest yes, because it is cheap and answers the objection that the VLM baseline is weak.
 \end{enumerate}
 
 \end{document}
