@@ -52,6 +52,27 @@
    ],
    "imported_by": []
   },
+  "verdict.eval.verdict_metrics": {
+   "path": "src/verdict/eval/verdict_metrics.py",
+   "kind": "module",
+   "summary": "Metrics of the VERDICT main experiments (experiments/verdict/METRICS.md, task M1).",
+   "imports": [
+    "verdict.eval.zone_match"
+   ],
+   "defines": [
+    "family",
+    "match_family",
+    "zone_scores",
+    "false_zone_rate",
+    "binary_scores",
+    "accuracy",
+    "hallucination_rate",
+    "clip_of",
+    "bootstrap_ci",
+    "paired_bootstrap"
+   ],
+   "imported_by": []
+  },
   "verdict.eval.zone_match": {
    "path": "src/verdict/eval/zone_match.py",
    "kind": "module",
@@ -67,7 +88,8 @@
     "per_gold_rows"
    ],
    "imported_by": [
-    "experiments.x6_zone"
+    "experiments.x6_zone",
+    "verdict.eval.verdict_metrics"
    ]
   },
   "verdict.events.collect": {
@@ -864,6 +886,10 @@
   [
    "verdict.eval.detection",
    "verdict.utils.config"
+  ],
+  [
+   "verdict.eval.verdict_metrics",
+   "verdict.eval.zone_match"
   ],
   [
    "verdict.eval.zone_match",
