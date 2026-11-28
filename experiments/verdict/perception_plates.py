@@ -6,7 +6,7 @@ Data
     kind -> class: time S.508, vehicle and exception S.505a, distance S.501, direction S.503, warning_text / other S.509;
     plate=no -> none. Split by GROUP so one physical plate never sits in two splits: readable Vietnamese crops are grouped
     by their text, the rest by the duplicate representative (dup_map.json); groups hashed 70 / 15 / 15.
-  streetview (evaluation only): the 111 plates Nhan reviewed (labels/streetview_v3/plates_review.csv). Each reviewed
+  streetview: the 111 plates Nhan reviewed (train split -> training, val -> model selection, test -> held out) (labels/streetview_v3/plates_review.csv). Each reviewed
     regulation is matched to a perception sign event (same family, pass within 5 s) and cut with the SAME close-up
     function the VLM receives (run_vlm_perception.sign_images), so the classifier is tested on what the pipeline sees.
 Model: yolo11s-cls, imgsz 160; checkpoint chosen on star092304 val.
@@ -100,8 +100,6 @@ def build_streetview():
             continue
         g = labels[r["item"]]
         s = split_of[g["clip"]]
-        if s == "train":
-            continue                     # streetview plates are evaluation only
         e = FM.match_event({"chain": g["chain"], "code": g["sign"], "pass_t": g["pass_t"]}, [g]) and \
             next((e for e in events if e["chain"] == g["chain"] and abs(e["pass_t"] - g["pass_t"]) <= FM.GATE_S
                   and FM.family(e["code"]) == FM.family(g["sign"])), None)
@@ -124,10 +122,14 @@ def build_streetview():
 def train():
     from ultralytics import YOLO
     ds = os.path.join(OUT, "_ds")
+    # v2 (29/11): v1 trained on star092304 only and failed on streetview (type acc 0.26, plates read as "none":
+    # 640x640 web crops vs blurry 720p dashcam crops). Streetview TRAIN plates are added to training and streetview VAL
+    # to model selection; streetview TEST stays held out.
+    src = {"train": ["train", "sv_train"], "val": ["val", "sv_val"], "test": ["test"]}
     for s in ("train", "val", "test"):
         for c in CLASSES:
             os.makedirs(os.path.join(ds, s, c), exist_ok=True)
-            for f in glob.glob(os.path.join(OUT, s, c, "*")):
+            for f in [f for d in src[s] for f in glob.glob(os.path.join(OUT, d, c, "*"))]:
                 t = os.path.join(ds, s, c, os.path.basename(f))
                 if not os.path.exists(t):
                     os.symlink(os.path.abspath(f), t)
@@ -136,7 +138,7 @@ def train():
             name="plates", exist_ok=True, seed=0, deterministic=True, verbose=False, plots=False)
     best = YOLO(str(m.trainer.best))
     out = {"weights": str(m.trainer.best)}
-    for s in ("test", "sv_val", "sv_test"):
+    for s in ("test", "sv_test"):
         pairs = []
         for c in CLASSES:
             fs = glob.glob(os.path.join(OUT, s, c, "*"))
