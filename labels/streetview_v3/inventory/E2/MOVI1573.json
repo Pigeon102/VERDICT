@@ -1,0 +1,527 @@
+{
+ "clip": "MOVI1573",
+ "signs": [
+  {
+   "id": "s1",
+   "code": "P.123a",
+   "code_confidence": "medium",
+   "code_alt": "P.123b",
+   "existing_id": null,
+   "pole": "p1",
+   "position": "top",
+   "side": "right",
+   "sign_frame": 2580,
+   "pass_frame": 2651,
+   "supplements": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "ring with up-left bent arrow + slash on top of the right pole, above two discs; governs the signalised junction ahead",
+    "evidence": "ring with up-left bent arrow + slash on top of the right pole, above two discs; governs the signalised junction ahead"
+   },
+   "extent": {
+    "junction": {
+     "clip": "MOVI1573",
+     "frame": 2775,
+     "evidence": "ego crosses the crosswalk of the signalised junction at ~f2760-2800 and goes straight"
+    },
+    "ego_maneuver": "straight"
+   },
+   "confidence": "medium",
+   "note": "Arrow stem goes up with a hook to the left (f2580, f2610 top). Detector tracks t1/t2 are the discs below."
+  },
+  {
+   "id": "s2",
+   "code": "P.130",
+   "code_confidence": "high",
+   "existing_id": "r2",
+   "pole": "p1",
+   "position": "2nd",
+   "side": "right",
+   "sign_frame": 2616,
+   "pass_frame": 2651,
+   "supplements": [
+    "2 time plates, unreadable"
+   ],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "blue disc with red X and two time plates on the right pole",
+    "evidence": "blue disc with red X and two time plates on the right pole"
+   },
+   "extent": {
+    "end": {
+     "clip": "MOVI1573",
+     "frame": 2775,
+     "reason": "intersection",
+     "evidence": "existing end kept"
+    }
+   },
+   "confidence": "high",
+   "note": "Clearest f2610."
+  },
+  {
+   "id": "s3",
+   "code": "P.131a",
+   "code_confidence": "medium",
+   "code_alt": "P.130",
+   "existing_id": null,
+   "pole": "p1",
+   "position": "3rd",
+   "side": "right",
+   "sign_frame": 2616,
+   "pass_frame": 2651,
+   "supplements": [
+    "time plate, unreadable"
+   ],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "second disc under the X disc with its own time plate, same pole",
+    "evidence": "second disc under the X disc with its own time plate, same pole"
+   },
+   "extent": {
+    "end": {
+     "clip": "MOVI1573",
+     "frame": 2775,
+     "reason": "intersection",
+     "evidence": "same junction"
+    }
+   },
+   "confidence": "medium",
+   "note": "Detector t2 P.131a (0.85). Slash not resolved at 2610."
+  },
+  {
+   "id": "s4",
+   "code": "P.106a",
+   "code_confidence": "high",
+   "code_alt": "P.103a",
+   "existing_id": null,
+   "pole": "p2",
+   "position": "top",
+   "side": "right",
+   "sign_frame": 2960,
+   "pass_frame": 2985,
+   "supplements": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "no-truck ring on the traffic-light pole at the right corner of the next crossing",
+    "evidence": "no-truck ring on the traffic-light pole at the right corner of the next crossing"
+   },
+   "extent": {
+    "faces": "ego road (no trucks)"
+   },
+   "confidence": "high",
+   "note": "Ring with truck pictogram; clear f2960. Seen from f2900."
+  },
+  {
+   "id": "s5",
+   "code": "P.102",
+   "code_confidence": "high",
+   "existing_id": "r1",
+   "pole": "p3",
+   "position": "top",
+   "side": "median",
+   "sign_frame": 3006,
+   "pass_frame": 3012,
+   "supplements": [],
+   "applies_to_ego_road": {
+    "value": "no",
+    "reason": "no-entry disc over a blue round arrow on the median head",
+    "evidence": "no-entry disc over a blue round arrow on the median head"
+   },
+   "extent": {
+    "faces": "median opening / opposite carriageway"
+   },
+   "confidence": "high",
+   "note": "Existing label (thieu bien: the right pole p4 was missing)."
+  },
+  {
+   "id": "s6",
+   "code": "P.131a",
+   "code_confidence": "low",
+   "code_alt": "P.130",
+   "existing_id": "m1",
+   "pole": "p4",
+   "position": "top",
+   "side": "right",
+   "sign_frame": 3030,
+   "pass_frame": 3080,
+   "supplements": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "blue/red disc on right pole in front of white wall, above a motorbike ring and a red plate",
+    "evidence": "blue/red disc on right pole in front of white wall, above a motorbike ring and a red plate"
+   },
+   "extent": {
+    "end": {
+     "clip": "MOVI1573",
+     "frame": 3440,
+     "reason": "intersection",
+     "evidence": "existing end kept"
+    }
+   },
+   "confidence": "medium",
+   "note": "Disc interior unresolved (plain blue with a dark mark) in f3010-3048. Seen from f2940."
+  },
+  {
+   "id": "s7",
+   "code": "P.104",
+   "code_confidence": "medium",
+   "code_alt": "P.106a",
+   "existing_id": null,
+   "pole": "p4",
+   "position": "2nd",
+   "side": "right",
+   "sign_frame": 3030,
+   "pass_frame": 3080,
+   "supplements": [
+    "red plate Cam ... with times, unreadable"
+   ],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "ring with motorbike pictogram + slash under the disc, red plate with times below",
+    "evidence": "ring with motorbike pictogram + slash under the disc, red plate with times below"
+   },
+   "extent": {
+    "faces": "ego road (no motorbikes)"
+   },
+   "confidence": "medium",
+   "note": "Detector t45/t46 (t46 No Two or Three-wheeled Vehicles at f3004-3050)."
+  },
+  {
+   "id": "s8",
+   "code": "P.102",
+   "code_confidence": "high",
+   "existing_id": null,
+   "pole": "p5",
+   "position": "top",
+   "side": "median",
+   "sign_frame": 3498,
+   "pass_frame": 3510,
+   "supplements": [],
+   "applies_to_ego_road": {
+    "value": "no",
+    "reason": "no-entry disc over a blue round arrow on a median head",
+    "evidence": "no-entry disc over a blue round arrow on a median head"
+   },
+   "extent": {
+    "faces": "median opening / opposite carriageway"
+   },
+   "confidence": "medium",
+   "note": "t52/t53, f3390-3502; pass frame approximate."
+  },
+  {
+   "id": "s9",
+   "code": "P.106a",
+   "code_confidence": "high",
+   "code_alt": "P.103a",
+   "existing_id": null,
+   "pole": "p6",
+   "position": "top",
+   "side": "right",
+   "sign_frame": 3712,
+   "pass_frame": 3775,
+   "supplements": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "no-truck ring at the top of the right pole in front of the Taseco showroom, above a motorbike ring and a red plate",
+    "evidence": "no-truck ring at the top of the right pole in front of the Taseco showroom, above a motorbike ring and a red plate"
+   },
+   "extent": {
+    "faces": "ego road (no trucks)"
+   },
+   "confidence": "high",
+   "note": "f3700-3745."
+  },
+  {
+   "id": "s10",
+   "code": "P.104",
+   "code_confidence": "medium",
+   "code_alt": "P.106a",
+   "existing_id": null,
+   "pole": "p6",
+   "position": "2nd",
+   "side": "right",
+   "sign_frame": 3712,
+   "pass_frame": 3775,
+   "supplements": [
+    "red plate Cam ... with times, unreadable"
+   ],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "ring with motorbike pictogram + slash on same pole, red plate below",
+    "evidence": "ring with motorbike pictogram + slash on same pole, red plate below"
+   },
+   "extent": {
+    "faces": "ego road (no motorbikes)"
+   },
+   "confidence": "high",
+   "note": "Detector t71 No Two or Three-wheeled Vehicles."
+  },
+  {
+   "id": "s11",
+   "code": "P.102",
+   "code_confidence": "high",
+   "existing_id": null,
+   "pole": "p7",
+   "position": "top",
+   "side": "median",
+   "sign_frame": 3792,
+   "pass_frame": 3810,
+   "supplements": [],
+   "applies_to_ego_road": {
+    "value": "no",
+    "reason": "no-entry disc over blue round arrow on a median head",
+    "evidence": "no-entry disc over blue round arrow on a median head"
+   },
+   "extent": {
+    "faces": "median opening / opposite carriageway"
+   },
+   "confidence": "medium",
+   "note": "t66/t67 f3724-3802."
+  },
+  {
+   "id": "s12",
+   "code": "P.131a",
+   "code_confidence": "low",
+   "code_alt": "P.130",
+   "existing_id": "m2",
+   "pole": "p8",
+   "position": "top",
+   "side": "right",
+   "sign_frame": 3765,
+   "pass_frame": 3824,
+   "supplements": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "blue/red disc on a separate right pole after the showroom, above a blue lane panel",
+    "evidence": "blue/red disc on a separate right pole after the showroom, above a blue lane panel"
+   },
+   "extent": {
+    "end": {
+     "clip": "MOVI1573",
+     "frame": 4300,
+     "reason": "intersection",
+     "evidence": "existing end kept (junction with railway crossing at f4260-4300)"
+    }
+   },
+   "confidence": "medium",
+   "note": "Disc partly seen f3765-3800; detector t65 P.130 (0.89)."
+  },
+  {
+   "id": "s13",
+   "code": "R.415a",
+   "code_confidence": "low",
+   "code_alt": "R.412",
+   "existing_id": null,
+   "pole": "p8",
+   "position": "2nd",
+   "side": "right",
+   "sign_frame": 3765,
+   "pass_frame": 3824,
+   "supplements": [],
+   "applies_to_ego_road": {
+    "value": "unsure",
+    "reason": "blue rectangular panel with vehicle icons under the disc",
+    "evidence": "blue rectangular panel with vehicle icons under the disc"
+   },
+   "extent": {
+    "end": {
+     "clip": "MOVI1573",
+     "frame": 4300,
+     "reason": "intersection",
+     "evidence": "same segment"
+    }
+   },
+   "confidence": "low",
+   "note": "Icons unreadable."
+  },
+  {
+   "id": "s14",
+   "code": "P.104",
+   "code_confidence": "medium",
+   "code_alt": "P.106a",
+   "existing_id": null,
+   "pole": "p9",
+   "position": "top",
+   "side": "right",
+   "sign_frame": 3980,
+   "pass_frame": 4030,
+   "supplements": [
+    "red plate Cam ... with times, unreadable"
+   ],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "ring with motorbike pictogram + slash on a small right pole, red plate and a blue plate below",
+    "evidence": "ring with motorbike pictogram + slash on a small right pole, red plate and a blue plate below"
+   },
+   "extent": {
+    "faces": "ego road (no motorbikes)"
+   },
+   "confidence": "medium",
+   "note": "f3900-4040, t79 P.106a / t80 No Two or Three-wheeled Vehicles. Only one ring on this pole."
+  },
+  {
+   "id": "s15",
+   "code": "P.124c",
+   "code_confidence": "medium",
+   "code_alt": "P.124a",
+   "existing_id": null,
+   "pole": "p10",
+   "position": "top",
+   "side": "right",
+   "sign_frame": 4230,
+   "pass_frame": 4275,
+   "supplements": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "ring with left-bent arrow + U arrow + slash on the lamp-post at the junction with the railway crossing",
+    "evidence": "ring with left-bent arrow + U arrow + slash on the lamp-post at the junction with the railway crossing"
+   },
+   "extent": {
+    "junction": {
+     "clip": "MOVI1573",
+     "frame": 4300,
+     "evidence": "ego crosses the junction/railway crossing at f4290-4320 and goes straight"
+    },
+    "ego_maneuver": "straight"
+   },
+   "confidence": "medium",
+   "note": "Detector t96 P.123b / t99 P.127 are this ring."
+  },
+  {
+   "id": "s16",
+   "code": "P.131a",
+   "code_confidence": "low",
+   "code_alt": "P.130",
+   "existing_id": null,
+   "pole": "p10",
+   "position": "2nd",
+   "side": "right",
+   "sign_frame": 4250,
+   "pass_frame": 4275,
+   "supplements": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "blue disc with red mark under the ring on the same pole",
+    "evidence": "blue disc with red mark under the ring on the same pole"
+   },
+   "extent": {
+    "end": {
+     "clip": "MOVI1573",
+     "frame": 4300,
+     "reason": "intersection",
+     "evidence": "crossing right after the pole"
+    }
+   },
+   "confidence": "low",
+   "note": "t83 P.130 (0.88). Red mark blurred. Before the junction, so zone is short; may instead be the start of the zone that m3 continues."
+  },
+  {
+   "id": "s17",
+   "code": "P.102",
+   "code_confidence": "high",
+   "existing_id": null,
+   "pole": "p11",
+   "position": "top",
+   "side": "median",
+   "sign_frame": 4294,
+   "pass_frame": 4425,
+   "supplements": [],
+   "applies_to_ego_road": {
+    "value": "no",
+    "reason": "no-entry disc over blue round arrow on a median head",
+    "evidence": "no-entry disc over blue round arrow on a median head"
+   },
+   "extent": {
+    "faces": "median opening / opposite carriageway"
+   },
+   "confidence": "medium",
+   "note": "t105/t106 f4294-4418; pass approximate."
+  },
+  {
+   "id": "s18",
+   "code": "P.130",
+   "code_confidence": "low",
+   "code_alt": "P.131a",
+   "existing_id": "m3",
+   "pole": "p12",
+   "position": "top",
+   "side": "right",
+   "sign_frame": 4414,
+   "pass_frame": 4529,
+   "supplements": [
+    "white plate with icon and 2 lines, unreadable"
+   ],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "blue disc with red X/slash above a white time/bus plate on right pole",
+    "evidence": "blue disc with red X/slash above a white time/bus plate on right pole"
+   },
+   "extent": {
+    "end": {
+     "clip": "MOVI1574",
+     "frame": 760,
+     "reason": "intersection",
+     "evidence": "existing end kept"
+    }
+   },
+   "confidence": "medium",
+   "note": "Detector t112 P.130 (0.9) vs t118 P.131a (0.59). Existing code P.131a; disc glyph looks X-like at f4440-4470."
+  },
+  {
+   "id": "s19",
+   "code": "P.104",
+   "code_confidence": "medium",
+   "code_alt": "P.104",
+   "existing_id": null,
+   "pole": "p13",
+   "position": "top",
+   "side": "right",
+   "sign_frame": 4440,
+   "pass_frame": {
+    "clip": "MOVI1574",
+    "frame": 30
+   },
+   "supplements": [
+    "red plate Cam ... with times, unreadable"
+   ],
+   "applies_to_ego_road": {
+    "value": "unsure",
+    "reason": "ring (motorbike? unreadable) with red plate on a second pole behind the m3 pole",
+    "evidence": "ring (motorbike? unreadable) with red plate on a second pole behind the m3 pole"
+   },
+   "extent": {
+    "faces": "ego road"
+   },
+   "confidence": "low",
+   "note": "Ring with motorbike-like diagonal pictogram + red plate + blue street plate; seen again at MOVI1574 f0-24 (clear at f12), pole passes ~MOVI1574 f30. Pole is ahead of the m3 pole (s18)."
+  }
+ ],
+ "corrections_to_existing": [
+  {
+   "id": "m3",
+   "field": "code",
+   "new_value": "P.130 (low confidence)",
+   "evidence": "detector P.130 0.9 vs P.131a 0.59; see s18"
+  }
+ ],
+ "false_candidates": [
+  "t0",
+  "t4",
+  "t11",
+  "t12",
+  "t54",
+  "t70",
+  "t85",
+  "t89",
+  "t92",
+  "t109",
+  "t110",
+  "t75",
+  "t77"
+ ],
+ "other_signs_seen": [
+  "f2900-3000 blue round arrows under the median P.102 (mandatory direction)",
+  "f3750-3790 blue square lane/direction guide boards"
+ ],
+ "notes": "f0-2400 queue, nothing seen in samples every 300. Pass frames of s8,s11,s17 approximate (end of detector track)."
+}

@@ -29,6 +29,11 @@ INV = "labels/streetview_v3/inventory"
 LANE = ("R.411", "R.415a") + tuple(f"R.412{c}" for c in "abcdefghijklmnop")
 
 
+def eol(path):
+    """Keep each file's line ending (the repo has both CRLF and LF annotation files) so diffs show real changes."""
+    return "\r\n" if os.path.exists(path) and b"\r\n" in open(path, "rb").read(4096) else "\n"
+
+
 def load_props():
     props = {}
     for f in sorted(glob.glob(os.path.join(INV, "E*", "MOVI*.json"))):
@@ -37,8 +42,18 @@ def load_props():
     return props
 
 
-def to_reg(s, rid, agent, main, kinds):
+def _frame(x, clip, nframes):
+    """A frame the agent gave as {clip, frame} in the next clip -> frame index past the end of this clip (the chain
+    time axis is continuous, so chain_time(clip, n_frames + f) is the right time)."""
+    if isinstance(x, dict):
+        return nframes.get(clip, 0) + x["frame"] if x.get("clip") != clip else x["frame"]
+    return x
+
+
+def to_reg(s, rid, agent, main, kinds, clip=None, nframes=None):
     code = s["code"]
+    s = {**s, "pass_frame": _frame(s.get("pass_frame"), clip, nframes or {}),
+         "sign_frame": _frame(s.get("sign_frame"), clip, nframes or {})}
     ap = s.get("applies_to_ego_road") or {}
     ext = s.get("extent") or {}
     r = {"id": rid, "sign": code, "sign_frame": s.get("sign_frame"), "frame_start": s.get("pass_frame"),
@@ -76,6 +91,8 @@ def main():
     main_codes = set(onto.main_codes())
     kinds = {c: onto.extent_kind(c) for c in main_codes}
     props = load_props()
+    meta = json.load(open("results/streetview/bench/video_meta.json"))      # clip -> [fps, n_frames]
+    nframes = {c: int(v[1]) for c, v in meta.items()}
     corrections, stats = [], {"new": 0, "tied": 0, "excluded": 0, "needs_human": 0, "dup_warn": []}
     for clip, p in sorted(props.items()):
         f = os.path.join(ANN, clip + ".json")
@@ -99,7 +116,7 @@ def main():
                    and abs(r["sign_frame"] - s["sign_frame"]) <= 40]
             stats["dup_warn"] += [f"{clip} {s['code']} f{s['sign_frame']} ~ {d}" for d in dup]
             k += 1
-            r = to_reg(s, f"s{k}", p["_agent"], main_codes, kinds)
+            r = to_reg(s, f"s{k}", p["_agent"], main_codes, kinds, clip, nframes)
             if dup:
                 r["possible_duplicate_of"] = dup
                 r["needs_human"] = True
@@ -111,8 +128,10 @@ def main():
             corrections.append({"clip": clip, "agent": p["_agent"], **c})
         ann["regulations"] = regs
         ann["inventory"] = {k2: p.get(k2) for k2 in ("false_candidates", "other_signs_seen", "notes")}
-        json.dump(ann, open(f, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    json.dump(corrections, open(os.path.join(INV, "corrections.json"), "w", encoding="utf-8"),
+        nl = eol(f)
+        json.dump(ann, open(f, "w", encoding="utf-8", newline=nl), ensure_ascii=False, indent=1)
+    cf = os.path.join(INV, "corrections.json")
+    json.dump(corrections, open(cf, "w", encoding="utf-8", newline=eol(cf)),
               ensure_ascii=False, indent=1)
     print(json.dumps({**stats, "corrections": len(corrections)}, ensure_ascii=False, indent=1))
 

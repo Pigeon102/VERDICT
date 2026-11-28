@@ -36,7 +36,10 @@
    },
    "label_source": "sonnet-proposal (needs human check)",
    "pass_frame_leave_image": 965,
-   "pass_source": "leave_image"
+   "pass_source": "leave_image",
+   "pole": "p1",
+   "position": "top",
+   "side": "median"
   },
   {
    "id": "m1",
@@ -76,8 +79,94 @@
     "reason": "added by agent D from q4_review group; checked against stills"
    },
    "pass_frame_leave_image": 2640,
-   "pass_source": "human"
+   "pass_source": "human",
+   "pole": "p3",
+   "position": "top",
+   "side": "right"
+  },
+  {
+   "id": "s1",
+   "sign": "P.102",
+   "sign_frame": 1988,
+   "frame_start": 2010,
+   "pass_source": "model",
+   "pole": "p2",
+   "position": "top",
+   "side": "median",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "no",
+    "evidence": "no-entry disc over a blue round arrow on a median head | no-entry disc over a blue round arrow on a median head"
+   },
+   "code_confidence": "high",
+   "code_alt": null,
+   "confidence": "medium",
+   "note": "t44/t45 f1874-2004; pass approximate.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E2",
+   "faces": "median opening / opposite carriageway"
+  },
+  {
+   "id": "s2",
+   "sign": "P.104",
+   "sign_frame": 2616,
+   "frame_start": 2666,
+   "pass_source": "model",
+   "pole": "p3",
+   "position": "2nd",
+   "side": "right",
+   "supplements_observed": [
+    "red plate, unreadable"
+   ],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "ring with motorbike-like diagonal pictogram + slash under the disc, red time plate below | ring with motorbike-like diagonal pictogram + slash under the disc, red time plate below"
+   },
+   "code_confidence": "medium",
+   "code_alt": "P.106a",
+   "confidence": "medium",
+   "note": "Pictogram small (f2625).",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E2",
+   "faces": "ego road (no motorbikes)"
+  },
+  {
+   "id": "s3",
+   "sign": "P.102",
+   "sign_frame": 2658,
+   "frame_start": 2670,
+   "pass_source": "model",
+   "pole": "p4",
+   "position": "top",
+   "side": "median",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "no",
+    "evidence": "no-entry disc over a blue round arrow on a median head | no-entry disc over a blue round arrow on a median head"
+   },
+   "code_confidence": "high",
+   "code_alt": null,
+   "confidence": "medium",
+   "note": "t66/t69 f2572-2668.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E2",
+   "faces": "median opening / opposite carriageway"
   }
  ],
- "events": []
+ "events": [],
+ "inventory": {
+  "false_candidates": [
+   "t0",
+   "t1",
+   "t5",
+   "t60",
+   "t72"
+  ],
+  "other_signs_seen": [
+   "f670-704, f2880 blue bus-stop signs (info)",
+   "f2200-2520 gantry guide boards (info)",
+   "f0-24 pole continuing from MOVI1573 s19 (see that clip): ring + red plate, pass ~f30"
+  ],
+  "notes": "f100-1850 sampled every 150-250 frames; no right-hand regulatory signs seen. End of MOVI1573 m3 (end MOVI1574 f760): bollards on the left at f740-780, the junction is crossed ~f770-900 (crosswalk at f900), existing 760 may be early (the crosswalk seen at f900) -- lead to check."
+ }
 }

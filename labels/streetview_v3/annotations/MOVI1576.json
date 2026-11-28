@@ -36,7 +36,10 @@
    },
    "label_source": "sonnet-proposal (needs human check)",
    "pass_frame_leave_image": 2410,
-   "pass_source": "leave_image"
+   "pass_source": "leave_image",
+   "pole": "p9",
+   "position": "top",
+   "side": "median"
   },
   {
    "id": "r3",
@@ -79,7 +82,10 @@
     }
    ],
    "pass_frame_leave_image": 54,
-   "pass_source": "human"
+   "pass_source": "human",
+   "pole": "p1",
+   "position": "top",
+   "side": "right"
   },
   {
    "id": "m1",
@@ -119,7 +125,10 @@
     "reason": "added by agent D from q4_review group; checked against stills"
    },
    "pass_frame_leave_image": 1690,
-   "pass_source": "human"
+   "pass_source": "human",
+   "pole": "p3",
+   "position": "top",
+   "side": "right"
   },
   {
    "id": "m2",
@@ -159,7 +168,10 @@
     "reason": "added by agent D from q4_review group; checked against stills"
    },
    "pass_frame_leave_image": 2616,
-   "pass_source": "human"
+   "pass_source": "human",
+   "pole": "p7",
+   "position": "top",
+   "side": "right"
   },
   {
    "id": "m3",
@@ -199,8 +211,313 @@
     "reason": "added by agent D from q4_review group; checked against stills"
    },
    "pass_frame_leave_image": 3990,
-   "pass_source": "leave_image+28"
+   "pass_source": "leave_image+28",
+   "pole": "p13",
+   "position": "top",
+   "side": "left"
+  },
+  {
+   "id": "s1",
+   "sign": "P.130",
+   "sign_frame": 450,
+   "frame_start": 475,
+   "pass_source": "model",
+   "pole": "p2",
+   "position": "top",
+   "side": "right",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "blue disc with red X (street-name plate below), repeated reminder along the block | blue disc with red X (street-name plate below), repeated reminder along the block"
+   },
+   "code_confidence": "medium",
+   "code_alt": "P.131a",
+   "confidence": "medium",
+   "note": "NEW: disc with clear red X in f450-462, pole with ornate lamp base in front of Son Cam Phu shop, right side. Existing r3 pole (s1) is earlier.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E2",
+   "end": {
+    "clip": "MOVI1576",
+    "frame": 905,
+    "reason": "intersection",
+    "evidence": "existing end of r3: crosswalk/junction at ~f900"
+   }
+  },
+  {
+   "id": "s2",
+   "sign": "P.130",
+   "sign_frame": 1770,
+   "frame_start": 1800,
+   "pass_source": "model",
+   "pole": "p4",
+   "position": "top",
+   "side": "right",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "blue disc with red X (street-name plate below), repeated reminder along the block | blue disc with red X (street-name plate below), repeated reminder along the block"
+   },
+   "code_confidence": "medium",
+   "code_alt": "P.131a",
+   "confidence": "medium",
+   "note": "NEW pole, same street; X-like at f1790. Detector t27/t28.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E2",
+   "end": {
+    "clip": "MOVI1576",
+    "frame": 2585,
+    "reason": "intersection",
+    "evidence": "existing end of m1"
+   }
+  },
+  {
+   "id": "s3",
+   "sign": "P.130",
+   "sign_frame": 1900,
+   "frame_start": 1925,
+   "pass_source": "model",
+   "pole": "p5",
+   "position": "top",
+   "side": "right",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "blue disc with red X (street-name plate below), repeated reminder along the block | blue disc with red X (street-name plate below), repeated reminder along the block"
+   },
+   "code_confidence": "medium",
+   "code_alt": "P.131a",
+   "confidence": "medium",
+   "note": "NEW pole, disc with cross pattern at f1900 (t29).",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E2",
+   "end": {
+    "clip": "MOVI1576",
+    "frame": 2585,
+    "reason": "intersection",
+    "evidence": "existing end of m1"
+   }
+  },
+  {
+   "id": "s4",
+   "sign": "P.130",
+   "sign_frame": 2240,
+   "frame_start": 2262,
+   "pass_source": "model",
+   "pole": "p6",
+   "position": "top",
+   "side": "right",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "blue disc with red X (street-name plate below), repeated reminder along the block | blue disc with red X (street-name plate below), repeated reminder along the block"
+   },
+   "code_confidence": "medium",
+   "code_alt": "P.131a",
+   "confidence": "medium",
+   "note": "NEW pole near red-circle shop logo (t33); disc dark with cross at f2250. Not a shop logo: logo sits left of it.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E2",
+   "end": {
+    "clip": "MOVI1576",
+    "frame": 2585,
+    "reason": "intersection",
+    "evidence": "existing end of m1"
+   }
+  },
+  {
+   "id": "s5",
+   "sign": "P.130",
+   "sign_frame": 2735,
+   "frame_start": 2760,
+   "pass_source": "model",
+   "pole": "p8",
+   "position": "top",
+   "side": "right",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "blue disc with red X (street-name plate below), repeated reminder along the block | blue disc with red X (street-name plate below), repeated reminder along the block"
+   },
+   "code_confidence": "medium",
+   "code_alt": "P.131a",
+   "confidence": "low",
+   "note": "NEW small far pole at f2690-2746 (t41/t42), disc not resolved; gantry/overpass area. Low confidence.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E2",
+   "end": {
+    "clip": "MOVI1576",
+    "frame": 2850,
+    "reason": "intersection",
+    "evidence": "existing end of m2"
+   },
+   "needs_human": true
+  },
+  {
+   "id": "s6",
+   "sign": "P.106a",
+   "sign_frame": 2826,
+   "frame_start": 2845,
+   "pass_source": "model",
+   "pole": "p10",
+   "position": "2nd",
+   "side": "right",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "no-truck ring on the pole under a weight-limit ring (10t), above a left-turn ring and a red plate; pole stands at the start of the overpass ramp | no-truck ring on the pole under a weight-limit ring (10t), above a left-turn ring and a red plate; pole stands at the start of the overpass ramp"
+   },
+   "code_confidence": "high",
+   "code_alt": "P.103a",
+   "confidence": "medium",
+   "note": "Pole top: round 10t ring (P.106b/c weight limit, not in ontology). t44/t45/t54.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E2",
+   "faces": "ego road (no trucks)"
+  },
+  {
+   "id": "s7",
+   "sign": "P.123a",
+   "sign_frame": 2826,
+   "frame_start": 2845,
+   "pass_source": "model",
+   "pole": "p10",
+   "position": "3rd",
+   "side": "right",
+   "supplements_observed": [
+    "red plate with text, unreadable"
+   ],
+   "applies_to_ego_road": {
+    "value": "unsure",
+    "evidence": "ring with up arrow bending left + slash (orange-lit) on same pole, red plate below | ring with up arrow bending left + slash (orange-lit) on same pole, red plate below"
+   },
+   "code_confidence": "low",
+   "code_alt": "P.124c",
+   "confidence": "low",
+   "note": "Glyph partly overexposed.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E2",
+   "junction": {
+    "clip": "MOVI1576",
+    "frame": 2860,
+    "evidence": "junction frame approximate (ramp/fork ahead); ego goes straight"
+   },
+   "ego_maneuver": "straight",
+   "needs_human": true
+  },
+  {
+   "id": "s8",
+   "sign": "P.131a",
+   "sign_frame": 2838,
+   "frame_start": 2870,
+   "pass_source": "model",
+   "pole": "p11",
+   "position": null,
+   "side": "right",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "unsure",
+    "evidence": "small blue disc with red rim over a blue panel on a pole at the right kerb beyond the pole p10 | small blue disc with red rim over a blue panel on a pole at the right kerb beyond the pole p10"
+   },
+   "code_confidence": "low",
+   "code_alt": "P.130",
+   "confidence": "low",
+   "note": "Seen f2826-2850 only, very small.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E2",
+   "end": {
+    "clip": "MOVI1576",
+    "frame": 2850,
+    "reason": "intersection",
+    "evidence": "existing end of m2"
+   },
+   "needs_human": true
+  },
+  {
+   "id": "s9",
+   "sign": "P.104",
+   "sign_frame": 3962,
+   "frame_start": 3985,
+   "pass_source": "model",
+   "pole": "p12",
+   "position": "top",
+   "side": "median",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "unsure",
+    "evidence": "ring with motorcycle+rider + slash at the top of the island pole at the slip-road fork, above a pedestrian ring and a blue vehicle/lane panel | ring with motorcycle+rider + slash at the top of the island pole at the slip-road fork, above a pedestrian ring and a blue vehicle/lane panel"
+   },
+   "code_confidence": "medium",
+   "code_alt": "P.106a",
+   "confidence": "medium",
+   "note": "Island on the right; ego keeps left on the curving ramp. Pedestrian-prohibition ring (P.112) below it is not in ontology. Seen f3930-3978.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E2",
+   "faces": "slip-road / right branch of the fork"
+  },
+  {
+   "id": "s10",
+   "sign": "P.130",
+   "sign_frame": 4515,
+   "frame_start": null,
+   "pass_source": "model",
+   "pole": "p14",
+   "position": "top",
+   "side": "left",
+   "supplements_observed": [
+    "Dung xe khong qua 2 phut (S.508-like text plate)"
+   ],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "blue disc with red X and a white plate Dung xe khong qua 2 phut (stop max 2 min) on a left pole at the airport curb | blue disc with red X and a white plate Dung xe khong qua 2 phut (stop max 2 min) on a left pole at the airport curb"
+   },
+   "code_confidence": "high",
+   "code_alt": null,
+   "confidence": "high",
+   "note": "Zone continues past the end of MOVI1576 into MOVI1577 (end not determined here, lead should follow). A round sign back face sits above it (ignore). Pass frame beyond clip end.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E2",
+   "review": {
+    "decision": "exclude",
+    "reason": "segment sign without an end",
+    "by": "inventory-merge"
+   },
+   "needs_human": true
   }
  ],
- "events": []
+ "events": [],
+ "inventory": {
+  "false_candidates": [
+   "t2",
+   "t3",
+   "t4",
+   "t6",
+   "t9",
+   "t11",
+   "t22",
+   "t25",
+   "t39",
+   "t40",
+   "t47",
+   "t52",
+   "t53",
+   "t59",
+   "t61",
+   "t63",
+   "t64",
+   "t65",
+   "t67",
+   "t68",
+   "t76",
+   "t81",
+   "t91",
+   "t92"
+  ],
+  "other_signs_seen": [
+   "f1860-1920 red ring + white bar on left side pole (no-entry like, side road)",
+   "f3930-3970 blue guide boards with arrows and a blue round arrow on the island",
+   "f4300-4400 yellow chevron road markings (DP-like markings, not recorded)",
+   "f2790 overhead gantry guide boards"
+  ],
+  "notes": "Detector tracks t22/t25/t27/t28/t29/t33/t39..t42 are the discs s3..s8; t6 P.131a at f450-462 is s2 (clear X so P.130). t76/t81 P.127 at f3888-3964 are small rings of the island pole (s13) region. t91 P.124a / t92 P.106a at f3966-3980 are the island rings (pedestrian P.112 + motorbike P.104), not P.124a. s6-s8 pass frames approximate. Repeated discs may be one zone (reminders), end 2585/2850 follow existing."
+ }
 }

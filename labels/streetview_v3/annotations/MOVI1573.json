@@ -43,7 +43,10 @@
     "end_ok": "",
     "applies_ok": "y",
     "fix_note": "thiếu biển"
-   }
+   },
+   "pole": "p3",
+   "position": "top",
+   "side": "median"
   },
   {
    "id": "r2",
@@ -86,7 +89,10 @@
     }
    ],
    "pass_frame_leave_image": 2620,
-   "pass_source": "human"
+   "pass_source": "human",
+   "pole": "p1",
+   "position": "2nd",
+   "side": "right"
   },
   {
    "id": "m1",
@@ -126,7 +132,10 @@
     "reason": "added by agent D from q4_review group; checked against stills"
    },
    "pass_frame_leave_image": 3050,
-   "pass_source": "human"
+   "pass_source": "human",
+   "pole": "p4",
+   "position": "top",
+   "side": "right"
   },
   {
    "id": "m2",
@@ -166,7 +175,10 @@
     "reason": "added by agent D from q4_review group; checked against stills"
    },
    "pass_frame_leave_image": 3795,
-   "pass_source": "human"
+   "pass_source": "human",
+   "pole": "p8",
+   "position": "top",
+   "side": "right"
   },
   {
    "id": "m3",
@@ -206,8 +218,384 @@
     "reason": "added by agent D from q4_review group; checked against stills"
    },
    "pass_frame_leave_image": 4435,
-   "pass_source": "human"
+   "pass_source": "human",
+   "pole": "p12",
+   "position": "top",
+   "side": "right"
+  },
+  {
+   "id": "s1",
+   "sign": "P.123a",
+   "sign_frame": 2580,
+   "frame_start": 2651,
+   "pass_source": "model",
+   "pole": "p1",
+   "position": "top",
+   "side": "right",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "ring with up-left bent arrow + slash on top of the right pole, above two discs; governs the signalised junction ahead | ring with up-left bent arrow + slash on top of the right pole, above two discs; governs the signalised junction ahead"
+   },
+   "code_confidence": "medium",
+   "code_alt": "P.123b",
+   "confidence": "medium",
+   "note": "Arrow stem goes up with a hook to the left (f2580, f2610 top). Detector tracks t1/t2 are the discs below.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E2",
+   "junction": {
+    "clip": "MOVI1573",
+    "frame": 2775,
+    "evidence": "ego crosses the crosswalk of the signalised junction at ~f2760-2800 and goes straight"
+   },
+   "ego_maneuver": "straight"
+  },
+  {
+   "id": "s2",
+   "sign": "P.131a",
+   "sign_frame": 2616,
+   "frame_start": 2651,
+   "pass_source": "model",
+   "pole": "p1",
+   "position": "3rd",
+   "side": "right",
+   "supplements_observed": [
+    "time plate, unreadable"
+   ],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "second disc under the X disc with its own time plate, same pole | second disc under the X disc with its own time plate, same pole"
+   },
+   "code_confidence": "medium",
+   "code_alt": "P.130",
+   "confidence": "medium",
+   "note": "Detector t2 P.131a (0.85). Slash not resolved at 2610.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E2",
+   "end": {
+    "clip": "MOVI1573",
+    "frame": 2775,
+    "reason": "intersection",
+    "evidence": "same junction"
+   }
+  },
+  {
+   "id": "s3",
+   "sign": "P.106a",
+   "sign_frame": 2960,
+   "frame_start": 2985,
+   "pass_source": "model",
+   "pole": "p2",
+   "position": "top",
+   "side": "right",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "no-truck ring on the traffic-light pole at the right corner of the next crossing | no-truck ring on the traffic-light pole at the right corner of the next crossing"
+   },
+   "code_confidence": "high",
+   "code_alt": "P.103a",
+   "confidence": "high",
+   "note": "Ring with truck pictogram; clear f2960. Seen from f2900.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E2",
+   "faces": "ego road (no trucks)"
+  },
+  {
+   "id": "s4",
+   "sign": "P.104",
+   "sign_frame": 3030,
+   "frame_start": 3080,
+   "pass_source": "model",
+   "pole": "p4",
+   "position": "2nd",
+   "side": "right",
+   "supplements_observed": [
+    "red plate Cam ... with times, unreadable"
+   ],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "ring with motorbike pictogram + slash under the disc, red plate with times below | ring with motorbike pictogram + slash under the disc, red plate with times below"
+   },
+   "code_confidence": "medium",
+   "code_alt": "P.106a",
+   "confidence": "medium",
+   "note": "Detector t45/t46 (t46 No Two or Three-wheeled Vehicles at f3004-3050).",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E2",
+   "faces": "ego road (no motorbikes)"
+  },
+  {
+   "id": "s5",
+   "sign": "P.102",
+   "sign_frame": 3498,
+   "frame_start": 3510,
+   "pass_source": "model",
+   "pole": "p5",
+   "position": "top",
+   "side": "median",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "no",
+    "evidence": "no-entry disc over a blue round arrow on a median head | no-entry disc over a blue round arrow on a median head"
+   },
+   "code_confidence": "high",
+   "code_alt": null,
+   "confidence": "medium",
+   "note": "t52/t53, f3390-3502; pass frame approximate.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E2",
+   "faces": "median opening / opposite carriageway"
+  },
+  {
+   "id": "s6",
+   "sign": "P.106a",
+   "sign_frame": 3712,
+   "frame_start": 3775,
+   "pass_source": "model",
+   "pole": "p6",
+   "position": "top",
+   "side": "right",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "no-truck ring at the top of the right pole in front of the Taseco showroom, above a motorbike ring and a red plate | no-truck ring at the top of the right pole in front of the Taseco showroom, above a motorbike ring and a red plate"
+   },
+   "code_confidence": "high",
+   "code_alt": "P.103a",
+   "confidence": "high",
+   "note": "f3700-3745.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E2",
+   "faces": "ego road (no trucks)"
+  },
+  {
+   "id": "s7",
+   "sign": "P.104",
+   "sign_frame": 3712,
+   "frame_start": 3775,
+   "pass_source": "model",
+   "pole": "p6",
+   "position": "2nd",
+   "side": "right",
+   "supplements_observed": [
+    "red plate Cam ... with times, unreadable"
+   ],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "ring with motorbike pictogram + slash on same pole, red plate below | ring with motorbike pictogram + slash on same pole, red plate below"
+   },
+   "code_confidence": "medium",
+   "code_alt": "P.106a",
+   "confidence": "high",
+   "note": "Detector t71 No Two or Three-wheeled Vehicles.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E2",
+   "faces": "ego road (no motorbikes)"
+  },
+  {
+   "id": "s8",
+   "sign": "P.102",
+   "sign_frame": 3792,
+   "frame_start": 3810,
+   "pass_source": "model",
+   "pole": "p7",
+   "position": "top",
+   "side": "median",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "no",
+    "evidence": "no-entry disc over blue round arrow on a median head | no-entry disc over blue round arrow on a median head"
+   },
+   "code_confidence": "high",
+   "code_alt": null,
+   "confidence": "medium",
+   "note": "t66/t67 f3724-3802.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E2",
+   "faces": "median opening / opposite carriageway"
+  },
+  {
+   "id": "s9",
+   "sign": "R.415a",
+   "sign_frame": 3765,
+   "frame_start": 3824,
+   "pass_source": "model",
+   "pole": "p8",
+   "position": "2nd",
+   "side": "right",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "unsure",
+    "evidence": "blue rectangular panel with vehicle icons under the disc | blue rectangular panel with vehicle icons under the disc"
+   },
+   "code_confidence": "low",
+   "code_alt": "R.412",
+   "confidence": "low",
+   "note": "Icons unreadable.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E2",
+   "end": {
+    "clip": "MOVI1573",
+    "frame": 4300,
+    "reason": "intersection",
+    "evidence": "same segment"
+   },
+   "review": {
+    "decision": "exclude",
+    "reason": "lane-level sign (future work)",
+    "by": "inventory-merge"
+   },
+   "needs_human": true
+  },
+  {
+   "id": "s10",
+   "sign": "P.104",
+   "sign_frame": 3980,
+   "frame_start": 4030,
+   "pass_source": "model",
+   "pole": "p9",
+   "position": "top",
+   "side": "right",
+   "supplements_observed": [
+    "red plate Cam ... with times, unreadable"
+   ],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "ring with motorbike pictogram + slash on a small right pole, red plate and a blue plate below | ring with motorbike pictogram + slash on a small right pole, red plate and a blue plate below"
+   },
+   "code_confidence": "medium",
+   "code_alt": "P.106a",
+   "confidence": "medium",
+   "note": "f3900-4040, t79 P.106a / t80 No Two or Three-wheeled Vehicles. Only one ring on this pole.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E2",
+   "faces": "ego road (no motorbikes)"
+  },
+  {
+   "id": "s11",
+   "sign": "P.124c",
+   "sign_frame": 4230,
+   "frame_start": 4275,
+   "pass_source": "model",
+   "pole": "p10",
+   "position": "top",
+   "side": "right",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "ring with left-bent arrow + U arrow + slash on the lamp-post at the junction with the railway crossing | ring with left-bent arrow + U arrow + slash on the lamp-post at the junction with the railway crossing"
+   },
+   "code_confidence": "medium",
+   "code_alt": "P.124a",
+   "confidence": "medium",
+   "note": "Detector t96 P.123b / t99 P.127 are this ring.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E2",
+   "junction": {
+    "clip": "MOVI1573",
+    "frame": 4300,
+    "evidence": "ego crosses the junction/railway crossing at f4290-4320 and goes straight"
+   },
+   "ego_maneuver": "straight"
+  },
+  {
+   "id": "s12",
+   "sign": "P.131a",
+   "sign_frame": 4250,
+   "frame_start": 4275,
+   "pass_source": "model",
+   "pole": "p10",
+   "position": "2nd",
+   "side": "right",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "evidence": "blue disc with red mark under the ring on the same pole | blue disc with red mark under the ring on the same pole"
+   },
+   "code_confidence": "low",
+   "code_alt": "P.130",
+   "confidence": "low",
+   "note": "t83 P.130 (0.88). Red mark blurred. Before the junction, so zone is short; may instead be the start of the zone that m3 continues.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E2",
+   "end": {
+    "clip": "MOVI1573",
+    "frame": 4300,
+    "reason": "intersection",
+    "evidence": "crossing right after the pole"
+   },
+   "needs_human": true
+  },
+  {
+   "id": "s13",
+   "sign": "P.102",
+   "sign_frame": 4294,
+   "frame_start": 4425,
+   "pass_source": "model",
+   "pole": "p11",
+   "position": "top",
+   "side": "median",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "no",
+    "evidence": "no-entry disc over blue round arrow on a median head | no-entry disc over blue round arrow on a median head"
+   },
+   "code_confidence": "high",
+   "code_alt": null,
+   "confidence": "medium",
+   "note": "t105/t106 f4294-4418; pass approximate.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E2",
+   "faces": "median opening / opposite carriageway"
+  },
+  {
+   "id": "s14",
+   "sign": "P.104",
+   "sign_frame": 4440,
+   "frame_start": 4530,
+   "pass_source": "model",
+   "pole": "p13",
+   "position": "top",
+   "side": "right",
+   "supplements_observed": [
+    "red plate Cam ... with times, unreadable"
+   ],
+   "applies_to_ego_road": {
+    "value": "unsure",
+    "evidence": "ring (motorbike? unreadable) with red plate on a second pole behind the m3 pole | ring (motorbike? unreadable) with red plate on a second pole behind the m3 pole"
+   },
+   "code_confidence": "medium",
+   "code_alt": "P.104",
+   "confidence": "low",
+   "note": "Ring with motorbike-like diagonal pictogram + red plate + blue street plate; seen again at MOVI1574 f0-24 (clear at f12), pole passes ~MOVI1574 f30. Pole is ahead of the m3 pole (s18).",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E2",
+   "faces": "ego road",
+   "needs_human": true
   }
  ],
- "events": []
+ "events": [],
+ "inventory": {
+  "false_candidates": [
+   "t0",
+   "t4",
+   "t11",
+   "t12",
+   "t54",
+   "t70",
+   "t85",
+   "t89",
+   "t92",
+   "t109",
+   "t110",
+   "t75",
+   "t77"
+  ],
+  "other_signs_seen": [
+   "f2900-3000 blue round arrows under the median P.102 (mandatory direction)",
+   "f3750-3790 blue square lane/direction guide boards"
+  ],
+  "notes": "f0-2400 queue, nothing seen in samples every 300. Pass frames of s8,s11,s17 approximate (end of detector track)."
+ }
 }

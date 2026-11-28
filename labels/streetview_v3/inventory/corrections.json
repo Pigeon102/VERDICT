@@ -80,6 +80,22 @@
   "evidence": "disc readable from ~f690, leaving the top edge at f750"
  },
  {
+  "clip": "MOVI1573",
+  "agent": "E2",
+  "id": "m3",
+  "field": "code",
+  "new_value": "P.130 (low confidence)",
+  "evidence": "detector P.130 0.9 vs P.131a 0.59; see s18"
+ },
+ {
+  "clip": "MOVI1576",
+  "agent": "E2",
+  "id": "r3",
+  "field": "note",
+  "new_value": "second pole with same sign at f450",
+  "evidence": "see s2 (new)"
+ },
+ {
   "clip": "MOVI1577",
   "agent": "E3",
   "id": "m1",

@@ -1,0 +1,446 @@
+{
+ "clip": "MOVI1576",
+ "signs": [
+  {
+   "id": "s1",
+   "code": "P.130",
+   "code_confidence": "medium",
+   "code_alt": "P.131a",
+   "existing_id": "r3",
+   "pole": "p1",
+   "position": "top",
+   "side": "right",
+   "sign_frame": 54,
+   "pass_frame": 93,
+   "supplements": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "blue disc with red X (street-name plate below), repeated reminder along the block",
+    "evidence": "blue disc with red X (street-name plate below), repeated reminder along the block"
+   },
+   "extent": {
+    "end": {
+     "clip": "MOVI1576",
+     "frame": 905,
+     "reason": "intersection",
+     "evidence": "existing end of r3: crosswalk/junction at ~f900"
+    }
+   },
+   "confidence": "medium",
+   "note": "Existing sign. Blue lane panel below it (info/R.411-like, not recorded). Seen f0-70; X not resolved there."
+  },
+  {
+   "id": "s2",
+   "code": "P.130",
+   "code_confidence": "medium",
+   "code_alt": "P.131a",
+   "existing_id": null,
+   "pole": "p2",
+   "position": "top",
+   "side": "right",
+   "sign_frame": 450,
+   "pass_frame": 475,
+   "supplements": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "blue disc with red X (street-name plate below), repeated reminder along the block",
+    "evidence": "blue disc with red X (street-name plate below), repeated reminder along the block"
+   },
+   "extent": {
+    "end": {
+     "clip": "MOVI1576",
+     "frame": 905,
+     "reason": "intersection",
+     "evidence": "existing end of r3: crosswalk/junction at ~f900"
+    }
+   },
+   "confidence": "medium",
+   "note": "NEW: disc with clear red X in f450-462, pole with ornate lamp base in front of Son Cam Phu shop, right side. Existing r3 pole (s1) is earlier."
+  },
+  {
+   "id": "s3",
+   "code": "P.130",
+   "code_confidence": "medium",
+   "code_alt": "P.131a",
+   "existing_id": "m1",
+   "pole": "p3",
+   "position": "top",
+   "side": "right",
+   "sign_frame": 1660,
+   "pass_frame": 1710,
+   "supplements": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "blue disc with red X (street-name plate below), repeated reminder along the block",
+    "evidence": "blue disc with red X (street-name plate below), repeated reminder along the block"
+   },
+   "extent": {
+    "end": {
+     "clip": "MOVI1576",
+     "frame": 2585,
+     "reason": "intersection",
+     "evidence": "existing end of m1"
+    }
+   },
+   "confidence": "medium",
+   "note": "X visible f1672."
+  },
+  {
+   "id": "s4",
+   "code": "P.130",
+   "code_confidence": "medium",
+   "code_alt": "P.131a",
+   "existing_id": null,
+   "pole": "p4",
+   "position": "top",
+   "side": "right",
+   "sign_frame": 1770,
+   "pass_frame": 1800,
+   "supplements": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "blue disc with red X (street-name plate below), repeated reminder along the block",
+    "evidence": "blue disc with red X (street-name plate below), repeated reminder along the block"
+   },
+   "extent": {
+    "end": {
+     "clip": "MOVI1576",
+     "frame": 2585,
+     "reason": "intersection",
+     "evidence": "existing end of m1"
+    }
+   },
+   "confidence": "medium",
+   "note": "NEW pole, same street; X-like at f1790. Detector t27/t28."
+  },
+  {
+   "id": "s5",
+   "code": "P.130",
+   "code_confidence": "medium",
+   "code_alt": "P.131a",
+   "existing_id": null,
+   "pole": "p5",
+   "position": "top",
+   "side": "right",
+   "sign_frame": 1900,
+   "pass_frame": 1925,
+   "supplements": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "blue disc with red X (street-name plate below), repeated reminder along the block",
+    "evidence": "blue disc with red X (street-name plate below), repeated reminder along the block"
+   },
+   "extent": {
+    "end": {
+     "clip": "MOVI1576",
+     "frame": 2585,
+     "reason": "intersection",
+     "evidence": "existing end of m1"
+    }
+   },
+   "confidence": "medium",
+   "note": "NEW pole, disc with cross pattern at f1900 (t29)."
+  },
+  {
+   "id": "s6",
+   "code": "P.130",
+   "code_confidence": "medium",
+   "code_alt": "P.131a",
+   "existing_id": null,
+   "pole": "p6",
+   "position": "top",
+   "side": "right",
+   "sign_frame": 2240,
+   "pass_frame": 2262,
+   "supplements": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "blue disc with red X (street-name plate below), repeated reminder along the block",
+    "evidence": "blue disc with red X (street-name plate below), repeated reminder along the block"
+   },
+   "extent": {
+    "end": {
+     "clip": "MOVI1576",
+     "frame": 2585,
+     "reason": "intersection",
+     "evidence": "existing end of m1"
+    }
+   },
+   "confidence": "medium",
+   "note": "NEW pole near red-circle shop logo (t33); disc dark with cross at f2250. Not a shop logo: logo sits left of it."
+  },
+  {
+   "id": "s7",
+   "code": "P.130",
+   "code_confidence": "medium",
+   "code_alt": "P.131a",
+   "existing_id": "m2",
+   "pole": "p7",
+   "position": "top",
+   "side": "right",
+   "sign_frame": 2600,
+   "pass_frame": 2640,
+   "supplements": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "blue disc with red X (street-name plate below), repeated reminder along the block",
+    "evidence": "blue disc with red X (street-name plate below), repeated reminder along the block"
+   },
+   "extent": {
+    "end": {
+     "clip": "MOVI1576",
+     "frame": 2850,
+     "reason": "intersection",
+     "evidence": "existing end of m2"
+    }
+   },
+   "confidence": "medium",
+   "note": "Disc partly hidden by foliage at f2600 (X-like)."
+  },
+  {
+   "id": "s8",
+   "code": "P.130",
+   "code_confidence": "medium",
+   "code_alt": "P.131a",
+   "existing_id": null,
+   "pole": "p8",
+   "position": "top",
+   "side": "right",
+   "sign_frame": 2735,
+   "pass_frame": 2760,
+   "supplements": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "blue disc with red X (street-name plate below), repeated reminder along the block",
+    "evidence": "blue disc with red X (street-name plate below), repeated reminder along the block"
+   },
+   "extent": {
+    "end": {
+     "clip": "MOVI1576",
+     "frame": 2850,
+     "reason": "intersection",
+     "evidence": "existing end of m2"
+    }
+   },
+   "confidence": "low",
+   "note": "NEW small far pole at f2690-2746 (t41/t42), disc not resolved; gantry/overpass area. Low confidence."
+  },
+  {
+   "id": "s9",
+   "code": "P.102",
+   "code_confidence": "high",
+   "existing_id": "r1",
+   "pole": "p9",
+   "position": "top",
+   "side": "median",
+   "sign_frame": 2388,
+   "pass_frame": 2410,
+   "supplements": [],
+   "applies_to_ego_road": {
+    "value": "no",
+    "reason": "no-entry disc on left median/side pole facing ego road but governing a side/opposite entry",
+    "evidence": "no-entry disc on left median/side pole facing ego road but governing a side/opposite entry"
+   },
+   "extent": {
+    "faces": "side road / median opening on left"
+   },
+   "confidence": "medium",
+   "note": "t37 P.102 (0.9) at left edge f2352-2410."
+  },
+  {
+   "id": "s10",
+   "code": "P.106a",
+   "code_confidence": "high",
+   "code_alt": "P.103a",
+   "existing_id": null,
+   "pole": "p10",
+   "position": "2nd",
+   "side": "right",
+   "sign_frame": 2826,
+   "pass_frame": 2845,
+   "supplements": [],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "no-truck ring on the pole under a weight-limit ring (10t), above a left-turn ring and a red plate; pole stands at the start of the overpass ramp",
+    "evidence": "no-truck ring on the pole under a weight-limit ring (10t), above a left-turn ring and a red plate; pole stands at the start of the overpass ramp"
+   },
+   "extent": {
+    "faces": "ego road (no trucks)"
+   },
+   "confidence": "medium",
+   "note": "Pole top: round 10t ring (P.106b/c weight limit, not in ontology). t44/t45/t54."
+  },
+  {
+   "id": "s11",
+   "code": "P.123a",
+   "code_confidence": "low",
+   "code_alt": "P.124c",
+   "existing_id": null,
+   "pole": "p10",
+   "position": "3rd",
+   "side": "right",
+   "sign_frame": 2826,
+   "pass_frame": 2845,
+   "supplements": [
+    "red plate with text, unreadable"
+   ],
+   "applies_to_ego_road": {
+    "value": "unsure",
+    "reason": "ring with up arrow bending left + slash (orange-lit) on same pole, red plate below",
+    "evidence": "ring with up arrow bending left + slash (orange-lit) on same pole, red plate below"
+   },
+   "extent": {
+    "junction": {
+     "clip": "MOVI1576",
+     "frame": 2860,
+     "evidence": "junction frame approximate (ramp/fork ahead); ego goes straight"
+    },
+    "ego_maneuver": "straight"
+   },
+   "confidence": "low",
+   "note": "Glyph partly overexposed."
+  },
+  {
+   "id": "s12",
+   "code": "P.131a",
+   "code_confidence": "low",
+   "code_alt": "P.130",
+   "existing_id": null,
+   "pole": "p11",
+   "position": null,
+   "side": "right",
+   "sign_frame": 2838,
+   "pass_frame": 2870,
+   "supplements": [],
+   "applies_to_ego_road": {
+    "value": "unsure",
+    "reason": "small blue disc with red rim over a blue panel on a pole at the right kerb beyond the pole p10",
+    "evidence": "small blue disc with red rim over a blue panel on a pole at the right kerb beyond the pole p10"
+   },
+   "extent": {
+    "end": {
+     "clip": "MOVI1576",
+     "frame": 2850,
+     "reason": "intersection",
+     "evidence": "existing end of m2"
+    }
+   },
+   "confidence": "low",
+   "note": "Seen f2826-2850 only, very small."
+  },
+  {
+   "id": "s13",
+   "code": "P.104",
+   "code_confidence": "medium",
+   "code_alt": "P.106a",
+   "existing_id": null,
+   "pole": "p12",
+   "position": "top",
+   "side": "median",
+   "sign_frame": 3962,
+   "pass_frame": 3985,
+   "supplements": [],
+   "applies_to_ego_road": {
+    "value": "unsure",
+    "reason": "ring with motorcycle+rider + slash at the top of the island pole at the slip-road fork, above a pedestrian ring and a blue vehicle/lane panel",
+    "evidence": "ring with motorcycle+rider + slash at the top of the island pole at the slip-road fork, above a pedestrian ring and a blue vehicle/lane panel"
+   },
+   "extent": {
+    "faces": "slip-road / right branch of the fork"
+   },
+   "confidence": "medium",
+   "note": "Island on the right; ego keeps left on the curving ramp. Pedestrian-prohibition ring (P.112) below it is not in ontology. Seen f3930-3978."
+  },
+  {
+   "id": "s14",
+   "code": "P.130",
+   "code_confidence": "medium",
+   "code_alt": "P.131a",
+   "existing_id": "m3",
+   "pole": "p13",
+   "position": "top",
+   "side": "left",
+   "sign_frame": 3976,
+   "pass_frame": 4018,
+   "supplements": [],
+   "applies_to_ego_road": {
+    "value": "unsure",
+    "reason": "blue disc (X-like pattern) on a left pole at the fork, below a guide board",
+    "evidence": "blue disc (X-like pattern) on a left pole at the fork, below a guide board"
+   },
+   "extent": {
+    "end": {
+     "clip": "MOVI1576",
+     "frame": 4260,
+     "reason": "intersection",
+     "evidence": "existing end kept: ramp joins airport forecourt at ~f4260"
+    }
+   },
+   "confidence": "medium",
+   "note": "Applies unsure per existing; ego takes the left branch where this pole stands. Right pole with P guide + pedestrian ring is information."
+  },
+  {
+   "id": "s15",
+   "code": "P.130",
+   "code_confidence": "high",
+   "existing_id": null,
+   "pole": "p14",
+   "position": "top",
+   "side": "left",
+   "sign_frame": 4515,
+   "pass_frame": null,
+   "supplements": [
+    "Dung xe khong qua 2 phut (S.508-like text plate)"
+   ],
+   "applies_to_ego_road": {
+    "value": "yes",
+    "reason": "blue disc with red X and a white plate Dung xe khong qua 2 phut (stop max 2 min) on a left pole at the airport curb",
+    "evidence": "blue disc with red X and a white plate Dung xe khong qua 2 phut (stop max 2 min) on a left pole at the airport curb"
+   },
+   "extent": null,
+   "confidence": "high",
+   "note": "Zone continues past the end of MOVI1576 into MOVI1577 (end not determined here, lead should follow). A round sign back face sits above it (ignore). Pass frame beyond clip end."
+  }
+ ],
+ "corrections_to_existing": [
+  {
+   "id": "r3",
+   "field": "note",
+   "new_value": "second pole with same sign at f450",
+   "evidence": "see s2 (new)"
+  }
+ ],
+ "false_candidates": [
+  "t2",
+  "t3",
+  "t4",
+  "t6",
+  "t9",
+  "t11",
+  "t22",
+  "t25",
+  "t39",
+  "t40",
+  "t47",
+  "t52",
+  "t53",
+  "t59",
+  "t61",
+  "t63",
+  "t64",
+  "t65",
+  "t67",
+  "t68",
+  "t76",
+  "t81",
+  "t91",
+  "t92"
+ ],
+ "other_signs_seen": [
+  "f1860-1920 red ring + white bar on left side pole (no-entry like, side road)",
+  "f3930-3970 blue guide boards with arrows and a blue round arrow on the island",
+  "f4300-4400 yellow chevron road markings (DP-like markings, not recorded)",
+  "f2790 overhead gantry guide boards"
+ ],
+ "notes": "Detector tracks t22/t25/t27/t28/t29/t33/t39..t42 are the discs s3..s8; t6 P.131a at f450-462 is s2 (clear X so P.130). t76/t81 P.127 at f3888-3964 are small rings of the island pole (s13) region. t91 P.124a / t92 P.106a at f3966-3980 are the island rings (pedestrian P.112 + motorbike P.104), not P.124a. s6-s8 pass frames approximate. Repeated discs may be one zone (reminders), end 2585/2850 follow existing."
+}

@@ -12,9 +12,9 @@
 
 | Nội dung | Số lượng |
 | --- | --- |
-| Vùng làm đáp án | 123: P.131a 79, P.130 36, P.127 8 |
-| Biển không có vùng | 175: 119 biển cấm đi vào (`road_entry`: P.102, P.106a, P.117 ...), 49 biển cấm rẽ / quay đầu (`at_junction`), 6 biển áp cho đường hoặc làn khác (`not_ego_road`), 1 marker |
-| Không chắc hoặc đã gộp / loại | 50, không chấm điểm |
+| Vùng làm đáp án | 130: P.131a 81, P.130 41, P.127 8 |
+| Biển không có vùng | 193: 134 biển cấm đi vào (`road_entry`: P.102, P.106a, P.117 ...), 52 biển cấm rẽ / quay đầu (`at_junction`), 6 biển áp cho đường hoặc làn khác (`not_ego_road`), 1 marker |
+| Không chắc hoặc đã gộp / loại | 54, không chấm điểm |
 
 Số liệu trên tính sau lượt 4. Trước lượt 4 (chỉ 4 mã): 78 vùng, 34 biển không vùng.
 
@@ -69,12 +69,11 @@ Kết quả dùng làm số "độ đồng thuận giữa nhãn mô hình và nh
 
 - **Đề xuất gốc:** [inventory/](inventory/), mỗi agent một thư mục (`E1`–`E4`), mỗi clip một file. Hướng dẫn cho agent: [inventory/INSTRUCTIONS.md](inventory/INSTRUCTIONS.md); báo cáo của từng agent: `E*/DONE.md`.
 - **Gộp vào JSON:** `scripts/streetview_apply_inventory.py`.
-  - Thêm 221 biển mới; 111 biển agent gắn vào nhãn cũ (thêm `pole`, `position`, `side`).
+  - Thêm 250 biển mới; 123 biển agent gắn vào nhãn cũ (thêm `pole`, `position`, `side`).
   - Loại khỏi chấm điểm: biển theo làn (R.411, R.412*, R.415a; future work), mã ngoài ontology, biển theo đoạn chưa có điểm kết thúc.
   - Biển cấm rẽ / quay đầu có trường `junction` (nút giao áp dụng, kèm `ego_maneuver`); biển cấm đi vào có `faces`.
-- **Chưa xong:** MOVI1573–1576 (agent bị giới hạn lượt gọi; sẽ chạy tiếp).
-- **Cần người xem** (`needs_human: true`, khoảng 95 biển): mã hoặc toàn bộ độ tin cậy thấp, thiếu frame đi ngang, hoặc `possible_duplicate_of` (cạnh nhãn cùng mã trong 40 frame; thường là biển thứ hai thật trên giàn hoặc cột bên kia, đôi khi là trùng).
-- **Đề xuất sửa nhãn cũ:** [inventory/corrections.json](inventory/corrections.json), 19 mục, **chưa áp**. Cần xem frame trước khi áp.
+- **Cần người xem** (`needs_human: true`, 103 biển): mã hoặc toàn bộ độ tin cậy thấp, thiếu frame đi ngang, hoặc `possible_duplicate_of` (cạnh nhãn cùng mã trong 40 frame; thường là biển thứ hai thật trên giàn hoặc cột bên kia, đôi khi là trùng).
+- **Đề xuất sửa nhãn cũ:** [inventory/corrections.json](inventory/corrections.json), 21 mục, **chưa áp**. Cần xem frame trước khi áp.
 
 ## Biển phụ (28/11)
 

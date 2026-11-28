@@ -1,0 +1,71 @@
+{
+ "format": "verdict-annotations/2",
+ "ontology_version": "0.3",
+ "video": {
+  "file": "MOVI1575.mp4"
+ },
+ "annotator": "sonnet-inventory-E",
+ "regulations": [
+  {
+   "id": "s1",
+   "sign": "P.106a",
+   "sign_frame": 4330,
+   "frame_start": 4385,
+   "pass_source": "model",
+   "pole": "p1",
+   "position": "top",
+   "side": "left",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "unsure",
+    "evidence": "no-truck ring on a left-side pole at the island/corner of the junction with the overhead guide gantry; ego goes straight on the main road | no-truck ring on a left-side pole at the island/corner of the junction with the overhead guide gantry; ego goes straight on the main road"
+   },
+   "code_confidence": "high",
+   "code_alt": "P.103a",
+   "confidence": "medium",
+   "note": "Visible from f4200 (small), clear f4330-4370, pole passes ~f4385. Ring is on the left corner pole next to the banner; ego is a car so it does not constrain it.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E2",
+   "faces": "ego road or the junction side (no trucks); road_entry"
+  },
+  {
+   "id": "s2",
+   "sign": "P.130",
+   "sign_frame": 4330,
+   "frame_start": 4360,
+   "pass_source": "model",
+   "pole": "p2",
+   "position": "top",
+   "side": "left",
+   "supplements_observed": [],
+   "applies_to_ego_road": {
+    "value": "unsure",
+    "evidence": "small blue disc (red rim? unresolved) over a blue lane-arrow panel on a second left pole in front of the banner | small blue disc (red rim? unresolved) over a blue lane-arrow panel on a second left pole in front of the banner"
+   },
+   "code_confidence": "low",
+   "code_alt": "P.131a",
+   "confidence": "low",
+   "note": "Could instead be a mandatory blue round arrow (mandatory-direction sign, not recorded). Detector t27 P.130 (0.52) at f4350.",
+   "label_source": "sonnet-inventory-E",
+   "inventory_agent": "E2",
+   "end": {
+    "clip": "MOVI1576",
+    "frame": 48,
+    "reason": "unknown",
+    "evidence": "not followed"
+   },
+   "needs_human": true
+  }
+ ],
+ "events": [],
+ "inventory": {
+  "false_candidates": [
+   "t33"
+  ],
+  "other_signs_seen": [
+   "f2700-3200 overhead guide gantries (info)",
+   "f4200-4354 overhead gantry with blue direction boards and orange triangle warning (info)"
+  ],
+  "notes": "f0-4200 sampled every 200-400 frames: ego stuck behind a white bus with no right-hand signs visible; the m1 pole (end here f2830, pass 2666 is MOVI1574) is outside this clip. Junction f2830 for m1 end not checked in detail (bus blocks view). t28 P.106a is s1; t33 at f4500 tiny."
+ }
+}

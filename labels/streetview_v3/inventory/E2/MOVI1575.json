@@ -1,0 +1,65 @@
+{
+ "clip": "MOVI1575",
+ "signs": [
+  {
+   "id": "s1",
+   "code": "P.106a",
+   "code_confidence": "high",
+   "code_alt": "P.103a",
+   "existing_id": null,
+   "pole": "p1",
+   "position": "top",
+   "side": "left",
+   "sign_frame": 4330,
+   "pass_frame": 4385,
+   "supplements": [],
+   "applies_to_ego_road": {
+    "value": "unsure",
+    "reason": "no-truck ring on a left-side pole at the island/corner of the junction with the overhead guide gantry; ego goes straight on the main road",
+    "evidence": "no-truck ring on a left-side pole at the island/corner of the junction with the overhead guide gantry; ego goes straight on the main road"
+   },
+   "extent": {
+    "faces": "ego road or the junction side (no trucks); road_entry"
+   },
+   "confidence": "medium",
+   "note": "Visible from f4200 (small), clear f4330-4370, pole passes ~f4385. Ring is on the left corner pole next to the banner; ego is a car so it does not constrain it."
+  },
+  {
+   "id": "s2",
+   "code": "P.130",
+   "code_confidence": "low",
+   "code_alt": "P.131a",
+   "existing_id": null,
+   "pole": "p2",
+   "position": "top",
+   "side": "left",
+   "sign_frame": 4330,
+   "pass_frame": 4360,
+   "supplements": [],
+   "applies_to_ego_road": {
+    "value": "unsure",
+    "reason": "small blue disc (red rim? unresolved) over a blue lane-arrow panel on a second left pole in front of the banner",
+    "evidence": "small blue disc (red rim? unresolved) over a blue lane-arrow panel on a second left pole in front of the banner"
+   },
+   "extent": {
+    "end": {
+     "clip": "MOVI1576",
+     "frame": 48,
+     "reason": "unknown",
+     "evidence": "not followed"
+    }
+   },
+   "confidence": "low",
+   "note": "Could instead be a mandatory blue round arrow (mandatory-direction sign, not recorded). Detector t27 P.130 (0.52) at f4350."
+  }
+ ],
+ "corrections_to_existing": [],
+ "false_candidates": [
+  "t33"
+ ],
+ "other_signs_seen": [
+  "f2700-3200 overhead guide gantries (info)",
+  "f4200-4354 overhead gantry with blue direction boards and orange triangle warning (info)"
+ ],
+ "notes": "f0-4200 sampled every 200-400 frames: ego stuck behind a white bus with no right-hand signs visible; the m1 pole (end here f2830, pass 2666 is MOVI1574) is outside this clip. Junction f2830 for m1 end not checked in detail (bus blocks view). t28 P.106a is s1; t33 at f4500 tiny."
+}
