@@ -59,3 +59,52 @@ def test_injector_replaces_only_placeholder_rows():
 def test_serialise_mentions_top_class():
     assert "P.130 0.70" in H.serialise("sign", _sign())
     assert "crosswalk" in H.serialise("junction", _junc())
+
+
+def test_v3_layer_injection_only_at_placeholders_and_zero_gate_is_identity():
+    class Tok:
+        def convert_tokens_to_ids(self, t):
+            return 8
+
+    class Layer(torch.nn.Module):
+        def forward(self, h):
+            return (h * 1.0,)
+
+    class LM(torch.nn.Module):
+        def __init__(self):
+            super().__init__()
+            self.layers = torch.nn.ModuleList([Layer() for _ in range(3)])
+
+    class M(torch.nn.Module):
+        def __init__(self):
+            super().__init__()
+            self.e = torch.nn.Embedding(10, 4)
+            self.language_model = LM()
+
+        def get_input_embeddings(self):
+            return self.e
+
+        def forward(self, ids):
+            h = self.e(ids)
+            for l in self.language_model.layers:
+                h = l(h)[0]
+            return h
+
+    m = M()
+    ad = H.JunctionAdapterV3(hidden=4, emb_norm=1.0, layers=(1,))
+    inj = H.LayerInjector(m, Tok(), ad, "<|perc_junc|>")
+    ids = torch.tensor([[1, 8, 8, 2]])
+    base = m(ids).detach()
+    toks = torch.ones(2, 4)
+    inj.tokens = toks
+    with torch.no_grad():
+        out0 = m(ids)                                  # layer gate = 0: only the input-embedding write differs
+    assert torch.allclose(out0[0, [0, 3]], base[0, [0, 3]])
+    assert torch.allclose(out0[0, 1:3], toks * 0.1)
+    with torch.no_grad():
+        ad.layer_gates["1"].fill_(0.5)
+        out1 = m(ids)
+    assert torch.allclose(out1[0, 1:3], toks * 0.1 + 0.5 * toks)
+    assert torch.allclose(out1[0, [0, 3]], base[0, [0, 3]])
+    inj.tokens = None
+    assert torch.allclose(m(ids), base)

@@ -184,12 +184,17 @@ def item_feat(feats, s):
 
 
 # ----------------------------------------------------------------------------------------------- prompts
-def messages(s, rules, channel, feat):
+def messages(s, rules, channel, feat, drop_images=False):
     from PIL import Image
     import run_vlm_perception as RV
     expert, f = feat
     extra = []
-    if channel == "latent":
+    if channel == "latent3":       # v3: matched text for every expert + latent tokens only for the junction pattern
+        extra.append({"type": "text", "text": f"Perception ({expert} expert) for {s['id']}: " + H.serialise(expert, f)})
+        if expert == "junction":
+            extra.append({"type": "text", "text": f"Perception latent (junction pattern) for {s['id']}: "
+                                                  + H.PLACEHOLDER["junction"] * H.JunctionAdapterV3.K_V3})
+    elif channel == "latent":
         extra.append({"type": "text", "text": f"Perception latent ({expert} expert) for {s['id']}: "
                                               + H.PLACEHOLDER[expert] * H.n_tokens(expert)})
     elif channel == "text_serial":
@@ -202,7 +207,7 @@ def messages(s, rules, channel, feat):
             content += [{"type": "text", "text": f"{s['id']}: {cap}"}, {"type": "image", "image": Image.open(p)}]
         content.append({"type": "text", "text": SIGN_FORM})
     else:
-        for lab, p in s["images"]:
+        for lab, p in ([] if drop_images else s["images"]):
             content += [{"type": "text", "text": lab}, {"type": "image", "image": Image.open(p)}]
         content += extra
         cues = "; ".join(RV.CUE_TEXT.get(c, c) for c in s["cues"]) or "none"
@@ -238,6 +243,15 @@ def load(channel, hub_kind, emb_dtype=None):
     proc = AutoProcessor.from_pretrained(MODEL)
     model = AutoModelForImageTextToText.from_pretrained(MODEL, dtype=torch.bfloat16, device_map="cuda:0")
     hub = inj = None
+    if channel == "latent3":
+        proc.tokenizer.add_special_tokens({"additional_special_tokens": [H.PLACEHOLDER["junction"]]})
+        model.resize_token_embeddings(len(proc.tokenizer))
+        emb = model.get_input_embeddings().weight
+        emb_norm = float(emb[:-1].float().norm(dim=1).mean())
+        layers = tuple(int(x) for x in os.environ.get("VERDICT_V3_LAYERS", "11,15,19").split(",") if x)
+        hub = H.JunctionAdapterV3(model.config.text_config.hidden_size, emb_norm, layers=layers).to("cuda:0")
+        inj = H.LayerInjector(model, proc.tokenizer, hub, H.PLACEHOLDER["junction"])
+        return model, proc, hub, inj
     if channel == "latent":
         proc.tokenizer.add_special_tokens({"additional_special_tokens": list(H.PLACEHOLDER.values())})
         model.resize_token_embeddings(len(proc.tokenizer))
@@ -260,16 +274,24 @@ def encode(proc, msgs, target=None):
     return enc, labels
 
 
-def step_loss(model, proc, hub, inj, s, rules, channel, feat, target, mode):
-    enc, labels = encode(proc, messages(s, rules, channel, feat), target)
+def step_loss(model, proc, hub, inj, s, rules, channel, feat, target, mode, opts=None, return_out=False):
+    import torch
+    opts = opts or {}
+    drop_img = channel == "latent3" and mode == "train" and s["kind"] == "junction" and \
+        random.random() < opts.get("img_drop", 0.0)
+    enc, labels = encode(proc, messages(s, rules, channel, feat, drop_images=drop_img), target)
     enc, labels = enc.to("cuda:0"), labels.to("cuda:0")
-    if hub is not None:
-        import torch
+    if channel == "latent3":
+        inj.tokens = hub.tokens(feat[1], "cuda:0", torch.bfloat16, mode, opts.get("feat_drop", 0.0)) \
+            if feat[0] == "junction" else None
+    elif hub is not None:
         inj.pending = {feat[0]: hub.tokens(feat[0], feat[1], "cuda:0", torch.bfloat16, mode)}
-    loss = model(**enc, labels=labels).loss
-    if inj is not None:
+    out = model(**enc, labels=labels)
+    if channel == "latent3":
+        inj.tokens = None
+    elif inj is not None:
         inj.pending = None
-    return loss
+    return (out, labels) if return_out else out.loss
 
 
 # ------------------------------------------------------------------------------------------------- train
@@ -293,8 +315,8 @@ def train(a):
     model, proc, hub, inj = load(a.channel, a.hub)
     log = open(os.path.join(out, "train_log.jsonl"), "w")
 
-    # stage 1: hub only, LLM frozen, text-only caption QA
-    if hub is not None and a.stage1_epochs > 0:
+    # stage 1: hub only, LLM frozen, text-only caption QA (v1/v2 hub only)
+    if hub is not None and a.channel == "latent" and a.stage1_epochs > 0:
         for p in model.parameters():
             p.requires_grad_(False)
         opt = torch.optim.AdamW(hub.parameters(), lr=3e-4, weight_decay=0.01)
@@ -329,6 +351,14 @@ def train(a):
     if hub is not None:
         groups.append({"params": list(hub.parameters()), "lr": 2e-4})
     opt = torch.optim.AdamW(groups, weight_decay=0.0)
+    teacher = None
+    if a.distill_from:                     # KL self-distillation from the text_serial teacher (LATENT_V3_RESEARCH.md)
+        from peft import PeftModel
+        tm, _, _, _ = load("text_serial", "encoder")
+        teacher = PeftModel.from_pretrained(tm, os.path.join("results/verdict", a.distill_from, "lora")).eval()
+        for p_ in teacher.parameters():
+            p_.requires_grad_(False)
+    opts = {"feat_drop": a.feat_drop, "img_drop": a.img_drop}
     best, bad = 1e9, 0
     for ep in range(a.epochs):
         model.train()
@@ -336,8 +366,23 @@ def train(a):
             hub.train()
         random.shuffle(tr_t)
         tot = 0.0
+        lam = a.distill_w * max(0.2, 1.0 - ep / max(1, a.epochs - 1))      # annealed distillation weight
         for i, s in enumerate(tr_t):
-            loss = step_loss(model, proc, hub, inj, s, rules, a.channel, item_feat(ftr, s), s["target"], "train")
+            if teacher is None:
+                loss = step_loss(model, proc, hub, inj, s, rules, a.channel, item_feat(ftr, s), s["target"], "train",
+                                 opts)
+            else:
+                out, labels = step_loss(model, proc, hub, inj, s, rules, a.channel, item_feat(ftr, s), s["target"],
+                                        "train", opts, return_out=True)
+                with torch.no_grad():
+                    tenc, tlab = encode(proc, messages(s, rules, "text_serial", item_feat(ftr, s)), s["target"])
+                    tlog = teacher(**tenc.to("cuda:0")).logits[0][tlab[0].to("cuda:0") != -100]
+                slog = out.logits[0][labels[0] != -100]
+                n = min(len(tlog), len(slog))
+                kl = torch.nn.functional.kl_div(torch.log_softmax(slog[:n].float(), -1),
+                                                torch.log_softmax(tlog[:n].float(), -1), log_target=True,
+                                                reduction="batchmean")
+                loss = out.loss + lam * kl
             (loss / a.accum).backward()
             tot += loss.item()
             if (i + 1) % a.accum == 0:
@@ -396,7 +441,9 @@ def infer(a):
         enc, _ = encode(proc, messages(s, rules, cfg["channel"], feat))
         enc = enc.to("cuda:0")
         with torch.no_grad():
-            if hub is not None:
+            if cfg["channel"] == "latent3":
+                inj.tokens = hub.tokens(feat[1], "cuda:0", torch.bfloat16, mode) if feat[0] == "junction" else None
+            elif hub is not None:
                 inj.pending = {feat[0]: hub.tokens(feat[0], feat[1], "cuda:0", torch.bfloat16, mode)}
             if s["kind"] == "sign":
                 g = model.generate(**enc, max_new_tokens=96, do_sample=False)
@@ -411,7 +458,9 @@ def infer(a):
                 p = {w: round(float(v), 4) for w, v in zip(word_ids, pr)}
                 pint[s["id"]] = p
                 fj.write(json.dumps({"id": s["id"], "p": p}) + "\n")
-            if inj is not None:
+            if cfg["channel"] == "latent3":
+                inj.tokens = None
+            elif inj is not None:
                 inj.pending = None
     fs.close(); fj.close()
     pk = json.load(open(os.path.join(HUBDIR, a.split, "packets.json")))
@@ -429,12 +478,16 @@ def main():
     sub = ap.add_subparsers(dest="cmd", required=True)
     b = sub.add_parser("build"); b.add_argument("--split", required=True)
     t = sub.add_parser("train")
-    t.add_argument("--channel", choices=["text", "text_serial", "latent"], required=True)
+    t.add_argument("--channel", choices=["text", "text_serial", "latent", "latent3"], required=True)
     t.add_argument("--hub", choices=["encoder", "mlp"], default="encoder")
     t.add_argument("--run", required=True); t.add_argument("--seed", type=int, default=0)
     t.add_argument("--epochs", type=int, default=6); t.add_argument("--stage1_epochs", type=int, default=3)
     t.add_argument("--accum", type=int, default=8)
     t.add_argument("--with_rb", action="store_true", help="add the 24 RoadBuddy clips to training")
+    t.add_argument("--distill_from", default=None, help="text_serial run used as KL teacher (latent3)")
+    t.add_argument("--distill_w", type=float, default=1.0)
+    t.add_argument("--feat_drop", type=float, default=0.3, help="latent3: replace junction tokens by null")
+    t.add_argument("--img_drop", type=float, default=0.3, help="latent3: drop junction images")
     i = sub.add_parser("infer"); i.add_argument("--run", required=True); i.add_argument("--split", required=True)
     i.add_argument("--thr", type=float, default=0.15)
     i.add_argument("--feat", choices=["normal", "null", "shuffle"], default="normal")

@@ -159,3 +159,79 @@ def serialise(expert: str, feat: Dict[str, np.ndarray], class_names=("P.102", "P
         f = np.asarray(feat["flags"])
         return head + "\n" + "\n".join(rows) + f"\ncues: crosswalk {int(f[0])}, side opening {int(f[1])}"
     return f"{len(np.asarray(feat['tracks']))} tracked road users near the sign"
+
+
+# ------------------------------------------------------------------------------------------- latent v3 (29/11)
+class JunctionAdapterV3(nn.Module if nn else object):
+    """LATENT_V3_RESEARCH.md: only the junction temporal pattern goes through the latent channel (signs: matched text).
+    Flattened 9x18 table + 2 flags -> MLP -> K_V3 tokens, LayerNorm scaled to the embedding norm, gate init 0.1.
+    Mid-layer injection: the same tokens are added again to the hidden states at the placeholder positions of the given
+    decoder layers, each through its own zero-initialised scalar gate (DeepStack / LLaMA-Adapter-style residual)."""
+
+    K_V3 = 2
+
+    def __init__(self, hidden: int, emb_norm: float, layers=(11, 15, 19), d_in: int = 9 * 18 + 2):
+        super().__init__()
+        self.mlp = nn.Sequential(nn.LayerNorm(d_in), nn.Linear(d_in, 512), nn.GELU(), nn.Dropout(0.1),
+                                 nn.Linear(512, self.K_V3 * hidden))
+        self.null = nn.Parameter(torch.randn(self.K_V3, hidden) * 0.02)
+        self.gate_in = nn.Parameter(torch.tensor(0.1))
+        self.layer_gates = nn.ParameterDict({str(l): nn.Parameter(torch.zeros(())) for l in layers})
+        self.scale = emb_norm / math.sqrt(hidden)
+        self.hidden = hidden
+
+    def tokens(self, feat, device, dtype, mode="normal", p_drop=0.0):
+        if mode == "null" or (mode == "train" and torch.rand(()) < p_drop):
+            return self.null.to(dtype)
+        x = torch.as_tensor(np.concatenate([np.asarray(feat["seq"], np.float32).ravel(),
+                                            np.asarray(feat["flags"], np.float32)]), device=device)
+        z = self.mlp(x).view(self.K_V3, self.hidden)
+        return (nn.functional.layer_norm(z, (self.hidden,)) * self.scale).to(dtype)
+
+
+class LayerInjector:
+    """Forward hooks on decoder layers: hidden[placeholder positions] += gate_l * tokens (tokens set per sample)."""
+
+    def __init__(self, model, tokenizer, adapter: "JunctionAdapterV3", placeholder: str):
+        import re
+        self.id = tokenizer.convert_tokens_to_ids(placeholder)
+        self.adapter, self.tokens, self.mask = adapter, None, None
+        model.get_input_embeddings().register_forward_hook(self._embed_hook)
+        n = 0
+        for name, mod in model.named_modules():
+            m = re.search(r"language_model\.layers\.(\d+)$", name)
+            if m and m.group(1) in adapter.layer_gates:
+                mod.register_forward_hook(self._make_layer_hook(m.group(1)))
+                n += 1
+        assert n == len(adapter.layer_gates), f"found {n} of {len(adapter.layer_gates)} injection layers"
+
+    def _embed_hook(self, module, inputs, output):
+        if self.tokens is None:
+            self.mask = None
+            return output
+        ids = inputs[0]
+        if ids.shape[1] == 1:                    # generation steps after the prompt: nothing to inject
+            self.mask = None
+            return output
+        self.mask = ids == self.id
+        n = int(self.mask.sum())
+        if n == 0:
+            return output
+        out = output.clone()
+        out[self.mask] = (self.tokens[:n] * self.adapter.gate_in).to(output.dtype)
+        return out
+
+    def _make_layer_hook(self, layer):
+        def hook(module, inputs, output):
+            if self.tokens is None or self.mask is None:
+                return output
+            h = output[0] if isinstance(output, tuple) else output
+            if h.shape[1] != self.mask.shape[1]:
+                return output
+            n = int(self.mask.sum())
+            if n == 0:
+                return output
+            h = h.clone()
+            h[self.mask] = h[self.mask] + (self.adapter.layer_gates[layer] * self.tokens[:n]).to(h.dtype)
+            return (h,) + tuple(output[1:]) if isinstance(output, tuple) else h
+        return hook

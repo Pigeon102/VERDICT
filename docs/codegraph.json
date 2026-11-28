@@ -742,7 +742,9 @@
     "ExpertEncoder",
     "Hub",
     "Injector",
-    "serialise"
+    "serialise",
+    "JunctionAdapterV3",
+    "LayerInjector"
    ],
    "imported_by": []
   },
