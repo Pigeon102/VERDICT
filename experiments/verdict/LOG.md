@@ -226,3 +226,14 @@ Mỗi dòng ghi một việc đã làm thật: ngày, id việc trong [PLAN.md](
   - Xếp hàng: `hub_v3_rb2` (không chưng cất) lên đầu GPU0 để sớm phát hiện lỗi khi chạy thật; `hub_v3d_rb2` (có chưng cất) ở GPU1, chờ model thầy `hub_serial2_rb2`.
   - So kênh bằng AUROC / NLL nút giao (theo từng ứng viên) cộng paired bootstrap; Zone IoU là phụ. Nếu v3 có tín hiệu trên val thì chạy thêm seed, rồi test một lần.
 - **[C3 v3, lỗi 1]** `hub_v3_rb2` lỗi sau 18 s: CheckpointError, vì token bị xóa trước backward nên lúc gradient checkpointing tính lại thiếu bước chèn ở các lớp. Sửa: giữ token tới lời gọi kế tiếp. Đã xếp lại lên đầu GPU0.
+- **[kết quả test tạm, ngưỡng khớp tỉ lệ nền, 28/11 23:1x]:**
+  - Perception + luật: Zone IoU đầu–cuối 0,515, kết thúc sớm 0,286, BA 0,50.
+  - **Zero-shot VLM + perception:** IoU 0,449, sớm **0,023**, BA **0,942**, nút giao AUROC **0,833** (ngưỡng 0,272).
+  - LoRA text: seed 0 IoU 0,495 (AUROC 0,792); seed 1 0,412 (0,770).
+  - Latent encoder seed 1: 0,424 (0,779). Latent MLP seed 0: 0,532 (0,772).
+  - Val của seed 1: text AUROC 0,917, encoder 0,824 → đổi thứ hạng so với test → **val không đáng tin để xếp hạng**.
+  - **Nhận xét tạm:**
+    - (1) Perception nhỏ + VLM nhỏ ≫ VLM lớn đơn (0,45–0,53 so với ≤ 0,09).
+    - (2) Về Zone IoU, VLM chưa vượt "Perception + luật". Lợi thế của VLM: "áp cho đường mình" và ít kết thúc sớm (0,02 so với 0,29), đổi lại kết thúc muộn hơn → đánh đổi.
+    - (3) Latent so với text: dao động giữa các seed (0,41–0,50 cùng cấu hình) lớn hơn hiệu ứng → chờ đủ 3 seed và paired bootstrap.
+- `hub_v3_rb2` đang train lại sau khi sửa lỗi (chưa lỗi).
