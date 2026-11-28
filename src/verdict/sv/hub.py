@@ -135,18 +135,27 @@ class Injector:
 
 
 def serialise(expert: str, feat: Dict[str, np.ndarray], class_names=("P.102", "P.127", "P.130", "P.131a", "other")) -> str:
-    """Text-serialised perception (control 2 of the research note): the same expert outputs as rounded text."""
+    """Text-serialised perception: the SAME information the latent channel receives, as rounded text (v2, 29/11).
+    v1 wrote only the middle junction frame and a few sign numbers, so "latent vs text" confounded channel and
+    information (LATENT_V3_RESEARCH.md). The 1280-d crop embedding has no faithful text form and is not written; it is
+    tested separately (feature-only classifier) before being credited to the latent channel."""
     if expert == "sign":
-        p = np.asarray(feat["probs"])
-        top = np.argsort(-p)[:3]
-        g = np.asarray(feat["geo"])
-        return ("classifier: " + ", ".join(f"{class_names[i]} {p[i]:.2f}" for i in top) +
-                f"; box at first sighting x={g[0]:.2f} y={g[1]:.2f} size={g[3]:.3f}; at last sighting x={g[8]:.2f} "
-                f"y={g[9]:.2f} size={g[11]:.3f}; visible {g[12] * 10:.1f} s; detector score {g[14]:.2f}")
+        p, g = np.asarray(feat["probs"]), np.asarray(feat["geo"])
+        boxes = [(name, g[4 * i:4 * i + 4]) for i, name in enumerate(("first sighting", "closest view", "last sighting"))]
+        side = "right" if g[8] >= 0.5 else "left"
+        return ("classifier probabilities: " + ", ".join(f"{class_names[i]} {p[i]:.2f}" for i in range(len(p))) + "; "
+                + "; ".join(f"{n}: x={b[0]:.3f} y={b[1]:.3f} w={b[2]:.4f} h={b[3]:.4f}" for n, b in boxes)
+                + f"; derived: {side} side, horizontal drift {g[8] - g[0]:+.3f}, vertical drift {g[9] - g[1]:+.3f}, "
+                  f"size growth x{(g[11] / g[3]) if g[3] > 0 else 0:.1f}; visible {g[12] * 10:.1f} s; "
+                  f"{int(round(g[13] * 50))} detections; detector score {g[14]:.2f}")
     if expert == "junction":
         s = np.asarray(feat["seq"])
-        mid = s[len(s) // 2]
-        return (f"segmentation at the moment: crosswalk ahead {mid[0]:.2f}; road reaching left edge {mid[1]:.2f}/"
-                f"{mid[6]:.2f}/{mid[11]:.2f}, right edge {mid[3]:.2f}/{mid[8]:.2f}/{mid[13]:.2f} (far/mid/near); "
-                f"road width {mid[5]:.2f}/{mid[10]:.2f}/{mid[15]:.2f}; traffic light {mid[16]:.3f}")
+        cols = ("xwalk", "Ldrv1", "Lcurb1", "Rdrv1", "Rcurb1", "width1", "Ldrv2", "Lcurb2", "Rdrv2", "Rcurb2", "width2",
+                "Ldrv3", "Lcurb3", "Rdrv3", "Rcurb3", "width3", "light", "gantry")
+        head = ("segmentation table, 9 frames 0.4 s apart (row 0 = 1.6 s before, row 4 = the moment, row 8 = 1.6 s after);"
+                " 1/2/3 = far/mid/near road band; drv = road surface at the image edge, curb = curb or sidewalk:\n"
+                + "frame " + " ".join(cols))
+        rows = [f"{i - 4:+d} " + " ".join(f"{v:.2f}" for v in r) for i, r in enumerate(s)]
+        f = np.asarray(feat["flags"])
+        return head + "\n" + "\n".join(rows) + f"\ncues: crosswalk {int(f[0])}, side opening {int(f[1])}"
     return f"{len(np.asarray(feat['tracks']))} tracked road users near the sign"

@@ -51,7 +51,19 @@ def main():
     lab = labels_for(cands, zone)
     pos = [k for k, v in lab.items() if v == "intersection"]
     neg = [k for k, v in lab.items() if v == "not"]
-    allres = {}
+    import math
+    ys = [1] * len(pos) + [0] * len(neg)
+    ps = [pint.get(k, 0.0) for k in pos] + [pint.get(k, 0.0) for k in neg]
+    # AUROC (rank form) and NLL of P(intersection): threshold-free, per candidate; the most sensitive comparison of
+    # channels (LATENT_V3_RESEARCH.md); Zone IoU is secondary
+    auc = None
+    if pos and neg:
+        wins = sum((a > b) + 0.5 * (a == b) for a in ps[:len(pos)] for b in ps[len(pos):])
+        auc = round(wins / (len(pos) * len(neg)), 4)
+    eps = 1e-4
+    nll = round(-sum(math.log(max(eps, p if y else 1 - p)) for y, p in zip(ys, ps)) / len(ys), 4) if ys else None
+    print(json.dumps({"auroc": auc, "nll": nll, "n": len(ys)}))
+    allres = {"auroc": auc, "nll": nll}
     for thr in a.thr:
         tp = sum(pint.get(k, 0) >= thr for k in pos)
         tn = sum(pint.get(k, 0) < thr for k in neg)
