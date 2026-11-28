@@ -1,0 +1,145 @@
+# VERDICT: kế hoạch thực nghiệm chính
+
+**Nguồn yêu cầu:** [goal.md](../../goal.md). **Bắt đầu:** 28/11/2026. **Nhật ký:** [LOG.md](LOG.md). Mỗi bước làm xong, hoặc làm hỏng, đều ghi vào LOG kèm lệnh đã chạy, commit và đường dẫn kết quả.
+
+**Quy tắc:**
+- Một con số chỉ được đưa vào bảng khi có run tương ứng trong `results/verdict/<run>/`, gồm config, commit, log và metrics.
+- Không chỉnh tham số trên tập test.
+- Không ghi một thí nghiệm là "xong" khi chưa có file kết quả.
+
+Trạng thái mỗi việc: `[ ]` chưa làm, `[~]` đang làm, `[x]` xong (đạt tiêu chí), `[!]` hỏng hoặc bị chặn (lý do ghi trong LOG).
+
+## 0. Bài toán và claim
+
+**Khái niệm.** Một mô hình hiểu luật giao thông khi nó biết ba điều về một biển báo: luật gì, áp dụng ở đâu (từ điểm nào đến điểm nào, cho đường nào), và với cái gì (điều kiện ghi trên biển phụ). Các quy định có thể **chồng lấp**, **bổ sung** hoặc **bác bỏ** nhau.
+
+**Claim của paper:**
+
+| Claim | Thí nghiệm kiểm chứng |
+| --- | --- |
+| C1. Khái niệm vùng hiệu lực và dataset là bài toán khó: VLM dùng một mình làm không được | §6, thí nghiệm "VLM đơn" |
+| C2. Ontology cùng ASP làm kết luận kiểm chứng được và giảm ảo giác | §6: "VLM đơn" có và không có ontology; "VERDICT không ASP" |
+| C3. Perception nhỏ, chuyên biệt, cộng VLM nhỏ tốt hơn VLM lớn dùng một mình | §6: VLM 4B có perception so với VLM 27B đơn |
+| C4. Cách trao đổi perception–VLM quan trọng; kênh latent tốt hơn kênh văn bản (claim có điều kiện) | §6: kênh văn bản so với kênh latent |
+| C5. Kết luận đáng tin: rủi ro bị chặn theo độ phủ, tức là abstain đúng lúc | Đường coverage–risk, tỉ lệ bằng chứng bịa |
+
+## 1. Thu hẹp phạm vi (đề xuất, chờ bạn chốt; trong lúc chờ làm theo bản này)
+
+**Trong phạm vi (được chấm điểm):**
+- **Biển cấm theo đoạn:** P.130 (cấm dừng và đỗ), P.131a (cấm đỗ), P.127 (tốc độ tối đa; chỉ chấm vùng, không chấm vi phạm tốc độ). Đầu ra: điểm bắt đầu (xe đi ngang biển), điểm kết thúc và lý do, `open` khi bị cắt cụt.
+- **Biển cấm đi vào P.102:** không có vùng; chỉ chấm câu hỏi "biển có áp cho đường xe đang đi không".
+- **Quan hệ giữa các quy định:** chồng lấp / bổ sung / bác bỏ, giữa các biển trong phạm vi khi vùng của chúng gặp nhau (§1.1).
+- **Biển phụ:** chỉ chấm có hay không có biển phụ và loại biển phụ (giờ, loại xe, chữ). Đọc chữ biển phụ chỉ là thí nghiệm perception, trên bộ star092304; ở 720p chữ không đọc được.
+
+**Ngoài phạm vi (ghi rõ là future work):**
+- biển cấm rẽ / quay đầu (P.123*, P.124*) và các biển cấm theo loại xe P.104, P.106a, P.117. Các biển này đã có nhãn trong dataset nhưng không chấm.
+- biển theo làn (R.411, R.412, R.415a), phân biệt ngõ hẻm với nút giao, vi phạm (của xe mình và xe khác), tốc độ.
+
+### 1.1 Quy tắc kết thúc và quan hệ (theo chỉ đạo 28/11)
+
+Vùng của biển theo đoạn kết thúc ở nút giao đầu tiên sau điểm đi ngang. Nếu trước nút giao đó xuất hiện biển khác trong phạm vi, quan hệ giữa hai biển thuộc một trong ba loại:
+
+| Quan hệ | Định nghĩa | Ví dụ | Hệ quả cho vùng |
+| --- | --- | --- | --- |
+| Chồng lấp | Biển mới nhắc lại, hoặc bao trùm / bị bao trùm bởi biển cũ; không thêm ràng buộc mới | P.131a lặp lại; P.131a nằm trong vùng P.130 | Cả hai còn hiệu lực đến nút giao; vùng cũ không bị cắt |
+| Bổ sung | Biển mới thêm ràng buộc độc lập (hành vi khác, hoặc thêm điều kiện của biển phụ) | P.127 trong vùng P.131a | Hai vùng cùng tồn tại |
+| Bác bỏ | Biển mới thay tham số hoặc chấm dứt biển cũ | P.127 60 sau P.127 80; biển hết hạn chế | Vùng cũ kết thúc tại điểm đi ngang biển mới (lý do `same_family_sign`) |
+
+Quan hệ suy ra được hoàn toàn từ ontology (bảng `interactions` theo cặp mã và tham số). Nhãn quan hệ sinh tự động từ nhãn vùng, rồi người kiểm một mẫu.
+
+## 2. Dữ liệu và cách chia
+
+| Nguồn | Nội dung | Dùng cho | Chia |
+| --- | --- | --- | --- |
+| **Streetview** (tự quay, 09/09/2026) | 61 clip × 3 phút, 3 chuỗi liên tục, khoảng 183 phút; 315 quy định đang giữ, 130 vùng | Bài toán chính | Theo đoạn liên tiếp của chuyến đi (bảng dưới) |
+| RoadBuddy (CC-BY-NC) | 24 clip ngắn, nhãn v2 chưa duyệt đủ | Chỉ để train (adapter và few-shot); không dùng làm test | toàn bộ vào train |
+| HF 82 lớp + VNTS (công khai) | Ảnh biển có box | Train / val / test detector và bộ phân loại biển | Theo split gốc của dataset |
+| star092304 | 2772 crop biển phụ có nhãn chữ | Perception biển phụ: loại và chữ | Theo biển (gộp crop trùng: `dup_map.json`), 70/15/15 |
+| Biển phụ streetview | 111 crop, loại do Nhân duyệt | Val / test bộ phân loại loại biển phụ | Theo split streetview |
+
+**Cách chia streetview:** theo đoạn liên tiếp, để không lọt biển hay đoạn đường giữa các tập.
+
+| Tập | Clip | Số vùng |
+| --- | --- | --- |
+| train | MOVI1536–1571 (chain1, chain2, đầu chain3) | 52 |
+| val | MOVI1572–1579 | 23 |
+| test | MOVI1580–1598 | 55 |
+
+Số chi tiết (theo mã, P.102, câu hỏi "áp cho đường mình") được sinh tự động vào `data/verdict_sv/manifest.json` (việc D2).
+
+**Rủi ro:** chuyến đi có thể quay lại cùng một con phố ở các tập khác nhau. Việc D2 phải kiểm bằng cách so ảnh biển và tên phố trên biển phụ.
+
+## 3. Metric (chi tiết và chứng minh ở [METRICS.md](METRICS.md), việc M1)
+
+| Metric | Đo cái gì | Vì sao dùng |
+| --- | --- | --- |
+| Recall / precision quy định | Tìm đúng quy định: cùng chuỗi, cùng mã, điểm bắt đầu trong ±5 s | Tách lỗi phát hiện khỏi lỗi vùng |
+| Zone IoU trên trục thời gian | Độ trùng của vùng [bắt đầu, kết thúc] | Không có GPS hay tốc độ, nên dùng thời gian thay cho mét; vùng `open` chấm riêng |
+| Sai số điểm kết thúc (s), độ chính xác lý do kết thúc | Hiểu "đến đâu" | Đúng vào phần khó nhất của bài toán |
+| Tỉ lệ vùng sai cho biển không có vùng | Tạo vùng cho P.102 hoặc biển không áp | Lỗi nguy hiểm về mặt pháp lý |
+| Balanced accuracy và MCC cho "áp cho đường mình" | Hiểu "cho đường nào" | Lớp lệch (khoảng 2 có : 1 không); accuracy thường sẽ đánh lừa |
+| Độ chính xác quan hệ (chồng lấp / bổ sung / bác bỏ) | Hiểu tương tác luật | Khái niệm mới của paper |
+| Coverage–risk, AURC | Độ tin cậy khi được phép abstain | Claim C5 |
+| Tỉ lệ bằng chứng bịa | Câu trả lời dẫn id không tồn tại hoặc mâu thuẫn perception | Đo ảo giác trực tiếp |
+| Tỉ lệ hợp lệ theo ontology | Câu trả lời thỏa ràng buộc của ontology | Claim C2 |
+
+**Thống kê:** khoảng tin cậy 95% bằng bootstrap theo clip (10.000 lần). So hai phương pháp bằng paired bootstrap trên cùng các mục. Độ tin cậy của nhãn: đồng thuận người–mô hình (31 mục; chạy thêm một mẫu sau lượt 4).
+
+## 4. Perception (việc P*): mỗi bộ huấn luyện và kiểm riêng
+
+| Bộ | Nhiệm vụ | Cung cấp cho VLM | Dữ liệu train / đánh giá | Tiêu chí đạt |
+| --- | --- | --- | --- | --- |
+| P1. Phát hiện biển (YOLO26-M) | Box và lớp biển mỗi frame | Mốc biển có id, crop | HF82+VNTS; kiểm trên streetview val | Recall quy định trên val ≥ hiện tại (0,90 theo track); không giảm mAP trên test gốc |
+| P2. Phân loại mã biển (crop) | P.102 / P.130 / P.131a / P.127 / khác; đọc số km/h | Mã kèm xác suất | Crop HF82+VNTS + crop streetview train | Macro-F1 trên crop streetview val > detector |
+| P3. Track và điểm đi ngang | Gom box thành biển, ước frame xe đi ngang | `pass_t` kèm sai số | Offset hiệu chỉnh trên train (frame đi ngang do người gán) | Median sai số trên val ≤ 15 frame |
+| P4. Sự kiện nút giao (segmentation + bộ phân loại nhỏ) | Thời điểm xe qua nút giao | Danh sách sự kiện có id và crop | Mask2Former + bộ phân loại học trên train | Sai số điểm kết thúc trên val: ≥ 60% trong ±3 s, sớm ≤ 15% |
+| P5. Biển phụ | Có / không, loại (giờ / loại xe / chữ) | Loại kèm crop | star092304 + streetview train | Accuracy loại trên streetview val ≥ 0,7 |
+| P6. Hình học "áp cho đường mình" | Biển ở bên nào, có nằm trên đầu dải phân cách hay đảo không, cột có ở mép đường mình không | Đặc trưng dạng số | Tính trực tiếp từ segmentation (không train) | Đặc trưng có tương quan với nhãn trên train (báo AUC) |
+
+**Kênh trao đổi với VLM (việc C*):**
+- **Văn bản:** gói JSON có id cho mọi bằng chứng, kèm crop.
+- **Ảnh đánh dấu:** frame vẽ box và id lên ảnh (set-of-mark).
+- **Latent hub:** đặc trưng perception đưa qua một adapter nhỏ (MLP hoặc Q-Former) thành soft token chèn vào Qwen3.5-4B; train LoRA bằng unsloth trên tập train.
+
+## 5. Suy luận: validator và ASP (việc R*)
+
+VLM chỉ điền form theo schema của ontology (mã, áp hay không, biển phụ, id sự kiện kết thúc, quan hệ). Validator kiểm form. ASP (clingo) suy ra vùng theo `Term(code)` và bảng quan hệ, và trả `Abstain` khi thiếu một tiền đề.
+
+Phải viết rõ ([REASONING.md](REASONING.md)):
+1. Phép suy luận vùng.
+2. **Tính đúng:** nếu mọi sự kiện đầu vào đúng thì mọi kết luận đúng.
+3. **Cận rủi ro:** P(kết luận sai) ≤ tổng xác suất sai của các tiền đề được dùng (cận hợp).
+4. Ngưỡng abstain được hiệu chỉnh trên val.
+
+## 6. Thí nghiệm (gọi bằng tên, không dùng ký hiệu)
+
+**Tham chiếu không dùng VLM:**
+- **"Chỉ khi thấy biển":** vùng là khoảng thời gian còn thấy biển.
+- **"Đến nút giao kế":** mọi biển đều có vùng, kết thúc ở sự kiện nút giao kế tiếp.
+- **"Perception + luật":** perception kết hợp ontology và ASP; câu hỏi loại I lấy giá trị mặc định.
+
+**Thí nghiệm theo goal.md:**
+
+| # | Tên | Mô hình | Biến thể |
+| --- | --- | --- | --- |
+| 1 | **VLM đơn** | Qwen3.5-4B, Qwen3.5-9B, Qwen3.8-27B (NVFP4 trên 1×5090, hoặc FP8 chia 2 GPU) | Không ontology (VLM trả thẳng vùng) / có ontology (VLM điền form, ASP suy vùng) |
+| 2 | **VLM + perception, kênh văn bản** | Qwen3.5-4B (có thời gian thì thêm 9B) | Có / không perception; văn bản / ảnh đánh dấu |
+| 3 | **VERDICT, kênh latent** | Qwen3.5-4B + adapter | So với #2 kênh văn bản |
+| 4 | **Ablation VERDICT** | như #3 | Không ASP; không abstain; không quy tắc quan hệ; không điểm đi ngang (bắt đầu vùng từ lúc thấy biển) |
+
+Mọi run đều: chỉnh trên val, chạy test một lần, ghi kết quả thô (câu trả lời VLM) để tính lại metric offline.
+
+## 7. Danh sách việc và tiêu chí xong
+
+| Id | Việc | Tiêu chí xong | Trạng thái |
+| --- | --- | --- | --- |
+| S0 | Server: repo, env `verdict` (vLLM, clingo, ultralytics), dữ liệu | `pytest` pass trên server; vLLM Qwen3.5-4B trả lời 1 câu hỏi kèm ảnh | [ ] |
+| D1 | Áp 21 đề xuất sửa nhãn (xem frame từng cái) | Mỗi đề xuất ghi áp / không áp kèm lý do trong `inventory/corrections_decisions.json` | [ ] |
+| D2 | Manifest và split | `data/verdict_sv/manifest.json` có số theo tập; script tái tạo được; đã kiểm trùng phố giữa các tập | [ ] |
+| D3 | Bảng quan hệ trong ontology và nhãn quan hệ tự sinh | Có test; danh sách cặp kèm quan hệ; 20 cặp được người kiểm | [ ] |
+| M1 | METRICS.md cùng code metric | Unit test cho từng metric; bootstrap CI | [ ] |
+| P1–P6 | Perception | Từng bộ đạt tiêu chí ở §4, kết quả ở `results/verdict/perception/` | [ ] |
+| C1–C3 | Ba kênh trao đổi | Chạy được trên val, đầu ra đúng schema | [ ] |
+| R1 | ASP: vùng, quan hệ, abstain; REASONING.md | Test ASP pass; có chứng minh tính đúng | [ ] |
+| X1–X4 | Thí nghiệm §6 | Có `metrics.json` trên test kèm CI | [ ] |
+| F1 | Tổng hợp: bảng và kết luận claim nào đúng, claim nào sai | `RESULTS.md` | [ ] |
