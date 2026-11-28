@@ -168,3 +168,8 @@ Mỗi dòng ghi một việc đã làm thật: ngày, id việc trong [PLAN.md](
   - (C2) Cổng 15 s (độ nhạy): recall VLM đơn tăng, IoU vẫn ≤ 0,07 → kết luận giữ nguyên. `score.py --gate`.
 - **[sự cố]** Dừng run 27B trên val bằng `kill` tiến trình cha thì tiến trình con EngineCore mồ côi (PID 840428) vẫn giữ 29,9 GB của GPU1. Kéo theo: 2 run 27B test và `hub_mlp_rb` OOM. Đã dừng nó (GPU1 về 2 MiB) và xếp lại: `hub_mlp_rb` → 27B test × 2.
 - **[P7] Xong** (`perception_vehicles.py`, 61 clip, 26 phút, rc 0): `results/verdict/vehicles/`. Chưa phân tích.
+- **[D4, lỗi]** Bước build RoadBuddy sinh 47 mẫu nhưng **0 mẫu có đáp án**: nhãn v2 của RoadBuddy không có trường `applies_to_ego_road`. Vì vậy các run `--with_rb` vừa rồi thực chất **không có RoadBuddy**: `hub_text_rb` (TRAIN_DONE 194 form, đúng bằng số mẫu streetview), cùng `hub_enc_rb` và `hub_mlp_rb` đang chạy.
+  - Các run này giữ lại, gọi là **"không RoadBuddy"**, dùng làm đối chứng có / không RoadBuddy (AUDIT C7).
+  - **Sửa:** với RoadBuddy, biển theo đoạn được gán "áp = có" (nhãn v2 chỉ liệt kê quy định của đường xe đang đi, `lane_scope` đều là ALL); P.102 để trống (không đoán). Đặc trưng hình học chia theo kích thước thật của frame (video RoadBuddy lớn hơn 720p).
+  - Bộ chính thức: `hub_{text,enc,serial,mlp}_rb2` (đã xếp hàng, chờ file đánh dấu `REBUILT_V2`).
+- **[X3] `hub_text_rb`** (= không RoadBuddy, seed 0): loss val tốt nhất 0,135 ở epoch 3. Val: Zone IoU đầu–cuối 0,519, đúng ở IoU ≥ 0,5 là 0,565, trong ±3 s 0,444, sớm 0,333, BA 1,00; xác nhận nút giao BA 0,735 (ngưỡng 0,15). So với pilot `hub_text_s0` (cùng dữ liệu, cùng seed, khác lần chạy): IoU 0,535, BA nút giao 0,756. Chênh lệch giữa hai lần chạy cho thấy phải chạy ≥ 3 seed thì so sánh mới có nghĩa.
