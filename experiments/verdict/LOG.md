@@ -99,3 +99,19 @@ Mỗi dòng ghi một việc đã làm thật: ngày, id việc trong [PLAN.md](
   - (2) P5 biển phụ + OCR làm bản nháp cho VLM: `perception_plates.py` (loại biển phụ); OCR viết sau.
   - (3) P7 giao thông hỗn hợp: `perception_vehicles.py`.
   - (4) Latent hub dùng encoder: research xong → `LATENT_HUB_RESEARCH.md` (thiết kế v2, train 2 stage, 9 đối chứng).
+- **[X1, VLM đơn, Qwen3.5-4B, test]** (không có gì để chỉnh nên chạy test ngay):
+  - Không ontology: recall 0,38, Zone IoU đầu–cuối 0,01, đúng ở IoU ≥ 0,5 là 0,00, "áp cho đường mình" BA 0,70 (coverage 0,39).
+  - Có ontology: recall 0,27, IoU 0,06, đúng ở IoU ≥ 0,5 là 0,07, BA 0,97 (coverage 0,31), vùng sai 0/25 ở cả hai.
+  - Run: `results/verdict/vlm_alone_{noonto,onto}_q4b_test/`.
+- **[X1, 27B]** Với `MAX_JOBS=2` cùng stub `libcuda`, kernel FP4 đã biên dịch xong (không OOM), vLLM đang dò cấu hình kernel. Server ổn định (load 1,4, RAM trống 49 GB).
+- **[C3] Latent hub v2** đã code (`src/verdict/sv/hub.py`, 5 test):
+  - mỗi bộ perception: token phần tử → encoder 2 lớp d = 256 → 2 query cross-attention → Linear + LayerNorm scale theo norm embedding + cổng 0,1; token rỗng (expert dropout 0,25); token MLP tóm tắt cho biển;
+  - `latent_hub.py`: kênh `text` / `text_serial` / `latent` (hub `encoder` hoặc `mlp`); stage 1 = QA mô tả đặc trưng (chỉ chữ, LLM đóng băng, 3 epoch, lr 3e-4); stage 2 = LoRA r16 lr 1e-4 + hub lr 2e-4, tối đa 6 epoch, dừng sớm theo loss val; infer có chế độ `normal` / `null` / `shuffle`.
+  - Đã xếp hàng: GPU0 build 3 tập → `hub_text_s0` → `hub_enc_s0`; GPU1 (chờ build xong) → `hub_serial_s0` → `hub_mlp_s0`. Mỗi run infer trên val.
+- **Còn phải làm (chưa bắt đầu):**
+  - OCR bản nháp cho VLM (VietOCR trên star092304, chia theo nội dung);
+  - chạy perception (detector + segmentation) trên 24 clip RoadBuddy để đưa vào train;
+  - dùng 1.490 QA RoadBuddy làm dữ liệu phụ của LoRA;
+  - bộ perception giao thông trong hub (sau khi P7 chạy xong);
+  - 3 seed;
+  - đối chứng đổi chỗ token.
