@@ -683,6 +683,19 @@
     "verdict.validator.validate"
    ]
   },
+  "verdict.sv.evidence": {
+   "path": "src/verdict/sv/evidence.py",
+   "kind": "module",
+   "summary": "Perception evidence for the streetview experiments (experiments/verdict/PLAN.md §4-§5).",
+   "imports": [],
+   "defines": [
+    "sign_events",
+    "junction_candidates",
+    "candidates_after",
+    "best_frames"
+   ],
+   "imported_by": []
+  },
   "verdict.sv.vlm_window": {
    "path": "src/verdict/sv/vlm_window.py",
    "kind": "module",

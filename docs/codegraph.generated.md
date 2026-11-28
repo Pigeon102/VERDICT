@@ -214,6 +214,7 @@ flowchart LR
     n_verdict_schemas_packet[packet]
   end
   subgraph n_pkg_sv[sv]
+    n_verdict_sv_evidence[evidence]
     n_verdict_sv_vlm_window[vlm_window]
   end
   subgraph n_pkg_utils[utils]
@@ -333,6 +334,7 @@ flowchart LR
 | `verdict.schemas.io` | [io.py](../src/verdict/schemas/io.py) | Data contracts for perception-stage outputs. | `to_dict`, `from_dict`, `BBox`, `Detection`, `Track`, `SignGroup`, `OcrResult`, `EgoState`, `Event` | — | `events.collect`, `events.intersection`, `geometry.ego_s`, `geometry.sign_position`, `perception.detect_track`, `perception.grouping`, `perception.ocr`, `perception.prelabel`, `perception.supp_candidates`, `pipeline.execute`, `scene.graph`, `utils.jsonl` |
 | `verdict.schemas.ir` | [ir.py](../src/verdict/schemas/ir.py) | Regulatory IR: the structured output of the MLLM parser. | `IRFormatError`, `RegulatoryIR` | — | `experiments.x3_mllm`, `mllm.confidence`, `mllm.parse`, `pipeline.execute`, `reasoning.facts`, `validator.validate` |
 | `verdict.schemas.packet` | [packet.py](../src/verdict/schemas/packet.py) | Scene Observation Graph and the evidence packet given to the MLLM. | `SceneObservationGraph`, `EvidencePacket` | — | `experiments.x3_mllm`, `mllm.prompts`, `packet.builder`, `pipeline.execute`, `reasoning.facts`, `scene.graph`, `validator.validate` |
+| `verdict.sv.evidence` | [evidence.py](../src/verdict/sv/evidence.py) | Perception evidence for the streetview experiments (experiments/verdict/PLAN.md §4-§5). | `sign_events`, `junction_candidates`, `candidates_after`, `best_frames` | — | — |
 | `verdict.sv.vlm_window` | [vlm_window.py](../src/verdict/sv/vlm_window.py) | Experiment "VLM alone" (experiments/verdict/PLAN.md §6, #1): a VLM watches the drive window by window. | `ontology_rules`, `system_prompt`, `State`, `parse_json`, `update`, `preds_no_ontology`, `asp_facts`, `preds_from_asp`, `window_plan` | — | — |
 | `verdict.utils.cache` | [cache.py](../src/verdict/utils/cache.py) | Per-stage cache keys. | `fingerprint`, `stage_key`, `is_cached`, `mark_done` | — | `pipeline.run` |
 | `verdict.utils.config` | [config.py](../src/verdict/utils/config.py) | Load YAML configs and resolve project paths (never hard-code paths in code). | `load_yaml`, `deep_merge`, `project_paths`, `pipeline_config` | — | `experiments.x1_detector`, `experiments.x2_ocr`, `experiments.x3_mllm`, `experiments.x4_ego_s`, `experiments.x5_events`, `experiments.x6_zone`, `eval.detection`, `pipeline.execute`, `pipeline.run`, `utils.rundir` |
