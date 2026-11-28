@@ -133,3 +133,12 @@ Mỗi dòng ghi một việc đã làm thật: ngày, id việc trong [PLAN.md](
   - Train rất nhỏ → cần thêm 24 clip RoadBuddy.
   - `hub_text_s0` đang train; loss val: 0,188, 0,194, 0,165.
 - **Trả lời câu hỏi "LoRA để làm gì":** dạy VLM làm đúng form (sửa kiểu trả "không phải nút giao" cho mọi ứng viên của 4B zero-shot); bắt buộc cho kênh latent (model phải học đọc soft token); và để so sánh công bằng, vì mọi kênh đều được train như nhau. Mã và vùng vẫn do perception và ASP quyết.
+- **[D4] RoadBuddy 24 clip vào train:**
+  - `configs/datasets/roadbuddy24.yaml` (mỗi clip một chuỗi; video `data/roadbuddy24/videos`, nhãn từ `subset_for_test_v2`, Sonnet đề xuất, chưa người duyệt; đã upload lên server);
+  - `verdict.sv.data.index_for` (chỉ mục chung cho mọi dataset); `load_labels(pattern=...)`;
+  - `perception_seg.py` (chuyển kernel Kaggle, cùng model và stride); `extract_frames --dataset rb`; `latent_hub build --split rb` (dùng mã detector, chưa có P2 cho RoadBuddy; id R*/Q* để không trùng);
+  - `train --with_rb`.
+- **Hàng đợi sắp lại** (chỉ những gì cần cho bảng cuối, mỗi GPU một job):
+  - GPU0: 9B có ontology trên test → P5 v2 → OCR (eval test/val + bản nháp) → perception RoadBuddy + build → hub `text` → hub `latent` encoder → `text_serial` (cả 3 đều `--with_rb`).
+  - GPU1: 27B không / có ontology trên test → P7 → hub `latent` MLP (`--with_rb`).
+  - `hub_text_s0` (không RoadBuddy) để chạy nốt làm bước kiểm tra pipeline train; không đưa vào bảng.
