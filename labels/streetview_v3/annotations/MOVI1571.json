@@ -34,13 +34,15 @@
     "confidence": "high",
     "evidence": "Biển cấm đi ngược chiều (P.102) kèm biển xanh hướng đi gắn trên cột ở mũi dải phân cách bên trái (f3384-3432); biển quay về phía đường nhánh/chiều ngược lại, không phải làn xe đang chạy."
    },
-   "label_source": "sonnet-proposal (needs human check)"
+   "label_source": "sonnet-proposal (needs human check)",
+   "pass_frame_leave_image": 3440,
+   "pass_source": "leave_image"
   },
   {
    "id": "r3",
    "sign": "P.130",
    "sign_frame": 3372,
-   "frame_start": 3405,
+   "frame_start": 3447,
    "start_before_clip": false,
    "frame_end": null,
    "end_open": true,
@@ -67,13 +69,15 @@
     "confidence": "medium",
     "evidence": "Xe đi hết đoạn đường có dải phân cách sắt, dừng chờ đèn đỏ ở nút giao có giàn biển (MOVI1571 f4190 đến MOVI1572 f~480); vạch dừng ở MOVI1572 f~588, vạch qua đường f~620; ước lượng f600. Không thấy ngã tư thật nào khác giữa f3405 (MOVI1571) và đó."
    },
-   "label_source": "sonnet-proposal (needs human check)"
+   "label_source": "sonnet-proposal (needs human check)",
+   "pass_frame_leave_image": 3405,
+   "pass_source": "human"
   },
   {
    "id": "r4",
    "sign": "P.131a",
    "sign_frame": 2184,
-   "frame_start": 2276,
+   "frame_start": 2309,
    "start_before_clip": false,
    "frame_end": 2780,
    "end_open": false,
@@ -108,7 +112,9 @@
      "readable": "no",
      "note": "agent B crop at sign_frame"
     }
-   ]
+   ],
+   "pass_frame_leave_image": 2276,
+   "pass_source": "human"
   }
  ],
  "events": []

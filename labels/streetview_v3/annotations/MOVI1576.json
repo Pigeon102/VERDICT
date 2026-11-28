@@ -34,13 +34,15 @@
     "confidence": "high",
     "evidence": "Biển cấm đi ngược chiều trên cột ở mũi dải phân cách bên trái, đầu chỗ mở dải phân cách (f2360-2400); thuộc chiều ngược lại/đường nhánh, không áp dụng cho làn xe đang chạy."
    },
-   "label_source": "sonnet-proposal (needs human check)"
+   "label_source": "sonnet-proposal (needs human check)",
+   "pass_frame_leave_image": 2410,
+   "pass_source": "leave_image"
   },
   {
    "id": "r3",
    "sign": "P.130",
    "sign_frame": 48,
-   "frame_start": 54,
+   "frame_start": 93,
    "start_before_clip": false,
    "frame_end": 905,
    "end_open": false,
@@ -75,13 +77,15 @@
      "readable": "no",
      "note": "agent B crop at sign_frame"
     }
-   ]
+   ],
+   "pass_frame_leave_image": 54,
+   "pass_source": "human"
   },
   {
    "id": "m1",
    "sign": "P.130",
    "sign_frame": 1660,
-   "frame_start": 1690,
+   "frame_start": 1710,
    "start_before_clip": false,
    "frame_end": null,
    "end_open": true,
@@ -113,13 +117,15 @@
     "by": "sonnet-proposal-D",
     "decision": "keep",
     "reason": "added by agent D from q4_review group; checked against stills"
-   }
+   },
+   "pass_frame_leave_image": 1690,
+   "pass_source": "human"
   },
   {
    "id": "m2",
    "sign": "P.130",
    "sign_frame": 2600,
-   "frame_start": 2616,
+   "frame_start": 2640,
    "start_before_clip": false,
    "frame_end": null,
    "end_open": true,
@@ -151,13 +157,15 @@
     "by": "sonnet-proposal-D",
     "decision": "keep",
     "reason": "added by agent D from q4_review group; checked against stills"
-   }
+   },
+   "pass_frame_leave_image": 2616,
+   "pass_source": "human"
   },
   {
    "id": "m3",
    "sign": "P.130",
    "sign_frame": 3976,
-   "frame_start": 3990,
+   "frame_start": 4018,
    "start_before_clip": false,
    "frame_end": null,
    "end_open": true,
@@ -189,7 +197,9 @@
     "by": "sonnet-proposal-D",
     "decision": "keep",
     "reason": "added by agent D from q4_review group; checked against stills"
-   }
+   },
+   "pass_frame_leave_image": 3990,
+   "pass_source": "leave_image+28"
   }
  ],
  "events": []

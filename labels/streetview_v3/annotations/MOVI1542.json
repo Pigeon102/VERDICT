@@ -1,74 +1,78 @@
 {
-  "format": "verdict-annotations/2",
-  "ontology_version": "0.3",
-  "tool": "scripts/streetview_detect_draft.py (DRAFT - human review required)",
-  "video": {
-    "file": "MOVI1542.mp4",
-    "fps": 24.895,
-    "duration_s": 181.12,
-    "num_frames": 4509
+ "format": "verdict-annotations/2",
+ "ontology_version": "0.3",
+ "tool": "scripts/streetview_detect_draft.py (DRAFT - human review required)",
+ "video": {
+  "file": "MOVI1542.mp4",
+  "fps": 24.895,
+  "duration_s": 181.12,
+  "num_frames": 4509
+ },
+ "annotator": "sonnet-proposal-A",
+ "regulations": [
+  {
+   "id": "r1",
+   "sign": "P.102",
+   "sign_frame": 162,
+   "frame_start": 196,
+   "start_before_clip": false,
+   "frame_end": null,
+   "end_open": false,
+   "end_reason": null,
+   "supplements": [],
+   "lane_scope": [
+    "ALL"
+   ],
+   "vehicle_scope": [
+    "all"
+   ],
+   "note": "[streetview draft] detector 2 hits, first conf 0.71; đã xem crop: khớp | [proposal-A] Biển ở đầu dải phân cách sau giao lộ có vạch vàng; cột cam rời khung bên trái quanh f195-200.",
+   "sign_frame_first_det": 162,
+   "end": null,
+   "applies_to_ego_road": {
+    "value": "no",
+    "confidence": "medium",
+    "evidence": "Biển P.102 gắn trên đầu dải phân cách cứng bên trái làn xe, đi kèm biển xanh hướng dẫn đi vòng bên phải; biển này chặn xe từ đường ngang/làn ngược chiều đi vào phần đường bên kia dải phân cách, không điều chỉnh xe đang đi thẳng trên làn của ta."
+   },
+   "pass_frame_confidence": "medium",
+   "label_source": "sonnet-proposal (needs human check)",
+   "pass_frame_leave_image": 196,
+   "pass_source": "leave_image"
   },
-  "annotator": "sonnet-proposal-A",
-  "regulations": [
-    {
-      "id": "r1",
-      "sign": "P.102",
-      "sign_frame": 162,
-      "frame_start": 196,
-      "start_before_clip": false,
-      "frame_end": null,
-      "end_open": false,
-      "end_reason": null,
-      "supplements": [],
-      "lane_scope": [
-        "ALL"
-      ],
-      "vehicle_scope": [
-        "all"
-      ],
-      "note": "[streetview draft] detector 2 hits, first conf 0.71; đã xem crop: khớp | [proposal-A] Biển ở đầu dải phân cách sau giao lộ có vạch vàng; cột cam rời khung bên trái quanh f195-200.",
-      "sign_frame_first_det": 162,
-      "end": null,
-      "applies_to_ego_road": {
-        "value": "no",
-        "confidence": "medium",
-        "evidence": "Biển P.102 gắn trên đầu dải phân cách cứng bên trái làn xe, đi kèm biển xanh hướng dẫn đi vòng bên phải; biển này chặn xe từ đường ngang/làn ngược chiều đi vào phần đường bên kia dải phân cách, không điều chỉnh xe đang đi thẳng trên làn của ta."
-      },
-      "pass_frame_confidence": "medium",
-      "label_source": "sonnet-proposal (needs human check)"
-    },
-    {
-      "id": "r3",
-      "sign": "P.130",
-      "sign_frame": 450,
-      "frame_start": 465,
-      "start_before_clip": false,
-      "frame_end": null,
-      "end_open": true,
-      "end_reason": null,
-      "supplements": [],
-      "lane_scope": [
-        "ALL"
-      ],
-      "vehicle_scope": [
-        "all"
-      ],
-      "note": "[streetview draft] detector 1 hits, first conf 0.39; đã xem crop: đã pick tay | mã đổi P.131a->P.130 (pick tay) | [proposal-A] Cột biển rời khung bên phải quanh f460-470; vùng hiệu lực kéo dài ~1080 frame đến giao lộ đèn.",
-      "end": {
-        "clip": "MOVI1542",
-        "frame": 1545,
-        "reason": "intersection",
-        "confidence": "medium",
-        "evidence": "Giao lộ có đèn tín hiệu và vạch qua đường; xe dừng đèn đỏ từ f1580 (vạch qua đường ở mép dưới khung tại f1540). Từ f465 đến f1540 chỉ thấy ngõ/lối vào nhỏ, không tính."
-      },
-      "applies_to_ego_road": {
-        "value": "yes",
-        "confidence": "medium",
-        "evidence": "Biển P.130 gắn cột bên phải vỉa hè, quay mặt về hướng xe đang tới, trên chính tuyến đường của ta (không thấy ngõ/đường nhánh gắn liền)."
-      },
-      "pass_frame_confidence": "medium",
-      "label_source": "sonnet-proposal (needs human check)"
-    }
-  ],
-  "events": []
+  {
+   "id": "r3",
+   "sign": "P.130",
+   "sign_frame": 450,
+   "frame_start": 494,
+   "start_before_clip": false,
+   "frame_end": null,
+   "end_open": true,
+   "end_reason": null,
+   "supplements": [],
+   "lane_scope": [
+    "ALL"
+   ],
+   "vehicle_scope": [
+    "all"
+   ],
+   "note": "[streetview draft] detector 1 hits, first conf 0.39; đã xem crop: đã pick tay | mã đổi P.131a->P.130 (pick tay) | [proposal-A] Cột biển rời khung bên phải quanh f460-470; vùng hiệu lực kéo dài ~1080 frame đến giao lộ đèn.",
+   "end": {
+    "clip": "MOVI1542",
+    "frame": 1545,
+    "reason": "intersection",
+    "confidence": "medium",
+    "evidence": "Giao lộ có đèn tín hiệu và vạch qua đường; xe dừng đèn đỏ từ f1580 (vạch qua đường ở mép dưới khung tại f1540). Từ f465 đến f1540 chỉ thấy ngõ/lối vào nhỏ, không tính."
+   },
+   "applies_to_ego_road": {
+    "value": "yes",
+    "confidence": "medium",
+    "evidence": "Biển P.130 gắn cột bên phải vỉa hè, quay mặt về hướng xe đang tới, trên chính tuyến đường của ta (không thấy ngõ/đường nhánh gắn liền)."
+   },
+   "pass_frame_confidence": "medium",
+   "label_source": "sonnet-proposal (needs human check)",
+   "pass_frame_leave_image": 465,
+   "pass_source": "human"
+  }
+ ],
+ "events": []
 }

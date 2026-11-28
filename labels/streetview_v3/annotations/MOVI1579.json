@@ -1,41 +1,50 @@
 {
-  "format": "verdict-annotations/2",
-  "ontology_version": "0.3",
-  "tool": "scripts/streetview_detect_draft.py (DRAFT - human review required)",
-  "video": {
-    "file": "MOVI1579.mp4",
-    "fps": 24.934,
-    "duration_s": 181.08,
-    "num_frames": 4515
-  },
-  "annotator": "sonnet-proposal-B",
-  "regulations": [
-    {
-      "id": "r1",
-      "sign": "P.102",
-      "sign_frame": 4452,
-      "frame_start": 4486,
-      "start_before_clip": false,
-      "frame_end": null,
-      "end_open": false,
-      "end_reason": null,
-      "supplements": [],
-      "lane_scope": [
-        "ALL"
-      ],
-      "vehicle_scope": [
-        "all"
-      ],
-      "note": "[streetview draft] detector 4 hits, first conf 0.36; đã xem crop: khớp | pass: cột biển lệch ra mép trái ảnh, f4480 còn thấy chân cột, f4490 cột sát mép; mốc ~f4486 (biển cao đã khuất khỏi đỉnh ảnh từ f~4470); ước lượng.",
-      "sign_frame_first_det": 4380,
-      "pass_frame_confidence": "medium",
-      "applies_to_ego_road": {
-        "value": "no",
-        "confidence": "high",
-        "evidence": "Biển cấm đi ngược chiều kèm biển xanh hướng đi trên cột ở mũi dải phân cách bên trái, ngay sau vạch qua đường của nút giao (f4380-4480); thuộc chiều ngược lại/đường nhánh, không áp dụng cho làn xe đang chạy."
-      },
-      "label_source": "sonnet-proposal (needs human check)"
-    }
-  ],
-  "events": []
+ "format": "verdict-annotations/2",
+ "ontology_version": "0.3",
+ "tool": "scripts/streetview_detect_draft.py (DRAFT - human review required)",
+ "video": {
+  "file": "MOVI1579.mp4",
+  "fps": 24.934,
+  "duration_s": 181.08,
+  "num_frames": 4515
+ },
+ "annotator": "sonnet-proposal-B",
+ "regulations": [
+  {
+   "id": "r1",
+   "sign": "P.102",
+   "sign_frame": 4452,
+   "frame_start": 4486,
+   "start_before_clip": false,
+   "frame_end": null,
+   "end_open": false,
+   "end_reason": null,
+   "supplements": [],
+   "lane_scope": [
+    "ALL"
+   ],
+   "vehicle_scope": [
+    "all"
+   ],
+   "note": "[streetview draft] detector 4 hits, first conf 0.36; đã xem crop: khớp | pass: cột biển lệch ra mép trái ảnh, f4480 còn thấy chân cột, f4490 cột sát mép; mốc ~f4486 (biển cao đã khuất khỏi đỉnh ảnh từ f~4470); ước lượng.",
+   "sign_frame_first_det": 4380,
+   "pass_frame_confidence": "medium",
+   "applies_to_ego_road": {
+    "value": "no",
+    "confidence": "high",
+    "evidence": "Biển cấm đi ngược chiều kèm biển xanh hướng đi trên cột ở mũi dải phân cách bên trái, ngay sau vạch qua đường của nút giao (f4380-4480); thuộc chiều ngược lại/đường nhánh, không áp dụng cho làn xe đang chạy."
+   },
+   "label_source": "sonnet-proposal (needs human check)",
+   "pass_frame_leave_image": 4486,
+   "pass_source": "leave_image",
+   "human_check": {
+    "code_ok": "y",
+    "pass_ok": "n",
+    "end_ok": "",
+    "applies_ok": "y",
+    "fix_note": ""
+   }
+  }
+ ],
+ "events": []
 }

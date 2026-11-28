@@ -35,13 +35,22 @@
     "evidence": "Biển P.102 gắn trên đầu dải phân cách cứng bên trái làn xe, đi kèm biển xanh hướng dẫn đi vòng bên phải; biển này chặn xe từ đường ngang/làn ngược chiều đi vào phần đường bên kia dải phân cách, không điều chỉnh xe đang đi thẳng trên làn của ta. Cột ở đầu dải phân cách bên trái sau giao lộ lớn, cạnh cột đèn tín hiệu."
    },
    "pass_frame_confidence": "medium",
-   "label_source": "sonnet-proposal (needs human check)"
+   "label_source": "sonnet-proposal (needs human check)",
+   "pass_frame_leave_image": 3548,
+   "pass_source": "leave_image",
+   "human_check": {
+    "code_ok": "y",
+    "pass_ok": "n",
+    "end_ok": "",
+    "applies_ok": "y",
+    "fix_note": "thiếu biển"
+   }
   },
   {
    "id": "r2",
    "sign": "P.127",
    "sign_frame": 1692,
-   "frame_start": 1715,
+   "frame_start": 1730,
    "start_before_clip": false,
    "frame_end": null,
    "end_open": true,
@@ -68,13 +77,15 @@
     "evidence": "Biển 70 km/h gắn trên cột ở đầu dải chia (đảo) bên phải, cùng cột với biển P.130 và cần vươn mang biển xanh chỉ làn; quay mặt về phía xe tới. Vị trí ở đầu dải chia làn ô tô/xe máy nên chưa chắc biển gắn riêng cho phần đường bên phải."
    },
    "pass_frame_confidence": "medium",
-   "label_source": "sonnet-proposal (needs human check)"
+   "label_source": "sonnet-proposal (needs human check)",
+   "pass_frame_leave_image": 1715,
+   "pass_source": "human"
   },
   {
    "id": "r3",
    "sign": "P.130",
    "sign_frame": 1698,
-   "frame_start": 1715,
+   "frame_start": 1740,
    "start_before_clip": false,
    "frame_end": null,
    "end_open": true,
@@ -109,13 +120,15 @@
      "readable": "partly",
      "note": "agent B crop at sign_frame"
     }
-   ]
+   ],
+   "pass_frame_leave_image": 1715,
+   "pass_source": "human"
   },
   {
    "id": "r4",
    "sign": "P.131a",
    "sign_frame": 204,
-   "frame_start": 222,
+   "frame_start": 247,
    "start_before_clip": false,
    "frame_end": null,
    "end_open": true,
@@ -150,7 +163,16 @@
      "readable": "partly",
      "note": "agent B crop at sign_frame"
     }
-   ]
+   ],
+   "pass_frame_leave_image": 222,
+   "pass_source": "human",
+   "human_check": {
+    "code_ok": "y",
+    "pass_ok": "n",
+    "end_ok": "y",
+    "applies_ok": "y",
+    "fix_note": ""
+   }
   },
   {
    "id": "n1",
@@ -182,6 +204,15 @@
     "by": "claude-review-1 (2026-11-27)",
     "decision": "keep",
     "reason": "added by agent C; checked against its stills"
+   },
+   "pass_frame_leave_image": 175,
+   "pass_source": "leave_image",
+   "human_check": {
+    "code_ok": "y",
+    "pass_ok": "n",
+    "end_ok": "",
+    "applies_ok": "y",
+    "fix_note": ""
    }
   },
   {
@@ -211,16 +242,26 @@
    "pass_frame_confidence": "medium",
    "label_source": "sonnet-proposal-C (needs human check)",
    "review": {
-    "by": "claude-review-1 (2026-11-27)",
-    "decision": "keep",
-    "reason": "added by agent C; checked against its stills"
+    "by": "human-review-nhan (2026-11-27)",
+    "decision": "merged",
+    "reason": "duplicate of the previous sign (checklist note)",
+    "into": "n1"
+   },
+   "pass_frame_leave_image": 222,
+   "pass_source": "leave_image",
+   "human_check": {
+    "code_ok": "y",
+    "pass_ok": "n",
+    "end_ok": "",
+    "applies_ok": "y",
+    "fix_note": "trùng cái trước r"
    }
   },
   {
    "id": "n3",
    "sign": "P.127",
    "sign_frame": 3490,
-   "frame_start": 3535,
+   "frame_start": 3565,
    "start_before_clip": false,
    "frame_end": null,
    "end_open": true,
@@ -259,13 +300,26 @@
       "new": 3920
      }
     ]
+   },
+   "pass_frame_leave_image": 3535,
+   "pass_source": "human",
+   "end_disputed": {
+    "by": "human-review-nhan (2026-11-27)",
+    "note": "end marked n (ramp-merge rule?)"
+   },
+   "human_check": {
+    "code_ok": "y",
+    "pass_ok": "n",
+    "end_ok": "n",
+    "applies_ok": "y",
+    "fix_note": ""
    }
   },
   {
    "id": "n4",
    "sign": "P.130",
    "sign_frame": 3536,
-   "frame_start": 3548,
+   "frame_start": 3568,
    "start_before_clip": false,
    "frame_end": null,
    "end_open": true,
@@ -297,13 +351,22 @@
     "by": "claude-review-1 (2026-11-27)",
     "decision": "keep",
     "reason": "added by agent C; checked against its stills; P.130 vs P.131a inferred, disk washed out"
+   },
+   "pass_frame_leave_image": 3548,
+   "pass_source": "human",
+   "human_check": {
+    "code_ok": "y",
+    "pass_ok": "n",
+    "end_ok": "y",
+    "applies_ok": "y",
+    "fix_note": ""
    }
   },
   {
    "id": "m1",
    "sign": "P.131a",
    "sign_frame": 820,
-   "frame_start": 850,
+   "frame_start": 860,
    "start_before_clip": false,
    "frame_end": null,
    "end_open": true,
@@ -335,7 +398,9 @@
     "by": "sonnet-proposal-D",
     "decision": "keep",
     "reason": "added by agent D from q4_review group; checked against stills"
-   }
+   },
+   "pass_frame_leave_image": 850,
+   "pass_source": "human"
   }
  ],
  "events": []

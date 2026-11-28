@@ -35,13 +35,15 @@
     "evidence": "Biển P.102 gắn trên đầu dải phân cách cứng bên trái làn xe, đi kèm biển xanh hướng dẫn đi vòng bên phải; biển này chặn xe từ đường ngang/làn ngược chiều đi vào phần đường bên kia dải phân cách, không điều chỉnh xe đang đi thẳng trên làn của ta. Cột đèn tín hiệu/biển ở góc trước giao lộ, cạnh đầu dải phân cách có thùng cam."
    },
    "pass_frame_confidence": "medium",
-   "label_source": "sonnet-proposal (needs human check)"
+   "label_source": "sonnet-proposal (needs human check)",
+   "pass_frame_leave_image": 3195,
+   "pass_source": "leave_image"
   },
   {
    "id": "r2",
    "sign": "P.127",
    "sign_frame": 3378,
-   "frame_start": 3392,
+   "frame_start": 3422,
    "start_before_clip": false,
    "frame_end": null,
    "end_open": true,
@@ -85,7 +87,9 @@
      "readable": "yes",
      "note": "agent B crop at sign_frame"
     }
-   ]
+   ],
+   "pass_frame_leave_image": 3392,
+   "pass_source": "human"
   }
  ],
  "events": []

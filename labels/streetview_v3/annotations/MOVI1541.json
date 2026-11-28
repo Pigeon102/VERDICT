@@ -1,42 +1,51 @@
 {
-  "format": "verdict-annotations/2",
-  "ontology_version": "0.3",
-  "tool": "scripts/streetview_detect_draft.py (DRAFT - human review required)",
-  "video": {
-    "file": "MOVI1541.mp4",
-    "fps": 24.928,
-    "duration_s": 180.52,
-    "num_frames": 4500
-  },
-  "annotator": "sonnet-proposal-A",
-  "regulations": [
-    {
-      "id": "r1",
-      "sign": "P.102",
-      "sign_frame": 684,
-      "frame_start": 718,
-      "start_before_clip": false,
-      "frame_end": null,
-      "end_open": false,
-      "end_reason": null,
-      "supplements": [],
-      "lane_scope": [
-        "ALL"
-      ],
-      "vehicle_scope": [
-        "all"
-      ],
-      "note": "[streetview draft] detector 2 hits, first conf 0.71; đã xem crop: khớp | [proposal-A] Sau giao lộ có vạch qua đường (f640-670), cột biển cam ở đầu dải phân cách rời khung bên trái quanh f715-720.",
-      "sign_frame_first_det": 684,
-      "end": null,
-      "applies_to_ego_road": {
-        "value": "no",
-        "confidence": "medium",
-        "evidence": "Biển P.102 gắn trên đầu dải phân cách cứng bên trái làn xe, đi kèm biển xanh hướng dẫn đi vòng bên phải; biển này chặn xe từ đường ngang/làn ngược chiều đi vào phần đường bên kia dải phân cách, không điều chỉnh xe đang đi thẳng trên làn của ta."
-      },
-      "pass_frame_confidence": "medium",
-      "label_source": "sonnet-proposal (needs human check)"
-    }
-  ],
-  "events": []
+ "format": "verdict-annotations/2",
+ "ontology_version": "0.3",
+ "tool": "scripts/streetview_detect_draft.py (DRAFT - human review required)",
+ "video": {
+  "file": "MOVI1541.mp4",
+  "fps": 24.928,
+  "duration_s": 180.52,
+  "num_frames": 4500
+ },
+ "annotator": "sonnet-proposal-A",
+ "regulations": [
+  {
+   "id": "r1",
+   "sign": "P.102",
+   "sign_frame": 684,
+   "frame_start": 718,
+   "start_before_clip": false,
+   "frame_end": null,
+   "end_open": false,
+   "end_reason": null,
+   "supplements": [],
+   "lane_scope": [
+    "ALL"
+   ],
+   "vehicle_scope": [
+    "all"
+   ],
+   "note": "[streetview draft] detector 2 hits, first conf 0.71; đã xem crop: khớp | [proposal-A] Sau giao lộ có vạch qua đường (f640-670), cột biển cam ở đầu dải phân cách rời khung bên trái quanh f715-720.",
+   "sign_frame_first_det": 684,
+   "end": null,
+   "applies_to_ego_road": {
+    "value": "no",
+    "confidence": "medium",
+    "evidence": "Biển P.102 gắn trên đầu dải phân cách cứng bên trái làn xe, đi kèm biển xanh hướng dẫn đi vòng bên phải; biển này chặn xe từ đường ngang/làn ngược chiều đi vào phần đường bên kia dải phân cách, không điều chỉnh xe đang đi thẳng trên làn của ta."
+   },
+   "pass_frame_confidence": "medium",
+   "label_source": "sonnet-proposal (needs human check)",
+   "pass_frame_leave_image": 718,
+   "pass_source": "leave_image",
+   "human_check": {
+    "code_ok": "y",
+    "pass_ok": "n",
+    "end_ok": "",
+    "applies_ok": "y",
+    "fix_note": ""
+   }
+  }
+ ],
+ "events": []
 }

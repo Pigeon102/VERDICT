@@ -14,7 +14,7 @@
    "id": "r1",
    "sign": "P.131a",
    "sign_frame": 2862,
-   "frame_start": 2858,
+   "frame_start": 2907,
    "start_before_clip": false,
    "frame_end": 3240,
    "end_open": false,
@@ -49,13 +49,15 @@
      "readable": "no",
      "note": "agent B crop at sign_frame"
     }
-   ]
+   ],
+   "pass_frame_leave_image": 2858,
+   "pass_source": "human"
   },
   {
    "id": "r2",
    "sign": "P.131a",
    "sign_frame": 2616,
-   "frame_start": 2620,
+   "frame_start": 2666,
    "start_before_clip": false,
    "frame_end": 3240,
    "end_open": false,
@@ -90,14 +92,16 @@
      "readable": "no",
      "note": "agent B crop at sign_frame"
     }
-   ]
+   ],
+   "pass_frame_leave_image": 2620,
+   "pass_source": "human"
   },
   {
    "id": "m1",
    "sign": "P.131a",
    "sign_frame": 3360,
    "sign_frame_first_det": 3336,
-   "frame_start": 3390,
+   "frame_start": 3420,
    "start_before_clip": false,
    "frame_end": null,
    "end_open": true,
@@ -128,7 +132,9 @@
     "by": "sonnet-proposal-D",
     "decision": "keep",
     "reason": "added from q4_review (ego_road_missed) after viewing frames"
-   }
+   },
+   "pass_frame_leave_image": 3390,
+   "pass_source": "human"
   }
  ],
  "events": []

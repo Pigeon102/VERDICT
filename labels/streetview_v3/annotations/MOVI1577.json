@@ -14,7 +14,7 @@
    "id": "r1",
    "sign": "P.130",
    "sign_frame": 0,
-   "frame_start": 8,
+   "frame_start": 25,
    "start_before_clip": false,
    "frame_end": 4300,
    "end_open": false,
@@ -54,14 +54,16 @@
      "readable": "yes",
      "note": "two lines, read on several frames"
     }
-   ]
+   ],
+   "pass_frame_leave_image": 8,
+   "pass_source": "human"
   },
   {
    "id": "m1",
    "sign": "P.130",
    "sign_frame": 4352,
    "sign_frame_first_det": 4346,
-   "frame_start": 4366,
+   "frame_start": 4402,
    "start_before_clip": false,
    "frame_end": null,
    "end_open": true,
@@ -92,7 +94,9 @@
     "by": "claude-review-1 (2026-11-27)",
     "decision": "exclude",
     "reason": "airport area (same scope decision as MOVI1577 r1); end lies in MOVI1578 (nosign clip), not checked"
-   }
+   },
+   "pass_frame_leave_image": 4366,
+   "pass_source": "human"
   }
  ],
  "events": []

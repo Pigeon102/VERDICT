@@ -1,48 +1,61 @@
 {
-  "format": "verdict-annotations/2",
-  "ontology_version": "0.3",
-  "tool": "scripts/streetview_detect_draft.py (DRAFT - human review required)",
-  "video": {
-    "file": "MOVI1567.mp4",
-    "fps": 24.928,
-    "duration_s": 180.52,
-    "num_frames": 4500
-  },
-  "annotator": "sonnet-proposal-A",
-  "regulations": [
-    {
-      "id": "r1",
-      "sign": "P.130",
-      "sign_frame": 252,
-      "frame_start": 285,
-      "start_before_clip": false,
-      "frame_end": null,
-      "end_open": true,
-      "end_reason": null,
-      "supplements": [],
-      "lane_scope": [
-        "ALL"
-      ],
-      "vehicle_scope": [
-        "all"
-      ],
-      "note": "[streetview draft] detector 7 hits, first conf 0.70; đã xem crop: đã pick tay | [proposal-A] Cột rời khung bên phải quanh f282-288 (thấy rõ ở f235-280). Xe đi thẳng.",
-      "sign_frame_first_det": 222,
-      "end": {
-        "clip": "MOVI1567",
-        "frame": 455,
-        "reason": "intersection",
-        "confidence": "medium",
-        "evidence": "Vạch qua đường và xe ngang từ đường cắt xuất hiện f430-460 (có mũi tên rẽ trên mặt đường); tại f455 xe qua vạch. Còn một vạch qua đường nữa ở f600-710 nhưng đó là giao lộ sau."
-      },
-      "applies_to_ego_road": {
-        "value": "yes",
-        "confidence": "medium",
-        "evidence": "Biển P.130 (đỏ-xanh) cùng biển xanh nhỏ trên cột ở mép phải đường, quay mặt về xe tới, ngay sau giao lộ lớn có vạch qua đường (f200-250) và trên đại lộ ta đi thẳng."
-      },
-      "pass_frame_confidence": "medium",
-      "label_source": "sonnet-proposal (needs human check)"
-    }
-  ],
-  "events": []
+ "format": "verdict-annotations/2",
+ "ontology_version": "0.3",
+ "tool": "scripts/streetview_detect_draft.py (DRAFT - human review required)",
+ "video": {
+  "file": "MOVI1567.mp4",
+  "fps": 24.928,
+  "duration_s": 180.52,
+  "num_frames": 4500
+ },
+ "annotator": "sonnet-proposal-A",
+ "regulations": [
+  {
+   "id": "r1",
+   "sign": "P.130",
+   "sign_frame": 252,
+   "frame_start": 312,
+   "start_before_clip": false,
+   "frame_end": null,
+   "end_open": true,
+   "end_reason": null,
+   "supplements": [],
+   "lane_scope": [
+    "ALL"
+   ],
+   "vehicle_scope": [
+    "all"
+   ],
+   "note": "[streetview draft] detector 7 hits, first conf 0.70; đã xem crop: đã pick tay | [proposal-A] Cột rời khung bên phải quanh f282-288 (thấy rõ ở f235-280). Xe đi thẳng.",
+   "sign_frame_first_det": 222,
+   "end": {
+    "clip": "MOVI1567",
+    "frame": 455,
+    "reason": "intersection",
+    "confidence": "medium",
+    "evidence": "Vạch qua đường và xe ngang từ đường cắt xuất hiện f430-460 (có mũi tên rẽ trên mặt đường); tại f455 xe qua vạch. Còn một vạch qua đường nữa ở f600-710 nhưng đó là giao lộ sau."
+   },
+   "applies_to_ego_road": {
+    "value": "yes",
+    "confidence": "medium",
+    "evidence": "Biển P.130 (đỏ-xanh) cùng biển xanh nhỏ trên cột ở mép phải đường, quay mặt về xe tới, ngay sau giao lộ lớn có vạch qua đường (f200-250) và trên đại lộ ta đi thẳng."
+   },
+   "pass_frame_confidence": "medium",
+   "label_source": "sonnet-proposal (needs human check)",
+   "pass_frame_leave_image": 285,
+   "pass_source": "human",
+   "end_disputed": {
+    "by": "human-review-nhan (2026-11-27)",
+    "note": "end marked n, no correction given"
+   },
+   "human_check": {
+    "code_ok": "y",
+    "pass_ok": "n",
+    "end_ok": "n",
+    "applies_ok": "y",
+    "fix_note": ""
+   }
+  }
+ ],
+ "events": []
 }

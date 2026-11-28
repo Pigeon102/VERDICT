@@ -34,14 +34,23 @@
     "confidence": "medium",
     "evidence": "Biển cấm đi ngược chiều (P.102) trên cột bên trái ở góc nhà đỏ, kèm biển xanh hướng đi gắn cao (f1480-1645); biển nằm ở góc trái ngã tư mà xe đang băng qua, mặt biển hướng vào đường nhánh bên trái, không phải làn xe đi thẳng. Hint cũ ghi unsure."
    },
-   "label_source": "sonnet-proposal (needs human check)"
+   "label_source": "sonnet-proposal (needs human check)",
+   "pass_frame_leave_image": 1636,
+   "pass_source": "leave_image",
+   "human_check": {
+    "code_ok": "y",
+    "pass_ok": "?",
+    "end_ok": "",
+    "applies_ok": "n",
+    "fix_note": "biển P.102 nằm ở đường rẽ nhưng mình k rẽ"
+   }
   },
   {
    "id": "m1",
    "sign": "P.131a",
    "sign_frame": 2335,
    "sign_frame_first_det": 2294,
-   "frame_start": 2355,
+   "frame_start": 2383,
    "start_before_clip": false,
    "frame_end": null,
    "end_open": true,
@@ -72,7 +81,9 @@
     "by": "sonnet-proposal-D",
     "decision": "keep",
     "reason": "added from q4_review (ego_road_missed) after viewing frames"
-   }
+   },
+   "pass_frame_leave_image": 2355,
+   "pass_source": "leave_image+28"
   }
  ],
  "events": []

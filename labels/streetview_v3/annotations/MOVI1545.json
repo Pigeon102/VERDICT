@@ -14,7 +14,7 @@
    "id": "r3",
    "sign": "P.130",
    "sign_frame": 114,
-   "frame_start": 118,
+   "frame_start": 124,
    "start_before_clip": false,
    "frame_end": null,
    "end_open": true,
@@ -49,13 +49,15 @@
     "merged": [
      "r4"
     ]
-   }
+   },
+   "pass_frame_leave_image": 118,
+   "pass_source": "human"
   },
   {
    "id": "r4",
    "sign": "P.130",
    "sign_frame": 114,
-   "frame_start": 118,
+   "frame_start": 126,
    "start_before_clip": false,
    "frame_end": null,
    "end_open": true,
@@ -88,7 +90,9 @@
     "decision": "merged",
     "reason": "same physical sign as r3 (same pole, same pass and end)",
     "into": "r3"
-   }
+   },
+   "pass_frame_leave_image": 118,
+   "pass_source": "human"
   }
  ],
  "events": []

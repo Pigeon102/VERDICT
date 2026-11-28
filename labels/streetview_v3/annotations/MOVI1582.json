@@ -1,41 +1,43 @@
 {
-  "format": "verdict-annotations/2",
-  "ontology_version": "0.3",
-  "tool": "scripts/streetview_detect_draft.py (DRAFT - human review required)",
-  "video": {
-    "file": "MOVI1582.mp4",
-    "fps": 24.906,
-    "duration_s": 180.52,
-    "num_frames": 4496
-  },
-  "annotator": "sonnet-proposal-B",
-  "regulations": [
-    {
-      "id": "r1",
-      "sign": "P.102",
-      "sign_frame": 2070,
-      "frame_start": 2074,
-      "start_before_clip": false,
-      "frame_end": null,
-      "end_open": false,
-      "end_reason": null,
-      "supplements": [],
-      "lane_scope": [
-        "ALL"
-      ],
-      "vehicle_scope": [
-        "all"
-      ],
-      "note": "[streetview draft] detector 3 hits, first conf 0.72; đã xem crop: khớp | pass: biển ra khỏi mép trái ảnh ở f~2074 (f2060 còn ở x≈0.25, f2080 hết); ước lượng.",
-      "sign_frame_first_det": 2058,
-      "pass_frame_confidence": "medium",
-      "applies_to_ego_road": {
-        "value": "no",
-        "confidence": "high",
-        "evidence": "Biển cấm đi ngược chiều trên cột đỏ-trắng, phía trên có biển xanh hướng đi, đặt ở mũi dải phân cách/đảo bên trái ở nút giao sau đường ngang đường sắt (f2020-2060); thuộc chiều ngược lại. Hint cũ ghi unsure, nhưng cặp biển cấm ngược chiều + hướng đi nằm trên đảo trái nên không áp dụng cho xe đi thẳng."
-      },
-      "label_source": "sonnet-proposal (needs human check)"
-    }
-  ],
-  "events": []
+ "format": "verdict-annotations/2",
+ "ontology_version": "0.3",
+ "tool": "scripts/streetview_detect_draft.py (DRAFT - human review required)",
+ "video": {
+  "file": "MOVI1582.mp4",
+  "fps": 24.906,
+  "duration_s": 180.52,
+  "num_frames": 4496
+ },
+ "annotator": "sonnet-proposal-B",
+ "regulations": [
+  {
+   "id": "r1",
+   "sign": "P.102",
+   "sign_frame": 2070,
+   "frame_start": 2074,
+   "start_before_clip": false,
+   "frame_end": null,
+   "end_open": false,
+   "end_reason": null,
+   "supplements": [],
+   "lane_scope": [
+    "ALL"
+   ],
+   "vehicle_scope": [
+    "all"
+   ],
+   "note": "[streetview draft] detector 3 hits, first conf 0.72; đã xem crop: khớp | pass: biển ra khỏi mép trái ảnh ở f~2074 (f2060 còn ở x≈0.25, f2080 hết); ước lượng.",
+   "sign_frame_first_det": 2058,
+   "pass_frame_confidence": "medium",
+   "applies_to_ego_road": {
+    "value": "no",
+    "confidence": "high",
+    "evidence": "Biển cấm đi ngược chiều trên cột đỏ-trắng, phía trên có biển xanh hướng đi, đặt ở mũi dải phân cách/đảo bên trái ở nút giao sau đường ngang đường sắt (f2020-2060); thuộc chiều ngược lại. Hint cũ ghi unsure, nhưng cặp biển cấm ngược chiều + hướng đi nằm trên đảo trái nên không áp dụng cho xe đi thẳng."
+   },
+   "label_source": "sonnet-proposal (needs human check)",
+   "pass_frame_leave_image": 2074,
+   "pass_source": "leave_image"
+  }
+ ],
+ "events": []
 }

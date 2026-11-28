@@ -34,13 +34,15 @@
     "confidence": "high",
     "evidence": "Biển cấm đi ngược chiều (kèm biển xanh hướng đi) trên cột ở mũi dải phân cách bên trái, đầu đoạn dải phân cách sắt (f1150-1175); thuộc chiều ngược lại, không áp dụng cho làn xe đi thẳng."
    },
-   "label_source": "sonnet-proposal (needs human check)"
+   "label_source": "sonnet-proposal (needs human check)",
+   "pass_frame_leave_image": 1190,
+   "pass_source": "leave_image"
   },
   {
    "id": "r2",
    "sign": "P.130",
    "sign_frame": 876,
-   "frame_start": 885,
+   "frame_start": 911,
    "start_before_clip": false,
    "frame_end": 1290,
    "end_open": false,
@@ -75,14 +77,16 @@
      "readable": "partly",
      "note": "agent B crop at sign_frame"
     }
-   ]
+   ],
+   "pass_frame_leave_image": 885,
+   "pass_source": "human"
   },
   {
    "id": "m1",
    "sign": "P.131a",
    "sign_frame": 3590,
    "sign_frame_first_det": 3574,
-   "frame_start": 3626,
+   "frame_start": 3655,
    "start_before_clip": false,
    "frame_end": null,
    "end_open": true,
@@ -110,17 +114,19 @@
    "note": "[D2] very short zone: pole stands on the near corner of the crossing street right before the zebra. Junction vs reminder interpretation uncertain (see end evidence).",
    "label_source": "sonnet-proposal-D (needs human check)",
    "review": {
-    "by": "sonnet-proposal-D",
-    "decision": "keep",
-    "reason": "added from q4_review (ego_road_missed) after viewing frames"
-   }
+    "by": "human-review-nhan (2026-11-27)",
+    "decision": "exclude",
+    "reason": "degenerate: the human-corrected pass frame is after the end (very short zone)"
+   },
+   "pass_frame_leave_image": 3626,
+   "pass_source": "human"
   },
   {
    "id": "m2",
    "sign": "P.131a",
    "sign_frame": 4195,
    "sign_frame_first_det": 4188,
-   "frame_start": 4210,
+   "frame_start": 4245,
    "start_before_clip": false,
    "frame_end": null,
    "end_open": true,
@@ -151,7 +157,9 @@
     "by": "sonnet-proposal-D",
     "decision": "keep",
     "reason": "added from q4_review (ego_road_missed) after viewing frames"
-   }
+   },
+   "pass_frame_leave_image": 4210,
+   "pass_source": "human"
   }
  ],
  "events": []

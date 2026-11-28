@@ -34,13 +34,22 @@
     "confidence": "high",
     "evidence": "Biển cấm đi ngược chiều kèm biển xanh hướng đi gắn trên cột ở mũi dải phân cách bên trái, sau nút giao đèn (f2960-3000); chiều ngược lại/đường nhánh, không áp dụng cho làn xe đang chạy."
    },
-   "label_source": "sonnet-proposal (needs human check)"
+   "label_source": "sonnet-proposal (needs human check)",
+   "pass_frame_leave_image": 3012,
+   "pass_source": "leave_image",
+   "human_check": {
+    "code_ok": "y",
+    "pass_ok": "y",
+    "end_ok": "",
+    "applies_ok": "y",
+    "fix_note": "thiếu biển"
+   }
   },
   {
    "id": "r2",
    "sign": "P.130",
    "sign_frame": 2616,
-   "frame_start": 2620,
+   "frame_start": 2651,
    "start_before_clip": false,
    "frame_end": 2775,
    "end_open": false,
@@ -75,13 +84,15 @@
      "readable": "partly",
      "note": "agent B crop at sign_frame"
     }
-   ]
+   ],
+   "pass_frame_leave_image": 2620,
+   "pass_source": "human"
   },
   {
    "id": "m1",
    "sign": "P.131a",
    "sign_frame": 3030,
-   "frame_start": 3050,
+   "frame_start": 3080,
    "start_before_clip": false,
    "frame_end": null,
    "end_open": true,
@@ -113,13 +124,15 @@
     "by": "sonnet-proposal-D",
     "decision": "keep",
     "reason": "added by agent D from q4_review group; checked against stills"
-   }
+   },
+   "pass_frame_leave_image": 3050,
+   "pass_source": "human"
   },
   {
    "id": "m2",
    "sign": "P.131a",
    "sign_frame": 3754,
-   "frame_start": 3795,
+   "frame_start": 3824,
    "start_before_clip": false,
    "frame_end": null,
    "end_open": true,
@@ -151,13 +164,15 @@
     "by": "sonnet-proposal-D",
     "decision": "keep",
     "reason": "added by agent D from q4_review group; checked against stills"
-   }
+   },
+   "pass_frame_leave_image": 3795,
+   "pass_source": "human"
   },
   {
    "id": "m3",
    "sign": "P.131a",
    "sign_frame": 4414,
-   "frame_start": 4435,
+   "frame_start": 4529,
    "start_before_clip": false,
    "frame_end": null,
    "end_open": true,
@@ -189,7 +204,9 @@
     "by": "sonnet-proposal-D",
     "decision": "keep",
     "reason": "added by agent D from q4_review group; checked against stills"
-   }
+   },
+   "pass_frame_leave_image": 4435,
+   "pass_source": "human"
   }
  ],
  "events": []

@@ -14,7 +14,7 @@
    "id": "m1",
    "sign": "P.131a",
    "sign_frame": 1752,
-   "frame_start": 1772,
+   "frame_start": 1797,
    "start_before_clip": false,
    "frame_end": null,
    "end_open": true,
@@ -46,13 +46,15 @@
     "by": "sonnet-proposal-D",
     "decision": "keep",
     "reason": "added by agent D from q4_review group; checked against stills"
-   }
+   },
+   "pass_frame_leave_image": 1772,
+   "pass_source": "human"
   },
   {
    "id": "m2",
    "sign": "P.131a",
    "sign_frame": 3226,
-   "frame_start": 3305,
+   "frame_start": 3377,
    "start_before_clip": false,
    "frame_end": null,
    "end_open": true,
@@ -84,7 +86,9 @@
     "by": "sonnet-proposal-D",
     "decision": "keep",
     "reason": "added by agent D from q4_review group; checked against stills"
-   }
+   },
+   "pass_frame_leave_image": 3305,
+   "pass_source": "human"
   }
  ],
  "events": []

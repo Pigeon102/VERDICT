@@ -14,7 +14,7 @@
    "id": "r3",
    "sign": "P.131a",
    "sign_frame": 1002,
-   "frame_start": 1022,
+   "frame_start": 1047,
    "start_before_clip": false,
    "frame_end": null,
    "end_open": true,
@@ -41,13 +41,22 @@
     "evidence": "Biển P.131a (tròn xanh-đỏ) cùng biển xanh chỉ làn (ô tô, xe máy) gắn trên cột bên phải đường ngay sau giao lộ có vạch qua đường (f980-1010), quay mặt về xe tới; ta tiếp tục đi thẳng."
    },
    "pass_frame_confidence": "medium",
-   "label_source": "sonnet-proposal (needs human check)"
+   "label_source": "sonnet-proposal (needs human check)",
+   "pass_frame_leave_image": 1022,
+   "pass_source": "human",
+   "human_check": {
+    "code_ok": "y",
+    "pass_ok": "n",
+    "end_ok": "y",
+    "applies_ok": "y",
+    "fix_note": ""
+   }
   },
   {
    "id": "m1",
    "sign": "P.131a",
    "sign_frame": 2125,
-   "frame_start": 2150,
+   "frame_start": 2170,
    "start_before_clip": false,
    "frame_end": null,
    "end_open": true,
@@ -79,13 +88,15 @@
     "by": "sonnet-proposal-D",
     "decision": "keep",
     "reason": "added by agent D from q4_review group; checked against stills"
-   }
+   },
+   "pass_frame_leave_image": 2150,
+   "pass_source": "human"
   },
   {
    "id": "m2",
    "sign": "P.131a",
    "sign_frame": 3700,
-   "frame_start": 3722,
+   "frame_start": 3772,
    "start_before_clip": false,
    "frame_end": null,
    "end_open": true,
@@ -117,13 +128,15 @@
     "by": "sonnet-proposal-D",
     "decision": "keep",
     "reason": "added by agent D from q4_review group; checked against stills"
-   }
+   },
+   "pass_frame_leave_image": 3722,
+   "pass_source": "human"
   },
   {
    "id": "m3",
    "sign": "P.131a",
    "sign_frame": 3666,
-   "frame_start": 3690,
+   "frame_start": 3718,
    "start_before_clip": false,
    "frame_end": null,
    "end_open": false,
@@ -149,6 +162,15 @@
     "by": "sonnet-proposal-D",
     "decision": "keep",
     "reason": "added by agent D from q4_review group; checked against stills"
+   },
+   "pass_frame_leave_image": 3690,
+   "pass_source": "leave_image+28",
+   "human_check": {
+    "code_ok": "y",
+    "pass_ok": "n",
+    "end_ok": "y",
+    "applies_ok": "y",
+    "fix_note": ""
    }
   }
  ],

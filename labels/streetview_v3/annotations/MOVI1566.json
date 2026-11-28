@@ -35,13 +35,15 @@
     "evidence": "Biển P.102 (cấm đi ngược chiều) gắn cột ở góc phải của giao lộ mà ta đi thẳng qua; biển hướng vào đường ngang/đường một chiều nên có thể không điều chỉnh tuyến đường ta đi, nhưng không đủ bằng chứng khẳng định."
    },
    "pass_frame_confidence": "medium",
-   "label_source": "sonnet-proposal (needs human check)"
+   "label_source": "sonnet-proposal (needs human check)",
+   "pass_frame_leave_image": 3095,
+   "pass_source": "leave_image"
   },
   {
    "id": "r3",
    "sign": "P.130",
    "sign_frame": 1560,
-   "frame_start": 1585,
+   "frame_start": 1613,
    "start_before_clip": false,
    "frame_end": null,
    "end_open": true,
@@ -76,13 +78,15 @@
      "readable": "partly",
      "note": "re-crop near pass, leaves cover part"
     }
-   ]
+   ],
+   "pass_frame_leave_image": 1585,
+   "pass_source": "leave_image+28"
   },
   {
    "id": "r4",
    "sign": "P.131a",
    "sign_frame": 348,
-   "frame_start": 380,
+   "frame_start": 615,
    "start_before_clip": false,
    "frame_end": null,
    "end_open": true,
@@ -117,13 +121,20 @@
      "readable": "no",
      "note": "agent B crop at sign_frame"
     }
-   ]
+   ],
+   "pass_frame_leave_image": 380,
+   "pass_source": "human",
+   "review": {
+    "by": "human-review-nhan (2026-11-27)",
+    "decision": "exclude",
+    "reason": "degenerate: the sign stands at the junction; the human pass frame is after the end"
+   }
   },
   {
    "id": "m1",
    "sign": "P.130",
    "sign_frame": 2150,
-   "frame_start": 2200,
+   "frame_start": 2235,
    "start_before_clip": false,
    "frame_end": null,
    "end_open": true,
@@ -155,13 +166,15 @@
     "by": "sonnet-proposal-D",
     "decision": "keep",
     "reason": "added by agent D from q4_review group; checked against stills"
-   }
+   },
+   "pass_frame_leave_image": 2200,
+   "pass_source": "human"
   },
   {
    "id": "m2",
    "sign": "P.130",
    "sign_frame": 3340,
-   "frame_start": 3385,
+   "frame_start": 3400,
    "start_before_clip": false,
    "frame_end": null,
    "end_open": true,
@@ -193,7 +206,9 @@
     "by": "sonnet-proposal-D",
     "decision": "keep",
     "reason": "added by agent D from q4_review group; checked against stills"
-   }
+   },
+   "pass_frame_leave_image": 3385,
+   "pass_source": "human"
   }
  ],
  "events": []

@@ -34,13 +34,15 @@
     "confidence": "high",
     "evidence": "Biển cấm đi ngược chiều kèm biển xanh hướng đi trên cột ở đầu dải phân cách bên trái ngay trước nút giao đèn (f3080-3116); chiều ngược lại, không áp dụng cho làn xe đi thẳng. sign_frame 2424 là lần thấy biển từ rất xa."
    },
-   "label_source": "sonnet-proposal (needs human check)"
+   "label_source": "sonnet-proposal (needs human check)",
+   "pass_frame_leave_image": 3122,
+   "pass_source": "leave_image"
   },
   {
    "id": "r3",
    "sign": "P.131a",
    "sign_frame": 504,
-   "frame_start": 1538,
+   "frame_start": 1553,
    "start_before_clip": false,
    "frame_end": 1750,
    "end_open": false,
@@ -75,14 +77,16 @@
      "readable": "no",
      "note": "agent B crop at sign_frame"
     }
-   ]
+   ],
+   "pass_frame_leave_image": 1538,
+   "pass_source": "human"
   },
   {
    "id": "m1",
    "sign": "P.131a",
    "sign_frame": 1884,
    "sign_frame_first_det": 1750,
-   "frame_start": 1925,
+   "frame_start": 1954,
    "start_before_clip": false,
    "frame_end": null,
    "end_open": true,
@@ -113,14 +117,16 @@
     "by": "sonnet-proposal-D",
     "decision": "keep",
     "reason": "added from q4_review (ego_road_missed) after viewing frames"
-   }
+   },
+   "pass_frame_leave_image": 1925,
+   "pass_source": "human"
   },
   {
    "id": "m2",
    "sign": "P.130",
    "sign_frame": 2350,
    "sign_frame_first_det": 2284,
-   "frame_start": 2383,
+   "frame_start": 2420,
    "start_before_clip": false,
    "frame_end": null,
    "end_open": true,
@@ -151,14 +157,16 @@
     "by": "sonnet-proposal-D",
     "decision": "keep",
     "reason": "added from q4_review (ego_road_missed) after viewing frames"
-   }
+   },
+   "pass_frame_leave_image": 2383,
+   "pass_source": "human"
   },
   {
    "id": "m3",
    "sign": "P.131a",
    "sign_frame": 3398,
    "sign_frame_first_det": 3308,
-   "frame_start": 3440,
+   "frame_start": 3488,
    "start_before_clip": false,
    "frame_end": null,
    "end_open": true,
@@ -189,6 +197,15 @@
     "by": "sonnet-proposal-D",
     "decision": "keep",
     "reason": "added from q4_review (ego_road_missed) after viewing frames"
+   },
+   "pass_frame_leave_image": 3440,
+   "pass_source": "human",
+   "human_check": {
+    "code_ok": "y",
+    "pass_ok": "n",
+    "end_ok": "y",
+    "applies_ok": "y",
+    "fix_note": "thiếu biển"
    }
   }
  ],

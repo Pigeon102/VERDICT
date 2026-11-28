@@ -34,13 +34,15 @@
     "confidence": "high",
     "evidence": "Biển cấm đi ngược chiều kèm biển xanh hướng đi trên cột cam-trắng ở mũi dải phân cách bên trái, sau nút giao (f740-880); chiều ngược lại, không áp dụng cho làn xe đi thẳng. Hint cũ ghi unsure."
    },
-   "label_source": "sonnet-proposal (needs human check)"
+   "label_source": "sonnet-proposal (needs human check)",
+   "pass_frame_leave_image": 892,
+   "pass_source": "leave_image"
   },
   {
    "id": "r2",
    "sign": "P.131a",
    "sign_frame": 1776,
-   "frame_start": 1782,
+   "frame_start": 1810,
    "start_before_clip": false,
    "frame_end": 2028,
    "end_open": false,
@@ -75,13 +77,15 @@
      "readable": "no",
      "note": "agent B crop at sign_frame"
     }
-   ]
+   ],
+   "pass_frame_leave_image": 1782,
+   "pass_source": "leave_image+28"
   },
   {
    "id": "r3",
    "sign": "P.131a",
    "sign_frame": 582,
-   "frame_start": 712,
+   "frame_start": 740,
    "start_before_clip": false,
    "frame_end": 1696,
    "end_open": false,
@@ -97,9 +101,10 @@
    "sign_frame_first_det": 582,
    "pass_frame_confidence": "medium",
    "applies_to_ego_road": {
-    "value": "yes",
+    "value": "no",
     "confidence": "medium",
-    "evidence": "Biển P.131a kèm biển phụ xanh nằm ở góc xa-phải của ngã tư đèn lớn (f560-700, nhìn từ xa phía bên kia nút giao), cùng phía làn xe sau khi qua nút giao. sign_frame 582 là lần thấy từ xa; xe còn phải qua nút giao rồi mới tới biển."
+    "evidence": "sign governs another lane than the ego lane (pass review)",
+    "source": "human-review-nhan (2026-11-27)"
    },
    "end": {
     "clip": "MOVI1595",
@@ -108,14 +113,21 @@
     "confidence": "low",
     "evidence": "Đoạn f900-1650 là đại lộ có dải phân cách sắt, chỉ có một chỗ trống bên phải ở cuối cầu (f1250-1300) có thể là đường nhánh nhưng không rõ; ngã tư rõ ràng đầu tiên có vạch qua đường và xe cắt ngang là ở f~1696 (cùng nút giao có cặp biển ở f1690-1750). Chưa loại trừ nút giao sớm hơn ở f~1280."
    },
-   "label_source": "sonnet-proposal (needs human check)"
+   "label_source": "sonnet-proposal (needs human check)",
+   "pass_frame_leave_image": 712,
+   "pass_source": "leave_image+28",
+   "applies_to_ego_road_model": {
+    "value": "yes",
+    "confidence": "medium",
+    "evidence": "Biển P.131a kèm biển phụ xanh nằm ở góc xa-phải của ngã tư đèn lớn (f560-700, nhìn từ xa phía bên kia nút giao), cùng phía làn xe sau khi qua nút giao. sign_frame 582 là lần thấy từ xa; xe còn phải qua nút giao rồi mới tới biển."
+   }
   },
   {
    "id": "m1",
    "sign": "P.131a",
    "sign_frame": 2310,
    "sign_frame_first_det": 2270,
-   "frame_start": 2322,
+   "frame_start": 2350,
    "start_before_clip": false,
    "frame_end": null,
    "end_open": true,
@@ -146,14 +158,16 @@
     "by": "sonnet-proposal-D",
     "decision": "keep",
     "reason": "added from q4_review (ego_road_missed) after viewing frames"
-   }
+   },
+   "pass_frame_leave_image": 2322,
+   "pass_source": "leave_image+28"
   },
   {
    "id": "m2",
    "sign": "P.131a",
    "sign_frame": 3390,
    "sign_frame_first_det": 3316,
-   "frame_start": 3412,
+   "frame_start": 3440,
    "start_before_clip": false,
    "frame_end": null,
    "end_open": true,
@@ -184,6 +198,15 @@
     "by": "sonnet-proposal-D",
     "decision": "keep",
     "reason": "added from q4_review (ego_road_missed) after viewing frames"
+   },
+   "pass_frame_leave_image": 3412,
+   "pass_source": "leave_image+28",
+   "human_check": {
+    "code_ok": "y",
+    "pass_ok": "n",
+    "end_ok": "y",
+    "applies_ok": "y",
+    "fix_note": ""
    }
   }
  ],

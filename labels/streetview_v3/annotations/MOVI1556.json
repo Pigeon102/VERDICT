@@ -35,13 +35,15 @@
     "evidence": "Biển P.102 gắn trên đầu dải phân cách cứng bên trái làn xe, đi kèm biển xanh hướng dẫn đi vòng bên phải; biển này chặn xe từ đường ngang/làn ngược chiều đi vào phần đường bên kia dải phân cách, không điều chỉnh xe đang đi thẳng trên làn của ta."
    },
    "pass_frame_confidence": "medium",
-   "label_source": "sonnet-proposal (needs human check)"
+   "label_source": "sonnet-proposal (needs human check)",
+   "pass_frame_leave_image": 1880,
+   "pass_source": "leave_image"
   },
   {
    "id": "n1",
    "sign": "P.127",
    "sign_frame": 1852,
-   "frame_start": 1868,
+   "frame_start": 1888,
    "start_before_clip": false,
    "frame_end": null,
    "end_open": true,
@@ -73,13 +75,15 @@
     "by": "claude-review-1 (2026-11-27)",
     "decision": "keep",
     "reason": "added by agent C"
-   }
+   },
+   "pass_frame_leave_image": 1868,
+   "pass_source": "human"
   },
   {
    "id": "n2",
    "sign": "P.130",
    "sign_frame": 1855,
-   "frame_start": 1868,
+   "frame_start": 1888,
    "start_before_clip": false,
    "frame_end": null,
    "end_open": true,
@@ -111,7 +115,9 @@
     "by": "claude-review-1 (2026-11-27)",
     "decision": "keep",
     "reason": "added by agent C; P.130 vs P.131a inferred"
-   }
+   },
+   "pass_frame_leave_image": 1868,
+   "pass_source": "human"
   }
  ],
  "events": []

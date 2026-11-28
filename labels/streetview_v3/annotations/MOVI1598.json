@@ -14,7 +14,7 @@
    "id": "r2",
    "sign": "P.131a",
    "sign_frame": 684,
-   "frame_start": 3340,
+   "frame_start": 3368,
    "start_before_clip": false,
    "frame_end": null,
    "end_open": true,
@@ -46,7 +46,9 @@
     "by": "claude-review-1 (2026-11-27)",
     "decision": "exclude",
     "reason": "out_of_scope_alley: sign inside a narrow alley, ego turns into a garage; alleys are future work"
-   }
+   },
+   "pass_frame_leave_image": 3340,
+   "pass_source": "leave_image+28"
   }
  ],
  "events": []

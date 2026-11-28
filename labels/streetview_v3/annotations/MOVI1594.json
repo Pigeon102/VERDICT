@@ -34,13 +34,15 @@
     "confidence": "high",
     "evidence": "Biển cấm đi ngược chiều kèm biển xanh hướng đi trên cột cam-trắng ở mũi dải phân cách (có rào sắt) bên trái, ngay sau ngã tư (f480-605); thuộc chiều ngược lại, không áp dụng cho làn xe đi thẳng."
    },
-   "label_source": "sonnet-proposal (needs human check)"
+   "label_source": "sonnet-proposal (needs human check)",
+   "pass_frame_leave_image": 592,
+   "pass_source": "leave_image"
   },
   {
    "id": "r2",
    "sign": "P.131a",
    "sign_frame": 384,
-   "frame_start": 566,
+   "frame_start": 594,
    "start_before_clip": false,
    "frame_end": 3244,
    "end_open": false,
@@ -75,14 +77,23 @@
      "readable": "partly",
      "note": "full frame f566 (earlier review); digits not certain"
     }
-   ]
+   ],
+   "pass_frame_leave_image": 566,
+   "pass_source": "leave_image+28",
+   "human_check": {
+    "code_ok": "y",
+    "pass_ok": "n",
+    "end_ok": "y",
+    "applies_ok": "y",
+    "fix_note": "thiếu biển"
+   }
   },
   {
    "id": "m1",
    "sign": "P.131a",
    "sign_frame": 3380,
    "sign_frame_first_det": 2178,
-   "frame_start": 3400,
+   "frame_start": 3428,
    "start_before_clip": false,
    "frame_end": null,
    "end_open": true,
@@ -113,7 +124,9 @@
     "by": "sonnet-proposal-D",
     "decision": "keep",
     "reason": "added from q4_review (ego_road_missed) after viewing frames"
-   }
+   },
+   "pass_frame_leave_image": 3400,
+   "pass_source": "leave_image+28"
   }
  ],
  "events": []

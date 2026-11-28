@@ -1,42 +1,44 @@
 {
-  "format": "verdict-annotations/2",
-  "ontology_version": "0.3",
-  "tool": "scripts/streetview_detect_draft.py (DRAFT - human review required)",
-  "video": {
-    "file": "MOVI1537.mp4",
-    "fps": 24.906,
-    "duration_s": 181.08,
-    "num_frames": 4510
-  },
-  "annotator": "sonnet-proposal-A",
-  "regulations": [
-    {
-      "id": "r1",
-      "sign": "P.102",
-      "sign_frame": 2340,
-      "frame_start": 2380,
-      "start_before_clip": false,
-      "frame_end": null,
-      "end_open": false,
-      "end_reason": null,
-      "supplements": [],
-      "lane_scope": [
-        "ALL"
-      ],
-      "vehicle_scope": [
-        "all"
-      ],
-      "note": "[streetview draft] detector 2 hits, first conf 0.36; đã xem crop: khớp | [proposal-A] Cột biển rời khung hình bên trái quanh f2378-2380 (biển đã ra khỏi mép trên từ f2342); sau giao lộ có vạch qua đường f2250.",
-      "sign_frame_first_det": 2340,
-      "end": null,
-      "applies_to_ego_road": {
-        "value": "no",
-        "confidence": "medium",
-        "evidence": "Biển P.102 gắn trên đầu dải phân cách cứng bên trái làn xe, đi kèm biển xanh hướng dẫn đi vòng bên phải; biển này chặn xe từ đường ngang/làn ngược chiều đi vào phần đường bên kia dải phân cách, không điều chỉnh xe đang đi thẳng trên làn của ta."
-      },
-      "pass_frame_confidence": "medium",
-      "label_source": "sonnet-proposal (needs human check)"
-    }
-  ],
-  "events": []
+ "format": "verdict-annotations/2",
+ "ontology_version": "0.3",
+ "tool": "scripts/streetview_detect_draft.py (DRAFT - human review required)",
+ "video": {
+  "file": "MOVI1537.mp4",
+  "fps": 24.906,
+  "duration_s": 181.08,
+  "num_frames": 4510
+ },
+ "annotator": "sonnet-proposal-A",
+ "regulations": [
+  {
+   "id": "r1",
+   "sign": "P.102",
+   "sign_frame": 2340,
+   "frame_start": 2380,
+   "start_before_clip": false,
+   "frame_end": null,
+   "end_open": false,
+   "end_reason": null,
+   "supplements": [],
+   "lane_scope": [
+    "ALL"
+   ],
+   "vehicle_scope": [
+    "all"
+   ],
+   "note": "[streetview draft] detector 2 hits, first conf 0.36; đã xem crop: khớp | [proposal-A] Cột biển rời khung hình bên trái quanh f2378-2380 (biển đã ra khỏi mép trên từ f2342); sau giao lộ có vạch qua đường f2250.",
+   "sign_frame_first_det": 2340,
+   "end": null,
+   "applies_to_ego_road": {
+    "value": "no",
+    "confidence": "medium",
+    "evidence": "Biển P.102 gắn trên đầu dải phân cách cứng bên trái làn xe, đi kèm biển xanh hướng dẫn đi vòng bên phải; biển này chặn xe từ đường ngang/làn ngược chiều đi vào phần đường bên kia dải phân cách, không điều chỉnh xe đang đi thẳng trên làn của ta."
+   },
+   "pass_frame_confidence": "medium",
+   "label_source": "sonnet-proposal (needs human check)",
+   "pass_frame_leave_image": 2380,
+   "pass_source": "leave_image"
+  }
+ ],
+ "events": []
 }

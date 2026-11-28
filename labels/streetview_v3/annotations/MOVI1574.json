@@ -34,13 +34,15 @@
     "confidence": "high",
     "evidence": "Biển cấm đi ngược chiều kèm biển xanh hướng đi trên cột ở mũi dải phân cách bên trái, ngay sau nút giao (f880-940); thuộc chiều ngược lại, không áp dụng cho làn xe đi thẳng. Hint cũ ghi unsure."
    },
-   "label_source": "sonnet-proposal (needs human check)"
+   "label_source": "sonnet-proposal (needs human check)",
+   "pass_frame_leave_image": 965,
+   "pass_source": "leave_image"
   },
   {
    "id": "m1",
    "sign": "P.131a",
    "sign_frame": 2616,
-   "frame_start": 2640,
+   "frame_start": 2666,
    "start_before_clip": false,
    "frame_end": null,
    "end_open": true,
@@ -72,7 +74,9 @@
     "by": "sonnet-proposal-D",
     "decision": "keep",
     "reason": "added by agent D from q4_review group; checked against stills"
-   }
+   },
+   "pass_frame_leave_image": 2640,
+   "pass_source": "human"
   }
  ],
  "events": []

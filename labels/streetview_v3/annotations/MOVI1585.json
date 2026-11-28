@@ -14,7 +14,7 @@
    "id": "r2",
    "sign": "P.131a",
    "sign_frame": 672,
-   "frame_start": 700,
+   "frame_start": 747,
    "start_before_clip": false,
    "frame_end": 1255,
    "end_open": false,
@@ -49,14 +49,16 @@
      "readable": "no",
      "note": "agent B crop at sign_frame"
     }
-   ]
+   ],
+   "pass_frame_leave_image": 700,
+   "pass_source": "human"
   },
   {
    "id": "m1",
    "sign": "P.131a",
    "sign_frame": 1410,
    "sign_frame_first_det": 1368,
-   "frame_start": 1432,
+   "frame_start": 1460,
    "start_before_clip": false,
    "frame_end": null,
    "end_open": true,
@@ -87,14 +89,16 @@
     "by": "sonnet-proposal-D",
     "decision": "keep",
     "reason": "added from q4_review (ego_road_missed) after viewing frames"
-   }
+   },
+   "pass_frame_leave_image": 1432,
+   "pass_source": "human"
   },
   {
    "id": "m2",
    "sign": "P.131a",
    "sign_frame": 1880,
    "sign_frame_first_det": 1844,
-   "frame_start": 1895,
+   "frame_start": 1930,
    "start_before_clip": false,
    "frame_end": null,
    "end_open": true,
@@ -125,14 +129,16 @@
     "by": "sonnet-proposal-D",
     "decision": "keep",
     "reason": "added from q4_review (ego_road_missed) after viewing frames"
-   }
+   },
+   "pass_frame_leave_image": 1895,
+   "pass_source": "human"
   },
   {
    "id": "m3",
    "sign": "P.131a",
    "sign_frame": 2296,
    "sign_frame_first_det": 2228,
-   "frame_start": 2325,
+   "frame_start": 2366,
    "start_before_clip": false,
    "frame_end": null,
    "end_open": true,
@@ -163,14 +169,16 @@
     "by": "sonnet-proposal-D",
     "decision": "keep",
     "reason": "added from q4_review (ego_road_missed) after viewing frames"
-   }
+   },
+   "pass_frame_leave_image": 2325,
+   "pass_source": "human"
   },
   {
    "id": "m4",
    "sign": "P.131a",
    "sign_frame": 3256,
    "sign_frame_first_det": 3254,
-   "frame_start": 3268,
+   "frame_start": 3296,
    "start_before_clip": false,
    "frame_end": null,
    "end_open": false,
@@ -184,9 +192,10 @@
     "all"
    ],
    "applies_to_ego_road": {
-    "value": "no",
-    "confidence": "low",
-    "evidence": "Small blue red-ring disc with slash on a pole at the far-LEFT corner of the junction at f3230-3268, facing the approach road; the ego turns right into the cross street at f~3254-3340 (shop MAT KINH TAN BINH passes on the left), so the sign governs the road ahead that the ego leaves. Low-res, orientation not certain."
+    "value": "unsure",
+    "confidence": "medium",
+    "evidence": "reviewer disagrees with 'no' (checklist applies_ok = n)",
+    "source": "human-review-nhan (2026-11-27)"
    },
    "pass_frame_confidence": "low",
    "note": "[D2] not_ego_road case, agreed after viewing f3200-3340. Low confidence on both sign orientation and code.",
@@ -195,6 +204,20 @@
     "by": "sonnet-proposal-D",
     "decision": "keep",
     "reason": "added from q4_review (not_ego_road / negative) after viewing frames"
+   },
+   "pass_frame_leave_image": 3268,
+   "pass_source": "leave_image+28",
+   "applies_to_ego_road_model": {
+    "value": "no",
+    "confidence": "low",
+    "evidence": "Small blue red-ring disc with slash on a pole at the far-LEFT corner of the junction at f3230-3268, facing the approach road; the ego turns right into the cross street at f~3254-3340 (shop MAT KINH TAN BINH passes on the left), so the sign governs the road ahead that the ego leaves. Low-res, orientation not certain."
+   },
+   "human_check": {
+    "code_ok": "y",
+    "pass_ok": "n",
+    "end_ok": "?",
+    "applies_ok": "n",
+    "fix_note": ""
    }
   }
  ],

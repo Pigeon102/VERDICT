@@ -34,13 +34,15 @@
     "confidence": "high",
     "evidence": "Biển cấm đi ngược chiều kèm biển xanh hướng đi trên cột cam-trắng ở mũi dải phân cách bên trái, sau ngã tư có vạch qua đường (f1240-1300); thuộc chiều ngược lại, không áp dụng cho làn xe đi thẳng."
    },
-   "label_source": "sonnet-proposal (needs human check)"
+   "label_source": "sonnet-proposal (needs human check)",
+   "pass_frame_leave_image": 1312,
+   "pass_source": "leave_image"
   },
   {
    "id": "r3",
    "sign": "P.131a",
    "sign_frame": 3414,
-   "frame_start": 3456,
+   "frame_start": 3484,
    "start_before_clip": false,
    "frame_end": 3725,
    "end_open": false,
@@ -67,14 +69,16 @@
     "confidence": "medium",
     "evidence": "Ngã tư đèn tín hiệu lớn: vạch dừng ngang ngay dưới đầu xe ở f3720-3734, vạch qua đường f3748-3776, đường cắt ngang rộng nhìn thấy f3790-3874 (hint cũ ghi 3764). Biển cấm đỗ có chữ 'LUG' ở f3636 là biển khác nằm sát lề phải, không tính."
    },
-   "label_source": "sonnet-proposal (needs human check)"
+   "label_source": "sonnet-proposal (needs human check)",
+   "pass_frame_leave_image": 3456,
+   "pass_source": "leave_image+28"
   },
   {
    "id": "m1",
    "sign": "P.131a",
    "sign_frame": 1386,
    "sign_frame_first_det": 1362,
-   "frame_start": 1400,
+   "frame_start": 1428,
    "start_before_clip": false,
    "frame_end": null,
    "end_open": true,
@@ -105,14 +109,16 @@
     "by": "sonnet-proposal-D",
     "decision": "keep",
     "reason": "added from q4_review (ego_road_missed) after viewing frames"
-   }
+   },
+   "pass_frame_leave_image": 1400,
+   "pass_source": "leave_image+28"
   },
   {
    "id": "m2",
    "sign": "P.131a",
    "sign_frame": 4300,
    "sign_frame_first_det": 4200,
-   "frame_start": 4320,
+   "frame_start": 4348,
    "start_before_clip": false,
    "frame_end": null,
    "end_open": true,
@@ -143,6 +149,15 @@
     "by": "sonnet-proposal-D",
     "decision": "keep",
     "reason": "added from q4_review (ego_road_missed) after viewing frames"
+   },
+   "pass_frame_leave_image": 4320,
+   "pass_source": "leave_image+28",
+   "human_check": {
+    "code_ok": "y",
+    "pass_ok": "n",
+    "end_ok": "y",
+    "applies_ok": "y",
+    "fix_note": ""
    }
   }
  ],

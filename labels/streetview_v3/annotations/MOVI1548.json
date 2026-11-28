@@ -14,7 +14,7 @@
    "id": "r1",
    "sign": "P.127",
    "sign_frame": 2298,
-   "frame_start": 2395,
+   "frame_start": 2423,
    "start_before_clip": false,
    "frame_end": null,
    "end_open": true,
@@ -36,18 +36,26 @@
     "evidence": "Giao lộ lớn dưới cầu vượt (có vạch dừng, vạch qua đường, cột nón hướng dẫn) bắt đầu khoảng f2870; hai gợi ý cũ 2898/2923/2915 là giữa giao lộ nên lùi về lúc xe vào vùng giao lộ. Khoảng f1925-2870 không thấy giao lộ khác (chỗ hở dải phân cách ở f2300 chỉ là lối quay đầu)."
    },
    "applies_to_ego_road": {
+    "value": "no",
+    "confidence": "medium",
+    "evidence": "sign governs another lane than the ego lane (pass review)",
+    "source": "human-review-nhan (2026-11-27)"
+   },
+   "pass_frame_confidence": "medium",
+   "label_source": "sonnet-proposal (needs human check)",
+   "pass_frame_leave_image": 2395,
+   "pass_source": "leave_image+28",
+   "applies_to_ego_road_model": {
     "value": "yes",
     "confidence": "medium",
     "evidence": "Biển P.127 (xếp trên biển cấm đỗ/dừng) gắn trên cột đầu dải phân cách bên trái, quay mặt về phía xe tới; không có biển phụ cho loại xe khác."
-   },
-   "pass_frame_confidence": "medium",
-   "label_source": "sonnet-proposal (needs human check)"
+   }
   },
   {
    "id": "r2",
    "sign": "P.130",
    "sign_frame": 1890,
-   "frame_start": 1925,
+   "frame_start": 1953,
    "start_before_clip": false,
    "frame_end": null,
    "end_open": true,
@@ -69,9 +77,10 @@
     "evidence": "Giao lộ lớn dưới cầu vượt (có vạch dừng, vạch qua đường, cột nón hướng dẫn) bắt đầu khoảng f2870; hai gợi ý cũ 2898/2923/2915 là giữa giao lộ nên lùi về lúc xe vào vùng giao lộ. Khoảng f1925-2870 không thấy giao lộ khác (chỗ hở dải phân cách ở f2300 chỉ là lối quay đầu)."
    },
    "applies_to_ego_road": {
-    "value": "yes",
+    "value": "no",
     "confidence": "medium",
-    "evidence": "Biển P.130 gắn trên cột ở đầu đảo/dải phân cách bên trái ngay sau giao lộ f1700-1800, quay mặt về phía xe tới trên chiều của ta, kèm biển chỉ đường xanh."
+    "evidence": "sign governs another lane than the ego lane (pass review)",
+    "source": "human-review-nhan (2026-11-27)"
    },
    "pass_frame_confidence": "medium",
    "label_source": "sonnet-proposal (needs human check)",
@@ -82,13 +91,20 @@
      "readable": "no",
      "note": "agent B crop at sign_frame"
     }
-   ]
+   ],
+   "pass_frame_leave_image": 1925,
+   "pass_source": "leave_image+28",
+   "applies_to_ego_road_model": {
+    "value": "yes",
+    "confidence": "medium",
+    "evidence": "Biển P.130 gắn trên cột ở đầu đảo/dải phân cách bên trái ngay sau giao lộ f1700-1800, quay mặt về phía xe tới trên chiều của ta, kèm biển chỉ đường xanh."
+   }
   },
   {
    "id": "r3",
    "sign": "P.131a",
    "sign_frame": 192,
-   "frame_start": 198,
+   "frame_start": 192,
    "start_before_clip": false,
    "frame_end": null,
    "end_open": true,
@@ -115,13 +131,15 @@
     "evidence": "Biển P.131a (tròn đỏ-xanh có vạch chéo) gắn trên cột đỏ ở mép phải, ngay góc giao lộ ta đang đi qua, quay mặt về phía xe tới; hiệu lực tính từ vị trí biển trên đường ta đi thẳng."
    },
    "pass_frame_confidence": "medium",
-   "label_source": "sonnet-proposal (needs human check)"
+   "label_source": "sonnet-proposal (needs human check)",
+   "pass_frame_leave_image": 198,
+   "pass_source": "human"
   },
   {
    "id": "m1",
    "sign": "P.131a",
    "sign_frame": 3468,
-   "frame_start": 3482,
+   "frame_start": 3512,
    "start_before_clip": false,
    "frame_end": null,
    "end_open": true,
@@ -153,13 +171,15 @@
     "by": "sonnet-proposal-D",
     "decision": "keep",
     "reason": "added by agent D from q4_review group; checked against stills"
-   }
+   },
+   "pass_frame_leave_image": 3482,
+   "pass_source": "human"
   },
   {
    "id": "m2",
    "sign": "P.131a",
    "sign_frame": 3700,
-   "frame_start": 3722,
+   "frame_start": 3747,
    "start_before_clip": false,
    "frame_end": null,
    "end_open": true,
@@ -191,7 +211,9 @@
     "by": "sonnet-proposal-D",
     "decision": "keep",
     "reason": "added by agent D from q4_review group; checked against stills"
-   }
+   },
+   "pass_frame_leave_image": 3722,
+   "pass_source": "human"
   }
  ],
  "events": []

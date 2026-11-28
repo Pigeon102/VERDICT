@@ -14,7 +14,7 @@
    "id": "r1",
    "sign": "P.127",
    "sign_frame": 504,
-   "frame_start": 515,
+   "frame_start": 629,
    "start_before_clip": false,
    "frame_end": null,
    "end_open": true,
@@ -65,7 +65,20 @@
      "readable": "yes",
      "note": "agent B crop at sign_frame"
     }
-   ]
+   ],
+   "pass_frame_leave_image": 515,
+   "pass_source": "human",
+   "end_disputed": {
+    "by": "human-review-nhan (2026-11-27)",
+    "note": "lane-specific gantry (3 panels over 2 lanes?); end marked n"
+   },
+   "human_check": {
+    "code_ok": "y",
+    "pass_ok": "n",
+    "end_ok": "n",
+    "applies_ok": "y",
+    "fix_note": "k chia biển theo làn, 3 biển 2 lane?"
+   }
   },
   {
    "id": "r2",
@@ -106,13 +119,15 @@
      "readable": "no",
      "note": "agent B crop at sign_frame"
     }
-   ]
+   ],
+   "pass_frame_leave_image": 175,
+   "pass_source": "human"
   },
   {
    "id": "r3",
    "sign": "P.130",
    "sign_frame": 468,
-   "frame_start": 490,
+   "frame_start": 495,
    "start_before_clip": false,
    "frame_end": null,
    "end_open": true,
@@ -158,7 +173,20 @@
      "readable": "no",
      "note": "agent B crop at sign_frame"
     }
-   ]
+   ],
+   "pass_frame_leave_image": 490,
+   "pass_source": "human",
+   "end_disputed": {
+    "by": "human-review-nhan (2026-11-27)",
+    "note": "end marked n"
+   },
+   "human_check": {
+    "code_ok": "y",
+    "pass_ok": "n",
+    "end_ok": "n",
+    "applies_ok": "y",
+    "fix_note": "k chia biển theo làn, 3 biển 2 lane?"
+   }
   }
  ],
  "events": []

@@ -34,13 +34,15 @@
     "confidence": "high",
     "evidence": "Biển cấm đi ngược chiều kèm biển xanh hướng đi, gắn trên cột ở mũi dải phân cách bên trái ngay sau nút giao (f742-770); thuộc về đường/chiều ngược lại, không áp dụng cho xe đi thẳng."
    },
-   "label_source": "sonnet-proposal (needs human check)"
+   "label_source": "sonnet-proposal (needs human check)",
+   "pass_frame_leave_image": 780,
+   "pass_source": "leave_image"
   },
   {
    "id": "r3",
    "sign": "P.131a",
    "sign_frame": 750,
-   "frame_start": 758,
+   "frame_start": 783,
    "start_before_clip": false,
    "frame_end": 1135,
    "end_open": false,
@@ -67,13 +69,15 @@
     "confidence": "medium",
     "evidence": "Chỗ mở dải phân cách có đường ngang bên trái và vạch qua đường cắt ngang đường mình (f1120-1145), có thể là đường nhánh thật; vạch dừng ~f1130. Giao lộ đèn tín hiệu tiếp theo ở f~1480 (cổng giàn) nằm sau đó. Không chắc chắn 100% đường ngang là đường công cộng."
    },
-   "label_source": "sonnet-proposal (needs human check)"
+   "label_source": "sonnet-proposal (needs human check)",
+   "pass_frame_leave_image": 758,
+   "pass_source": "human"
   },
   {
    "id": "m1",
    "sign": "P.131a",
    "sign_frame": 1380,
-   "frame_start": 1395,
+   "frame_start": 1415,
    "start_before_clip": false,
    "frame_end": null,
    "end_open": true,
@@ -105,13 +109,15 @@
     "by": "sonnet-proposal-D",
     "decision": "keep",
     "reason": "added by agent D from q4_review group; checked against stills"
-   }
+   },
+   "pass_frame_leave_image": 1395,
+   "pass_source": "human"
   },
   {
    "id": "m2",
    "sign": "P.130",
    "sign_frame": 2020,
-   "frame_start": 2048,
+   "frame_start": 2075,
    "start_before_clip": false,
    "frame_end": null,
    "end_open": true,
@@ -143,13 +149,15 @@
     "by": "sonnet-proposal-D",
     "decision": "keep",
     "reason": "added by agent D from q4_review group; checked against stills"
-   }
+   },
+   "pass_frame_leave_image": 2048,
+   "pass_source": "human"
   },
   {
    "id": "m3",
    "sign": "P.130",
    "sign_frame": 3340,
-   "frame_start": 3365,
+   "frame_start": 3460,
    "start_before_clip": false,
    "frame_end": null,
    "end_open": true,
@@ -181,7 +189,9 @@
     "by": "sonnet-proposal-D",
     "decision": "keep",
     "reason": "added by agent D from q4_review group; checked against stills"
-   }
+   },
+   "pass_frame_leave_image": 3365,
+   "pass_source": "human"
   }
  ],
  "events": []

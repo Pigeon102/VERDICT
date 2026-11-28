@@ -14,7 +14,7 @@
    "id": "r1",
    "sign": "P.131a",
    "sign_frame": 0,
-   "frame_start": 340,
+   "frame_start": 365,
    "start_before_clip": false,
    "frame_end": 745,
    "end_open": false,
@@ -46,13 +46,15 @@
     "decision": "merged",
     "reason": "same physical sign as r2 (same pole, same pass and end)",
     "into": "r2"
-   }
+   },
+   "pass_frame_leave_image": 340,
+   "pass_source": "human"
   },
   {
    "id": "r2",
    "sign": "P.131a",
    "sign_frame": 282,
-   "frame_start": 340,
+   "frame_start": 368,
    "start_before_clip": false,
    "frame_end": 745,
    "end_open": false,
@@ -95,14 +97,16 @@
      "readable": "no",
      "note": "agent B crop at sign_frame"
     }
-   ]
+   ],
+   "pass_frame_leave_image": 340,
+   "pass_source": "leave_image+28"
   },
   {
    "id": "m1",
    "sign": "P.131a",
    "sign_frame": 1950,
    "sign_frame_first_det": 1916,
-   "frame_start": 1975,
+   "frame_start": 2003,
    "start_before_clip": false,
    "frame_end": null,
    "end_open": true,
@@ -133,14 +137,16 @@
     "by": "sonnet-proposal-D",
     "decision": "keep",
     "reason": "added from q4_review (ego_road_missed) after viewing frames"
-   }
+   },
+   "pass_frame_leave_image": 1975,
+   "pass_source": "leave_image+28"
   },
   {
    "id": "m2",
    "sign": "P.131a",
    "sign_frame": 3130,
    "sign_frame_first_det": 3050,
-   "frame_start": 3165,
+   "frame_start": 3193,
    "start_before_clip": false,
    "frame_end": null,
    "end_open": false,
@@ -154,9 +160,10 @@
     "all"
    ],
    "applies_to_ego_road": {
-    "value": "no",
+    "value": "unsure",
     "confidence": "medium",
-    "evidence": "Pole at the far corner of the signalised junction (f3060-3150) with a P.106/P.131a-type disc over a plate and a blue lane board, facing the approach road. Between f3060 and f3180 the ego TURNS RIGHT at this junction (camera yaws ~60 degrees, f3165 looks along a wall with a crosswalk on the left), so the sign governs the road ahead that the ego leaves, not the road it ends up on."
+    "evidence": "sign for the straight lane, ego turns right; reviewer marked applies_ok = n",
+    "source": "human-review-nhan (2026-11-27)"
    },
    "pass_frame_confidence": "low",
    "note": "[D2] review group 1588_d (ego_road_missed, 'ego continues straight') does not match the video: the ego turns right here. Added as 'no' (same pattern as the not_ego_road negatives). Please re-check the turn at f3100-3180.",
@@ -165,6 +172,20 @@
     "by": "sonnet-proposal-D",
     "decision": "keep",
     "reason": "added from q4_review (not_ego_road / negative) after viewing frames"
+   },
+   "pass_frame_leave_image": 3165,
+   "pass_source": "leave_image+28",
+   "applies_to_ego_road_model": {
+    "value": "no",
+    "confidence": "medium",
+    "evidence": "Pole at the far corner of the signalised junction (f3060-3150) with a P.106/P.131a-type disc over a plate and a blue lane board, facing the approach road. Between f3060 and f3180 the ego TURNS RIGHT at this junction (camera yaws ~60 degrees, f3165 looks along a wall with a crosswalk on the left), so the sign governs the road ahead that the ego leaves, not the road it ends up on."
+   },
+   "human_check": {
+    "code_ok": "y",
+    "pass_ok": "n",
+    "end_ok": "?",
+    "applies_ok": "n",
+    "fix_note": "biển cho làn đi thẳng nhưng mình rẽ phải"
    }
   }
  ],

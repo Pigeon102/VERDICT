@@ -14,7 +14,7 @@
    "id": "r1",
    "sign": "P.131a",
    "sign_frame": 1284,
-   "frame_start": 1332,
+   "frame_start": 1349,
    "start_before_clip": false,
    "frame_end": 1580,
    "end_open": false,
@@ -49,7 +49,9 @@
      "readable": "no",
      "note": "agent B crop at sign_frame"
     }
-   ]
+   ],
+   "pass_frame_leave_image": 1332,
+   "pass_source": "human"
   }
  ],
  "events": []

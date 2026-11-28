@@ -4,17 +4,34 @@
 - **Nguồn nhãn:**
   - Lượt 1: 2 agent Sonnet đề xuất, thêm 1 agent bổ sung biển bị sót; Claude duyệt.
   - Lượt 2: chạy detector E1 trên cả drive, xem các track không khớp nhãn nào, rồi 2 agent gán bổ sung các vùng bị sót (id `m*`, `label_source` = `sonnet-proposal-D`).
-  - **Chưa có người duyệt.**
+  - Lượt 3: Nhân duyệt 31 mục checklist và frame đi ngang biển của 90 vùng (xem bên dưới).
 - **Biên bản duyệt:** [REVIEW_DONE.md](REVIEW_DONE.md). Mỗi quyết định gộp, loại hoặc sửa nằm trong trường `review` của quy định tương ứng.
 - **Biển phụ quan sát được:** ghi trong trường `supplements_observed`. Ở 720p phần lớn không đọc được chữ.
 - **Code đọc nhãn:** `verdict.eval.streetview` (`load_labels`, `gold_rows`, `excluded`). Cấu hình chuỗi ở `configs/datasets/streetview.yaml`.
 
 | Nội dung | Số lượng |
 | --- | --- |
-| Vùng làm đáp án | 85: P.131a 52, P.130 27, P.127 6 |
-| Biển không có vùng | 33: 29 P.102 (`road_entry`) và 4 biển áp cho đường khác (`not_ego_road`) |
-| Không chắc | 2 (MOVI1576 m3, MOVI1597 m3), không chấm điểm |
-| Đã gộp hoặc loại | 7 |
+| Vùng làm đáp án | 80: P.131a 50, P.130 25, P.127 5 |
+| Biển không có vùng | 34: 28 P.102 (`road_entry`) và 6 biển áp cho đường hoặc làn khác (`not_ego_road`) |
+| Không chắc | 5, không chấm điểm |
+| Đã gộp hoặc loại | 10 |
+
+Số liệu trên tính **sau khi Nhân duyệt** (27/11, [REVIEW_NHAN.md](REVIEW_NHAN.md)). Kết quả duyệt đã đưa vào JSON bằng `scripts/streetview_apply_human_review.py`:
+
+- **`frame_start`** là frame xe đi ngang chân cột biển (định nghĩa của Nhân):
+  - 69 vùng dùng frame Nhân chọn (`pass_source: human`);
+  - các vùng còn lại lấy lúc biển ra khỏi ảnh cộng 28 frame;
+  - giá trị cũ giữ ở `pass_frame_leave_image`.
+- **Độ đồng thuận nhãn model với người** trên 31 mục checklist:
+
+| Hạng mục | Đúng / số mục quyết được |
+| --- | --- |
+| Mã biển | 30/30 |
+| Áp / không áp cho đường mình | 27/30 |
+| Điểm kết thúc | 16/20 |
+
+  Frame đi ngang biển lệch có hệ thống, trung vị khoảng 27 frame, do khác định nghĩa nên đã chuyển sang dùng định nghĩa của Nhân.
+- **4 điểm kết thúc Nhân đánh `n` nhưng chưa ghi giá trị đúng** được đánh dấu `end_disputed`. Khi chấm điểm, báo cáo cả hai bản: có và không có các vùng này.
 
 ## Việc cần người làm: duyệt 31 mục
 
