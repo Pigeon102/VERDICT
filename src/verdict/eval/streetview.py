@@ -81,12 +81,13 @@ def _value(x: Any) -> Any:
     return x.get("value", x.get("applies_to_ego_road")) if isinstance(x, dict) else x
 
 
-def load_labels(label_dir: str, index: Mapping[str, ClipPos], zone_kind: Mapping[str, str]) -> List[Dict[str, Any]]:
+def load_labels(label_dir: str, index: Mapping[str, ClipPos], zone_kind: Mapping[str, str],
+                pattern: str = "MOVI*.json") -> List[Dict[str, Any]]:
     """Regulations from verdict-annotations/2 files (v2 or the v3 proposal fields), on the chain time axis.
 
     zone_kind: sign code -> ontology extent kind ("segment", "road_entry", ...)."""
     out = []
-    for f in sorted(glob.glob(os.path.join(label_dir, "MOVI*.json"))):
+    for f in sorted(glob.glob(os.path.join(label_dir, pattern))):
         clip = os.path.basename(f)[:-5]
         if clip not in index:
             continue

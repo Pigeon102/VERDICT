@@ -1,0 +1,54 @@
+# RoadBuddy public-test clips with zone labels (data/subset_for_test_v2, Sonnet proposals v2): TRAIN ONLY (CC-BY-NC).
+# Each 4-12 s clip is its own chain. Videos: data/roadbuddy24/videos/<clip>.mp4, labels: data/roadbuddy24/labels/<clip>.json
+video_dirs:
+  - data/roadbuddy24/videos
+chains:
+  rbv_test_01f7c7ec_1000_clip_006_0040_0050_Y: [rbv_test_01f7c7ec_1000_clip_006_0040_0050_Y]
+  rbv_test_0577aea9_865_clip_021_0161_0166_Y: [rbv_test_0577aea9_865_clip_021_0161_0166_Y]
+  rbv_test_175ba98d_1000_clip_002_0008_0018_Y: [rbv_test_175ba98d_1000_clip_002_0008_0018_Y]
+  rbv_test_18c8a616_792_clip_002_0009_0015_N: [rbv_test_18c8a616_792_clip_002_0009_0015_N]
+  rbv_test_1bb43332_1000_clip_005_0027_0036_Y: [rbv_test_1bb43332_1000_clip_005_0027_0036_Y]
+  rbv_test_1f15c7b6_1000_clip_002_0010_0015_Y: [rbv_test_1f15c7b6_1000_clip_002_0010_0015_Y]
+  rbv_test_20500494_1000_clip_001_0000_0010_Y: [rbv_test_20500494_1000_clip_001_0000_0010_Y]
+  rbv_test_2c55aef7_900_clip_016_0108_0114_Y: [rbv_test_2c55aef7_900_clip_016_0108_0114_Y]
+  rbv_test_341c6494_1000_clip_005_0028_0035_Y: [rbv_test_341c6494_1000_clip_005_0028_0035_Y]
+  rbv_test_4169b9fc_917_clip_005_0037_0044_Y: [rbv_test_4169b9fc_917_clip_005_0037_0044_Y]
+  rbv_test_44790612_820_clip_004_0021_0027_Y: [rbv_test_44790612_820_clip_004_0021_0027_Y]
+  rbv_test_508ebad7_789_clip_010_0073_0083_Y: [rbv_test_508ebad7_789_clip_010_0073_0083_Y]
+  rbv_test_53ac2ab9_792_clip_003_0013_0022_N: [rbv_test_53ac2ab9_792_clip_003_0013_0022_N]
+  rbv_test_54aebd1b_1000_clip_004_0021_0027_Y: [rbv_test_54aebd1b_1000_clip_004_0021_0027_Y]
+  rbv_test_56ea57b3_961_clip_004_0017_0026_Y: [rbv_test_56ea57b3_961_clip_004_0017_0026_Y]
+  rbv_test_5913f9d3_1000_clip_004_0019_0028_Y: [rbv_test_5913f9d3_1000_clip_004_0019_0028_Y]
+  rbv_test_60e7a113_1000_clip_005_0032_0042_Y: [rbv_test_60e7a113_1000_clip_005_0032_0042_Y]
+  rbv_test_6160a6b4_792_clip_003_0014_0022_N: [rbv_test_6160a6b4_792_clip_003_0014_0022_N]
+  rbv_test_68586eba_944_clip_020_0145_0153_Y: [rbv_test_68586eba_944_clip_020_0145_0153_Y]
+  rbv_test_688c7015_865_clip_013_0102_0111_Y: [rbv_test_688c7015_865_clip_013_0102_0111_Y]
+  rbv_test_6f92f25e_792_clip_008_0042_0051_N: [rbv_test_6f92f25e_792_clip_008_0042_0051_N]
+  rbv_test_7129cec7_865_clip_006_0047_0056_Y: [rbv_test_7129cec7_865_clip_006_0047_0056_Y]
+  rbv_test_81e0d489_917_clip_007_0054_0064_Y: [rbv_test_81e0d489_917_clip_007_0054_0064_Y]
+  rbv_test_9e8fc965_792_clip_008_0048_0060_N: [rbv_test_9e8fc965_792_clip_008_0048_0060_N]
+chain_end:
+  rbv_test_01f7c7ec_1000_clip_006_0040_0050_Y: open
+  rbv_test_0577aea9_865_clip_021_0161_0166_Y: open
+  rbv_test_175ba98d_1000_clip_002_0008_0018_Y: open
+  rbv_test_18c8a616_792_clip_002_0009_0015_N: open
+  rbv_test_1bb43332_1000_clip_005_0027_0036_Y: open
+  rbv_test_1f15c7b6_1000_clip_002_0010_0015_Y: open
+  rbv_test_20500494_1000_clip_001_0000_0010_Y: open
+  rbv_test_2c55aef7_900_clip_016_0108_0114_Y: open
+  rbv_test_341c6494_1000_clip_005_0028_0035_Y: open
+  rbv_test_4169b9fc_917_clip_005_0037_0044_Y: open
+  rbv_test_44790612_820_clip_004_0021_0027_Y: open
+  rbv_test_508ebad7_789_clip_010_0073_0083_Y: open
+  rbv_test_53ac2ab9_792_clip_003_0013_0022_N: open
+  rbv_test_54aebd1b_1000_clip_004_0021_0027_Y: open
+  rbv_test_56ea57b3_961_clip_004_0017_0026_Y: open
+  rbv_test_5913f9d3_1000_clip_004_0019_0028_Y: open
+  rbv_test_60e7a113_1000_clip_005_0032_0042_Y: open
+  rbv_test_6160a6b4_792_clip_003_0014_0022_N: open
+  rbv_test_68586eba_944_clip_020_0145_0153_Y: open
+  rbv_test_688c7015_865_clip_013_0102_0111_Y: open
+  rbv_test_6f92f25e_792_clip_008_0042_0051_N: open
+  rbv_test_7129cec7_865_clip_006_0047_0056_Y: open
+  rbv_test_81e0d489_917_clip_007_0054_0064_Y: open
+  rbv_test_9e8fc965_792_clip_008_0048_0060_N: open

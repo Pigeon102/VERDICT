@@ -216,6 +216,7 @@ flowchart LR
     n_verdict_schemas_packet[packet]
   end
   subgraph n_pkg_sv[sv]
+    n_verdict_sv_data[data]
     n_verdict_sv_evidence[evidence]
     n_verdict_sv_forms[forms]
     n_verdict_sv_hub[hub]
@@ -340,6 +341,7 @@ flowchart LR
 | `verdict.schemas.io` | [io.py](../src/verdict/schemas/io.py) | Data contracts for perception-stage outputs. | `to_dict`, `from_dict`, `BBox`, `Detection`, `Track`, `SignGroup`, `OcrResult`, `EgoState`, `Event` | — | `events.collect`, `events.intersection`, `geometry.ego_s`, `geometry.sign_position`, `perception.detect_track`, `perception.grouping`, `perception.ocr`, `perception.prelabel`, `perception.supp_candidates`, `pipeline.execute`, `scene.graph`, `utils.jsonl` |
 | `verdict.schemas.ir` | [ir.py](../src/verdict/schemas/ir.py) | Regulatory IR: the structured output of the MLLM parser. | `IRFormatError`, `RegulatoryIR` | — | `experiments.x3_mllm`, `mllm.confidence`, `mllm.parse`, `pipeline.execute`, `reasoning.facts`, `validator.validate` |
 | `verdict.schemas.packet` | [packet.py](../src/verdict/schemas/packet.py) | Scene Observation Graph and the evidence packet given to the MLLM. | `SceneObservationGraph`, `EvidencePacket` | — | `experiments.x3_mllm`, `mllm.prompts`, `packet.builder`, `pipeline.execute`, `reasoning.facts`, `scene.graph`, `validator.validate` |
+| `verdict.sv.data` | [data.py](../src/verdict/sv/data.py) | Dataset access shared by the streetview experiments: chain index for any dataset config. | `index_for` | — | — |
 | `verdict.sv.evidence` | [evidence.py](../src/verdict/sv/evidence.py) | Perception evidence for the streetview experiments (experiments/verdict/PLAN.md §4-§5). | `sign_events`, `junction_candidates`, `candidates_after`, `best_frames` | — | — |
 | `verdict.sv.forms` | [forms.py](../src/verdict/sv/forms.py) | Target forms from the gold labels, for training the VLM channels (LoRA text control and latent hub, PLAN.md §6 #3). | `match_event`, `gold_form` | `eval.verdict_metrics` | — |
 | `verdict.sv.hub` | [hub.py](../src/verdict/sv/hub.py) | Latent hub v2 (experiments/verdict/LATENT_HUB_RESEARCH.md): perception experts -> soft tokens for the VLM. | `n_tokens`, `ExpertEncoder`, `Hub`, `Injector`, `serialise` | — | — |

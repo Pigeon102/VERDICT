@@ -27,8 +27,12 @@ def main():
     ap.add_argument("--fps", type=float, default=2.0)
     ap.add_argument("--out", default="results/verdict/frames_2fps")
     ap.add_argument("--width", type=int, default=640)
+    ap.add_argument("--dataset", default="streetview", help="name in verdict.sv.data.DATASETS")
     a = ap.parse_args()
-    cfg, (idx, _) = B._index()
+    from verdict.sv.data import DATASETS, index_for
+    cfg, idx, _ = index_for(a.dataset)
+    if a.dataset != "streetview" and a.out == "results/verdict/frames_2fps":
+        a.out = DATASETS[a.dataset]["frames"]
     os.makedirs(a.out, exist_ok=True)
     index_f = os.path.join(a.out, "index.json")
     index = json.load(open(index_f)) if os.path.exists(index_f) else {}

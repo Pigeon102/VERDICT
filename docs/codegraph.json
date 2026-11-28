@@ -696,6 +696,16 @@
     "verdict.validator.validate"
    ]
   },
+  "verdict.sv.data": {
+   "path": "src/verdict/sv/data.py",
+   "kind": "module",
+   "summary": "Dataset access shared by the streetview experiments: chain index for any dataset config.",
+   "imports": [],
+   "defines": [
+    "index_for"
+   ],
+   "imported_by": []
+  },
   "verdict.sv.evidence": {
    "path": "src/verdict/sv/evidence.py",
    "kind": "module",

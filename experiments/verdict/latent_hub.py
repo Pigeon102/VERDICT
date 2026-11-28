@@ -56,26 +56,34 @@ SIGN_FORM = ('Fill this form for the sign. Reply with JSON only: {"code": "<P.13
 
 # ----------------------------------------------------------------------------------------------------- build
 def build(split):
+    """split: train | val | test (streetview) or rb (the 24 RoadBuddy clips, train only; detector codes, no P2)."""
     import cv2
     import perception_junction as PJ
     import run_vlm_perception as RV
     from ultralytics import YOLO
+    from verdict.sv.data import DATASETS, index_for
     onto = load_ontology("ontology")
-    cfg = load_config("configs/datasets/streetview.yaml")
-    _, (idx, _) = B._index()
-    clips = yaml.safe_load(open("configs/datasets/streetview_splits.yaml"))[split]
-    events = EV.sign_events(idx, clips, "results/streetview/dets_gpu", onto.class_map(), build_tracks)
-    codes = json.load(open("results/verdict/perception/event_codes.json"))
+    ds = DATASETS["rb" if split == "rb" else "streetview"]
+    cfg, idx, _ = index_for("rb" if split == "rb" else "streetview")
+    clips = list(idx) if split == "rb" else yaml.safe_load(open("configs/datasets/streetview_splits.yaml"))[split]
+    events = EV.sign_events(idx, clips, ds["dets"], onto.class_map(), build_tracks)
+    codes = json.load(open("results/verdict/perception/event_codes.json")) if split != "rb" else {}
     for e in events:
         e["code"] = codes.get(f"{e['clip']}|{e['first_f']}", e["detector_code"])
-    junc = EV.junction_candidates(idx, clips, SJ.SEG, SJ.features, SJ.runs)
+        if split == "rb":
+            e["id"] = "R" + e["id"][1:]            # keep ids distinct from streetview ids
+    junc = EV.junction_candidates(idx, clips, ds["seg"], SJ.features, SJ.runs)
+    if split == "rb":
+        for j in junc:
+            j["id"] = "Q" + j["id"][1:]
     cands = RV.needed_candidates(events, junc)
-    labels = [r for r in sv.load_labels(B.LABELS, idx, {c: onto.extent_kind(c) for c in onto.main_codes()})
+    labels = [r for r in sv.load_labels(ds["labels"], idx, {c: onto.extent_kind(c) for c in onto.main_codes()},
+                                        pattern=ds["pattern"])
               if r["clip"] in set(clips) and r["decision"] == "keep" and r["sign"] in EV.SCOPE]
     d = os.path.join(HUBDIR, split)
     os.makedirs(os.path.join(d, "img"), exist_ok=True)
     vid = RV.Video(cfg)
-    frames_idx = json.load(open("results/verdict/frames_2fps/index.json"))
+    frames_idx = json.load(open(os.path.join(ds["frames"], "index.json")))
     cls = YOLO(CLS_W)
     emb = {}
     cls.model.model[-1].linear.register_forward_hook(lambda m, i, o: emb.__setitem__("x", i[0].detach().cpu().numpy()))
@@ -113,7 +121,7 @@ def build(split):
     seg = {}
     for j in cands:
         if j["clip"] not in seg:
-            z = np.load(os.path.join(SJ.SEG, j["clip"] + ".npz"))
+            z = np.load(os.path.join(ds["seg"], j["clip"] + ".npz"))
             seg[j["clip"]] = (z["frames"], PJ.frame_features(z["sem"]))
         fr, F = seg[j["clip"]]
         i = int(np.argmin(np.abs(fr - j["frame"])))
@@ -121,7 +129,7 @@ def build(split):
         feats[f"j|{j['id']}|flags"] = np.array([float("crosswalk" in j["cues"]), float("side_opening" in j["cues"])],
                                                np.float32)
         paths = []
-        for k, (lab, img) in enumerate(RV.junction_frames(j, frames_idx, "results/verdict/frames_2fps")):
+        for k, (lab, img) in enumerate(RV.junction_frames(j, frames_idx, ds["frames"])):
             p = os.path.join(d, "img", f"{j['id']}_{k}.jpg")
             cv2.imwrite(p, img)
             paths.append((lab, p))
@@ -269,6 +277,9 @@ def train(a):
     tr = [json.loads(l) for l in open(os.path.join(HUBDIR, "train", "samples.jsonl"))]
     va = [json.loads(l) for l in open(os.path.join(HUBDIR, "val", "samples.jsonl"))]
     ftr, fva = load_feats("train"), load_feats("val")
+    if a.with_rb:                                   # + the 24 RoadBuddy clips (train only)
+        tr += [json.loads(l) for l in open(os.path.join(HUBDIR, "rb", "samples.jsonl"))]
+        ftr.update(load_feats("rb"))
     tr_t = [s for s in tr if s["target"] is not None]
     va_t = [s for s in va if s["target"] is not None]
     model, proc, hub, inj = load(a.channel, a.hub)
@@ -415,6 +426,7 @@ def main():
     t.add_argument("--run", required=True); t.add_argument("--seed", type=int, default=0)
     t.add_argument("--epochs", type=int, default=6); t.add_argument("--stage1_epochs", type=int, default=3)
     t.add_argument("--accum", type=int, default=8)
+    t.add_argument("--with_rb", action="store_true", help="add the 24 RoadBuddy clips to training")
     i = sub.add_parser("infer"); i.add_argument("--run", required=True); i.add_argument("--split", required=True)
     i.add_argument("--thr", type=float, default=0.15)
     i.add_argument("--feat", choices=["normal", "null", "shuffle"], default="normal")
