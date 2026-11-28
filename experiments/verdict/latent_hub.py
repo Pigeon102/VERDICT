@@ -287,9 +287,10 @@ def step_loss(model, proc, hub, inj, s, rules, channel, feat, target, mode, opts
     elif hub is not None:
         inj.pending = {feat[0]: hub.tokens(feat[0], feat[1], "cuda:0", torch.bfloat16, mode)}
     out = model(**enc, labels=labels)
-    if channel == "latent3":
-        inj.tokens = None
-    elif inj is not None:
+    # latent3: keep inj.tokens set until the next call. With gradient checkpointing the decoder layers are recomputed
+    # during backward, and the layer hooks must inject the same tokens again (clearing them here made the recompute
+    # differ: CheckpointError, run of 28/11 22:20). Every call sets inj.tokens explicitly (None for sign samples).
+    if channel != "latent3" and inj is not None:
         inj.pending = None
     return (out, labels) if return_out else out.loss
 
