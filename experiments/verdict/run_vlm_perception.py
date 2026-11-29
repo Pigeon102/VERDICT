@@ -108,9 +108,12 @@ def sign_packet(e):
                      "t_pass": round(e["pass_t"], 1)}}
 
 
+NO_IMAGES = False      # ablation: text-only evidence packets (does the VLM use the images at all?)
+
+
 def sign_messages(sys_prompt, pk, parts):
     content = [{"type": "text", "text": "Evidence packet:\n" + json.dumps(pk)}]
-    for cap, img in parts:
+    for cap, img in ([] if NO_IMAGES else parts):
         content += [{"type": "text", "text": f"{pk['sign']['id']}: {cap}"}, b64(img)]
     content.append({"type": "text", "text": SIGN_FORM})
     return [{"role": "system", "content": sys_prompt}, {"role": "user", "content": content}]
@@ -121,7 +124,7 @@ NO_CUES = False
 
 def junction_messages(sys_prompt, j, frames):
     content = []
-    for lab, img in frames:
+    for lab, img in ([] if NO_IMAGES else frames):
         content += [{"type": "text", "text": lab}, b64(img)]
     cues = "; ".join(CUE_TEXT.get(c, c) for c in j.get("cues", [])) or "none"
     form = JUNCTION_FORM.format(jid=j["id"], t=j["t"], cues=cues)
@@ -347,6 +350,8 @@ def main():
     ap.add_argument("--start_at_first", action="store_true", help="zone starts at the first sighting (no pass point)")
     ap.add_argument("--junction_source", choices=["seg", "uniform"], default="seg")
     ap.add_argument("--no_cues", action="store_true")
+    ap.add_argument("--no_rules", action="store_true", help="ablation: system prompt without the ontology-generated rules")
+    ap.add_argument("--no_images", action="store_true", help="ablation: no images, text-only perception packets")
     ap.add_argument("--plates", default=None, help="P5 plate classifier weights: add plate type + OCR draft")
     ap.add_argument("--traffic", action="store_true", help="P7: merge occluded fragments + traffic summary")
     ap.add_argument("--end_margin", type=float, default=1.0, help="s after the pass before an intersection may end the "
@@ -354,8 +359,9 @@ def main():
     a = ap.parse_args()
     global END_MARGIN_S
     END_MARGIN_S = a.end_margin
-    global NO_CUES
+    global NO_CUES, NO_IMAGES
     NO_CUES = a.no_cues
+    NO_IMAGES = a.no_images
     if a.pass_offset is not None:
         EV.PASS_OFFSET = a.pass_offset
     out = os.path.join("results/verdict", a.run)
@@ -400,7 +406,7 @@ def main():
         vid = Video(cfg)
         pinfo = plate_info(vid, events, a.plates, json.load(open("results/verdict/perception/ocr_drafts.json"))) \
             if a.plates else {}
-        sys_prompt = W.TASK + "\n\n" + W.ontology_rules(onto)
+        sys_prompt = W.TASK if a.no_rules else W.TASK + "\n\n" + W.ontology_rules(onto)   # --no_rules: ablation
         s_msgs, pks = [], []
         for e in events:
             pk = sign_packet(e)
