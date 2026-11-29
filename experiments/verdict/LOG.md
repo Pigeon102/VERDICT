@@ -389,3 +389,13 @@ Mỗi dòng ghi một việc đã làm thật: ngày, id việc trong [PLAN.md](
   - 4B + perception so với 27B đơn: IoU +0,355 [+0,250; +0,462].
   - So với Perception + luật: IoU −0,066 (không khác), kết thúc sớm −0,263, đúng "áp cho đường mình" +0,188.
 - **`RESULTS.md`**: bảng claim đứng / không đứng, ablation, chất lượng perception, hạn chế.
+
+## 29/11 (tiếp): push và phân tích độ nhạy biên 1 s
+
+- **Push** (người dùng cho phép): 83 commit lên `origin/main` (30184b8..4103eb1). Đã kiểm trước: tác giả đều là Pigeon102, không có dòng co-author, không có `.env` / `kaggle.json`, không đụng `docs/design/M1_dac_ta.md`. Bộ 103 biển `needs_human` (trong `labels/streetview_v3/annotations/*.json`) và `questions_for_human.md` giờ đã có trên GitHub cho Nhân.
+- **[AUDIT B8, độ nhạy, làm sau khi đã thấy test]** Thêm `--end_margin` cho runner (mặc định 1,0 = mọi run đã báo) và bảng T7 (`make_tables.py`):
+  - Lắp ráp lại 16 run VLM với biên 0 s: 0 abstain "bỏ qua sự kiện sớm hơn" (trước đó 1–2 mỗi run); Zone IoU đổi ≤ 0,001.
+  - Perception + luật: chạy lại với biên 1 s thì **dự đoán giống hệt** run cũ (`perc_rules_cls_test_m1`). Với biên 0 s: 0,515 → 0,525, abstain 8 → 0.
+  - → Kết luận không đổi. Chênh lệch "không ASP" ở T3 là do bản đó vô tình chọn nút giao kế tiếp; với biên 0 s, biển đó kết thúc ở nút giao sai.
+- **T3** giờ lấy hệ chính (kênh văn bản zero-shot, `vlm_perc_text_q4b_test_v3`) làm gốc, vì latent không được giữ (C4).
+- Bỏ: seed v3bd (không cần cho kết luận). Để sau: mục 5 (đối chiếu luật cho P.130, P.131a, P.127, P.102), chờ người dùng / Nhân.

@@ -20,7 +20,7 @@ Quy ước:
 | C1 | Khái niệm + dataset: luật áp dụng ở đâu, phạm vi nào, quan hệ chồng lấp / bổ sung / bác bỏ | **Có dataset, kèm hạn chế về nhãn** | 61 clip streetview chia liền mạch (52 / 23 / 55 vùng), 59 quan hệ vàng (45 chồng lấp, 14 bổ sung, **0 bác bỏ**). Hạn chế ở mục 3 |
 | C2a | Ontology giúp VLM đơn | **Đứng một phần** | IoU tăng ở cả 3 cỡ, có ý nghĩa ở 27B: +0,061 [+0,007; +0,118]; 4B +0,047 [−0,011; +0,117], 9B +0,042 [−0,027; +0,099]. Nhưng tỉ lệ kết thúc sớm cũng tăng: 4B +0,545, 27B +0,444 (CI không chứa 0) |
 | C2b | Ontology + ASP đúng và kiểm chứng được | **Đứng** | Kiểm tĩnh 0 lỗi; 642 tình huống theo path đều đúng; ASP trùng bản cài độc lập bằng Python trên 5.000 ca ngẫu nhiên; mutation 27/27. Đã tìm và bỏ 1 mệnh đề chết |
-| C2c | ASP làm tăng độ chính xác của pipeline | **Không đứng trên dữ liệu này** | Bỏ ASP: IoU 0,477 so với 0,460. Toàn bộ chênh lệch là 1 biển bị abstain do lệch biên 1 s (AUDIT B8). Vai trò của ASP là kiểm tra nhất quán và xử lý P.102 / biển không áp; 0 ca bác bỏ nên quy tắc quan hệ không đổi vùng nào |
+| C2c | ASP làm tăng độ chính xác của pipeline | **Không đứng trên dữ liệu này** | Bỏ ASP (T3, hệ chính): IoU 0,465 so với 0,449. Toàn bộ chênh lệch là 1 biển bị abstain do lệch biên 1 s (AUDIT B8); bản "không ASP" vô tình chọn đúng nút giao kế tiếp, còn với biên 0 s biển đó kết thúc ở nút giao sai (T7). Vai trò của ASP là kiểm tra nhất quán và xử lý P.102 / biển không áp; 0 ca bác bỏ nên quy tắc quan hệ không đổi vùng nào |
 | C3a | Perception + VLM nhỏ hơn hẳn VLM đơn (thí nghiệm 2) | **Đứng** | 4B + perception so với 4B đơn: IoU +0,390 [+0,303; +0,492]; kết thúc sớm −0,522; trả lời đúng "áp cho đường mình" +0,475 |
 | C3b | Model nhỏ chuyên biệt hơn VLM lớn | **Đứng về độ chính xác** | 4B + perception so với 27B đơn: IoU 0,449 so với 0,093, hiệu +0,355 [+0,250; +0,462]; khoảng 4,3 B so với 27 B tham số |
 | C3c | … và rẻ hơn | **Đứng một phần** | Phía VLM rẻ hơn: 534 nghìn so với 1,71 triệu token, 23 s so với 464 s, trọng số 9,3 so với 23,4 GB. Nhưng **tổng thời gian GPU cao hơn**: 703 s so với 218 s (4B đơn) và 464 s (27B đơn), vì perception chạy tuần tự từng ảnh, chưa tối ưu |
@@ -60,7 +60,7 @@ Quy ước:
    - 4 vùng vàng kết thúc ở "biển cùng họ", trái ontology (đang hỏi Nhân);
    - nhãn RoadBuddy chưa ai duyệt (chỉ dùng train).
 2. **Quy mô nhỏ:** 55 vùng test, 19 clip. Nhiều CI rộng; ablation trên val (23 vùng) chỉ đọc xu hướng.
-3. **Biên 1 s** giữa bộ chọn điểm kết thúc và ASP (AUDIT B8): 1 abstain mỗi run VLM, 8 ở Perception + luật. Không sửa sau khi thấy test.
+3. **Biên 1 s** giữa bộ chọn điểm kết thúc và ASP (AUDIT B8): 1–2 abstain mỗi run VLM, 8 ở Perception + luật. Không sửa sau khi thấy test. Phân tích độ nhạy làm sau khi thấy test (T7): với biên 0 s hết abstain, IoU các run VLM đổi ≤ 0,001, Perception + luật 0,515 → 0,525; kết luận không đổi.
 4. **0 ca bác bỏ** trong dữ liệu: quan hệ bác bỏ và biển hết cấm (DP.*) chỉ được kiểm bằng tình huống, không có trên video thật.
 5. **Perception chưa tối ưu tốc độ**, nên claim "rẻ hơn" chỉ đúng cho phía VLM.
 6. **Đếm thủ công một người:** P7 / P0 được đếm bởi một người (agent) trên 40 frame.

@@ -332,7 +332,7 @@ def main():
         out["margin_sensitivity"][run] = {"iou_1s": i1, "iou_0s": i0, "skipped_1s": ab1, "skipped_0s": ab0}
         md.append(f"| {run} | {fmt(i1)} | {fmt(i0)} | {ab1} → {ab0} |")
     # T3
-    frozen = os.environ.get("VERDICT_FROZEN", "hub_enc_rb2_test")
+    frozen = os.environ.get("VERDICT_FROZEN", "vlm_perc_text_q4b_test_v3")   # main system (C4: latent not kept)
     fd = os.path.join(R, frozen)
     md += ["", f"## T3. Ablation (test, từ câu trả lời đã lưu của `{frozen}`)", "",
            "| Biến thể | Recall | Zone IoU đầu–cuối | Đúng @IoU0,5 | Vùng sai | Áp cho đường mình BA |", "| --- | --- | --- | --- | --- | --- |"]

@@ -59,14 +59,38 @@
 
 "Áp cho đường mình" ở T6: tỉ lệ biển vàng (có nhãn yes / no) được trả lời đúng; không trả lời = sai (khác BA ở T1 / T2, vốn chỉ tính trên biển đã trả lời).
 
-## T3. Ablation (test, từ câu trả lời đã lưu của `hub_enc_rb2_test`)
+## T7. Độ nhạy theo biên 1 s giữa điểm đi ngang và điểm kết thúc (test; **làm sau khi đã thấy test**, AUDIT B8)
+
+Biên 1 s là giá trị của mọi run đã báo; 0 s làm bộ chọn điểm kết thúc khớp với `zone.lp` (mọi sự kiện sau điểm bắt đầu đều hợp lệ). Lắp ráp lại từ câu trả lời đã lưu, cùng ngưỡng; Perception + luật chạy lại với `--end_margin 0`.
+
+| Run | Zone IoU biên 1 s (đã báo) | Zone IoU biên 0 s | Abstain "bỏ qua sự kiện sớm hơn" 1 s → 0 s |
+| --- | --- | --- | --- |
+| vlm_perc_text_q4b_test_v3 | 0.449 | 0.449 | 1 → 0 |
+| hub_text_rb2_test | 0.495 | 0.496 | 1 → 0 |
+| hub_text_rb2_s1_test | 0.412 | 0.412 | 2 → 0 |
+| hub_text_rb2_s2_test | 0.459 | 0.459 | 1 → 0 |
+| hub_serial2_rb2_test | 0.477 | 0.477 | 1 → 0 |
+| hub_serial2_rb2_s1_test | 0.459 | 0.459 | 1 → 0 |
+| hub_serial2_rb2_s2_test | 0.483 | 0.483 | 1 → 0 |
+| hub_mlp_rb2_test | 0.531 | 0.532 | 2 → 0 |
+| hub_mlp_rb2_s1_test | 0.505 | 0.506 | 1 → 0 |
+| hub_mlp_rb2_s2_test | 0.453 | 0.453 | 1 → 0 |
+| hub_enc_rb2_test | 0.460 | 0.461 | 1 → 0 |
+| hub_enc_rb2_s1_test | 0.424 | 0.425 | 1 → 0 |
+| hub_enc_rb2_s2_test | 0.453 | 0.453 | 2 → 0 |
+| hub_v3b_rb2_test | 0.411 | 0.411 | 1 → 0 |
+| hub_v3b_rb2_s1_test | 0.530 | 0.530 | 2 → 0 |
+| hub_v3b_rb2_s2_test | 0.466 | 0.467 | 1 → 0 |
+| perc_rules_cls_test | 0.515 | 0.525 | 8 → 0 |
+
+## T3. Ablation (test, từ câu trả lời đã lưu của `vlm_perc_text_q4b_test_v3`)
 
 | Biến thể | Recall | Zone IoU đầu–cuối | Đúng @IoU0,5 | Vùng sai | Áp cho đường mình BA |
 | --- | --- | --- | --- | --- | --- |
-| Đầy đủ | 0.836 | 0.460 | 0.436 | 1/25 | 0.963 |
-| Không ASP / ontology | 0.836 | 0.477 | 0.455 | 1/25 | 0.963 |
-| Bắt đầu từ lúc thấy biển | 0.636 | 0.283 | 0.291 | 1/25 | 0.944 |
-| Không abstain | 0.836 | 0.460 | 0.436 | 1/25 | 0.963 |
+| Đầy đủ | 0.836 | 0.449 | 0.418 | 1/25 | 0.942 |
+| Không ASP / ontology | 0.836 | 0.465 | 0.436 | 1/25 | 0.942 |
+| Bắt đầu từ lúc thấy biển | 0.636 | 0.290 | 0.291 | 1/25 | 0.931 |
+| Không abstain | 0.836 | 0.449 | 0.418 | 1/25 | 0.942 |
 | Không quy tắc quan hệ | không đổi vùng trên dữ liệu này (0 ca bác bỏ) | | | | |
 
 ## T4. Độ nhạy theo cổng ghép (test, Zone IoU đầu–cuối)
