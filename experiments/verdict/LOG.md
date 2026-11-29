@@ -255,3 +255,11 @@ Mỗi dòng ghi một việc đã làm thật: ngày, id việc trong [PLAN.md](
 - **[X3]**
   - Encoder seed 0, test: AUROC 0,783, IoU 0,460, sớm 0,111 (val 0,765 / 0,505).
   - `hub_serial2_rb2_s2` (chữ đủ thông tin): test AUROC 0,785, IoU 0,483, sớm 0,089 (val 0,735 / 0,505).
+- **[X3 đối chứng]** Encoder seed 1, test, **xáo đặc trưng**: AUROC 0,779, IoU 0,449, so với bản thường 0,779 / 0,424 → không tụt. Cùng với đối chứng token rỗng: **hub v2 không được model dùng**.
+- **[X3]** Encoder seed 2: test AUROC 0,787, IoU 0,453, sớm 0,133 (val 0,739 / 0,508).
+- **[§8 ablation] `abl_uniform_val`** (không segmentation, ứng viên đều mỗi 2 s):
+  - chi phí: **566 lần gọi VLM** (507 form nút giao; bản đầy đủ khoảng 159), 760 nghìn token đầu vào, 32 s;
+  - IoU 0,473, kết thúc sớm 0,474, AUROC 0,862 trên 233 ứng viên (không so trực tiếp được với bản đầy đủ).
+  - **Lưu ý công bằng:** ngưỡng khớp tỉ lệ nền dùng tỉ lệ 0,22 của ứng viên segmentation; ứng viên đều có tỉ lệ nút giao thật thấp hơn nhiều, nên biến thể này bị gọi nút giao quá nhiều (kết thúc sớm giả tạo).
+  - **Sửa ở bước tổng hợp:** tính tỉ lệ nền riêng cho từng loại ứng viên trên **train** (sinh ứng viên đều trên train, gán nhãn từ đáp án train, không cần VLM, không dùng nhãn val / test).
+- `abl_nocues_val` đang chạy.
