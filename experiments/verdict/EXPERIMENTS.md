@@ -35,6 +35,7 @@ Mỗi thí nghiệm ghi: **mục đích** (kiểm tra điều gì), **thiết l�
 | Chi phí, hallucination | `python experiments/verdict/make_cost_table.py` | |
 | Phân tích lỗi, hình | `make_error_analysis.py`, `make_figures.py` | |
 | Kiểm tra trước khi push | `python experiments/verdict/verify_results.py` | Phải in OK |
+| Độ nhạy theo ngưỡng | `python experiments/verdict/threshold_sensitivity.py` → `THRESHOLD_SENSITIVITY.md` | Tỉ lệ 0,15–0,30, chọn trên val, cố định 0,5 |
 | Xuất kết quả vào git | `python experiments/verdict/export_runs.py` | |
 | Dựng lại VLM đơn từ câu trả lời thô | `python experiments/verdict/replay_vlm_window.py --run <run> --check` | Không gọi model |
 

@@ -531,3 +531,9 @@ Mỗi dòng ghi một việc đã làm thật: ngày, id việc trong [PLAN.md](
   - `make_error_analysis.py` → `ERROR_ANALYSIS.md`: VERDICT sai chủ yếu kết thúc muộn (19 / 55), Perception + luật sai chủ yếu kết thúc sớm (13 / 55).
   - `make_figures.py` → `figures/` (3 hình, bảng màu dataviz đã kiểm định; đã sửa chú giải màu của hình 3).
   - `latent_v4.py merge_eval` chấm lại: 0,482 / 0,466 / 0,454 (logistic / quan hệ / nhãn vàng) so với 0,496 → kết luận không đổi.
+- **[30/11] Độ nhạy theo ngưỡng** (`threshold_sensitivity.py` → `THRESHOLD_SENSITIVITY.md`; lắp ráp lại, không gọi model):
+  - Ngưỡng cố định 0,5: VERDICT 0,018 (zero-shot hiếm khi > 0,5), 27B 0,596 → một ngưỡng chung không dùng được.
+  - Perception + VLM ≥ 0,349 ở mọi tỉ lệ 0,15–0,30 và ngưỡng chọn trên val, so với VLM đơn ≤ 0,093 → kết luận chính vững.
+  - Thứ tự 4B / 9B / 27B đổi theo ngưỡng → hạ claim "model lớn không giúp" thành "không kết luận được" (RESULTS C3b').
+  - VERDICT với ngưỡng chọn trên val: 0,546 (giao thức 0,496); báo song song.
+  - AUDIT B4 cập nhật.

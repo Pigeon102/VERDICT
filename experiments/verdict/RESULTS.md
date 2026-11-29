@@ -54,7 +54,8 @@ Quy ước:
 | C2d | ASP (kiểm + abstain) hơn luật cứng "nút giao đầu tiên" | **Không đứng trên dữ liệu này** | Luật cứng 0,513 so với 0,496 (+0,017 [−0,001; +0,059]); chênh lệch là 1 biển (biên 1 s, AUDIT B8 / T7). ASP chặn 23–40 % kết luận vùng không hợp lệ của VLM đơn (1 % ở hệ chính) |
 | C2e | Luật ontology trong prompt cần cả khi có perception | **Đứng cho Qwen 4B, chưa tổng quát** (T11) | Qwen 4B bỏ luật: IoU 0,496 → 0,234 (−0,262 [−0,364; −0,167]), "áp" BA 0,910 → 0,555. Gemma-4-E4B bỏ luật: 0,544 → 0,482 (−0,062 [−0,195; +0,059], không có ý nghĩa); AUROC nút giao giảm ở cả hai (Qwen 0,844 → 0,811; Gemma 0,811 → 0,685) |
 | C3a | Perception giúp VLM (thí nghiệm 2, 4B) | **Đứng** | +0,438 [+0,344; +0,543]; kết thúc sớm −0,523; trả lời đúng "áp" +0,506 |
-| C3b | Model nhỏ chuyên biệt hơn VLM lớn | **Đứng về độ chính xác** | 4B + perception so với 27B đơn: +0,403 [+0,302; +0,511]; khoảng 4,3 B so với 27 B tham số. Có perception thì model lớn hơn không giúp (4B 0,496, 9B 0,511, 27B 0,483) |
+| C3b | Model nhỏ chuyên biệt hơn VLM lớn | **Đứng về độ chính xác** | 4B + perception so với 27B đơn: +0,403 [+0,302; +0,511]; khoảng 4,3 B so với 27 B tham số; đúng ở mọi ngưỡng thử (`THRESHOLD_SENSITIVITY.md`) |
+| C3b' | Có perception thì VLM lớn hơn không giúp | **Không kết luận được** | Ở ngưỡng giao thức: 4B 0,496, 9B 0,511, 27B 0,483. Nhưng thứ tự đổi theo ngưỡng: tỉ lệ 0,30 → 4B 0,515, 9B 0,579, 27B 0,568. Chỉ nói được "không thấy lợi thế nhất quán; chênh lệch nằm trong biên độ do ngưỡng" |
 | C3c | … và rẻ hơn | **Đứng một phần** | Phía VLM: 534 nghìn so với 1,71 triệu token, 23 s so với 464 s, 9,3 so với 23,4 GB. **Tổng thời gian GPU cao hơn** (703 s so với 218 / 464 s), vì perception chạy tuần tự từng ảnh |
 | C3d | VLM cần cho phần nào | **Một phần** | So với Perception + luật: IoU −0,064 [−0,181; +0,079] (không khác); kết thúc sớm −0,267 [−0,405; −0,138]; trả lời đúng "áp" +0,177 [+0,036; +0,306] |
 | C3e | Perception giúp nhiều họ VLM (7 model, T9) | **Đứng cho 6 / 7** | Δ IoU (đều có ý nghĩa): Qwen 4B +0,438, 9B +0,453, 27B +0,390, Gemma +0,544, LLaVA-OV +0,486, InternVL3.5 +0,455. Idefics3 +0,000 (mục 5) |
@@ -63,6 +64,29 @@ Quy ước:
 | C4 | Latent hiệu quả hơn văn bản | **Không đứng** | Mục 3 |
 | C5 | Suy luận tất định giảm hallucination | **Đứng về cấu trúc, đo được một phần** | VLM đơn: trong 51 vị trí dự đoán thừa, 5 bịa hoàn toàn, 27 sai mã; LLaVA báo biển ở 210 / 210 cửa sổ (795 biển). Pipeline: 0 id bịa, 0 trả lời hỏng; VLM không tạo được mốc biển mới; vùng do ASP suy ra |
 | C6 | Phát hiện xe vi phạm | **Chưa có số** | Nhãn đề xuất (77 vùng), chờ Nhân duyệt |
+
+## 1a. Ngưỡng P(nút giao): vì sao chọn và có vững không (`THRESHOLD_SENSITIVITY.md`)
+
+**Giao thức** (chốt 29/11, trước khi xem kết quả test của các run chính; LOG): ngưỡng là phân vị của P(nút giao) trên chính các ứng viên của run, sao cho tỉ lệ được gọi là nút giao bằng tỉ lệ nút giao của **train** (0,22 = 24 / 109 ứng viên có nhãn; ứng viên đều: 0,1318). Không dùng nhãn val / test.
+
+**Lý do:**
+
+1. Một ngưỡng cố định không dùng chung được giữa các model. Ở ngưỡng 0,5: VERDICT zero-shot còn 0,018 (gần như không ứng viên nào vượt 0,5), trong khi Qwen 27B + perception đạt 0,596.
+2. Val chỉ có 35 ứng viên có nhãn; chọn trên val đã overfit (đặc trưng: AUROC val 0,91 → test 0,72; late fusion 0,89 → 0,74).
+3. Tỉ lệ nền của train là đại lượng ổn định, áp như nhau mà vẫn tự chỉnh theo độ tự tin của từng model.
+
+**Độ nhạy** (Zone IoU test, tỉ lệ 0,15 / 0,22 / 0,30 / chọn trên val):
+
+| Phương pháp | 0,15 | 0,22 | 0,30 | Chọn trên val |
+| --- | --- | --- | --- | --- |
+| VERDICT | 0,434 | 0,496 | 0,515 | 0,546 |
+| LoRA văn bản | 0,507 | 0,553 | 0,570 | 0,534 |
+| Latent MLP | 0,489 | 0,577 | 0,577 | 0,545 |
+
+- **Vững:** perception + VLM luôn ≥ 0,349, so với ≤ 0,093 của VLM đơn.
+- **Không vững:** thứ tự giữa các model / kênh có perception (dao động khoảng ±0,05–0,1 theo ngưỡng).
+
+Vì vậy, so sánh kênh dùng AUROC nút giao (không phụ thuộc ngưỡng) làm metric chính. Giao thức không phải tối ưu cho mọi run (VERDICT chọn trên val 0,546), nhưng được giữ vì đã chốt trước và không dùng nhãn.
 
 ## 1b. So sánh với phương pháp của paper khác
 

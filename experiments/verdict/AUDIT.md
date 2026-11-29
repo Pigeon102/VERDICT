@@ -19,7 +19,7 @@ Bắt đầu 29/11/2026, theo yêu cầu "kết quả đáng tin, không rò r�
 | B1 | Độ lệch điểm đi ngang (36 frame) | train | |
 | B2 | Ngưỡng heuristic nút giao "chặt" (Perception + luật) | chain1 + 2 (thuộc train) | |
 | B3 | Ngưỡng heuristic nút giao "lỏng" (ứng viên cho VLM) | **lỡ nhìn cả val và test** (29/11, script in độ phủ của cả hai tập) | Chọn lại chỉ bằng val: (0,02; 0,5) và (0,01; 0,4) cùng độ phủ val 0,846; chọn bộ ít ứng viên hơn trên val → **vẫn là (0,02; 0,5)**, nên kết quả không đổi. Paper ghi tham số được chọn trên val |
-| B4 | Ngưỡng P(intersection) = 0,15 | val | |
+| B4 | Ngưỡng P(intersection) | train (khớp tỉ lệ nền 0,22, không dùng nhãn val / test; chốt 29/11 trước khi xem test) | Trước đó 0,15 chọn trên val cho zero-shot, sai khi áp cho LoRA. Độ nhạy: `THRESHOLD_SENSITIVITY.md` (VLM + perception luôn ≥ 0,349 so với VLM đơn ≤ 0,093; thứ tự giữa các model có perception đổi theo ngưỡng) |
 | B5 | Checkpoint P2, P5 | crop val | |
 | B6 | Thời điểm dừng LoRA / hub | loss val | |
 | B7 | Cửa sổ 16 s, 2 fps, ảnh 640×360 của VLM đơn | đặt trước, không chỉnh | |
