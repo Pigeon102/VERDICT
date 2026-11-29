@@ -215,7 +215,7 @@ def main():
     md += ["## T1. VLM đơn (test)", "", "| Model | Ontology | Recall | Zone IoU đầu–cuối | Đúng @IoU0,5 | Áp cho đường mình BA (coverage) | Run |",
            "| --- | --- | --- | --- | --- | --- | --- |"]
     MODELS = (("Qwen3.5-4B", "q4b"), ("Qwen3.5-9B", "q9b"), ("Qwen3.8-27B (NVFP4)", "q27b"), ("Gemma-4-E4B", "gemma4e4b"),
-              ("Idefics3-8B", "idefics3"), ("LLaVA-OneVision-7B", "llavaov7b"))
+              ("Idefics3-8B", "idefics3"), ("LLaVA-OneVision-7B", "llavaov7b"), ("InternVL3.5-8B", "internvl35_8b"))
     for m, tag in MODELS:
         for onto in ("noonto", "onto"):
             run = f"vlm_alone_{onto}_{tag}_test"
