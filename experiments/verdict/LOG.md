@@ -242,3 +242,8 @@ Mỗi dòng ghi một việc đã làm thật: ngày, id việc trong [PLAN.md](
   - Nguyên nhân: cổng vô hướng khởi tạo 0 học với lr 2e-4, qua khoảng 140 lần cập nhật chỉ đổi được ≤ 0,03.
   - **v3b:** cổng lr 1e-2, adapter lr 1e-3 (cờ `--gate_lr`, `--adapter_lr`). Xếp `hub_v3b_rb2` lên đầu GPU0; run có chưng cất đổi tên thành `hub_v3bd_rb2` (GPU1). Sau mỗi run sẽ đọc lại giá trị cổng để xác nhận latent có được dùng.
 - **[X3] Latent MLP seed 1:** val AUROC 0,760, IoU 0,471; test AUROC 0,792, IoU 0,505, sớm 0,156.
+- **[C3 v3b]** Cổng sau train (checkpoint tốt nhất): đầu vào 0,122; lớp 11: −0,111; lớp 15: −0,218; lớp 19: −0,056 → **kênh latent đã được dùng** (v3: cổng ≈ 0). Đang chờ infer.
+- **[X3] Đủ 3 seed kênh văn bản (test):** IoU 0,495 / 0,412 / 0,459; AUROC 0,792 / 0,770 / 0,794.
+  - `hub_serial2_rb2_s1` (chữ đủ thông tin): val AUROC 0,778, IoU 0,497; test AUROC 0,784, IoU 0,459, sớm 0,089.
+  - `hub_text_rb2_s2`: val 0,784 / 0,505; test 0,794 / 0,459.
+  - Hai run trùng IoU test 0,4589 → **đã kiểm**: xác suất thô khác, ngưỡng khác (0,755 / 0,881), 40/145 vùng khác nhau → trùng do ngẫu nhiên trên 55 vùng được chấm, không phải lỗi đọc file.
