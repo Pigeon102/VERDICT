@@ -349,7 +349,13 @@ def train(a):
                       target_modules=r".*language_model.*\.(q_proj|k_proj|v_proj|o_proj|gate_proj|up_proj|down_proj)")
     model = get_peft_model(model, lcfg)
     groups = [{"params": [p for p in model.parameters() if p.requires_grad], "lr": 1e-4}]
-    if hub is not None:
+    if hub is not None and a.channel == "latent3":
+        # v3b (29/11): v3 with one lr of 2e-4 left the zero-initialised layer gates at ~0.002 after training (the
+        # latent path was effectively unused). Scalar gates get their own high lr (LLaMA-Adapter-style), the adapter 1e-3.
+        gates = [p for n, p in hub.named_parameters() if "gate" in n]
+        rest = [p for n, p in hub.named_parameters() if "gate" not in n]
+        groups += [{"params": gates, "lr": a.gate_lr}, {"params": rest, "lr": a.adapter_lr}]
+    elif hub is not None:
         groups.append({"params": list(hub.parameters()), "lr": 2e-4})
     opt = torch.optim.AdamW(groups, weight_decay=0.0)
     teacher = None
@@ -489,6 +495,8 @@ def main():
     t.add_argument("--distill_w", type=float, default=1.0)
     t.add_argument("--feat_drop", type=float, default=0.3, help="latent3: replace junction tokens by null")
     t.add_argument("--img_drop", type=float, default=0.3, help="latent3: drop junction images")
+    t.add_argument("--gate_lr", type=float, default=1e-2, help="latent3: lr of the scalar gates")
+    t.add_argument("--adapter_lr", type=float, default=1e-3, help="latent3: lr of the junction adapter")
     i = sub.add_parser("infer"); i.add_argument("--run", required=True); i.add_argument("--split", required=True)
     i.add_argument("--thr", type=float, default=0.15)
     i.add_argument("--feat", choices=["normal", "null", "shuffle"], default="normal")
