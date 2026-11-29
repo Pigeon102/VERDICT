@@ -174,8 +174,41 @@ def ablate(run_dir, kind):
     return RV.assemble(events, forms, conf, tmp)
 
 
+def count_skipped(d):
+    import glob
+    return sum(open(f).read().count("earlier_valid_event_skipped") for f in glob.glob(os.path.join(d, "asp_model_*.txt")))
+
+
+def reassemble_margin(run, margin):
+    """Re-assemble a stored VLM + perception run with another end margin (run_vlm_perception.END_MARGIN_S), same
+    threshold; returns (preds, number of earlier_valid_event_skipped abstentions)."""
+    import shutil
+    import run_vlm_perception as RV
+    from verdict.sv import vlm_window as W
+    d = os.path.join(R, run)
+    pk = json.load(open(os.path.join(d, "packets.json")))
+    if "events" not in pk:
+        pk = json.load(open(os.path.join(R, "hub", "test", "packets.json")))
+    thr = json.load(open(os.path.join(d, "thr.json")))["thr"]
+    forms = {}
+    for l in open(os.path.join(d, "raw_sign.jsonl")):
+        r = json.loads(l)
+        forms[r["id"]] = W.parse_json(r["answer"]) or {}
+    pint = {json.loads(l)["id"]: json.loads(l)["p"] for l in open(os.path.join(d, "raw_junction.jsonl"))}
+    tmp = os.path.join(R, "_margin_tmp")
+    shutil.rmtree(tmp, ignore_errors=True)
+    os.makedirs(tmp)
+    old = RV.END_MARGIN_S
+    RV.END_MARGIN_S = margin
+    try:
+        preds = RV.assemble([dict(e) for e in pk["events"]], forms, RV.junction_events(pk["junction_candidates"], pint, thr), tmp)
+    finally:
+        RV.END_MARGIN_S = old
+    return preds, count_skipped(tmp)
+
+
 def main():
-    out, md = {}, ["# Kết quả (sinh tự động bởi `experiments/verdict/make_tables.py`)", ""]
+    out, md = {},["# Kết quả (sinh tự động bởi `experiments/verdict/make_tables.py`)", ""]
     # T1
     md += ["## T1. VLM đơn (test)", "", "| Model | Ontology | Recall | Zone IoU đầu–cuối | Đúng @IoU0,5 | Áp cho đường mình BA (coverage) | Run |",
            "| --- | --- | --- | --- | --- | --- | --- |"]
@@ -273,6 +306,31 @@ def main():
         md.append(f"| {name} | {ra} | {rb} | {fmt_pb(pi)} | {fmt_pb(pe)} | {fmt_pb(pap)} |")
     md += ["", "\"Áp cho đường mình\" ở T6: tỉ lệ biển vàng (có nhãn yes / no) được trả lời đúng; không trả lời = sai "
                "(khác BA ở T1 / T2, vốn chỉ tính trên biển đã trả lời)."]
+    # T7: post-hoc sensitivity to the 1 s end margin (AUDIT B8, decided AFTER seeing test; not used for any choice)
+    md += ["", "## T7. Độ nhạy theo biên 1 s giữa điểm đi ngang và điểm kết thúc (test; **làm sau khi đã thấy test**, AUDIT B8)", "",
+           "Biên 1 s là giá trị của mọi run đã báo; 0 s làm bộ chọn điểm kết thúc khớp với `zone.lp` (mọi sự kiện sau điểm "
+           "bắt đầu đều hợp lệ). Lắp ráp lại từ câu trả lời đã lưu, cùng ngưỡng; Perception + luật chạy lại với `--end_margin 0`.", "",
+           "| Run | Zone IoU biên 1 s (đã báo) | Zone IoU biên 0 s | Abstain \"bỏ qua sự kiện sớm hơn\" 1 s → 0 s |",
+           "| --- | --- | --- | --- |"]
+    out["margin_sensitivity"] = {}
+    runs7 = ["vlm_perc_text_q4b_test_v3"] + [r for b in ("hub_text_rb2", "hub_serial2_rb2", "hub_mlp_rb2", "hub_enc_rb2", "hub_v3b_rb2")
+                                             for r in seeds(b)]
+    for run in runs7 + ["perc_rules_cls_test"]:
+        if load(run) is None:
+            continue
+        if run == "perc_rules_cls_test":
+            m0 = load("perc_rules_cls_test_m0")
+            if m0 is None:
+                md.append(f"| {run} | {fmt(evaluate(load(run))['zone_iou_e2e'])} | missing (`perc_rules_cls_test_m0`) | |"); continue
+            i1, i0 = evaluate(load(run))["zone_iou_e2e"], evaluate(m0)["zone_iou_e2e"]
+            ab1 = count_skipped(os.path.join(R, run)); ab0 = count_skipped(os.path.join(R, "perc_rules_cls_test_m0"))
+        else:
+            i1 = evaluate(load(run))["zone_iou_e2e"]
+            p0, ab0 = reassemble_margin(run, 0.0)
+            i0 = evaluate(p0)["zone_iou_e2e"]
+            ab1 = count_skipped(os.path.join(R, run))
+        out["margin_sensitivity"][run] = {"iou_1s": i1, "iou_0s": i0, "skipped_1s": ab1, "skipped_0s": ab0}
+        md.append(f"| {run} | {fmt(i1)} | {fmt(i0)} | {ab1} → {ab0} |")
     # T3
     frozen = os.environ.get("VERDICT_FROZEN", "hub_enc_rb2_test")
     fd = os.path.join(R, frozen)

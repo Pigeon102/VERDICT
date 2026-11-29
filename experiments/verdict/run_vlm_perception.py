@@ -155,6 +155,12 @@ def needed_candidates(events, junc):
     return sorted(need.values(), key=lambda j: (j["chain"], j["t"]))
 
 
+# A confirmed intersection must lie more than END_MARGIN_S after the pass point to be chosen as the zone end. zone.lp
+# accepts any event after the start, so an intersection inside (0, END_MARGIN_S] makes ASP abstain (AUDIT B8). 1.0 is the
+# value of every reported run; 0.0 is the post-hoc sensitivity analysis (decided after seeing test, reported as such).
+END_MARGIN_S = 1.0
+
+
 def asp_facts(events, sign_forms, intersections, applies_default=None):
     """intersections: [(id, t, type)] of confirmed events on this chain."""
     facts = []
@@ -167,7 +173,7 @@ def asp_facts(events, sign_forms, intersections, applies_default=None):
         sp = fm.get("speed_kmh")
         if e["code"] == "P.127" and isinstance(sp, (int, float)) and sp > 0:
             facts.append(f"param({k},{int(sp)}).")
-        nxt = [jid for jid, t, typ in intersections if typ == "intersection" and t > e["pass_t"] + 1.0]
+        nxt = [jid for jid, t, typ in intersections if typ == "intersection" and t > e["pass_t"] + END_MARGIN_S]
         facts.append(f"chosen_end({k},{nxt[0].lower()})." if nxt else f"chosen_open({k}).")
     for jid, t, typ in intersections:
         facts += [f'event({jid.lower()},"{typ}",{round(t * SCALE)}).', f"event_conf({jid.lower()},90)."]
@@ -341,7 +347,11 @@ def main():
     ap.add_argument("--no_cues", action="store_true")
     ap.add_argument("--plates", default=None, help="P5 plate classifier weights: add plate type + OCR draft")
     ap.add_argument("--traffic", action="store_true", help="P7: merge occluded fragments + traffic summary")
+    ap.add_argument("--end_margin", type=float, default=1.0, help="s after the pass before an intersection may end the "
+                    "zone (AUDIT B8; 1.0 = reported runs, 0.0 = post-hoc sensitivity)")
     a = ap.parse_args()
+    global END_MARGIN_S
+    END_MARGIN_S = a.end_margin
     global NO_CUES
     NO_CUES = a.no_cues
     if a.pass_offset is not None:
