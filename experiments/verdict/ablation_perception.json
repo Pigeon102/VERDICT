@@ -339,7 +339,7 @@
   ]
  },
  "plates": {
-  "module": "P5 bi\u1ec3n ph\u1ee5 + OCR nh\u00e1p",
+  "module": "P5 v2 bi\u1ec3n ph\u1ee5 + OCR nh\u00e1p",
   "kind": "th\u00eam",
   "verdict": "kh\u00f4ng \u0111o \u0111\u01b0\u1ee3c",
   "up": [],
@@ -395,6 +395,66 @@
   },
   "auroc_with_without": [
    0.8336734693877551,
+   0.8336734693877551
+  ]
+ },
+ "plates3": {
+  "module": "P5 v3 bi\u1ec3n ph\u1ee5 + OCR nh\u00e1p",
+  "kind": "th\u00eam",
+  "verdict": "kh\u00f4ng \u0111o \u0111\u01b0\u1ee3c",
+  "up": [],
+  "down": [],
+  "d_tokens": 0.0103,
+  "effects": {
+   "Zone IoU": {
+    "diff": 0.0018,
+    "lo": 0.0,
+    "hi": 0.0063,
+    "p": 0.704
+   },
+   "k\u1ebft th\u00fac s\u1edbm": {
+    "diff": -0.0005,
+    "lo": -0.0033,
+    "hi": 0.0,
+    "p": 1.0
+   },
+   "\u0111\u00fang m\u00e3": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "p": 1.0
+   }
+  },
+  "test": {
+   "recall": 0.8364,
+   "precision": 0.4466,
+   "zone_iou_e2e": 0.4504,
+   "correct_at_iou": 0.4182,
+   "end_within_tol": 0.5227,
+   "end_early": 0.0227,
+   "code_acc_matched": 0.6739,
+   "false_zones": "1/25",
+   "applies_ba": 0.9524,
+   "applies_mcc": 0.8914,
+   "applies_cov": 0.825
+  },
+  "cost": {
+   "sign_events": 145,
+   "vlm_calls": 406,
+   "sign_calls": 145,
+   "junction_calls": 261,
+   "prompt_tokens": 540019,
+   "vlm_seconds": 23.5
+  },
+  "reliability": {
+   "n": 145,
+   "hallucinated": 0.0,
+   "unparsed": 0.0,
+   "abstain": 0.0,
+   "vlm_changes_code": 0.028
+  },
+  "auroc_with_without": [
+   0.8329081632653061,
    0.8336734693877551
   ]
  },

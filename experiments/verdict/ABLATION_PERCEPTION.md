@@ -13,7 +13,8 @@ Hệ đầy đủ (test, `abl_full_test`): Zone IoU 0.449, kết thúc sớm 0.0
 | P3 điểm đi ngang: cả mốc bắt đầu | bớt: vùng bắt đầu từ lúc thấy biển | +0.172 [+0.078, +0.263] p=0.0 | -0.010 [-0.097, +0.061] p=0.894 | -0.012 [-0.080, +0.058] p=0.791 | 0.836 / 0.636 | 0.834 / 0.832 | 0.497 / 0.279 |
 | P4 ứng viên nút giao (segmentation) | bớt: ứng viên đều mỗi 2 s, VLM tự phán | -0.004 [-0.041, +0.050] p=0.834 | -0.025 [-0.122, +0.050] p=0.411 | +0.000 [+0.000, +0.000] p=1.0 | 0.836 / 0.836 | 0.834 / 0.851 (tập ứng viên khác, không so trực tiếp) | 0.497 / 0.504 |
 | Gợi ý segmentation trong prompt | bớt: bỏ dòng gợi ý (vạch qua đường, mở ngang) | +0.033 [+0.002, +0.075] p=0.039 | -0.070 [-0.171, +0.000] p=0.066 | +0.000 [+0.000, +0.000] p=1.0 | 0.836 / 0.836 | 0.834 / 0.762 | 0.497 / 0.500 |
-| P5 biển phụ + OCR nháp | thêm: thêm loại biển phụ và bản nháp OCR vào gói biển | +0.002 [+0.000, +0.006] p=0.704 | -0.001 [-0.003, +0.000] p=1.0 | +0.000 [+0.000, +0.000] p=1.0 | 0.836 / 0.836 | 0.834 / 0.834 | 0.497 / 0.497 |
+| P5 v2 biển phụ + OCR nháp | thêm: thêm loại biển phụ (P5 v2) và bản nháp OCR vào gói biển | +0.002 [+0.000, +0.006] p=0.704 | -0.001 [-0.003, +0.000] p=1.0 | +0.000 [+0.000, +0.000] p=1.0 | 0.836 / 0.836 | 0.834 / 0.834 | 0.497 / 0.497 |
+| P5 v3 biển phụ + OCR nháp | thêm: như trên với P5 v3 (crop cùng hình dạng, 5 frame) | +0.002 [+0.000, +0.006] p=0.704 | -0.001 [-0.003, +0.000] p=1.0 | +0.000 [+0.000, +0.000] p=1.0 | 0.836 / 0.836 | 0.833 / 0.834 | 0.497 / 0.497 |
 | P7 giao thông hỗn hợp | thêm: nối mảnh track bị xe che + tóm tắt giao thông | +0.014 [+0.000, +0.041] p=0.261 | -0.001 [-0.005, +0.000] p=0.897 | -0.022 [-0.073, +0.000] p=0.704 | 0.836 / 0.836 | 0.834 / 0.834 | 0.462 / 0.497 |
 
 ## Chi phí và độ tin cậy (test)
@@ -25,7 +26,8 @@ Hệ đầy đủ (test, `abl_full_test`): Zone IoU 0.449, kết thúc sớm 0.0
 | P3 điểm đi ngang: cả mốc bắt đầu | 406 / 411 | 534,516 / 541,376 (-1.3%) | 145 / 145 | 0.0 | 0.0 | 0.0 | 0.028 |
 | P4 ứng viên nút giao (segmentation) | 406 / 1575 | 534,516 / 2,118,102 (-74.8%) | 145 / 145 | 0.0 | 0.0 | 0.0 | 0.028 |
 | Gợi ý segmentation trong prompt | 406 / 406 | 534,516 / 527,595 (+1.3%) | 145 / 145 | 0.0 | 0.0 | 0.0 | 0.028 |
-| P5 biển phụ + OCR nháp | 406 / 406 | 540,045 / 534,516 (+1.0%) | 145 / 145 | 0.0 | 0.0 | 0.0 | 0.028 |
+| P5 v2 biển phụ + OCR nháp | 406 / 406 | 540,045 / 534,516 (+1.0%) | 145 / 145 | 0.0 | 0.0 | 0.0 | 0.028 |
+| P5 v3 biển phụ + OCR nháp | 406 / 406 | 540,019 / 534,516 (+1.0%) | 145 / 145 | 0.0 | 0.0 | 0.0 | 0.028 |
 | P7 giao thông hỗn hợp | 400 / 406 | 533,532 / 534,516 (-0.2%) | 139 / 145 | 0.0 | 0.0 | 0.0 | 0.022 |
 
 Độ tin cậy ở cột "bớt" là của hệ đầy đủ (bộ đó có mặt); ở cột "thêm" là của hệ đã thêm bộ đó.
@@ -39,5 +41,6 @@ Hệ đầy đủ (test, `abl_full_test`): Zone IoU 0.449, kết thúc sớm 0.0
 | P3 điểm đi ngang: cả mốc bắt đầu | **lợi thật** | Zone IoU | – | -1.3% |
 | P4 ứng viên nút giao (segmentation) | **lợi thật (chỉ giảm chi phí)** | – | – | -74.8% |
 | Gợi ý segmentation trong prompt | **lợi thật** | Zone IoU | – | +1.3% |
-| P5 biển phụ + OCR nháp | **không đo được** | – | – | +1.0% |
+| P5 v2 biển phụ + OCR nháp | **không đo được** | – | – | +1.0% |
+| P5 v3 biển phụ + OCR nháp | **không đo được** | – | – | +1.0% |
 | P7 giao thông hỗn hợp | **không đo được** | – | – | -0.2% |

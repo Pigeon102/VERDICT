@@ -347,3 +347,26 @@ Mỗi dòng ghi một việc đã làm thật: ngày, id việc trong [PLAN.md](
   - **[phát hiện, chờ Nhân]** 4 vùng vàng kết thúc ở `same_family_sign` (val MOVI1572 m3, s14; test MOVI1586 m1, MOVI1592 m1), trái ontology và quy tắc 28/11. Đã thêm vào `questions_for_human.md`; không tự sửa nhãn.
   - O3c (đối chiếu văn bản luật) cần người.
   - Sửa phụ: `asp_mutation_check.py` giữ nguyên kiểu xuống dòng của file (bản cũ đổi CRLF / LF khi khôi phục).
+
+## 29/11 (tiếp): chất lượng perception (PLAN §11, quyết định của người dùng)
+
+- **[P5 v3]** Hai nguyên nhân của P5 v2 yếu (streetview test 0,435):
+  - (1) crop lệch hình dạng: crop train (star092304) cắt sát biển và chữ bên dưới, crop streetview là ảnh cận cảnh cho VLM (rộng ±1,2 bề ngang, thu về 256 px), nên biển phụ nhỏ và lẫn nền;
+  - (2) mỗi biển phụ chỉ có 1 crop (18 crop train streetview).
+
+  v3: crop streetview cùng hình dạng với star092304, 5 frame gần nhất cho mỗi biển phụ (lúc train và trung bình xác suất lúc dự đoán), thêm bản làm xấu kiểu dashcam cho mọi crop star092304 ở train / val (`perception_plates.py build_v3 / train_v3`, `plates_v3.json`).
+
+  | Tập | v2 loại / có-không | v3 loại / có-không |
+  | --- | --- | --- |
+  | star092304 test (363) | 0,945 / 0,970 | 0,953 / 0,967 |
+  | streetview test (46 biển phụ) | 0,435 / 0,848 | **0,674** / 0,826 |
+
+  - Lỗi còn lại: S.508 → S.505a 4, S.509 → none 4, none → S.509 3. Chưa đạt tiêu chí ≥ 0,7 (thiếu 1–2 biển phụ). 43 / 111 biển phụ đã duyệt không ghép được với sự kiện perception, như v2.
+  - Pipeline: `plate_info` dùng crop v3 khi trọng số là `plates_v3`; nhánh v2 giữ lại để tái tạo run cũ. Ablation chạy lại: `abl_plates3_{val,test}`.
+- **[P7] Kiểm theo nhiệm vụ** (`perception_quality.py p7_merge`): 14 lần nối mảnh biển "bị xe che": 3 đúng, **4 nhầm** (nối hai biển vàng khác nhau), 7 không kiểm được. Biển vàng mất sau khi nối: train 81 → 80, val 33 → 31, test 70 → 70. → luật nối của P7 có hại; khớp với ablation.
+- **[P7, P0] Mẫu 40 frame** (ngẫu nhiên phân tầng 50/50 theo cờ vạch qua đường của P0, seed 0; agent đếm trước khi xem output; `labels/perception_check/sample_labels.json`, `sample_scores.json`):
+  - P7 xe máy: P7 đếm được 113 / 207 → recall theo số lượng **0,55**, precision 1,00 (model COCO, không fine-tune, bỏ sót xe máy trong dòng xe dày).
+  - P7 ô tô / buýt / tải: recall 0,88, precision 0,90.
+  - P0 vạch qua đường ở vùng gần: precision 0,90, recall 1,00 (trên mẫu phân tầng).
+  - Ứng viên nút giao P4 (vạch qua đường HOẶC mở một bên): recall 1,00, precision 0,56 với frame có nút giao. Riêng "mở một bên": 0,46 / 0,43; luật chặt "mở cả hai bên" chỉ bắt 1 / 14.
+  - Hạn chế: một người đếm (agent), số xe trong dòng xe dày sai khoảng ±2.

@@ -39,7 +39,8 @@ VARIANTS = [
     ("P3 điểm đi ngang: cả mốc bắt đầu", "bớt", "first", "vùng bắt đầu từ lúc thấy biển"),
     ("P4 ứng viên nút giao (segmentation)", "bớt", "uniform", "ứng viên đều mỗi 2 s, VLM tự phán"),
     ("Gợi ý segmentation trong prompt", "bớt", "nocues", "bỏ dòng gợi ý (vạch qua đường, mở ngang)"),
-    ("P5 biển phụ + OCR nháp", "thêm", "plates", "thêm loại biển phụ và bản nháp OCR vào gói biển"),
+    ("P5 v2 biển phụ + OCR nháp", "thêm", "plates", "thêm loại biển phụ (P5 v2) và bản nháp OCR vào gói biển"),
+    ("P5 v3 biển phụ + OCR nháp", "thêm", "plates3", "như trên với P5 v3 (crop cùng hình dạng, 5 frame)"),
     ("P7 giao thông hỗn hợp", "thêm", "traffic", "nối mảnh track bị xe che + tóm tắt giao thông"),
 ]
 METRICS = [("iou", "Zone IoU", +1), ("early", "kết thúc sớm", -1), ("code", "đúng mã", +1)]

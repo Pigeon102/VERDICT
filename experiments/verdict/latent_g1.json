@@ -1,0 +1,43 @@
+{
+ "n": {
+  "train": 115,
+  "val": 43,
+  "test": 93
+ },
+ "applies": {
+  "text": {
+   "C": 0.001,
+   "val": 0.9643,
+   "test": 0.9158
+  },
+  "raw": {
+   "C": 0.01,
+   "val": 1.0,
+   "test": 0.9303
+  },
+  "val_raw_minus_text": {
+   "diff": 0.0357,
+   "lo": 0.0,
+   "hi": 0.0833
+  },
+  "G1_pass": false
+ },
+ "code": {
+  "text": {
+   "C": 0.001,
+   "val": 0.7674,
+   "test": 0.7742
+  },
+  "raw": {
+   "C": 0.001,
+   "val": 0.7209,
+   "test": 0.7527
+  },
+  "val_raw_minus_text": {
+   "diff": -0.0465,
+   "lo": -0.125,
+   "hi": 0.0
+  },
+  "G1_pass": false
+ }
+}
