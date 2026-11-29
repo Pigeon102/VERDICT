@@ -73,7 +73,7 @@ Chạy từ thư mục gốc repo, với `PYTHONPATH=src` (Windows: `PYTHONPATH=
 
 Chi tiết trong `../../labels/streetview_v3/inventory/questions_for_human.md`.
 
-1. **Duyệt 103 biển `needs_human`** trong `labels/streetview_v3/annotations/*.json` và 16 cặp quan hệ.
+1. **103 biển `needs_human`:** đã duyệt (commit 6ca10a2: 40 người duyệt, 35 claude-visual, 28 chưa giải quyết; `labels/streetview_v3/inventory_decisions.csv`). Còn 28 mục chưa giải quyết và 16 cặp quan hệ. Khi chốt xong, nhóm cần áp quyết định vào nhãn rồi chạy lại mục 4 để cập nhật bảng.
 2. **Danh sách có thể thiếu nhãn** (L5, L9, L14, L21; có thể thêm L15/16, L19, L20).
 3. **4 vùng kết thúc ở "biển cùng họ"**, trái ontology: val MOVI1572 m3, s14; test MOVI1586 m1, MOVI1592 m1.
 4. **Nhãn xe vi phạm** (`labels/violations/proposals.json`, agent đề xuất):
