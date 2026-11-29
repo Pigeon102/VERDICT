@@ -45,6 +45,7 @@ Quy ước:
 | VLM 27B + perception | 0,424 [0,298; 0,543] | 0,067 | 0,979 | 0,775 | 1 / 25 |
 | VLM Gemma-4-E4B + perception | 0,498 [0,404; 0,599] | 0,089 | 0,752 | 0,802 | 1 / 25 |
 | VLM Idefics3-8B + perception | 0,015 [0,000; 0,053] | 1,000 (ít vùng) | 0,524 | 0,707 | 0 / 25 |
+| VLM LLaVA-OneVision-7B + perception | 0,458 [0,366; 0,537] | 0,067 | 0,884 | 0,783 | 1 / 25 |
 | LoRA văn bản (3 seed) | 0,455 ± 0,034 | 0,163 | 0,963 | 0,786 | 1 / 25 |
 | LoRA văn bản cùng lượng thông tin (3 seed) | 0,473 ± 0,010 | 0,089 | 0,963 | 0,790 | 1 / 25 |
 | Latent v2 MLP / encoder (3 seed) | 0,496 / 0,446 | 0,170 / 0,119 | 0,963 | 0,775 / 0,783 | 1 / 25 |
@@ -59,11 +60,13 @@ Hai cột kết thúc sớm và BA của VLM đơn có ở T1 (chỉ tính trên
 | C1 | Khái niệm + dataset: luật áp dụng ở đâu, phạm vi nào, quan hệ chồng lấp / bổ sung / bác bỏ | **Có dataset, kèm hạn chế về nhãn** | 61 clip streetview chia liền mạch (52 / 23 / 55 vùng), 59 quan hệ vàng (45 chồng lấp, 14 bổ sung, **0 bác bỏ**). Hạn chế ở mục 5 |
 | C2a | Ontology giúp VLM đơn | **Đứng một phần** | IoU tăng ở cả 3 cỡ, chỉ có ý nghĩa ở 27B: +0,061 [+0,007; +0,118]; 4B +0,047 [−0,011; +0,117], 9B +0,042 [−0,027; +0,099]. Nhưng tỉ lệ kết thúc sớm cũng tăng (4B +0,545, 27B +0,444) |
 | C2b | Ontology + ASP đúng và kiểm chứng được | **Đứng** | Kiểm tĩnh 0 lỗi; 642 tình huống theo path đều đúng; ASP trùng bản cài độc lập bằng Python trên 5.000 ca ngẫu nhiên; mutation 27/27. Đã tìm và bỏ 1 mệnh đề chết |
+| C2e | Luật sinh từ ontology trong prompt giúp cả khi đã có perception | **Đứng** (T11) | Bỏ luật khỏi prompt (ASP vẫn dùng ontology): Zone IoU 0,449 → 0,217; "áp cho đường mình" BA 0,942 → 0,587 |
+| C3f | VLM thật sự dùng ảnh, không chỉ đọc lại perception | **Đứng cho nút giao** (T11) | Bỏ ảnh: AUROC nút giao 0,833 → 0,678; kết thúc sớm 0,023 → 0,222; trong ±3 s 0,535 → 0,289. "Áp cho đường mình" không cần ảnh (BA 0,963) |
 | C2c | Suy luận phạm vi tất định cần thiết; để LLM tự suy luận thì không đáng tin | **Đứng** (T10) | Cùng perception, cùng câu trả lời VLM: VLM tự quyết điểm kết thúc theo luật truy xuất từ ontology đạt 0,018 (chọn "chưa kết thúc" 81 / 94 lần, lý do sai luật), so với VERDICT 0,449: −0,430 [−0,532; −0,333]. Bỏ suy luận phạm vi (độ dài hằng số): IoU 0,412 (không khác có ý nghĩa) nhưng kết thúc đúng ±3 s chỉ 0,114 so với 0,535, kết thúc sớm 0,386 so với 0,023 |
 | C2d | ASP (kiểm nhất quán + abstain) tăng IoU so với luật cứng "nút giao đầu tiên" | **Không đứng trên dữ liệu này** | Luật cứng không ASP: 0,465 so với 0,449 (+0,017 [−0,001; +0,058]); chênh lệch là 1 biển (biên 1 s, AUDIT B8 / T7). Giá trị của ASP là kiểm chứng được (ONTOLOGY_CHECK), chặn 23–40 % kết luận vùng không hợp lệ của VLM đơn, và xử lý P.102 / biển không áp; dữ liệu có 0 ca bác bỏ |
 | C3a | Perception giúp VLM (thí nghiệm 2) | **Đứng** | 4B + perception so với 4B đơn: IoU +0,390 [+0,303; +0,492]; kết thúc sớm −0,522; trả lời đúng "áp cho đường mình" +0,475 |
 | C3b | Model nhỏ chuyên biệt hơn VLM lớn | **Đứng về độ chính xác** | 4B + perception so với 27B đơn: +0,355 [+0,250; +0,462]; khoảng 4,3 B so với 27 B tham số. Có perception thì VLM lớn hơn không giúp: 4B 0,449, 9B 0,449, 27B 0,424; Gemma-4-E4B 0,498 (T9) |
-| C3e | Perception giúp nhiều họ VLM (thí nghiệm 2, 5 model) | **Đứng cho 4 / 5 model** | Δ IoU: Qwen 4B +0,390, 9B +0,376, 27B +0,331, Gemma-4-E4B +0,498 (đều có ý nghĩa). Idefics3-8B +0,015 (không có ý nghĩa): model trả lời sai định dạng hoặc cắt cụt, và nói "không áp" với 82 / 86 biển đọc được |
+| C3e | Perception giúp nhiều họ VLM (thí nghiệm 2) | **Đứng cho mọi model trừ Idefics3** (LLaVA-OneVision + perception 0,458; VLM đơn và InternVL3.5 đang chạy) | Δ IoU: Qwen 4B +0,390, 9B +0,376, 27B +0,331, Gemma-4-E4B +0,498 (đều có ý nghĩa). Idefics3-8B +0,015 (không có ý nghĩa): model trả lời sai định dạng hoặc cắt cụt, và nói "không áp" với 82 / 86 biển đọc được |
 | C3c | … và rẻ hơn | **Đứng một phần** | Phía VLM rẻ hơn: 534 nghìn so với 1,71 triệu token, 23 s so với 464 s, trọng số 9,3 so với 23,4 GB. Nhưng **tổng thời gian GPU cao hơn**: 703 s so với 218 s (4B đơn) / 464 s (27B đơn), vì perception chạy tuần tự từng ảnh |
 | C3d | VLM cần cho phần nào | **Một phần** | So với Perception + luật: IoU −0,066 [−0,183; +0,073] (không khác); kết thúc sớm −0,263 [−0,438; −0,130]; trả lời đúng "áp cho đường mình" +0,188 [+0,059; +0,308] |
 | C4 | Latent trao đổi hiệu quả hơn văn bản | **Không đứng** | Mục 3 |
@@ -135,6 +138,13 @@ Hai cột kết thúc sớm và BA của VLM đơn có ở T1 (chỉ tính trên
 8. **Ablation "VLM tự quyết điểm kết thúc":** chỉ một prompt, chốt trước, không tinh chỉnh.
 9. **Bộ đọc câu trả lời** chấp nhận cả JSON lẫn dict kiểu Python (Idefics3). Áp như nhau cho mọi model: dựng lại 10 run VLM đơn ra giống hệt, nên chỉ ảnh hưởng run Idefics3 + perception.
 10. **Giới hạn 1.024 token** như nhau cho mọi model: Idefics3 đơn bị cắt ở 13–81 / 210 cửa sổ do liệt kê quá nhiều biển.
+11. **Idefics3 hỏng do chính model:**
+    - trong 145 form biển: 1 câu JSON hợp lệ, 85 câu dict kiểu Python, 39 câu lặp vô hạn / bị cắt, 20 câu chỉ "no.";
+    - nói "không áp" 82 / 86 câu đọc được.
+
+    Chạy lại ở ảnh 728 px còn tệ hơn (đọc được 7 / 145), nên không phải do cấu hình ảnh 364 px.
+12. **LLaVA-OneVision-7B đơn:** mỗi ảnh khoảng 1.960 token (anyres), nên dùng 12 frame / cửa sổ 16 s thay vì 32 frame để vừa ngữ cảnh 32k của model.
+13. **Qwen3.8-27B** dùng bản lượng tử hoá NVFP4 (unsloth) để chạy trên một card 32 GB.
 
 ## 6. Còn mở
 

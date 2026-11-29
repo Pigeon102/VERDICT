@@ -488,3 +488,19 @@ Mỗi dòng ghi một việc đã làm thật: ngày, id việc trong [PLAN.md](
   - VERDICT: 0,449 (trong ±3 s 0,535, sớm 0,023).
 - **So sánh với paper khác: không đưa vào** (không chạy được baseline của họ: RuleVLM cần HD map, DriveReg không có code). `RESULTS.md` §1b.
 - **Đẩy kết quả:** `export_runs.py` → `experiments/verdict/runs/` (mọi run: dự đoán, metric, cấu hình, câu trả lời thô).
+
+## 30/11: thêm model, ablation đầu vào, lỗi script tải và kiểm tra lại toàn bộ
+
+- **Model:**
+  - LLaVA-OneVision-7B (llava-hf/llava-onevision-qwen2-7b-ov-hf, Apache-2.0): + perception 0,458. VLM đơn lỗi 2 lần (66.718 token > 32.768; `image_grid_pinpoints` dạng list không hash được trong vLLM) → chạy lại với `--max_frames 12`.
+  - InternVL3.5-8B (OpenGVLab/InternVL3_5-8B-HF, Apache-2.0): đang tải / chạy (VLM đơn với `crop_to_patches: false`).
+  - Qwen 27B đã kiểm: `unsloth/Qwen3.8-27B-NVFP4`, base model Qwen/Qwen3.8-27B (64 tầng, có thị giác), lượng tử hoá NVFP4.
+- **T11, ablation đầu vào** (4B):
+  - bỏ luật ontology khỏi prompt: IoU 0,217, BA 0,587;
+  - bỏ ảnh: IoU 0,427, AUROC nút giao 0,678, sớm 0,222.
+- **Idefics3 ảnh 728 px:** đọc được 7 / 145, IoU 0. → lỗi do model, không do cấu hình 364 px.
+- **[LỖI, đã sửa] `fetch_runs.py`** tạo file 0 byte khi file không có trên server (515 file rỗng, một phần đã lên GitHub trong `runs/`), và có thể ghi đè `preds.json` đã áp ngưỡng ở máy.
+  - Sửa: kiểm tra file trên server trước khi tải; không tải đè `preds.json` / `thr.json` nếu đã áp ngưỡng ở máy.
+  - Xoá mọi file rỗng.
+  - **Kiểm lại:** áp lại ngưỡng khớp tỉ lệ nền cho 42 run test + 26 run val, so với `preds.json` hiện có → **khớp tuyệt đối, không run nào bị ghi đè**.
+- **Script kiểm tra mới** `verify_results.py` (chạy trước mỗi lần push): run trong bảng tồn tại, ngưỡng đúng giao thức, Zone IoU bảng = `score.py`, tài liệu không nhắc run không tồn tại.

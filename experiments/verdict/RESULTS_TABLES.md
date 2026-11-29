@@ -14,6 +14,10 @@
 | Gemma-4-E4B | có | 0.073 | 0.000 [0.000, 0.001] | 0.000 | 0.686 (0.15) | vlm_alone_onto_gemma4e4b_test |
 | Idefics3-8B | không | 0.255 | 0.000 [0.000, 0.000] | 0.000 | 0.500 (0.35) | vlm_alone_noonto_idefics3_test |
 | Idefics3-8B | có | 0.036 | 0.000 [0.000, 0.000] | 0.000 | 0.500 (0.04) | vlm_alone_onto_idefics3_test |
+| LLaVA-OneVision-7B | noonto | missing | | | | vlm_alone_noonto_llavaov7b_test |
+| LLaVA-OneVision-7B | onto | missing | | | | vlm_alone_onto_llavaov7b_test |
+| InternVL3.5-8B | noonto | missing | | | | vlm_alone_noonto_internvl35_8b_test |
+| InternVL3.5-8B | onto | missing | | | | vlm_alone_onto_internvl35_8b_test |
 
 ## T2. So sánh chính (test; ngưỡng P(nút giao) khớp tỉ lệ nền của train, không dùng nhãn)
 
@@ -72,6 +76,8 @@
 | Qwen3.8-27B (NVFP4) | 0.093 | 0.424 [0.298, 0.543] | +0.331 [+0.208, +0.435] p=0.0 | 0.067 | 0.979 | 0.775 | vlm_perc_text_q27b_test |
 | Gemma-4-E4B | 0.000 | 0.498 [0.404, 0.599] | +0.498 [+0.404, +0.598] p=0.0 | 0.089 | 0.752 | 0.802 | vlm_perc_text_gemma4e4b_test |
 | Idefics3-8B | 0.000 | 0.015 [0.000, 0.053] | +0.015 [+0.000, +0.053] p=0.71 | 1.000 | 0.524 | 0.707 | vlm_perc_text_idefics3_test |
+| LLaVA-OneVision-7B | missing | 0.458 [0.366, 0.537] | – | 0.067 | 0.884 | 0.783 | vlm_perc_text_llavaov7b_test |
+| InternVL3.5-8B | missing | missing | | | | | vlm_perc_text_internvl35_8b_test |
 
 ## T10. Ablation: điểm kết thúc được quyết định thế nào (test; cùng perception, cùng câu trả lời VLM)
 
@@ -81,6 +87,15 @@
 | VLM tự quyết điểm kết thúc theo luật truy xuất từ ontology (không ASP) | 0.018 [0.010, 0.031] | 0.000 | 0.023 | 1/25 | 0.942 | -0.430 [-0.532, -0.333] p=0.0 | llm_end_q4b_test |
 | Không ASP: nút giao xác nhận đầu tiên, không kiểm nhất quán (T3) | 0.465 [0.366, 0.569] | 0.545 | 0.023 | 1/25 | 0.942 | +0.017 [-0.001, +0.058] p=0.666 | (T3, no_asp) |
 | VERDICT: ASP chọn sự kiện kết thúc hợp lệ sớm nhất, có kiểm và abstain | 0.449 [0.349, 0.556] | 0.535 | 0.023 | 1/25 | 0.942 | – | vlm_perc_text_q4b_test_v3 |
+
+## T11. Ablation đầu vào của VLM trong hệ chính (test, Qwen3.5-4B, cùng perception)
+
+| Biến thể | Zone IoU đầu–cuối [CI] | Trong ±3 s | Kết thúc sớm | Áp BA | AUROC nút giao | Δ IoU so với VERDICT | Run |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Bỏ luật sinh từ ontology khỏi prompt (ASP vẫn dùng ontology) | 0.217 [0.129, 0.328] | 0.391 | 0.087 | 0.587 | 0.802 | -0.232 [-0.324, -0.141] p=0.0 | abl_norules_test |
+| Bỏ ảnh: VLM chỉ đọc gói perception dạng văn bản | 0.427 [0.301, 0.542] | 0.289 | 0.222 | 0.963 | 0.678 | -0.021 [-0.128, +0.063] p=0.674 | abl_noimages_test |
+| Idefics3-8B + perception, ảnh 728 px (kiểm cấu hình 364 px) | 0.000 [0.000, 0.000] | – | – | 0.500 | 0.751 | -0.449 [-0.555, -0.349] p=0.0 | vlm_perc_text_idefics3_hr_test |
+| VERDICT (đầy đủ) | 0.449 [0.349, 0.556] | 0.535 | 0.023 | 0.942 | 0.833 | – | vlm_perc_text_q4b_test_v3 |
 
 ## T8. Metric từng bước còn lại của METRICS.md (test)
 

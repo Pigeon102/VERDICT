@@ -1,0 +1,29 @@
+{
+ "vlm": "llava-hf/llava-onevision-qwen2-7b-ov-hf",
+ "split": "test",
+ "run": "vlm_perc_text_llavaov7b_test",
+ "codes": "results/verdict/perception/event_codes.json",
+ "max_model_len": 32768,
+ "max_num_seqs": 32,
+ "mm_kwargs": null,
+ "thinking": false,
+ "junction_thr": 0.5,
+ "reuse_raw": false,
+ "code_source": "p2",
+ "pass_offset": 36,
+ "start_at_first": false,
+ "junction_source": "seg",
+ "no_cues": false,
+ "no_rules": false,
+ "no_images": false,
+ "plates": null,
+ "traffic": false,
+ "end_margin": 1.0,
+ "commit": "5ff59b7",
+ "loose": {
+  "xwalk": 0.02,
+  "open": 0.5,
+  "merge_s": 3.0
+ },
+ "protocol": "v2"
+}

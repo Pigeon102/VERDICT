@@ -1,0 +1,100 @@
+{
+ "run": "vlm_perc_text_llavaov7b_test",
+ "split": "test",
+ "n_preds_in_split": 129,
+ "zone": {
+  "n_gold": 55,
+  "n_pred": 103,
+  "matched": 46,
+  "missed": 9,
+  "abstained": 1,
+  "decided": 45,
+  "false_positives": 57,
+  "precision": 0.4466,
+  "recall": 0.8364,
+  "coverage": 0.8182,
+  "zone_iou_decided": 0.5597,
+  "zone_iou_e2e": 0.4579,
+  "correct_at_iou": 0.4364,
+  "end_type_acc": 0.9111,
+  "end_type_evaluated": 45,
+  "aurc": 0.2896,
+  "iou_ok": 0.5,
+  "abstain_reasons": {
+   "earlier_valid_event_skipped": 1
+  },
+  "confidence_missing": 0,
+  "code_acc_matched": 0.6739,
+  "end_err_median_abs_s": 4.001,
+  "end_within_tol": 0.4667,
+  "end_early": 0.0667,
+  "end_late_or_open": 0.4667,
+  "open_correct": "0/0",
+  "tol_s": 3.0,
+  "gate_s": 5.0
+ },
+ "false_zones": {
+  "n": 25,
+  "false_zones": 1,
+  "rate": 0.04,
+  "by_reason": {
+   "road_entry": {
+    "false_zones": 0,
+    "n": 23
+   },
+   "not_ego_road": {
+    "false_zones": 1,
+    "n": 2
+   }
+  },
+  "keys": [
+   "MOVI1595|r3"
+  ]
+ },
+ "applies": {
+  "n": 80,
+  "answered": 66,
+  "coverage": 0.825,
+  "balanced_acc": 0.8841,
+  "mcc": 0.8116,
+  "tpr": 0.9787,
+  "tnr": 0.7895,
+  "confusion": {
+   "tp": 46,
+   "tn": 15,
+   "fp": 4,
+   "fn": 1
+  }
+ },
+ "ci95": {
+  "zone_iou_e2e": {
+   "point": 0.45790715680993865,
+   "lo": 0.3796,
+   "hi": 0.5365,
+   "n_boot": 300,
+   "clusters": 16
+  },
+  "correct_at_iou": {
+   "point": 0.43636363636363634,
+   "lo": 0.3393,
+   "hi": 0.5366,
+   "n_boot": 300,
+   "clusters": 16
+  },
+  "recall": {
+   "point": 0.8363636363636363,
+   "lo": 0.7679,
+   "hi": 0.92,
+   "n_boot": 300,
+   "clusters": 16
+  },
+  "applies_balanced_acc": {
+   "point": 0.8841,
+   "lo": 0.7917,
+   "hi": 0.95,
+   "n_boot": 300,
+   "clusters": 16
+  }
+ },
+ "gate_s": 5.0
+}
