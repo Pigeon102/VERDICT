@@ -1,0 +1,69 @@
+﻿item,sign,code_alt,decision,code_final,status,note
+MOVI1540|s4,P.124b,,,,skip,P103c
+MOVI1547|s1,P.131a,,keep,P.131a,ok,
+MOVI1548|s1,P.131a,,keep,P.131a,ok,
+MOVI1548|s4,P.131a,,keep,P.131a,ok,
+MOVI1548|s5,P.131a,,alt,P.130,ok,
+MOVI1548|s6,P.130,,keep,P.130,ok,
+MOVI1548|s7,P.131a,,,,skip,"biển trên 130, dưới 131a"
+MOVI1548|s8,P.131a,,,,skip,"biển trên 130, dưới 131a"
+MOVI1555|s3,P.106a,,,,skip,P107a cấm xe khách
+MOVI1555|s4,P.106a,,,,skip,"k biết nữa cấm xe máy xe thô sơ hay sao á, k có mã biển, có cái P104 trong đó, nhưng nó k phản ánh đúng biển"
+MOVI1555|s5,P.106a,,,,skip,sai biển?
+MOVI1556|s4,P.106a,,,,skip,tương tự case xe máy xe thô sơ gì đó
+MOVI1556|s6,P.106a,,,,skip,tương tự trước
+MOVI1557|s1,P.123a,,,,skip,P103b
+MOVI1557|s2,P.123a,,,,skip,P103b
+MOVI1558|s1,P.131a,,other,P.130,ok,
+MOVI1558|s2,P.124a,,other,P.124b,ok,
+MOVI1558|s3,P.130,,other,P.130,ok,
+MOVI1566|s4,P.130,,,,skip,cấm xe khách như đã nói
+MOVI1567|s1,P.131a,,other,P.130,ok,
+MOVI1567|s2,P.124a,,other,P.123a,ok,
+MOVI1568|s5,P.131a,,,,skip,103b cấm ô tô rẽ phải?
+MOVI1568|s6,P.131a,,,,skip,P103b cấm ô tô rẽ phải?
+MOVI1569|s3,P.131a,,,,skip,trên 130 dưới 131a
+MOVI1571|s1,P.123b,,other,P.123b,ok,
+MOVI1571|s2,P.106a,,other,P.106a,ok,
+MOVI1571|s3,R.415a,,other,R.415a,ok,
+MOVI1571|s4,P.137,,other,P.137,ok,
+MOVI1571|s6,P.131a,,not_sign,,ok,
+MOVI1571|s7,P.131a,,not_sign,,ok,
+MOVI1572|s1,P.104,,not_sign,,ok,
+MOVI1572|s3,P.131a,,other,P.131a,ok,
+MOVI1572|s5,P.131a,,other,P.131a,ok,
+MOVI1572|s8,P.131a,,,,skip,trên 130 dưới 131a
+MOVI1573|s9,R.415a,,other,P.131a,ok,
+MOVI1573|s12,P.131a,,,,skip,dưới 130 trên 124c
+MOVI1573|s14,P.104,,not_sign,,ok,
+MOVI1575|s2,P.130,,other,P.131a,ok,
+MOVI1576|s5,P.130,,other,P.130,ok,
+MOVI1576|s7,P.123a,,,,skip,p112 cấm người đi bộ
+MOVI1576|s8,P.131a,,,,skip,P112 cấm người đi bộ
+MOVI1578|s2,P.124a,,other,P.124b,ok,
+MOVI1578|s3,P.124a,,,,unsure,
+MOVI1580|s1,P.124a,,other,P.124a,ok,
+MOVI1580|s3,P.130,,,,skip,trên 130 dưới 131a
+MOVI1580|s4,P.130,,,,skip,
+MOVI1580|s5,P.130,,,,skip,
+MOVI1581|s1,P.130,,,,skip,
+MOVI1581|s4,R.415a,,other,P.131a,ok,
+MOVI1582|s5,R.415a,,not_sign,,ok,
+MOVI1582|s7,R.415a,,other,P.131a,ok,
+MOVI1582|s9,R.415a,,not_sign,,ok,
+MOVI1583|s1,P.127,,other,P.131a,ok,
+MOVI1583|s4,R.411,,other,R.411,ok,
+MOVI1584|s1,R.411,,other,P.131a,ok,
+MOVI1584|s2,R.411,,other,P.131a,ok,
+MOVI1585|s3,R.411,,other,R.411,ok,
+MOVI1585|s5,DP.133,,other,P.131a,ok,
+MOVI1585|s11,R.411,,other,R.411,ok,
+MOVI1587|s1,P.131a,,,,skip,trên 130 dưới 131a
+MOVI1588|s3,R.411,,other,R.411,ok,trên cấm xe tải? dưới 130 dưới nữa 411
+MOVI1591|s1,P.103a,,,,skip,cấm xe tải
+MOVI1592|s1,P.131a,,,,unsure,
+MOVI1592|s2,P.130,,,,unsure,
+MOVI1592|s3,P.123a,,,,skip,cấm xe tải
+MOVI1594|s1,P.102,,not_sign,,ok,
+MOVI1596|s3,P.131a,,not_sign,,ok,
+MOVI1596|s8,P.131a,,not_sign,,ok,
