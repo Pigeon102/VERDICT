@@ -1,0 +1,94 @@
+# VERDICT: thực nghiệm và kết quả (hướng dẫn cho Nhân để viết paper)
+
+Cập nhật 29/11/2026. Thư mục này chứa toàn bộ thực nghiệm của paper: kế hoạch, code chạy, bảng kết quả, nhật ký. **Mọi con số trong các bảng đều sinh tự động từ kết quả đã lưu**, không có số nào gõ tay. Muốn kiểm một số, xem mục 4 để biết nó đến từ script và run nào.
+
+## 1. Đọc gì trước
+
+| Thứ tự | File | Để làm gì |
+| --- | --- | --- |
+| 1 | `RESULTS.md` | **Bản tổng hợp để viết paper**: bảng chính, claim nào đứng / không đứng, latent, ablation, chất lượng perception, hạn chế |
+| 2 | `RESULTS_TABLES.md` | Bảng đầy đủ T1–T8 (có CI, có tên run) |
+| 3 | `METRICS.md` | Định nghĩa metric, vì sao dùng, kiểm định ra sao (viết phần Evaluation) |
+| 4 | `DESIGN.md` | Dữ liệu, các bộ perception, cách VLM nhận thông tin (viết phần Method) |
+| 5 | `REASONING.md` | ASP: phép toán, tính đúng, những gì được đảm bảo (viết phần Method / reasoning) |
+| 6 | `AUDIT.md` | Rò rỉ dữ liệu, chọn tham số, bias (viết Limitations / Threats to validity) |
+| 7 | `ONTOLOGY_CHECK.md` | Kiểm chứng ontology: nhất quán, mọi path có ca thử, so sánh với bản cài độc lập, mutation |
+| 8 | `ABLATION_PERCEPTION.md` | Thêm / bớt từng perception: lợi thật hay chỉ là đánh đổi |
+| 9 | `COST_HALLUCINATION.md` | Chi phí (token, thời gian GPU có cả perception, tham số) và hallucination |
+| — | `PLAN.md`, `LOG.md` | Kế hoạch, và nhật ký từng bước, từng lỗi, từng quyết định (tra cứu khi cần) |
+| — | `LATENT_HUB_RESEARCH.md`, `LATENT_V3_RESEARCH.md`, `LATENT_V4_RESEARCH.md`, `LATENT_V4_MERGE.md` | Thiết kế và kết quả kênh latent qua các phiên bản |
+
+## 2. Bố cục paper gợi ý: mỗi phần lấy số ở đâu
+
+| Phần paper | Nội dung | Nguồn |
+| --- | --- | --- |
+| Dataset | 61 clip streetview (3 chuỗi, khoảng 183 phút), chia liền mạch train / val / test (52 / 23 / 55 vùng); 24 clip RoadBuddy chỉ để train; quan hệ vàng 45 chồng lấp / 14 bổ sung / 0 bác bỏ | `DESIGN.md` §1, `PLAN.md` §2, `../../configs/datasets/streetview_splits.yaml` |
+| Ontology | 60 mục (53 mã chính, 7 biển phụ), loại phạm vi, sự kiện kết thúc, quan hệ; kiểm chứng | `../../ontology/`, `ONTOLOGY_CHECK.md` |
+| Method | perception P0–P7 → kênh văn bản (form biển, form nút giao) → ASP (`../../asp/zone.lp`, `relations.lp`) | `DESIGN.md` §2–3, `REASONING.md` |
+| Thí nghiệm 1: VLM đơn, có / không ontology (4B, 9B, 27B) | T1, T6 | `RESULTS_TABLES.md` |
+| Thí nghiệm 2: có / không perception (4B) | T1 so với T2; T6 dòng "perception giúp VLM 4B" | `RESULTS_TABLES.md` |
+| Thí nghiệm 3: latent so với văn bản | T2, T2b, T5; latent theo từng bộ; v4 | `RESULTS_TABLES.md`, `RESULTS.md` §3 |
+| Ablation | perception (thêm / bớt từng bộ), ASP / pass point / abstain (T3), độ nhạy cổng ghép (T4), biên 1 s (T7) | `ABLATION_PERCEPTION.md`, `RESULTS_TABLES.md` |
+| Từng bước suy luận | quan hệ, biển phụ đầu–cuối, AURC (T8) | `RESULTS_TABLES.md` |
+| Chi phí và hallucination | | `COST_HALLUCINATION.md` |
+| Limitations | | `RESULTS.md` §5, `AUDIT.md` |
+
+## 3. Kết quả chính trong một đoạn
+
+VLM đơn làm được rất ít:
+
+- Zone IoU đầu–cuối trên test: 4B 0,059, 9B 0,074, 27B 0,093 (có ontology).
+- Ontology giúp, nhưng chỉ có ý nghĩa thống kê ở 27B.
+
+VLM 4B + perception nhỏ (khoảng 0,27 B tham số) + ASP:
+
+- đạt **0,449** [0,349; 0,556], hơn VLM đơn 27B +0,355 [+0,250; +0,462];
+- kết thúc sớm 0,023, "áp cho đường mình" BA 0,942;
+- dùng ít token hơn 3,2 lần;
+- nhưng tổng thời gian GPU cao hơn, vì perception chưa tối ưu.
+
+Các kết quả khác:
+
+- **So với Perception + luật** (không VLM): VLM không làm tăng IoU. VLM đóng góp ở "áp hay không" và giảm kết thúc sớm.
+- **Latent:** không phiên bản nào hơn kênh văn bản cùng lượng thông tin. Phiên bản có bước quan hệ chung (v4) chỉ giúp câu "hai mốc có phải cùng một biển", và câu đó không cải thiện metric cuối.
+- **Ontology + ASP:** kiểm chứng đạt mọi bước tự động. Trên dữ liệu này ASP không làm tăng IoU (0 ca bác bỏ).
+
+## 4. Tái tạo số liệu
+
+Chạy từ thư mục gốc repo, với `PYTHONPATH=src` (Windows: `PYTHONPATH="src;scripts"`).
+
+| Kết quả | Lệnh | Cần |
+| --- | --- | --- |
+| `RESULTS_TABLES.md` (T1–T8) | `python experiments/verdict/make_tables.py` | các run trong `results/verdict/` |
+| `ABLATION_PERCEPTION.md` | `python experiments/verdict/make_ablation_perception.py` | run `abl_*` |
+| `COST_HALLUCINATION.md` | `python experiments/verdict/make_cost_table.py` | `results/verdict/perception/timing.json`, `server_logs/` |
+| `ONTOLOGY_CHECK.md` | `python scripts/ontology_check.py --n 5000 --mutation` | clingo |
+| Latent v4 | `python experiments/verdict/latent_v4.py r1_all` / `merge_eval` | `results/verdict/hub/` |
+| Test ASP + ontology | `python -m pytest tests/test_asp_zone.py tests/test_ontology_check.py` | clingo |
+
+- **Kết quả đã lưu:** `results/verdict/` không đưa lên git vì nặng. Mỗi run có `preds.json`, `raw_*.jsonl`, `config.json` (kèm commit), `thr.json`. Bản đầy đủ nằm trên server (`~/projects/verdict/results/verdict/`); nhờ Nhựt chép nếu cần.
+- **Chạy lại một run** (GPU, vLLM): xem lệnh trong `config.json` của run đó, hoặc trong `LOG.md`.
+
+## 5. Việc cần Nhân
+
+Chi tiết trong `../../labels/streetview_v3/inventory/questions_for_human.md`.
+
+1. **Duyệt 103 biển `needs_human`** trong `labels/streetview_v3/annotations/*.json` và 16 cặp quan hệ.
+2. **Danh sách có thể thiếu nhãn** (L5, L9, L14, L21; có thể thêm L15/16, L19, L20).
+3. **4 vùng kết thúc ở "biển cùng họ"**, trái ontology: val MOVI1572 m3, s14; test MOVI1586 m1, MOVI1592 m1.
+4. **Nhãn xe vi phạm** (`labels/violations/proposals.json`, agent đề xuất):
+   - 30 vùng chưa chắc;
+   - 5 vùng lệch bên đường (MOVI1584 r1, r2, m1, s4; MOVI1589 r1);
+   - 1 vùng thiếu bên đường (MOVI1592 m1).
+
+   Duyệt xong mới chấm được phần vi phạm.
+5. **Đối chiếu văn bản luật** (QCVN 41:2024) cho P.130, P.131a, P.127, P.102, DP.135 trong `ontology/entries/`. Nếu đúng thì đổi `verified: true`.
+
+Nếu nhãn thay đổi sau khi Nhân duyệt: chạy lại `make_tables.py` và các script ở mục 4. Mọi bảng tự cập nhật, không cần chạy lại VLM, trừ khi đổi mốc biển của perception.
+
+## 6. Quy ước khi viết
+
+- **Tên thí nghiệm:** gọi bằng tên định nghĩa (VLM đơn, VLM + perception, LoRA văn bản, latent…), không dùng ký hiệu kiểu X1 / C3.
+- **Báo kèm CI** cho mọi so sánh. Hiệu nào có CI chứa 0 thì viết "không khác có ý nghĩa".
+- **Tách test khỏi val:** số chính là test; val chỉ dùng chọn tham số. Phân tích nào làm sau khi thấy test (T7) phải ghi rõ.
+- **Không làm tròn quá tay:** giữ 3 chữ số như trong bảng.

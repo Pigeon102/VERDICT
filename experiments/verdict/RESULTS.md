@@ -1,76 +1,120 @@
-# VERDICT: claim nào đứng, claim nào không (29/11)
+# VERDICT: kết quả và claim nào đứng, claim nào không (cập nhật 29/11)
 
-Tổng hợp từ các bảng sinh tự động; mọi số dưới đây lấy nguyên từ các file đó:
+Tài liệu này tổng hợp từ các bảng sinh tự động; **mọi số lấy nguyên từ các file đó** (đường dẫn đều so với `experiments/verdict/`):
 
-- `RESULTS_TABLES.md` (T1–T6);
+- `RESULTS_TABLES.md` (T1–T8, sinh bởi `make_tables.py`);
 - `ABLATION_PERCEPTION.md`;
 - `COST_HALLUCINATION.md`;
 - `ONTOLOGY_CHECK.md`;
-- `latent_g1.json`, `plates_v3.json`, `perception/quality/*.json`.
+- `LATENT_V4_MERGE.md`, `latent_v4_r1_all.json`, `latent_g1.json`;
+- `../../results/verdict/perception/*.json`.
 
 Quy ước:
 
-- Test: 19 clip, 57,2 phút video, 55 vùng vàng. Paired clip bootstrap 2000 lần; "hiệu [CI95]".
-- Ngưỡng P(nút giao) chọn bằng khớp tỉ lệ nền của train, không dùng nhãn val hay test.
+- **Test:** 19 clip, 57,2 phút video, 55 vùng vàng.
+- **CI:** paired clip bootstrap 2000 lần, ghi "hiệu [CI95]".
+- **Ngưỡng P(nút giao):** khớp tỉ lệ nền của train, không dùng nhãn val hay test.
 
-## 1. Bảng tóm tắt
+## 0. Thứ bậc metric (METRICS.md, PLAN §13)
+
+1. **Metric cuối = Zone IoU đầu–cuối:** IoU của [bắt đầu, kết thúc] trên trục thời gian; bỏ sót hoặc abstain tính 0. Luôn báo kèm **tỉ lệ vùng sai**, vì IoU đầu–cuối không phạt vùng thừa.
+2. **Từng bước suy luận:**
+   - nút giao (AUROC);
+   - áp cho đường mình (BA, MCC, coverage);
+   - mã;
+   - điểm kết thúc (±3 s, sớm, muộn);
+   - quan hệ;
+   - loại biển phụ đầu–cuối;
+   - vi phạm.
+3. **Từng perception:** mục 4.
+4. **Độ tin cậy và chi phí:** AURC, bằng chứng bịa, token, thời gian GPU.
+
+### Bảng chính (test)
+
+| Phương pháp | Zone IoU đầu–cuối | Kết thúc sớm | Áp cho đường mình BA | AUROC nút giao | Vùng sai |
+| --- | --- | --- | --- | --- | --- |
+| VLM đơn 4B, không / có ontology | 0,012 / 0,059 | | | – | 0 / 25 |
+| VLM đơn 9B, không / có ontology | 0,032 / 0,074 | | | – | 0 / 25 |
+| VLM đơn 27B (NVFP4), không / có ontology | 0,032 / 0,093 | | | – | 0 / 25 |
+| Perception + luật (không VLM) | 0,515 | 0,286 | 0,500 | – | 1 / 25 |
+| **VLM 4B + perception, kênh văn bản (hệ chính)** | **0,449** [0,349; 0,556] | **0,023** | **0,942** | 0,833 | 1 / 25 |
+| LoRA văn bản (3 seed) | 0,455 ± 0,034 | 0,163 | 0,963 | 0,786 | 1 / 25 |
+| LoRA văn bản cùng lượng thông tin (3 seed) | 0,473 ± 0,010 | 0,089 | 0,963 | 0,790 | 1 / 25 |
+| Latent v2 MLP / encoder (3 seed) | 0,496 / 0,446 | 0,170 / 0,119 | 0,963 | 0,775 / 0,783 | 1 / 25 |
+| Latent v3b (3 seed) / + chưng cất (1 seed) | 0,469 / 0,492 | 0,096 / 0,089 | 0,963 | 0,790 / 0,793 | 1 / 25 |
+
+Hai cột kết thúc sớm và BA của VLM đơn có ở T1 (chỉ tính trên vài vùng VLM đơn quyết được).
+
+## 1. Claim
 
 | # | Claim (goal.md) | Kết luận | Bằng chứng chính |
 | --- | --- | --- | --- |
-| C1 | Khái niệm + dataset: luật áp dụng ở đâu, phạm vi nào, quan hệ chồng lấp / bổ sung / bác bỏ | **Có dataset, kèm hạn chế về nhãn** | 61 clip streetview chia liền mạch (52 / 23 / 55 vùng), 59 quan hệ vàng (45 chồng lấp, 14 bổ sung, **0 bác bỏ**). Hạn chế ở mục 3 |
-| C2a | Ontology giúp VLM đơn | **Đứng một phần** | IoU tăng ở cả 3 cỡ, có ý nghĩa ở 27B: +0,061 [+0,007; +0,118]; 4B +0,047 [−0,011; +0,117], 9B +0,042 [−0,027; +0,099]. Nhưng tỉ lệ kết thúc sớm cũng tăng: 4B +0,545, 27B +0,444 (CI không chứa 0) |
+| C1 | Khái niệm + dataset: luật áp dụng ở đâu, phạm vi nào, quan hệ chồng lấp / bổ sung / bác bỏ | **Có dataset, kèm hạn chế về nhãn** | 61 clip streetview chia liền mạch (52 / 23 / 55 vùng), 59 quan hệ vàng (45 chồng lấp, 14 bổ sung, **0 bác bỏ**). Hạn chế ở mục 5 |
+| C2a | Ontology giúp VLM đơn | **Đứng một phần** | IoU tăng ở cả 3 cỡ, chỉ có ý nghĩa ở 27B: +0,061 [+0,007; +0,118]; 4B +0,047 [−0,011; +0,117], 9B +0,042 [−0,027; +0,099]. Nhưng tỉ lệ kết thúc sớm cũng tăng (4B +0,545, 27B +0,444) |
 | C2b | Ontology + ASP đúng và kiểm chứng được | **Đứng** | Kiểm tĩnh 0 lỗi; 642 tình huống theo path đều đúng; ASP trùng bản cài độc lập bằng Python trên 5.000 ca ngẫu nhiên; mutation 27/27. Đã tìm và bỏ 1 mệnh đề chết |
-| C2c | ASP làm tăng độ chính xác của pipeline | **Không đứng trên dữ liệu này** | Bỏ ASP (T3, hệ chính): IoU 0,465 so với 0,449. Toàn bộ chênh lệch là 1 biển bị abstain do lệch biên 1 s (AUDIT B8); bản "không ASP" vô tình chọn đúng nút giao kế tiếp, còn với biên 0 s biển đó kết thúc ở nút giao sai (T7). Vai trò của ASP là kiểm tra nhất quán và xử lý P.102 / biển không áp; 0 ca bác bỏ nên quy tắc quan hệ không đổi vùng nào |
-| C3a | Perception + VLM nhỏ hơn hẳn VLM đơn (thí nghiệm 2) | **Đứng** | 4B + perception so với 4B đơn: IoU +0,390 [+0,303; +0,492]; kết thúc sớm −0,522; trả lời đúng "áp cho đường mình" +0,475 |
-| C3b | Model nhỏ chuyên biệt hơn VLM lớn | **Đứng về độ chính xác** | 4B + perception so với 27B đơn: IoU 0,449 so với 0,093, hiệu +0,355 [+0,250; +0,462]; khoảng 4,3 B so với 27 B tham số |
-| C3c | … và rẻ hơn | **Đứng một phần** | Phía VLM rẻ hơn: 534 nghìn so với 1,71 triệu token, 23 s so với 464 s, trọng số 9,3 so với 23,4 GB. Nhưng **tổng thời gian GPU cao hơn**: 703 s so với 218 s (4B đơn) và 464 s (27B đơn), vì perception chạy tuần tự từng ảnh, chưa tối ưu |
-| C3d | Mỗi phần cần VLM | **Một phần** | So với "Perception + luật" (không VLM): IoU −0,066 [−0,183; +0,073] (không khác); kết thúc sớm −0,263 [−0,438; −0,130]; trả lời đúng "áp cho đường mình" +0,188 [+0,059; +0,308]. VLM đáng giá ở "áp hay không" và xác nhận nút giao, không ở IoU |
-| C4 | Latent hub trao đổi hiệu quả hơn văn bản | **Không đứng** | Không biến thể latent nào hơn văn bản cùng lượng thông tin: MLP, encoder, v3b đều 3 seed; v3b + chưng cất 1 seed. Đối chứng token rỗng: encoder không đổi, v3b rỗng còn tốt hơn. Theo từng bộ: biển (+ biển phụ) không qua G1, nút giao không qua G2 / G3 |
+| C2c | ASP làm tăng độ chính xác của pipeline | **Không đứng trên dữ liệu này** | Bỏ ASP (T3): IoU 0,465 so với 0,449. Toàn bộ chênh lệch là 1 biển (lệch biên 1 s, AUDIT B8 / T7). Vai trò của ASP là kiểm tra nhất quán và xử lý P.102 / biển không áp; dữ liệu có 0 ca bác bỏ |
+| C3a | Perception giúp VLM (thí nghiệm 2) | **Đứng** | 4B + perception so với 4B đơn: IoU +0,390 [+0,303; +0,492]; kết thúc sớm −0,522; trả lời đúng "áp cho đường mình" +0,475 |
+| C3b | Model nhỏ chuyên biệt hơn VLM lớn | **Đứng về độ chính xác** | 4B + perception so với 27B đơn: +0,355 [+0,250; +0,462]; khoảng 4,3 B so với 27 B tham số |
+| C3c | … và rẻ hơn | **Đứng một phần** | Phía VLM rẻ hơn: 534 nghìn so với 1,71 triệu token, 23 s so với 464 s, trọng số 9,3 so với 23,4 GB. Nhưng **tổng thời gian GPU cao hơn**: 703 s so với 218 s (4B đơn) / 464 s (27B đơn), vì perception chạy tuần tự từng ảnh |
+| C3d | VLM cần cho phần nào | **Một phần** | So với Perception + luật: IoU −0,066 [−0,183; +0,073] (không khác); kết thúc sớm −0,263 [−0,438; −0,130]; trả lời đúng "áp cho đường mình" +0,188 [+0,059; +0,308] |
+| C4 | Latent trao đổi hiệu quả hơn văn bản | **Không đứng** | Mục 3 |
 | C5 | Suy luận tất định giảm hallucination | **Đứng về cấu trúc, đo được một phần** | VLM đơn: trong 51 vị trí dự đoán thừa, 5 vị trí bịa hoàn toàn và 27 sai mã. Pipeline: 0 id bịa, 0 trả lời hỏng; VLM không tạo được mốc biển mới; vùng do ASP suy ra. Dự đoán thừa của pipeline (57 / 103) chưa được xem bằng mắt |
+| C6 | Phát hiện xe vi phạm (yêu cầu 29/11) | **Chưa có số** | Nhãn đề xuất xong (77 vùng: 22 có, 25 không, 30 chưa chắc), **chờ Nhân duyệt**. Bộ phát hiện xe đứng yên chưa viết |
 
-## 2. Ablation theo perception (`ABLATION_PERCEPTION.md`, quy tắc cố định PLAN §8)
+## 2. Từng bước suy luận (T6, T8)
 
-| Bộ | Kết luận | Vì sao |
+| Bước | Hệ chính | Ghi chú |
 | --- | --- | --- |
-| P2 phân loại mã | lợi thật | đúng mã +0,185 [+0,018; +0,343], chi phí không tăng |
-| P3 điểm đi ngang | lợi thật | IoU +0,033 (độ lệch 36 frame); +0,172 so với bắt đầu lúc thấy biển |
-| P4 ứng viên nút giao (segmentation) | lợi thật (chỉ giảm chi phí) | độ chính xác không đổi, gọi VLM ít hơn 3,9 lần, −74,8 % token |
-| Gợi ý segmentation trong prompt | lợi thật | IoU +0,033 [+0,002; +0,075]; AUROC 0,834 so với 0,762 |
-| P5 biển phụ + OCR (v2 và v3) | không đo được | metric hiện tại không phụ thuộc loại biển phụ |
-| P7 giao thông hỗn hợp | không đo được trên test, có hại trên val | luật nối gộp nhầm 4 / 7 lần kiểm được |
+| Nút giao (AUROC) | 0,833 | LoRA các kênh 0,775–0,793 |
+| Áp cho đường mình | BA 0,942, MCC 0,859, coverage 0,825 | LoRA BA 0,963 |
+| Đúng mã (biển đã khớp) | 0,674 | VLM đơn 27B: 0,833 trên 12 biển khớp |
+| Điểm kết thúc | trong ±3 s 0,535, sớm 0,023 | |
+| Quan hệ (17 cặp vàng; 10 có cả hai biển được ghép) | 5 / 10 | Lỗi do đầu vào ASP, không do ASP: 3 nhầm mã P.130 ↔ P.131a, 1 đảo thứ tự, 1 trùng điểm đi ngang |
+| Loại biển phụ đầu–cuối | 6 / 27 (thêm P5 v3: 5 / 27) | VLM chưa dùng được gợi ý P5 (P5 đứng riêng đúng 0,674) |
+| AURC | 0,277 | các run 0,19–0,40 |
 
-## 3. Chất lượng perception (yêu cầu "mỗi bộ được huấn luyện tốt, đảm bảo đúng")
+## 3. Latent (C4): đã thử những gì
 
-| Bộ | Số đo trên dữ liệu của mình | Đạt? |
+| Phiên bản | Ý tưởng | Kết quả |
 | --- | --- | --- |
-| P1 detector | recall theo nhóm biển, val 0,87 | đạt |
-| P2 phân loại mã | đúng theo biển, val / test 0,80 / 0,80 (detector 0,73 / 0,64) | đạt |
-| P3 điểm đi ngang | sai số median 0,2 / 0,4 s | đạt |
-| P4 ứng viên nút giao | phủ điểm kết thúc ±3 s: 0,85 / 1,00; trên mẫu 40 frame, recall frame có nút giao 1,00, precision 0,56 | đạt (vai trò gợi ý) |
-| P0 segmentation | vạch qua đường: precision 0,90, recall 1,00 (mẫu phân tầng); riêng "mở bên hông" thì yếu (0,46 / 0,43) | đạt cho vạch qua đường |
-| P5 biển phụ (v3) | đúng loại streetview test 0,674 (v2: 0,435), có / không 0,826; star092304 0,953 | **gần đạt** (tiêu chí 0,7) |
-| P5b OCR | CER 0,56–0,67; ở 720p chỉ 2 / 309 bản nháp đủ tin cậy | không đạt; ghi là hạn chế |
-| P7 giao thông | xe máy: recall theo số lượng 0,55, precision 1,00; ô tô 0,88 / 0,90; luật nối biển 3 đúng / 4 nhầm | **không đạt** cho xe máy; luật nối cần sửa |
+| v2 MLP / encoder | token riêng cho từng bộ | không hơn văn bản cùng lượng thông tin; token rỗng không đổi kết quả |
+| v3b (+ chưng cất) | chỉ bộ nút giao, chèn giữa tầng | không hơn; token rỗng còn tốt hơn một chút |
+| Theo từng bộ (cổng G1–G3) | biển + biển phụ; nút giao; P7; P3 | không bộ nào qua |
+| **v4: adapter từng bộ + bước quan hệ chung** (không gian, thời gian, vai trò) | cổng R1 (chỉ dùng đặc trưng, CV theo clip) cho 4 câu hỏi | nút giao +0,012, áp +0,029, mã 0,000: không qua. **"Cùng một biển?" +0,267 [+0,091; +0,408]: qua** |
+| v4 (A): bộ "cùng một biển?" làm bộ nối mốc | lắp ráp lại hệ chính | Zone IoU 0,449 → 0,405 (quan hệ v4) / 0,421 (logistic) / **0,392 (nối theo nhãn vàng)**. Nối làm tăng precision nhưng giảm recall. Không làm tiếp câu hỏi VLM mới |
 
-## 4. Hạn chế phải ghi trong paper
+**Kết luận:** ở quy mô này, kênh văn bản là đủ. Bối cảnh quan hệ chỉ có ích cho câu "cùng một biển hay không", và câu đó không cải thiện metric cuối.
+
+## 4. Ablation và chất lượng perception
+
+| Bộ | Ablation (`ABLATION_PERCEPTION.md`) | Chất lượng riêng | Đạt? |
+| --- | --- | --- | --- |
+| P1 detector | — | recall theo nhóm, val 0,87 | đạt |
+| P2 phân loại mã | lợi thật: đúng mã +0,185 [+0,018; +0,343] | đúng theo biển, val / test 0,80 / 0,80 (detector 0,73 / 0,64) | đạt |
+| P3 điểm đi ngang | lợi thật: IoU +0,033; +0,172 so với bắt đầu lúc thấy biển | sai số median 0,2 / 0,4 s | đạt |
+| P4 ứng viên nút giao | lợi thật (giảm chi phí): gọi VLM ít hơn 3,9 lần, −74,8 % token | phủ ±3 s 0,85 / 1,00; mẫu 40 frame: recall 1,00, precision 0,56 | đạt |
+| Gợi ý segmentation | lợi thật: IoU +0,033 [+0,002; +0,075] | — | — |
+| P0 segmentation | — | vạch qua đường P / R 0,90 / 1,00; "mở bên hông" 0,46 / 0,43 | đạt cho vạch qua đường |
+| P5 biển phụ (v3) | không đo được (metric không phụ thuộc loại biển phụ) | đúng loại streetview test 0,674 (v2 0,435), star092304 0,953 | gần đạt (0,7) |
+| P5b OCR | (gộp với P5) | CER 0,56–0,67; 2 / 309 bản nháp đủ tin cậy ở 720p | không đạt |
+| P7 nhận diện xe | không đo được / có hại trên val | xe máy recall 0,55 qua track (0,69 từng ảnh), ô tô 0,88–0,94; luật nối 3 đúng / 4 nhầm. Fine-tune trên dữ liệu camera TP.HCM: xe máy 0,06, **không dùng** | không đạt |
+
+## 5. Hạn chế phải ghi trong paper
 
 1. **Nhãn:**
    - do LLM đề xuất, người mới duyệt một phần (103 mục chờ Nhân);
-   - test có thể thiếu 4–7 biển, chủ yếu P.102;
-   - 4 vùng vàng kết thúc ở "biển cùng họ", trái ontology (đang hỏi Nhân);
-   - nhãn RoadBuddy chưa ai duyệt (chỉ dùng train).
-2. **Quy mô nhỏ:** 55 vùng test, 19 clip. Nhiều CI rộng; ablation trên val (23 vùng) chỉ đọc xu hướng.
-3. **Biên 1 s** giữa bộ chọn điểm kết thúc và ASP (AUDIT B8): 1–2 abstain mỗi run VLM, 8 ở Perception + luật. Không sửa sau khi thấy test. Phân tích độ nhạy làm sau khi thấy test (T7): với biên 0 s hết abstain, IoU các run VLM đổi ≤ 0,001, Perception + luật 0,515 → 0,525; kết luận không đổi.
-4. **0 ca bác bỏ** trong dữ liệu: quan hệ bác bỏ và biển hết cấm (DP.*) chỉ được kiểm bằng tình huống, không có trên video thật.
-5. **Perception chưa tối ưu tốc độ**, nên claim "rẻ hơn" chỉ đúng cho phía VLM.
-6. **Đếm thủ công một người:** P7 / P0 được đếm bởi một người (agent) trên 40 frame.
+   - test có thể thiếu 4–7 biển;
+   - 4 vùng kết thúc ở "biển cùng họ", trái ontology;
+   - nhãn RoadBuddy chưa duyệt (chỉ dùng train);
+   - nhãn vi phạm mới là đề xuất.
+2. **Quy mô nhỏ:** 55 vùng test. Nhiều CI rộng; val 23 vùng chỉ đọc xu hướng.
+3. **Biên 1 s** (AUDIT B8): phân tích độ nhạy làm sau khi thấy test (T7), kết luận không đổi.
+4. **0 ca bác bỏ:** quan hệ bác bỏ và biển hết cấm chỉ được kiểm bằng tình huống.
+5. **Perception chưa tối ưu tốc độ:** claim "rẻ hơn" chỉ đúng phía VLM.
+6. **Đếm thủ công một người** cho P7 / P0 (40 frame).
+7. **Không có dữ liệu xe máy dashcam công khai ở Việt Nam:** P7 vẫn là COCO.
 
-## 5. Còn mở
+## 6. Còn mở
 
-- Nhân: duyệt nhãn, trả lời 4 vùng trái ontology, đối chiếu điều khoản (O3c), xác nhận danh sách thiếu nhãn.
-- Nếu cần claim "rẻ hơn" ở mức toàn hệ:
-  - chạy P1 theo lô hoặc bước nhảy lớn hơn;
-  - đo lại độ chính xác với cấu hình đó (chưa làm).
-- Nếu cần P7 có ích:
-  - fine-tune trên xe máy VN (cần box có nhãn);
-  - viết lại luật nối.
+- **Nhân:** xem `README.md`, mục "Việc cần Nhân".
+- **Để sau:** nhận diện biển theo thành phần (PLAN §14); bộ phát hiện xe vi phạm (sau khi nhãn được duyệt).
