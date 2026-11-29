@@ -1,0 +1,939 @@
+[
+ {
+  "clip_id": "chain3",
+  "sign": "P.127",
+  "start_s": 2711.5,
+  "zone": [
+   2711.5,
+   2726.4
+  ],
+  "applies": "yes",
+  "end_type": "intersection",
+  "confidence": 1.0,
+  "rid": "s1"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.127",
+  "start_s": 2727.9,
+  "zone": [
+   2727.9,
+   2742.8
+  ],
+  "applies": "yes",
+  "end_type": "intersection",
+  "confidence": 1.0,
+  "rid": "s2"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.127",
+  "start_s": 2744.2,
+  "zone": [
+   2744.2,
+   2759.2
+  ],
+  "applies": "yes",
+  "end_type": "intersection",
+  "confidence": 1.0,
+  "rid": "s3"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.127",
+  "start_s": 2760.6,
+  "zone": [
+   2760.6,
+   2765.9
+  ],
+  "applies": "yes",
+  "end_type": "intersection",
+  "confidence": 1.0,
+  "rid": "s4"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.130",
+  "start_s": 2761.6,
+  "zone": [
+   2761.6,
+   2767.3
+  ],
+  "applies": "yes",
+  "end_type": "intersection",
+  "confidence": 1.0,
+  "rid": "s5"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.131a",
+  "start_s": 2763.0,
+  "zone": [
+   2763.0,
+   2769.8
+  ],
+  "applies": "yes",
+  "end_type": "intersection",
+  "confidence": 1.0,
+  "rid": "s6"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.102",
+  "start_s": 2764.5,
+  "zone": [
+   2764.5,
+   2771.2
+  ],
+  "applies": "yes",
+  "end_type": "intersection",
+  "confidence": 1.0,
+  "rid": "s7"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.130",
+  "start_s": 2777.0,
+  "zone": null,
+  "applies": "yes",
+  "end_type": "open",
+  "confidence": 1.0,
+  "rid": "s8"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.131a",
+  "start_s": 2777.9,
+  "zone": null,
+  "applies": "yes",
+  "end_type": "open",
+  "confidence": 1.0,
+  "rid": "s9"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.127",
+  "start_s": 2779.4,
+  "zone": null,
+  "applies": "yes",
+  "end_type": "open",
+  "confidence": 1.0,
+  "rid": "s10"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.102",
+  "start_s": 2780.8,
+  "zone": null,
+  "applies": "yes",
+  "end_type": "open",
+  "confidence": 1.0,
+  "rid": "s11"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.127",
+  "start_s": 2793.3,
+  "zone": [
+   2793.3,
+   2808.3
+  ],
+  "applies": "yes",
+  "end_type": "intersection",
+  "confidence": 1.0,
+  "rid": "s12"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.127",
+  "start_s": 2809.7,
+  "zone": [
+   2809.7,
+   2815.0
+  ],
+  "applies": "yes",
+  "end_type": "intersection",
+  "confidence": 1.0,
+  "rid": "s13"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.130",
+  "start_s": 2810.7,
+  "zone": [
+   2810.7,
+   2816.4
+  ],
+  "applies": "yes",
+  "end_type": "intersection",
+  "confidence": 1.0,
+  "rid": "s14"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.131a",
+  "start_s": 2812.1,
+  "zone": [
+   2812.1,
+   2817.9
+  ],
+  "applies": "yes",
+  "end_type": "intersection",
+  "confidence": 1.0,
+  "rid": "s15"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.102",
+  "start_s": 2813.6,
+  "zone": [
+   2813.6,
+   2818.8
+  ],
+  "applies": "yes",
+  "end_type": "intersection",
+  "confidence": 1.0,
+  "rid": "s16"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.127",
+  "start_s": 2826.1,
+  "zone": [
+   2826.1,
+   2831.4
+  ],
+  "applies": "yes",
+  "end_type": "intersection",
+  "confidence": 1.0,
+  "rid": "s17"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.130",
+  "start_s": 2827.0,
+  "zone": [
+   2827.0,
+   2832.8
+  ],
+  "applies": "yes",
+  "end_type": "intersection",
+  "confidence": 1.0,
+  "rid": "s18"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.131a",
+  "start_s": 2828.5,
+  "zone": [
+   2828.5,
+   2834.2
+  ],
+  "applies": "yes",
+  "end_type": "intersection",
+  "confidence": 1.0,
+  "rid": "s19"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.102",
+  "start_s": 2829.9,
+  "zone": [
+   2829.9,
+   2835.2
+  ],
+  "applies": "yes",
+  "end_type": "intersection",
+  "confidence": 1.0,
+  "rid": "s20"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.127",
+  "start_s": 2842.4,
+  "zone": [
+   2842.4,
+   2857.3
+  ],
+  "applies": "yes",
+  "end_type": "intersection",
+  "confidence": 1.0,
+  "rid": "s21"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.127",
+  "start_s": 2858.8,
+  "zone": [
+   2858.8,
+   2873.7
+  ],
+  "applies": "yes",
+  "end_type": "intersection",
+  "confidence": 1.0,
+  "rid": "s22"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.127",
+  "start_s": 2875.2,
+  "zone": [
+   2875.2,
+   2880.4
+  ],
+  "applies": "yes",
+  "end_type": "intersection",
+  "confidence": 1.0,
+  "rid": "s23"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.130",
+  "start_s": 2876.1,
+  "zone": [
+   2876.1,
+   2881.9
+  ],
+  "applies": "yes",
+  "end_type": "intersection",
+  "confidence": 1.0,
+  "rid": "s24"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.131a",
+  "start_s": 2877.6,
+  "zone": [
+   2877.6,
+   2883.3
+  ],
+  "applies": "yes",
+  "end_type": "intersection",
+  "confidence": 1.0,
+  "rid": "s25"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.102",
+  "start_s": 2879.0,
+  "zone": [
+   2879.0,
+   2884.3
+  ],
+  "applies": "yes",
+  "end_type": "intersection",
+  "confidence": 1.0,
+  "rid": "s26"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.127",
+  "start_s": 2891.5,
+  "zone": [
+   2891.5,
+   2906.5
+  ],
+  "applies": "yes",
+  "end_type": "intersection",
+  "confidence": 1.0,
+  "rid": "s27"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.127",
+  "start_s": 2908.0,
+  "zone": [
+   2908.0,
+   2922.9
+  ],
+  "applies": "yes",
+  "end_type": "intersection",
+  "confidence": 1.0,
+  "rid": "s28"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.127",
+  "start_s": 2924.3,
+  "zone": [
+   2924.3,
+   2931.1
+  ],
+  "applies": "yes",
+  "end_type": "intersection",
+  "confidence": 1.0,
+  "rid": "s29"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.130",
+  "start_s": 2925.3,
+  "zone": [
+   2925.3,
+   2932.5
+  ],
+  "applies": "yes",
+  "end_type": "intersection",
+  "confidence": 1.0,
+  "rid": "s30"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.131a",
+  "start_s": 2926.7,
+  "zone": [
+   2926.7,
+   2933.5
+  ],
+  "applies": "yes",
+  "end_type": "intersection",
+  "confidence": 1.0,
+  "rid": "s31"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.102",
+  "start_s": 2928.2,
+  "zone": [
+   2928.2,
+   2934.9
+  ],
+  "applies": "yes",
+  "end_type": "intersection",
+  "confidence": 1.0,
+  "rid": "s32"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.127",
+  "start_s": 2940.7,
+  "zone": [
+   2940.7,
+   2955.6
+  ],
+  "applies": "yes",
+  "end_type": "intersection",
+  "confidence": 1.0,
+  "rid": "s33"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.127",
+  "start_s": 2957.1,
+  "zone": [
+   2957.1,
+   2969.1
+  ],
+  "applies": "yes",
+  "end_type": "intersection",
+  "confidence": 1.0,
+  "rid": "s34"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.127",
+  "start_s": 2973.4,
+  "zone": [
+   2973.4,
+   2988.3
+  ],
+  "applies": "yes",
+  "end_type": "intersection",
+  "confidence": 1.0,
+  "rid": "s35"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.130",
+  "start_s": 2974.4,
+  "zone": [
+   2974.4,
+   3003.3
+  ],
+  "applies": "yes",
+  "end_type": "intersection",
+  "confidence": 1.0,
+  "rid": "s36"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.131a",
+  "start_s": 2975.8,
+  "zone": [
+   2975.8,
+   3004.7
+  ],
+  "applies": "yes",
+  "end_type": "intersection",
+  "confidence": 1.0,
+  "rid": "s37"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.102",
+  "start_s": 2977.3,
+  "zone": [
+   2977.3,
+   null
+  ],
+  "applies": "yes",
+  "end_type": "open",
+  "confidence": 1.0,
+  "rid": "s38"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.127",
+  "start_s": 3022.5,
+  "zone": [
+   3022.5,
+   3030.7
+  ],
+  "applies": "yes",
+  "end_type": "intersection",
+  "confidence": 1.0,
+  "rid": "s39"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.130",
+  "start_s": 3023.5,
+  "zone": [
+   3023.5,
+   3031.7
+  ],
+  "applies": "yes",
+  "end_type": "intersection",
+  "confidence": 1.0,
+  "rid": "s40"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.131a",
+  "start_s": 3024.9,
+  "zone": [
+   3024.9,
+   3033.1
+  ],
+  "applies": "yes",
+  "end_type": "intersection",
+  "confidence": 1.0,
+  "rid": "s41"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.102",
+  "start_s": 3026.4,
+  "zone": [
+   3026.4,
+   3034.5
+  ],
+  "applies": "yes",
+  "end_type": "intersection",
+  "confidence": 1.0,
+  "rid": "s42"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.127",
+  "start_s": 3038.9,
+  "zone": [
+   3038.9,
+   3053.8
+  ],
+  "applies": "yes",
+  "end_type": "intersection",
+  "confidence": 1.0,
+  "rid": "s43"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.127",
+  "start_s": 3055.2,
+  "zone": [
+   3055.2,
+   3062.0
+  ],
+  "applies": "yes",
+  "end_type": "intersection",
+  "confidence": 1.0,
+  "rid": "s44"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.130",
+  "start_s": 3056.2,
+  "zone": [
+   3056.2,
+   3064.4
+  ],
+  "applies": "yes",
+  "end_type": "intersection",
+  "confidence": 1.0,
+  "rid": "s45"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.131a",
+  "start_s": 3057.6,
+  "zone": [
+   3057.6,
+   3068.7
+  ],
+  "applies": "yes",
+  "end_type": "intersection",
+  "confidence": 1.0,
+  "rid": "s46"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.102",
+  "start_s": 3059.1,
+  "zone": [
+   3059.1,
+   3070.2
+  ],
+  "applies": "yes",
+  "end_type": "intersection",
+  "confidence": 1.0,
+  "rid": "s47"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.127",
+  "start_s": 3071.6,
+  "zone": [
+   3071.6,
+   3076.6
+  ],
+  "applies": "yes",
+  "end_type": "intersection",
+  "confidence": 1.0,
+  "rid": "s48"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.130",
+  "start_s": 3072.6,
+  "zone": [
+   3072.6,
+   3078.0
+  ],
+  "applies": "yes",
+  "end_type": "intersection",
+  "confidence": 1.0,
+  "rid": "s49"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.131a",
+  "start_s": 3073.7,
+  "zone": [
+   3073.7,
+   3079.5
+  ],
+  "applies": "yes",
+  "end_type": "intersection",
+  "confidence": 1.0,
+  "rid": "s50"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.102",
+  "start_s": 3075.1,
+  "zone": [
+   3075.1,
+   3080.4
+  ],
+  "applies": "yes",
+  "end_type": "intersection",
+  "confidence": 1.0,
+  "rid": "s51"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.127",
+  "start_s": 3087.7,
+  "zone": [
+   3087.7,
+   3102.6
+  ],
+  "applies": "yes",
+  "end_type": "intersection",
+  "confidence": 1.0,
+  "rid": "s52"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.127",
+  "start_s": 3104.0,
+  "zone": [
+   3104.0,
+   3119.0
+  ],
+  "applies": "yes",
+  "end_type": "intersection",
+  "confidence": 1.0,
+  "rid": "s53"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.127",
+  "start_s": 3120.4,
+  "zone": [
+   3120.4,
+   3135.4
+  ],
+  "applies": "yes",
+  "end_type": "intersection",
+  "confidence": 1.0,
+  "rid": "s54"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.127",
+  "start_s": 3136.8,
+  "zone": [
+   3136.8,
+   3151.7
+  ],
+  "applies": "yes",
+  "end_type": "intersection",
+  "confidence": 1.0,
+  "rid": "s55"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.127",
+  "start_s": 3153.2,
+  "zone": [
+   3153.2,
+   3161.4
+  ],
+  "applies": "yes",
+  "end_type": "intersection",
+  "confidence": 1.0,
+  "rid": "s56"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.130",
+  "start_s": 3154.1,
+  "zone": [
+   3154.1,
+   3162.3
+  ],
+  "applies": "yes",
+  "end_type": "intersection",
+  "confidence": 1.0,
+  "rid": "s57"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.131a",
+  "start_s": 3155.6,
+  "zone": [
+   3155.6,
+   3163.8
+  ],
+  "applies": "yes",
+  "end_type": "intersection",
+  "confidence": 1.0,
+  "rid": "s58"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.102",
+  "start_s": 3157.0,
+  "zone": [
+   3157.0,
+   3165.2
+  ],
+  "applies": "yes",
+  "end_type": "intersection",
+  "confidence": 1.0,
+  "rid": "s59"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.127",
+  "start_s": 3170.5,
+  "zone": [
+   3170.5,
+   3172.0
+  ],
+  "applies": "yes",
+  "end_type": "intersection",
+  "confidence": 1.0,
+  "rid": "s60"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.127",
+  "start_s": 3185.9,
+  "zone": [
+   3185.9,
+   3199.4
+  ],
+  "applies": "yes",
+  "end_type": "intersection",
+  "confidence": 1.0,
+  "rid": "s61"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.127",
+  "start_s": 3202.3,
+  "zone": [
+   3202.3,
+   3217.3
+  ],
+  "applies": "yes",
+  "end_type": "intersection",
+  "confidence": 1.0,
+  "rid": "s62"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.130",
+  "start_s": 3203.3,
+  "zone": [
+   3203.3,
+   null
+  ],
+  "applies": "yes",
+  "end_type": "open",
+  "confidence": 1.0,
+  "rid": "s63"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.131a",
+  "start_s": 3204.7,
+  "zone": [
+   3204.7,
+   null
+  ],
+  "applies": "yes",
+  "end_type": "open",
+  "confidence": 1.0,
+  "rid": "s64"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.102",
+  "start_s": 3206.2,
+  "zone": [
+   3206.2,
+   null
+  ],
+  "applies": "yes",
+  "end_type": "open",
+  "confidence": 1.0,
+  "rid": "s65"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.130",
+  "start_s": 3207.6,
+  "zone": [
+   3207.6,
+   null
+  ],
+  "applies": "yes",
+  "end_type": "open",
+  "confidence": 1.0,
+  "rid": "s66"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.131a",
+  "start_s": 3209.1,
+  "zone": [
+   3209.1,
+   null
+  ],
+  "applies": "yes",
+  "end_type": "open",
+  "confidence": 1.0,
+  "rid": "s67"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.130",
+  "start_s": 3210.5,
+  "zone": [
+   3210.5,
+   null
+  ],
+  "applies": "yes",
+  "end_type": "open",
+  "confidence": 1.0,
+  "rid": "s68"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.131a",
+  "start_s": 3211.5,
+  "zone": [
+   3211.5,
+   null
+  ],
+  "applies": "yes",
+  "end_type": "open",
+  "confidence": 1.0,
+  "rid": "s69"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.130",
+  "start_s": 3212.9,
+  "zone": [
+   3212.9,
+   null
+  ],
+  "applies": "yes",
+  "end_type": "open",
+  "confidence": 1.0,
+  "rid": "s70"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.131a",
+  "start_s": 3214.4,
+  "zone": [
+   3214.4,
+   null
+  ],
+  "applies": "yes",
+  "end_type": "open",
+  "confidence": 1.0,
+  "rid": "s71"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.130",
+  "start_s": 3215.8,
+  "zone": [
+   3215.8,
+   null
+  ],
+  "applies": "yes",
+  "end_type": "open",
+  "confidence": 1.0,
+  "rid": "s72"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.131a",
+  "start_s": 3217.3,
+  "zone": [
+   3217.3,
+   null
+  ],
+  "applies": "yes",
+  "end_type": "open",
+  "confidence": 1.0,
+  "rid": "s73"
+ }
+]

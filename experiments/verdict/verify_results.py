@@ -26,6 +26,8 @@ def main():
     tables = open(os.path.join(D, "RESULTS_TABLES.md"), encoding="utf-8").read()
     runs = sorted(set(re.findall(r"\b((?:vlm_|hub_|abl_|perc_|llm_|const_)[A-Za-z0-9_]+)\b", tables)))
     for r in runs:
+        if os.path.exists(os.path.join(R, r + "_test", "preds.json")):
+            continue                     # a row label (T5 uses the run prefix, e.g. hub_enc_rb2 -> hub_enc_rb2_test)
         if not os.path.exists(os.path.join(R, r, "preds.json")):
             (notes if f"missing" in tables and r in tables else bad).append(f"run in tables without preds.json: {r}")
     missing_rows = [l for l in tables.splitlines() if "missing" in l]

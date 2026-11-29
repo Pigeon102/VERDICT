@@ -39,6 +39,8 @@ Quy ước:
 | VLM đơn 27B (NVFP4), không / có ontology | 0,032 / 0,093 | | | – | 0 / 25 |
 | VLM đơn Gemma-4-E4B, không / có ontology | 0,000 / 0,000 | | | – | 0 / 25 |
 | VLM đơn Idefics3-8B, không / có ontology | 0,000 / 0,000 | | | – | 0 / 25 |
+| VLM đơn LLaVA-OneVision-7B (12 frame), không / có ontology | 0,036 / 0,029 | | | – | 2 / 25, 0 / 25 |
+| VLM đơn InternVL3.5-8B, không / có ontology | 0,000 / 0,000 | | | – | 1 / 25, 0 / 25 |
 | Perception + luật (không VLM) | 0,515 | 0,286 | 0,500 | – | 1 / 25 |
 | **VLM 4B + perception, kênh văn bản (hệ chính)** | **0,449** [0,349; 0,556] | **0,023** | **0,942** | 0,833 | 1 / 25 |
 | VLM 9B + perception | 0,449 [0,327; 0,569] | 0,067 | 0,963 | 0,798 | 1 / 25 |
@@ -46,6 +48,7 @@ Quy ước:
 | VLM Gemma-4-E4B + perception | 0,498 [0,404; 0,599] | 0,089 | 0,752 | 0,802 | 1 / 25 |
 | VLM Idefics3-8B + perception | 0,015 [0,000; 0,053] | 1,000 (ít vùng) | 0,524 | 0,707 | 0 / 25 |
 | VLM LLaVA-OneVision-7B + perception | 0,458 [0,366; 0,537] | 0,067 | 0,884 | 0,783 | 1 / 25 |
+| VLM InternVL3.5-8B + perception | 0,394 [0,292; 0,509] | 0,133 | 0,952 | 0,743 | 1 / 25 |
 | LoRA văn bản (3 seed) | 0,455 ± 0,034 | 0,163 | 0,963 | 0,786 | 1 / 25 |
 | LoRA văn bản cùng lượng thông tin (3 seed) | 0,473 ± 0,010 | 0,089 | 0,963 | 0,790 | 1 / 25 |
 | Latent v2 MLP / encoder (3 seed) | 0,496 / 0,446 | 0,170 / 0,119 | 0,963 | 0,775 / 0,783 | 1 / 25 |
@@ -66,7 +69,7 @@ Hai cột kết thúc sớm và BA của VLM đơn có ở T1 (chỉ tính trên
 | C2d | ASP (kiểm nhất quán + abstain) tăng IoU so với luật cứng "nút giao đầu tiên" | **Không đứng trên dữ liệu này** | Luật cứng không ASP: 0,465 so với 0,449 (+0,017 [−0,001; +0,058]); chênh lệch là 1 biển (biên 1 s, AUDIT B8 / T7). Giá trị của ASP là kiểm chứng được (ONTOLOGY_CHECK), chặn 23–40 % kết luận vùng không hợp lệ của VLM đơn, và xử lý P.102 / biển không áp; dữ liệu có 0 ca bác bỏ |
 | C3a | Perception giúp VLM (thí nghiệm 2) | **Đứng** | 4B + perception so với 4B đơn: IoU +0,390 [+0,303; +0,492]; kết thúc sớm −0,522; trả lời đúng "áp cho đường mình" +0,475 |
 | C3b | Model nhỏ chuyên biệt hơn VLM lớn | **Đứng về độ chính xác** | 4B + perception so với 27B đơn: +0,355 [+0,250; +0,462]; khoảng 4,3 B so với 27 B tham số. Có perception thì VLM lớn hơn không giúp: 4B 0,449, 9B 0,449, 27B 0,424; Gemma-4-E4B 0,498 (T9) |
-| C3e | Perception giúp nhiều họ VLM (thí nghiệm 2) | **Đứng cho mọi model trừ Idefics3** (LLaVA-OneVision + perception 0,458; VLM đơn và InternVL3.5 đang chạy) | Δ IoU: Qwen 4B +0,390, 9B +0,376, 27B +0,331, Gemma-4-E4B +0,498 (đều có ý nghĩa). Idefics3-8B +0,015 (không có ý nghĩa): model trả lời sai định dạng hoặc cắt cụt, và nói "không áp" với 82 / 86 biển đọc được |
+| C3e | Perception giúp nhiều họ VLM (thí nghiệm 2, 7 model, T9) | **Đứng cho 6 / 7 model** | Δ Zone IoU (đều có ý nghĩa): Qwen 4B +0,390, 9B +0,376, 27B +0,331, Gemma-4-E4B +0,498, LLaVA-OneVision-7B +0,429, InternVL3.5-8B +0,394. Idefics3-8B +0,015 (không có ý nghĩa; mục 5) | Δ IoU: Qwen 4B +0,390, 9B +0,376, 27B +0,331, Gemma-4-E4B +0,498 (đều có ý nghĩa). Idefics3-8B +0,015 (không có ý nghĩa): model trả lời sai định dạng hoặc cắt cụt, và nói "không áp" với 82 / 86 biển đọc được |
 | C3c | … và rẻ hơn | **Đứng một phần** | Phía VLM rẻ hơn: 534 nghìn so với 1,71 triệu token, 23 s so với 464 s, trọng số 9,3 so với 23,4 GB. Nhưng **tổng thời gian GPU cao hơn**: 703 s so với 218 s (4B đơn) / 464 s (27B đơn), vì perception chạy tuần tự từng ảnh |
 | C3d | VLM cần cho phần nào | **Một phần** | So với Perception + luật: IoU −0,066 [−0,183; +0,073] (không khác); kết thúc sớm −0,263 [−0,438; −0,130]; trả lời đúng "áp cho đường mình" +0,188 [+0,059; +0,308] |
 | C4 | Latent trao đổi hiệu quả hơn văn bản | **Không đứng** | Mục 3 |
@@ -145,6 +148,10 @@ Hai cột kết thúc sớm và BA của VLM đơn có ở T1 (chỉ tính trên
     Chạy lại ở ảnh 728 px còn tệ hơn (đọc được 7 / 145), nên không phải do cấu hình ảnh 364 px.
 12. **LLaVA-OneVision-7B đơn:** mỗi ảnh khoảng 1.960 token (anyres), nên dùng 12 frame / cửa sổ 16 s thay vì 32 frame để vừa ngữ cảnh 32k của model.
 13. **Qwen3.8-27B** dùng bản lượng tử hoá NVFP4 (unsloth) để chạy trên một card 32 GB.
+14. **Hai kiểu thất bại khác nhau của VLM đơn:**
+    - **InternVL3.5-8B quá dè dặt:** JSON hợp lệ 100 %, nhưng chỉ báo biển ở 5 / 210 cửa sổ;
+    - **LLaVA-OneVision bịa nhiều:** báo biển ở 210 / 210 cửa sổ, tổng 795 biển; recall 0,49 nhưng Zone IoU 0,029.
+15. **InternVL3.5 đơn** nhận mỗi frame thành một ô 448 px (`crop_to_patches: false`) để 34 ảnh vừa ngữ cảnh. Frame gốc là 640 × 360, nên gần như không mất chi tiết.
 
 ## 6. Còn mở
 

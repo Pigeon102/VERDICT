@@ -504,3 +504,9 @@ Mỗi dòng ghi một việc đã làm thật: ngày, id việc trong [PLAN.md](
   - Xoá mọi file rỗng.
   - **Kiểm lại:** áp lại ngưỡng khớp tỉ lệ nền cho 42 run test + 26 run val, so với `preds.json` hiện có → **khớp tuyệt đối, không run nào bị ghi đè**.
 - **Script kiểm tra mới** `verify_results.py` (chạy trước mỗi lần push): run trong bảng tồn tại, ngưỡng đúng giao thức, Zone IoU bảng = `score.py`, tài liệu không nhắc run không tồn tại.
+- **[30/11, đợt 2]** Zone IoU test:
+  - LLaVA-OneVision-7B đơn (12 frame): không / có ontology 0,036 / 0,029 (báo biển ở 210 / 210 cửa sổ, 795 biển → bịa nhiều).
+  - InternVL3.5-8B đơn: 0,000 / 0,000 (JSON hợp lệ 100 %, nhưng chỉ 5 / 210 cửa sổ có biển → quá dè dặt).
+  - InternVL3.5-8B + perception: 0,394 (BA 0,952, AUROC 0,743).
+  - T9: perception giúp 6 / 7 model (trừ Idefics3).
+  - `verify_results.py` sửa: tên nhãn hàng T5 (tiền tố run) không bị tính là run thiếu. Kiểm: 35 / 35 giá trị khớp `score.py`, OK.

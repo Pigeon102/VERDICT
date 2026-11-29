@@ -1,0 +1,19 @@
+{
+ "model": "OpenGVLab/InternVL3_5-8B-HF",
+ "variant": "ontology",
+ "split": "test",
+ "run": "vlm_alone_onto_internvl35_8b_test",
+ "frames": "results/verdict/frames_2fps",
+ "win_s": 16.0,
+ "max_frames": 32,
+ "max_model_len": 32768,
+ "tp": 1,
+ "quantization": null,
+ "mm_kwargs": "{\"crop_to_patches\": false}",
+ "thinking": false,
+ "max_tokens": 1024,
+ "max_num_seqs": 8,
+ "limit_windows": 0,
+ "commit": "5ff59b7",
+ "started": "2026-11-29 19:52:52"
+}

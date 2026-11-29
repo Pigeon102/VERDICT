@@ -14,10 +14,10 @@
 | Gemma-4-E4B | có | 0.073 | 0.000 [0.000, 0.001] | 0.000 | 0.686 (0.15) | vlm_alone_onto_gemma4e4b_test |
 | Idefics3-8B | không | 0.255 | 0.000 [0.000, 0.000] | 0.000 | 0.500 (0.35) | vlm_alone_noonto_idefics3_test |
 | Idefics3-8B | có | 0.036 | 0.000 [0.000, 0.000] | 0.000 | 0.500 (0.04) | vlm_alone_onto_idefics3_test |
-| LLaVA-OneVision-7B | noonto | missing | | | | vlm_alone_noonto_llavaov7b_test |
-| LLaVA-OneVision-7B | onto | missing | | | | vlm_alone_onto_llavaov7b_test |
-| InternVL3.5-8B | noonto | missing | | | | vlm_alone_noonto_internvl35_8b_test |
-| InternVL3.5-8B | onto | missing | | | | vlm_alone_onto_internvl35_8b_test |
+| LLaVA-OneVision-7B | không | 0.127 | 0.036 [0.000, 0.086] | 0.018 | 0.500 (0.11) | vlm_alone_noonto_llavaov7b_test |
+| LLaVA-OneVision-7B | có | 0.491 | 0.029 [0.006, 0.058] | 0.000 | 0.500 (0.49) | vlm_alone_onto_llavaov7b_test |
+| InternVL3.5-8B | không | 0.018 | 0.000 [0.000, 0.000] | 0.000 | 0.500 (0.04) | vlm_alone_noonto_internvl35_8b_test |
+| InternVL3.5-8B | có | 0.000 | 0.000 [0.000, 0.000] | 0.000 | – (0.01) | vlm_alone_onto_internvl35_8b_test |
 
 ## T2. So sánh chính (test; ngưỡng P(nút giao) khớp tỉ lệ nền của train, không dùng nhãn)
 
@@ -76,8 +76,8 @@
 | Qwen3.8-27B (NVFP4) | 0.093 | 0.424 [0.298, 0.543] | +0.331 [+0.208, +0.435] p=0.0 | 0.067 | 0.979 | 0.775 | vlm_perc_text_q27b_test |
 | Gemma-4-E4B | 0.000 | 0.498 [0.404, 0.599] | +0.498 [+0.404, +0.598] p=0.0 | 0.089 | 0.752 | 0.802 | vlm_perc_text_gemma4e4b_test |
 | Idefics3-8B | 0.000 | 0.015 [0.000, 0.053] | +0.015 [+0.000, +0.053] p=0.71 | 1.000 | 0.524 | 0.707 | vlm_perc_text_idefics3_test |
-| LLaVA-OneVision-7B | missing | 0.458 [0.366, 0.537] | – | 0.067 | 0.884 | 0.783 | vlm_perc_text_llavaov7b_test |
-| InternVL3.5-8B | missing | missing | | | | | vlm_perc_text_internvl35_8b_test |
+| LLaVA-OneVision-7B | 0.029 | 0.458 [0.366, 0.537] | +0.429 [+0.335, +0.511] p=0.0 | 0.067 | 0.884 | 0.783 | vlm_perc_text_llavaov7b_test |
+| InternVL3.5-8B | 0.000 | 0.394 [0.292, 0.509] | +0.394 [+0.292, +0.508] p=0.0 | 0.133 | 0.952 | 0.743 | vlm_perc_text_internvl35_8b_test |
 
 ## T10. Ablation: điểm kết thúc được quyết định thế nào (test; cùng perception, cùng câu trả lời VLM)
 
