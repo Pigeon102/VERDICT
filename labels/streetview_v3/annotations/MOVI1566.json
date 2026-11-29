@@ -336,11 +336,15 @@
     "reason": "intersection",
     "evidence": "first junction after the pass (same end as r3: crosswalk/cross traffic f1790-1970)"
    },
-   "needs_human": true
+   "needs_human": true,
+   "review_round4": {
+    "status": "unresolved",
+    "source": "inventory_decisions.csv"
+   }
   },
   {
    "id": "s5",
-   "sign": "P.123a",
+   "sign": "P.123b",
    "sign_frame": 2998,
    "frame_start": 3030,
    "pass_source": "model",
@@ -364,7 +368,14 @@
     "evidence": "cross street/crosswalk near f3030-3060, unclear"
    },
    "ego_maneuver": "straight",
-   "needs_human": true
+   "needs_human": true,
+   "review_round4": {
+    "status": "ok",
+    "decision": "alt",
+    "source": "claude-visual",
+    "note": "claude-visual (ảnh crop từ detector, chưa người xác nhận)",
+    "code_before": "P.123a"
+   }
   },
   {
    "id": "s6",

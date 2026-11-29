@@ -312,7 +312,13 @@
    "possible_duplicate_of": [
     "r2"
    ],
-   "needs_human": true
+   "needs_human": true,
+   "review_round4": {
+    "status": "ok",
+    "decision": "keep",
+    "source": "claude-visual",
+    "note": "claude-visual (ảnh crop từ detector, chưa người xác nhận)"
+   }
   },
   {
    "id": "s3",
@@ -345,7 +351,14 @@
     "reason": "lane-level sign (future work)",
     "by": "inventory-merge"
    },
-   "needs_human": true
+   "needs_human": true,
+   "review_round4": {
+    "status": "ok",
+    "decision": "other",
+    "source": "human",
+    "note": "",
+    "code_before": "R.411"
+   }
   },
   {
    "id": "s4",
@@ -376,7 +389,7 @@
   },
   {
    "id": "s5",
-   "sign": "DP.133",
+   "sign": "P.131a",
    "sign_frame": 1384,
    "frame_start": 1400,
    "pass_source": "model",
@@ -394,7 +407,14 @@
    "note": "code uncertain: DP.133 (end of no overtaking) vs a vehicle-type ban. Red plate below has white text, unreadable. Blue lane-direction panel on the same pole.",
    "label_source": "sonnet-inventory-E",
    "inventory_agent": "E3",
-   "needs_human": true
+   "needs_human": true,
+   "review_round4": {
+    "status": "ok",
+    "decision": "other",
+    "source": "human",
+    "note": "",
+    "code_before": "DP.133"
+   }
   },
   {
    "id": "s6",
@@ -421,7 +441,13 @@
     "reason": "lane-level sign (future work)",
     "by": "inventory-merge"
    },
-   "needs_human": true
+   "needs_human": true,
+   "review_round4": {
+    "status": "ok",
+    "decision": "keep",
+    "source": "claude-visual",
+    "note": "claude-visual (ảnh crop từ detector, chưa người xác nhận)"
+   }
   },
   {
    "id": "s7",
@@ -452,7 +478,13 @@
    "possible_duplicate_of": [
     "m1"
    ],
-   "needs_human": true
+   "needs_human": true,
+   "review_round4": {
+    "status": "ok",
+    "decision": "keep",
+    "source": "claude-visual",
+    "note": "claude-visual (ảnh crop từ detector, chưa người xác nhận)"
+   }
   },
   {
    "id": "s8",
@@ -485,7 +517,13 @@
     "reason": "lane-level sign (future work)",
     "by": "inventory-merge"
    },
-   "needs_human": true
+   "needs_human": true,
+   "review_round4": {
+    "status": "ok",
+    "decision": "keep",
+    "source": "claude-visual",
+    "note": "claude-visual (ảnh crop từ detector, chưa người xác nhận)"
+   }
   },
   {
    "id": "s9",
@@ -518,11 +556,17 @@
     "reason": "lane-level sign (future work)",
     "by": "inventory-merge"
    },
-   "needs_human": true
+   "needs_human": true,
+   "review_round4": {
+    "status": "ok",
+    "decision": "keep",
+    "source": "claude-visual",
+    "note": "claude-visual (ảnh crop từ detector, chưa người xác nhận)"
+   }
   },
   {
    "id": "s10",
-   "sign": "P.131a",
+   "sign": "P.130",
    "sign_frame": 2316,
    "frame_start": 2370,
    "pass_source": "model",
@@ -549,7 +593,14 @@
    "needs_human": true,
    "possible_duplicate_of": [
     "m3"
-   ]
+   ],
+   "review_round4": {
+    "status": "ok",
+    "decision": "alt",
+    "source": "claude-visual",
+    "note": "claude-visual (ảnh crop từ detector, chưa người xác nhận)",
+    "code_before": "P.131a"
+   }
   },
   {
    "id": "s11",
@@ -582,7 +633,14 @@
     "reason": "lane-level sign (future work)",
     "by": "inventory-merge"
    },
-   "needs_human": true
+   "needs_human": true,
+   "review_round4": {
+    "status": "ok",
+    "decision": "other",
+    "source": "human",
+    "note": "",
+    "code_before": "R.411"
+   }
   },
   {
    "id": "s12",
@@ -613,7 +671,13 @@
    "needs_human": true,
    "possible_duplicate_of": [
     "m4"
-   ]
+   ],
+   "review_round4": {
+    "status": "ok",
+    "decision": "keep",
+    "source": "claude-visual",
+    "note": "claude-visual (ảnh crop từ detector, chưa người xác nhận)"
+   }
   }
  ],
  "events": [],

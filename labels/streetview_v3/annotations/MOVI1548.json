@@ -256,7 +256,13 @@
     "reason": "intersection",
     "evidence": "junction with crosswalk and cross traffic at f1664-1690; no junction seen in sampled frames f1100-1635"
    },
-   "needs_human": true
+   "needs_human": true,
+   "review_round4": {
+    "status": "ok",
+    "decision": "keep",
+    "source": "human",
+    "note": ""
+   }
   },
   {
    "id": "s2",
@@ -336,11 +342,17 @@
    "needs_human": true,
    "possible_duplicate_of": [
     "m1"
-   ]
+   ],
+   "review_round4": {
+    "status": "ok",
+    "decision": "keep",
+    "source": "human",
+    "note": ""
+   }
   },
   {
    "id": "s5",
-   "sign": "P.131a",
+   "sign": "P.130",
    "sign_frame": 3712,
    "frame_start": 3740,
    "pass_source": "model",
@@ -367,7 +379,14 @@
    "needs_human": true,
    "possible_duplicate_of": [
     "m2"
-   ]
+   ],
+   "review_round4": {
+    "status": "ok",
+    "decision": "alt",
+    "source": "human",
+    "note": "",
+    "code_before": "P.131a"
+   }
   },
   {
    "id": "s6",
@@ -395,7 +414,13 @@
     "reason": "intersection",
     "evidence": "side street at right and corner at f4270-4340 (sampled)"
    },
-   "needs_human": true
+   "needs_human": true,
+   "review_round4": {
+    "status": "ok",
+    "decision": "keep",
+    "source": "human",
+    "note": ""
+   }
   },
   {
    "id": "s7",
@@ -425,7 +450,11 @@
     "reason": "intersection",
     "evidence": "crosswalk at f4420; junction corner at f4340"
    },
-   "needs_human": true
+   "needs_human": true,
+   "review_round4": {
+    "status": "unresolved",
+    "source": "inventory_decisions.csv"
+   }
   },
   {
    "id": "s8",
@@ -456,7 +485,11 @@
    "needs_human": true,
    "possible_duplicate_of": [
     "s7"
-   ]
+   ],
+   "review_round4": {
+    "status": "unresolved",
+    "source": "inventory_decisions.csv"
+   }
   }
  ],
  "events": [],

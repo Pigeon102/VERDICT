@@ -147,7 +147,7 @@
   },
   {
    "id": "s1",
-   "sign": "R.411",
+   "sign": "P.131a",
    "sign_frame": 2630,
    "frame_start": 2666,
    "pass_source": "model",
@@ -176,11 +176,18 @@
     "reason": "lane-level sign (future work)",
     "by": "inventory-merge"
    },
-   "needs_human": true
+   "needs_human": true,
+   "review_round4": {
+    "status": "ok",
+    "decision": "other",
+    "source": "human",
+    "note": "",
+    "code_before": "R.411"
+   }
   },
   {
    "id": "s2",
-   "sign": "R.411",
+   "sign": "P.131a",
    "sign_frame": 2850,
    "frame_start": 2907,
    "pass_source": "model",
@@ -209,7 +216,14 @@
     "reason": "lane-level sign (future work)",
     "by": "inventory-merge"
    },
-   "needs_human": true
+   "needs_human": true,
+   "review_round4": {
+    "status": "ok",
+    "decision": "other",
+    "source": "human",
+    "note": "",
+    "code_before": "R.411"
+   }
   },
   {
    "id": "s3",
@@ -291,7 +305,13 @@
     "reason": "intersection",
     "evidence": "signalised crossing with zebra and cross street on the left at MOVI1585 f630-720 (f696 zebra under hood); no junction between MOVI1584 f4352 and there (planted median, f4400-1585 f450)"
    },
-   "needs_human": true
+   "needs_human": true,
+   "review_round4": {
+    "status": "ok",
+    "decision": "keep",
+    "source": "claude-visual",
+    "note": "claude-visual (ảnh crop từ detector, chưa người xác nhận)"
+   }
   }
  ],
  "events": [],

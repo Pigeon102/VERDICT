@@ -350,7 +350,14 @@
     "reason": "intersection",
     "evidence": "existing end of m2"
    },
-   "needs_human": true
+   "needs_human": true,
+   "review_round4": {
+    "status": "ok",
+    "decision": "other",
+    "source": "human",
+    "note": "",
+    "code_before": "P.130"
+   }
   },
   {
    "id": "s6",
@@ -402,7 +409,11 @@
     "evidence": "junction frame approximate (ramp/fork ahead); ego goes straight"
    },
    "ego_maneuver": "straight",
-   "needs_human": true
+   "needs_human": true,
+   "review_round4": {
+    "status": "unresolved",
+    "source": "inventory_decisions.csv"
+   }
   },
   {
    "id": "s8",
@@ -430,7 +441,11 @@
     "reason": "intersection",
     "evidence": "existing end of m2"
    },
-   "needs_human": true
+   "needs_human": true,
+   "review_round4": {
+    "status": "unresolved",
+    "source": "inventory_decisions.csv"
+   }
   },
   {
    "id": "s9",
@@ -481,7 +496,13 @@
     "reason": "segment sign without an end",
     "by": "inventory-merge"
    },
-   "needs_human": true
+   "needs_human": true,
+   "review_round4": {
+    "status": "ok",
+    "decision": "keep",
+    "source": "claude-visual",
+    "note": "claude-visual (ảnh crop từ detector, chưa người xác nhận)"
+   }
   }
  ],
  "events": [],

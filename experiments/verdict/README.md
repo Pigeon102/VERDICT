@@ -37,25 +37,20 @@ Cập nhật 29/11/2026. Thư mục này chứa toàn bộ thực nghiệm của
 
 ## 3. Kết quả chính trong một đoạn
 
-VLM đơn làm được rất ít:
+Số dưới đây là sau 2 thay đổi ngày 30/11: áp kết quả duyệt `needs_human` và sửa lỗi chấm `drop_ignored`. Mọi số trước đó của các phương pháp có perception thấp hơn khoảng 0,05; kết luận không đổi.
 
-- Zone IoU đầu–cuối trên test: 4B 0,059, 9B 0,074, 27B 0,093 (có ontology).
-- Ontology giúp, nhưng chỉ có ý nghĩa thống kê ở 27B.
-
-VLM 4B + perception nhỏ (khoảng 0,27 B tham số) + ASP:
-
-- đạt **0,449** [0,349; 0,556], hơn VLM đơn 27B +0,355 [+0,250; +0,462];
-- kết thúc sớm 0,023, "áp cho đường mình" BA 0,942;
-- dùng ít token hơn 3,2 lần;
-- nhưng tổng thời gian GPU cao hơn, vì perception chưa tối ưu.
-
-Các kết quả khác:
-
-- **Nhiều model (T9):** có perception, Qwen 9B 0,449, 27B 0,424, Gemma-4-E4B 0,498 (VLM đơn của chúng 0,000–0,093). Model lớn hơn không giúp. Idefics3-8B không làm được kể cả khi có perception (0,015).
-- **Suy luận phạm vi (T10):** để chính VLM tự quyết điểm kết thúc theo luật truy xuất từ ontology chỉ đạt 0,018; bỏ suy luận phạm vi (độ dài hằng số) đạt IoU 0,412 nhưng chỉ 11 % kết thúc đúng ±3 s (VERDICT 54 %).
-- **So với Perception + luật** (không VLM): VLM không làm tăng IoU. VLM đóng góp ở "áp hay không" và giảm kết thúc sớm.
-- **Latent:** không phiên bản nào hơn kênh văn bản cùng lượng thông tin. Phiên bản có bước quan hệ chung (v4) chỉ giúp câu "hai mốc có phải cùng một biển", và câu đó không cải thiện metric cuối.
-- **Ontology + ASP:** kiểm chứng đạt mọi bước tự động. Trên dữ liệu này ASP không làm tăng IoU (0 ca bác bỏ).
+- **VLM đơn (7 model) làm được rất ít:** Zone IoU test 0,000–0,093.
+  - Qwen 4B / 9B / 27B có ontology: 0,058 / 0,058 / 0,093.
+  - Ontology chỉ có ý nghĩa ở 27B.
+- **VLM 4B + perception nhỏ (khoảng 0,27 B) + ASP đạt 0,496** [0,399; 0,604], hơn VLM đơn 27B +0,403.
+  - Kết thúc sớm 0,022; "áp cho đường mình" BA 0,910.
+  - Ít token hơn 3,2 lần, nhưng tổng thời gian GPU cao hơn vì perception chưa tối ưu.
+- **Perception giúp 6 / 7 họ VLM** (T9): Gemma-4-E4B 0,544, LLaVA-OV 0,515, Qwen 9B 0,511, 27B 0,483, InternVL3.5 0,455. Model lớn hơn không giúp. Idefics3 thất bại (định dạng đầu ra, "không áp" gần như mọi biển).
+- **Suy luận phạm vi** (T10): để VLM tự quyết điểm kết thúc theo luật truy xuất chỉ đạt 0,020; bỏ suy luận phạm vi (độ dài hằng số) đạt IoU 0,439 nhưng chỉ 11 % kết thúc đúng ±3 s (VERDICT 56 %).
+- **Đầu vào** (T11): bỏ luật ontology khỏi prompt làm IoU giảm còn 0,234; bỏ ảnh làm phán nút giao kém hẳn (AUROC 0,844 → 0,687) nhưng IoU không khác có ý nghĩa.
+- **So với Perception + luật** (không VLM, 0,560): VLM không làm tăng IoU, nhưng giảm kết thúc sớm (0,289 → 0,022) và trả lời đúng "áp" nhiều hơn.
+- **Latent:** không phiên bản nào hơn kênh văn bản cùng lượng thông tin.
+- **Ontology + ASP:** kiểm chứng đạt mọi bước tự động.
 
 ## 4. Tái tạo số liệu
 

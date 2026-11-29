@@ -44,7 +44,7 @@ def evaluate(preds, split="test", gate=5.0):
     zone, nozone, ignore, applies, (lo, hi) = SC.golds_for(split)
     preds = [p for p in preds if p.get("start_s") is not None and lo - gate <= p["start_s"] <= hi + gate
              and p.get("sign") in SC.SCOPE]
-    preds = SC.drop_ignored(preds, ignore)
+    preds = SC.drop_ignored(preds, ignore, keep=zone + nozone)
     zp = [p for p in preds if p.get("sign") != "P.102"]
     zs = vm.zone_scores(zone, zp, gate_s=gate)
     fz = vm.false_zone_rate(nozone, preds, gate_s=gate)
@@ -335,7 +335,11 @@ def main():
            "| --- | --- | --- | --- | --- | --- | --- | --- |"]
     out["end_decision_ablation"] = {}
     base_e = evaluate(load("vlm_perc_text_q4b_test_v3"))
-    for name, run in (("Không suy luận phạm vi: độ dài hằng số W = trung vị train (17,9 s)", "const_extent_test"),
+    try:
+        W_s = json.load(open(os.path.join(R, "const_extent_test", "config.json")))["W_s"]
+    except (OSError, KeyError):
+        W_s = float("nan")
+    for name, run in ((f"Không suy luận phạm vi: độ dài hằng số W = trung vị train ({W_s:.1f} s)".replace(".", ","), "const_extent_test"),
                       ("VLM tự quyết điểm kết thúc theo luật truy xuất từ ontology (không ASP)", "llm_end_q4b_test"),
                       ("Không ASP: nút giao xác nhận đầu tiên, không kiểm nhất quán (T3)", None),
                       ("VERDICT: ASP chọn sự kiện kết thúc hợp lệ sớm nhất, có kiểm và abstain", "vlm_perc_text_q4b_test_v3")):

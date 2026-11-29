@@ -205,7 +205,13 @@
     "reason": "intersection",
     "evidence": "as pole A top"
    },
-   "needs_human": true
+   "needs_human": true,
+   "review_round4": {
+    "status": "ok",
+    "decision": "keep",
+    "source": "claude-visual",
+    "note": "claude-visual (ảnh crop từ detector, chưa người xác nhận)"
+   }
   },
   {
    "id": "s4",
@@ -230,7 +236,11 @@
    "label_source": "sonnet-inventory-E",
    "inventory_agent": "E1",
    "faces": "ego road ahead",
-   "needs_human": true
+   "needs_human": true,
+   "review_round4": {
+    "status": "unresolved",
+    "source": "inventory_decisions.csv"
+   }
   },
   {
    "id": "s5",
@@ -258,7 +268,13 @@
     "evidence": "signalised junction under the gantry; stop line / crosswalk ~f1720-1730"
    },
    "ego_maneuver": "straight",
-   "needs_human": true
+   "needs_human": true,
+   "review_round4": {
+    "status": "ok",
+    "decision": "keep",
+    "source": "claude-visual",
+    "note": "claude-visual (ảnh crop từ detector, chưa người xác nhận)"
+   }
   },
   {
    "id": "s6",
@@ -283,7 +299,11 @@
    "label_source": "sonnet-inventory-E",
    "inventory_agent": "E1",
    "faces": "ego road ahead",
-   "needs_human": true
+   "needs_human": true,
+   "review_round4": {
+    "status": "unresolved",
+    "source": "inventory_decisions.csv"
+   }
   },
   {
    "id": "s7",
@@ -313,7 +333,13 @@
     "evidence": "junction where the same pole shows at MOVI1557 f1700-1830 (t6); ego held in a long queue f3800 -> MOVI1557 f1800"
    },
    "ego_maneuver": "straight",
-   "needs_human": true
+   "needs_human": true,
+   "review_round4": {
+    "status": "ok",
+    "decision": "keep",
+    "source": "claude-visual",
+    "note": "claude-visual (ảnh crop từ detector, chưa người xác nhận)"
+   }
   }
  ],
  "events": [],

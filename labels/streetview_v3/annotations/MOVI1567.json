@@ -61,7 +61,7 @@
   },
   {
    "id": "s1",
-   "sign": "P.131a",
+   "sign": "P.130",
    "sign_frame": 46,
    "frame_start": 70,
    "pass_source": "model",
@@ -85,11 +85,18 @@
     "reason": "intersection",
     "evidence": "pole stands at the stop line of the junction ego crosses ~f70-100; zone ends immediately at the junction"
    },
-   "needs_human": true
+   "needs_human": true,
+   "review_round4": {
+    "status": "ok",
+    "decision": "other",
+    "source": "human",
+    "note": "",
+    "code_before": "P.131a"
+   }
   },
   {
    "id": "s2",
-   "sign": "P.124a",
+   "sign": "P.123a",
    "sign_frame": 4499,
    "frame_start": null,
    "pass_source": "model",
@@ -113,7 +120,14 @@
     "evidence": "ego crosses the junction (green at f450-520, stop line ~f540-560 in MOVI1568) and passes the median head ~f600"
    },
    "ego_maneuver": "straight",
-   "needs_human": true
+   "needs_human": true,
+   "review_round4": {
+    "status": "ok",
+    "decision": "other",
+    "source": "human",
+    "note": "",
+    "code_before": "P.124a"
+   }
   }
  ],
  "events": [],

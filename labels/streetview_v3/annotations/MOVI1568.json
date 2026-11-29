@@ -299,7 +299,13 @@
     "evidence": "ego crosses the junction f3630-3660"
    },
    "ego_maneuver": "straight",
-   "needs_human": true
+   "needs_human": true,
+   "review_round4": {
+    "status": "ok",
+    "decision": "keep",
+    "source": "claude-visual",
+    "note": "claude-visual (ảnh crop từ detector, chưa người xác nhận)"
+   }
   },
   {
    "id": "s5",
@@ -329,7 +335,11 @@
     "reason": "intersection",
     "evidence": "junction crossed immediately after"
    },
-   "needs_human": true
+   "needs_human": true,
+   "review_round4": {
+    "status": "unresolved",
+    "source": "inventory_decisions.csv"
+   }
   },
   {
    "id": "s6",
@@ -362,7 +372,11 @@
    "needs_human": true,
    "possible_duplicate_of": [
     "s5"
-   ]
+   ],
+   "review_round4": {
+    "status": "unresolved",
+    "source": "inventory_decisions.csv"
+   }
   },
   {
    "id": "s7",
@@ -396,7 +410,13 @@
    "possible_duplicate_of": [
     "m2",
     "m3"
-   ]
+   ],
+   "review_round4": {
+    "status": "ok",
+    "decision": "keep",
+    "source": "claude-visual",
+    "note": "claude-visual (ảnh crop từ detector, chưa người xác nhận)"
+   }
   }
  ],
  "events": [],

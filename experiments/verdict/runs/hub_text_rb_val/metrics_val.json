@@ -1,34 +1,34 @@
 {
  "run": "hub_text_rb_val",
  "split": "val",
- "n_preds_in_split": 52,
+ "n_preds_in_split": 54,
  "zone": {
   "n_gold": 23,
-  "n_pred": 37,
-  "matched": 20,
-  "missed": 3,
+  "n_pred": 39,
+  "matched": 21,
+  "missed": 2,
   "abstained": 2,
-  "decided": 18,
-  "false_positives": 17,
-  "precision": 0.5405,
-  "recall": 0.8696,
-  "coverage": 0.7826,
-  "zone_iou_decided": 0.7358,
-  "zone_iou_e2e": 0.5758,
+  "decided": 19,
+  "false_positives": 18,
+  "precision": 0.5385,
+  "recall": 0.913,
+  "coverage": 0.8261,
+  "zone_iou_decided": 0.6975,
+  "zone_iou_e2e": 0.5762,
   "correct_at_iou": 0.6087,
-  "end_type_acc": 0.9444,
-  "end_type_evaluated": 18,
-  "aurc": 0.2909,
+  "end_type_acc": 0.9474,
+  "end_type_evaluated": 19,
+  "aurc": 0.3159,
   "iou_ok": 0.5,
   "abstain_reasons": {
    "earlier_valid_event_skipped": 2
   },
   "confidence_missing": 0,
-  "code_acc_matched": 0.75,
+  "code_acc_matched": 0.7619,
   "end_err_median_abs_s": 1.364,
-  "end_within_tol": 0.6111,
-  "end_early": 0.1667,
-  "end_late_or_open": 0.2222,
+  "end_within_tol": 0.5789,
+  "end_early": 0.1579,
+  "end_late_or_open": 0.2632,
   "open_correct": "0/0",
   "tol_s": 3.0,
   "gate_s": 5.0
@@ -47,19 +47,48 @@
  },
  "applies": {
   "n": 38,
-  "answered": 32,
-  "coverage": 0.8421,
+  "answered": 33,
+  "coverage": 0.8684,
   "balanced_acc": 1.0,
   "mcc": 1.0,
   "tpr": 1.0,
   "tnr": 1.0,
   "confusion": {
-   "tp": 20,
+   "tp": 21,
    "tn": 12,
    "fp": 0,
    "fn": 0
   }
  },
- "ci95": {},
+ "ci95": {
+  "zone_iou_e2e": {
+   "point": 0.5761728853399667,
+   "lo": 0.3888,
+   "hi": 0.7019,
+   "n_boot": 1000,
+   "clusters": 4
+  },
+  "correct_at_iou": {
+   "point": 0.6086956521739131,
+   "lo": 0.3333,
+   "hi": 0.8571,
+   "n_boot": 1000,
+   "clusters": 4
+  },
+  "recall": {
+   "point": 0.9130434782608695,
+   "lo": 0.7778,
+   "hi": 1.0,
+   "n_boot": 1000,
+   "clusters": 4
+  },
+  "applies_balanced_acc": {
+   "point": 1.0,
+   "lo": 1.0,
+   "hi": 1.0,
+   "n_boot": 995,
+   "clusters": 6
+  }
+ },
  "gate_s": 5.0
 }

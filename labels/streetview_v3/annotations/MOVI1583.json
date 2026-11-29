@@ -63,7 +63,7 @@
   },
   {
    "id": "s1",
-   "sign": "P.127",
+   "sign": "P.131a",
    "sign_frame": 3476,
    "frame_start": 3510,
    "pass_source": "model",
@@ -87,7 +87,14 @@
     "reason": "intersection (assumed, speed zone end not seen)",
     "evidence": "next junction after pole is the signalised one at f4160"
    },
-   "needs_human": true
+   "needs_human": true,
+   "review_round4": {
+    "status": "ok",
+    "decision": "other",
+    "source": "human",
+    "note": "",
+    "code_before": "P.127"
+   }
   },
   {
    "id": "s2",
@@ -120,7 +127,13 @@
     "reason": "lane-level sign (future work)",
     "by": "inventory-merge"
    },
-   "needs_human": true
+   "needs_human": true,
+   "review_round4": {
+    "status": "ok",
+    "decision": "keep",
+    "source": "claude-visual",
+    "note": "claude-visual (ảnh crop từ detector, chưa người xác nhận)"
+   }
   },
   {
    "id": "s3",
@@ -180,7 +193,14 @@
     "reason": "lane-level sign (future work)",
     "by": "inventory-merge"
    },
-   "needs_human": true
+   "needs_human": true,
+   "review_round4": {
+    "status": "ok",
+    "decision": "other",
+    "source": "human",
+    "note": "",
+    "code_before": "R.411"
+   }
   },
   {
    "id": "s5",

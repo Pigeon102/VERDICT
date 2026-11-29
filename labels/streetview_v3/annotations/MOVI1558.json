@@ -144,7 +144,7 @@
   },
   {
    "id": "s1",
-   "sign": "P.131a",
+   "sign": "P.130",
    "sign_frame": 320,
    "frame_start": null,
    "pass_source": "model",
@@ -168,11 +168,18 @@
     "reason": "intersection",
     "evidence": "wide cross street opens f930-1030 after median head; no other junction seen f390-930"
    },
-   "needs_human": true
+   "needs_human": true,
+   "review_round4": {
+    "status": "ok",
+    "decision": "other",
+    "source": "human",
+    "note": "",
+    "code_before": "P.131a"
+   }
   },
   {
    "id": "s2",
-   "sign": "P.124a",
+   "sign": "P.124b",
    "sign_frame": 908,
    "frame_start": 930,
    "pass_source": "model",
@@ -196,7 +203,14 @@
     "evidence": "wide cross street opens at f930-1000, ego crosses it"
    },
    "ego_maneuver": "straight",
-   "needs_human": true
+   "needs_human": true,
+   "review_round4": {
+    "status": "ok",
+    "decision": "other",
+    "source": "human",
+    "note": "",
+    "code_before": "P.124a"
+   }
   },
   {
    "id": "s3",
@@ -224,7 +238,14 @@
     "reason": "intersection",
     "evidence": "same junction as s4 end (f2255-2270), no other junction seen f1583-2255"
    },
-   "needs_human": true
+   "needs_human": true,
+   "review_round4": {
+    "status": "ok",
+    "decision": "other",
+    "source": "human",
+    "note": "",
+    "code_before": "P.130"
+   }
   },
   {
    "id": "s4",
@@ -364,7 +385,13 @@
     "reason": "intersection",
     "evidence": "stop line ~f3165"
    },
-   "needs_human": true
+   "needs_human": true,
+   "review_round4": {
+    "status": "ok",
+    "decision": "keep",
+    "source": "claude-visual",
+    "note": "claude-visual (ảnh crop từ detector, chưa người xác nhận)"
+   }
   },
   {
    "id": "s9",

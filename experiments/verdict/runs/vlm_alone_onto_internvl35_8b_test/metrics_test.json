@@ -32,13 +32,13 @@
   "gate_s": 5.0
  },
  "false_zones": {
-  "n": 25,
+  "n": 24,
   "false_zones": 0,
   "rate": 0.0,
   "by_reason": {
    "road_entry": {
     "false_zones": 0,
-    "n": 23
+    "n": 22
    },
    "not_ego_road": {
     "false_zones": 0,
@@ -48,9 +48,9 @@
   "keys": []
  },
  "applies": {
-  "n": 80,
+  "n": 79,
   "answered": 1,
-  "coverage": 0.0125,
+  "coverage": 0.0127,
   "balanced_acc": null,
   "mcc": 0.0,
   "tpr": null,
@@ -67,21 +67,21 @@
    "point": 0.0,
    "lo": 0.0,
    "hi": 0.0,
-   "n_boot": 300,
+   "n_boot": 1000,
    "clusters": 16
   },
   "correct_at_iou": {
    "point": 0.0,
    "lo": 0.0,
    "hi": 0.0,
-   "n_boot": 300,
+   "n_boot": 1000,
    "clusters": 16
   },
   "recall": {
    "point": 0.0,
    "lo": 0.0,
    "hi": 0.0,
-   "n_boot": 300,
+   "n_boot": 1000,
    "clusters": 16
   },
   "applies_balanced_acc": {

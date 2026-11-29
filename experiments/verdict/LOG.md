@@ -510,3 +510,18 @@ Mỗi dòng ghi một việc đã làm thật: ngày, id việc trong [PLAN.md](
   - InternVL3.5-8B + perception: 0,394 (BA 0,952, AUROC 0,743).
   - T9: perception giúp 6 / 7 model (trừ Idefics3).
   - `verify_results.py` sửa: tên nhãn hàng T5 (tiền tố run) không bị tính là run thiếu. Kiểm: 35 / 35 giá trị khớp `score.py`, OK.
+
+## 30/11: áp nhãn duyệt vòng 4, sửa lỗi chấm `drop_ignored`, chấm lại toàn bộ
+
+- **Áp `labels/streetview_v3/inventory_decisions.csv`** (người dùng: áp cả quyết định người + claude-visual, ghi nguồn), script `scripts/streetview_apply_review_decisions.py` (idempotent):
+  - keep 34 (30 claude-visual, 4 người), alt 5, other 26 (người), not_sign 9 (người), duplicate 1; 28 chưa giải quyết giữ nguyên;
+  - mỗi mục có `review_round4` (nguồn, mã cũ). Diff chỉ gồm các mục đổi (34 file).
+  - Nhãn vàng: train 52 → 51 vùng; test 55 vùng (1 vùng vào, 1 vùng ra, 2 vùng đổi mã), không vùng 25 → 24; quan hệ vàng 59 → 58.
+- **[LỖI CHẤM, đã sửa]** `score.drop_ignored` xoá mọi dự đoán gần một mục bị loại cùng họ, **trước khi ghép cặp**, kể cả khi dự đoán đó trùng một biển vàng hợp lệ.
+  - Phát hiện khi vòng 4 đánh dấu "trùng" đúng tại thời điểm của biển thật (MOVI1584 r1 / r2, MOVI1581 m2, MOVI1582 s6: dự đoán đúng bị xoá → IoU 0).
+  - Sửa: chỉ xoá dự đoán không nằm trên biển vàng hợp lệ nào (`keep` = vùng + không vùng), ở `score.py` và `make_tables.evaluate`.
+  - **Lỗi có từ trước:** với nhãn cũ, hệ chính đúng ra là 0,497 (đã báo 0,449). Mọi phương pháp có perception tăng khoảng 0,05; VLM đơn gần như không đổi.
+  - Chấm lại 100 run (`score.py`), sinh lại mọi bảng; `verify_results.py` OK (36 / 36).
+- **Số chính mới** (test): VERDICT 0,496 [0,399; 0,604]; Perception + luật 0,560; Qwen 9B / 27B + perception 0,511 / 0,483; Gemma 0,544; LLaVA-OV 0,515; InternVL3.5 0,455; Idefics3 0,000 (dự đoán "không áp" trên mốc trùng nay được ghép); LoRA văn bản 0,511, văn bản cùng lượng thông tin 0,531; latent MLP 0,550, encoder 0,504, v3b 0,520, v3bd 0,554.
+- **Kết luận thay đổi duy nhất:** ablation "bỏ ảnh" không còn khác có ý nghĩa về IoU (0,454, −0,042 [−0,150; +0,041]); vẫn khác rõ về nút giao (AUROC 0,844 → 0,687, sớm 0,022 → 0,229).
+- **T10:** độ dài hằng số giờ là 16,8 s (trung vị 51 vùng train mới); nhãn bảng đọc W từ kết quả, không gõ cứng.

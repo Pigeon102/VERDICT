@@ -240,7 +240,18 @@
    "label_source": "sonnet-inventory-E",
    "inventory_agent": "E2",
    "faces": "ego road (no motorbikes), road_entry",
-   "needs_human": true
+   "needs_human": true,
+   "review": {
+    "decision": "not_a_sign",
+    "reason": "round-4 review (human)",
+    "by": "human"
+   },
+   "review_round4": {
+    "status": "ok",
+    "decision": "not_sign",
+    "source": "human",
+    "note": ""
+   }
   },
   {
    "id": "s2",
@@ -292,7 +303,14 @@
     "reason": "intersection",
     "evidence": "crosswalk of junction at f1110 (same as r3 end region)"
    },
-   "needs_human": true
+   "needs_human": true,
+   "review_round4": {
+    "status": "ok",
+    "decision": "other",
+    "source": "human",
+    "note": "",
+    "code_before": "P.131a"
+   }
   },
   {
    "id": "s4",
@@ -342,7 +360,14 @@
     "reason": "intersection",
     "evidence": "next junction at f1475 (same as m1 end)"
    },
-   "needs_human": true
+   "needs_human": true,
+   "review_round4": {
+    "status": "ok",
+    "decision": "other",
+    "source": "human",
+    "note": "",
+    "code_before": "P.131a"
+   }
   },
   {
    "id": "s6",
@@ -421,7 +446,11 @@
     "reason": "intersection",
     "evidence": "same as s11"
    },
-   "needs_human": true
+   "needs_human": true,
+   "review_round4": {
+    "status": "unresolved",
+    "source": "inventory_decisions.csv"
+   }
   },
   {
    "id": "s9",
@@ -497,7 +526,13 @@
     "evidence": "ego crosses the stop line of the signalised junction at ~f3075"
    },
    "ego_maneuver": "straight",
-   "needs_human": true
+   "needs_human": true,
+   "review_round4": {
+    "status": "ok",
+    "decision": "keep",
+    "source": "claude-visual",
+    "note": "claude-visual (ảnh crop từ detector, chưa người xác nhận)"
+   }
   },
   {
    "id": "s12",
@@ -578,7 +613,13 @@
     "reason": "same_family_sign",
     "evidence": "same as s18"
    },
-   "needs_human": true
+   "needs_human": true,
+   "review_round4": {
+    "status": "ok",
+    "decision": "keep",
+    "source": "claude-visual",
+    "note": "claude-visual (ảnh crop từ detector, chưa người xác nhận)"
+   }
   },
   {
    "id": "s15",

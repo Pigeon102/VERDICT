@@ -5,12 +5,12 @@
 | Phương pháp | VLM | Lần gọi VLM | Token đầu vào | Thời gian VLM (s, vLLM, 1 × RTX 5090) | Zone IoU đầu–cuối |
 | --- | --- | --- | --- | --- | --- |
 | VLM đơn, không ontology | Qwen3.5-4B (bf16) | 210 cửa sổ 16 s | 1,645,157 | 187.6 | 0.012 |
-| VLM đơn, có ontology | Qwen3.5-4B (bf16) | 210 cửa sổ 16 s | 1,711,556 | 218.4 | 0.059 |
+| VLM đơn, có ontology | Qwen3.5-4B (bf16) | 210 cửa sổ 16 s | 1,711,556 | 218.4 | 0.058 |
 | VLM đơn, không ontology | Qwen3.5-9B (bf16) | 210 cửa sổ 16 s | 1,627,058 | 321.0 | 0.032 |
-| VLM đơn, có ontology | Qwen3.5-9B (bf16) | 210 cửa sổ 16 s | 1,712,349 | 350.8 | 0.074 |
-| VLM đơn, không ontology | Qwen3.8-27B (NVFP4) | 210 cửa sổ 16 s | 1,628,280 | 415.2 | 0.032 |
+| VLM đơn, có ontology | Qwen3.5-9B (bf16) | 210 cửa sổ 16 s | 1,712,349 | 350.8 | 0.058 |
+| VLM đơn, không ontology | Qwen3.8-27B (NVFP4) | 210 cửa sổ 16 s | 1,628,280 | 415.2 | 0.036 |
 | VLM đơn, có ontology | Qwen3.8-27B (NVFP4) | 210 cửa sổ 16 s | 1,713,072 | 463.6 | 0.093 |
-| VLM + perception (kênh văn bản, zero-shot) | Qwen3.5-4B (bf16) | 406 form (145 biển + 261 nút giao) | 534,516 | 23.3 | 0.449 |
+| VLM + perception (kênh văn bản, zero-shot) | Qwen3.5-4B (bf16) | 406 form (145 biển + 261 nút giao) | 534,516 | 23.3 | 0.496 |
 
 ### C1b. Tổng thời gian GPU trên test, có cả perception (đo 29/11, `perception_timing.py`)
 
@@ -66,9 +66,9 @@ VERDICT = perception (khoảng 0,27 B tham số) + Qwen3.5-4B, so với VLM đơ
 | --- | --- | --- | --- |
 | Trả lời không parse được | 1/210 | 1/210 | 0/145 |
 | Nhắc tới id không có trong đầu vào | 0 | 0 | 0 |
-| Dự đoán biển không khớp đáp án (± 5 s) | 27/42 | 25/37 | 57/103 |
-| Vùng trên biển không có vùng (P.102, không áp) | 0/25 | 0/25 | 1/25 |
-| Đúng mã trên biển đã khớp | 0.4 | 0.8333 | 0.6739 |
+| Dự đoán biển không khớp đáp án (± 5 s) | 29/44 | 25/38 | 63/112 |
+| Vùng trên biển không có vùng (P.102, không áp) | 0/24 | 0/24 | 2/24 |
+| Đúng mã trên biển đã khớp | 0.4 | 0.7692 | 0.7143 |
 | Kết luận vùng bị ASP từ chối (không hợp lệ theo ontology) | 17/43 (end_type_not_allowed 16) | 8/35 (earlier_valid_event_skipped 7) | 1/96 (earlier_valid_event_skipped 1) |
 
 Dự đoán thừa của VLM đơn (gộp các run VLM đơn có lúc audit, mỗi vị trí ghi số run đã báo nó, tối đa 4; không khớp đáp án trong ±15 s; 51 vị trí, agent xem lại video, AUDIT C1a): 5 không có biển nào (bịa hoàn toàn), 27 là biển khác loại (sai mã), 15 là biển thật (phần lớn đã có nhãn nhưng báo sai thời điểm), 4 không chắc.

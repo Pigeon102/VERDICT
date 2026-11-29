@@ -136,7 +136,11 @@
     "evidence": "sign on median head just before signalised junction; ego passes pole and crosswalk at f2262-2290"
    },
    "ego_maneuver": "straight",
-   "needs_human": true
+   "needs_human": true,
+   "review_round4": {
+    "status": "unresolved",
+    "source": "inventory_decisions.csv"
+   }
   }
  ],
  "events": [],

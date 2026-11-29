@@ -8,12 +8,12 @@
    "unknown_ids": 0,
    "dropped": 0,
    "n_pred": 61,
-   "false_positives": 40,
-   "precision": 0.3443,
-   "recall": 0.3818,
+   "false_positives": 41,
+   "precision": 0.3279,
+   "recall": 0.3636,
    "zone_iou_e2e": 0.0117,
-   "code_acc_matched": 0.381,
-   "false_zones": "0/25"
+   "code_acc_matched": 0.3,
+   "false_zones": "0/24"
   },
   "vlm_alone_onto_q4b_test": {
    "calls": 210,
@@ -22,13 +22,13 @@
    "unparsed": 1,
    "unknown_ids": 0,
    "dropped": 0,
-   "n_pred": 42,
-   "false_positives": 27,
-   "precision": 0.3571,
+   "n_pred": 44,
+   "false_positives": 29,
+   "precision": 0.3409,
    "recall": 0.2727,
-   "zone_iou_e2e": 0.0585,
+   "zone_iou_e2e": 0.0584,
    "code_acc_matched": 0.4,
-   "false_zones": "0/25"
+   "false_zones": "0/24"
   },
   "vlm_alone_noonto_q9b_test": {
    "calls": 210,
@@ -37,13 +37,13 @@
    "unparsed": 0,
    "unknown_ids": 0,
    "dropped": 0,
-   "n_pred": 46,
-   "false_positives": 36,
-   "precision": 0.2174,
+   "n_pred": 48,
+   "false_positives": 38,
+   "precision": 0.2083,
    "recall": 0.1818,
-   "zone_iou_e2e": 0.0318,
+   "zone_iou_e2e": 0.0323,
    "code_acc_matched": 0.9,
-   "false_zones": "0/25"
+   "false_zones": "1/24"
   },
   "vlm_alone_onto_q9b_test": {
    "calls": 210,
@@ -52,13 +52,13 @@
    "unparsed": 0,
    "unknown_ids": 0,
    "dropped": 0,
-   "n_pred": 34,
-   "false_positives": 18,
-   "precision": 0.4706,
-   "recall": 0.2909,
-   "zone_iou_e2e": 0.0737,
-   "code_acc_matched": 0.1875,
-   "false_zones": "0/25"
+   "n_pred": 37,
+   "false_positives": 20,
+   "precision": 0.4595,
+   "recall": 0.3091,
+   "zone_iou_e2e": 0.0582,
+   "code_acc_matched": 0.1176,
+   "false_zones": "1/24"
   },
   "vlm_alone_noonto_q27b_test": {
    "calls": 210,
@@ -67,13 +67,13 @@
    "unparsed": 0,
    "unknown_ids": 0,
    "dropped": 0,
-   "n_pred": 51,
+   "n_pred": 52,
    "false_positives": 35,
-   "precision": 0.3137,
-   "recall": 0.2909,
-   "zone_iou_e2e": 0.0318,
-   "code_acc_matched": 0.8125,
-   "false_zones": "0/25"
+   "precision": 0.3269,
+   "recall": 0.3091,
+   "zone_iou_e2e": 0.0363,
+   "code_acc_matched": 0.8235,
+   "false_zones": "0/24"
   },
   "vlm_alone_onto_q27b_test": {
    "calls": 210,
@@ -82,13 +82,13 @@
    "unparsed": 1,
    "unknown_ids": 0,
    "dropped": 0,
-   "n_pred": 37,
+   "n_pred": 38,
    "false_positives": 25,
-   "precision": 0.3243,
-   "recall": 0.2182,
+   "precision": 0.3421,
+   "recall": 0.2364,
    "zone_iou_e2e": 0.0933,
-   "code_acc_matched": 0.8333,
-   "false_zones": "0/25"
+   "code_acc_matched": 0.7692,
+   "false_zones": "0/24"
   }
  },
  "pipeline": {
@@ -98,13 +98,13 @@
   "junction_calls": 261,
   "prompt_tokens": 534516,
   "vlm_seconds": 23.3,
-  "n_pred": 103,
-  "false_positives": 57,
-  "precision": 0.4466,
-  "recall": 0.8364,
-  "zone_iou_e2e": 0.4486,
-  "code_acc_matched": 0.6739,
-  "false_zones": "1/25"
+  "n_pred": 112,
+  "false_positives": 63,
+  "precision": 0.4375,
+  "recall": 0.8909,
+  "zone_iou_e2e": 0.496,
+  "code_acc_matched": 0.7143,
+  "false_zones": "2/24"
  },
  "perception_timing": {
   "clip": "MOVI1580",

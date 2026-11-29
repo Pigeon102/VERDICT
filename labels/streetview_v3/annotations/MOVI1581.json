@@ -202,7 +202,11 @@
    "needs_human": true,
    "possible_duplicate_of": [
     "r2"
-   ]
+   ],
+   "review_round4": {
+    "status": "unresolved",
+    "source": "inventory_decisions.csv"
+   }
   },
   {
    "id": "s2",
@@ -262,11 +266,17 @@
     "reason": "lane-level sign (future work)",
     "by": "inventory-merge"
    },
-   "needs_human": true
+   "needs_human": true,
+   "review_round4": {
+    "status": "ok",
+    "decision": "keep",
+    "source": "claude-visual",
+    "note": "claude-visual (ảnh crop từ detector, chưa người xác nhận)"
+   }
   },
   {
    "id": "s4",
-   "sign": "R.415a",
+   "sign": "P.131a",
    "sign_frame": 4206,
    "frame_start": 4245,
    "pass_source": "model",
@@ -295,7 +305,14 @@
     "reason": "lane-level sign (future work)",
     "by": "inventory-merge"
    },
-   "needs_human": true
+   "needs_human": true,
+   "review_round4": {
+    "status": "ok",
+    "decision": "other",
+    "source": "human",
+    "note": "",
+    "code_before": "R.415a"
+   }
   }
  ],
  "events": [],

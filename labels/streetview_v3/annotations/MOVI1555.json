@@ -449,11 +449,17 @@
    "label_source": "sonnet-inventory-E",
    "inventory_agent": "E1",
    "faces": "street at the corner ahead on the right (trucks forbidden); ego road unclear",
-   "needs_human": true
+   "needs_human": true,
+   "review_round4": {
+    "status": "ok",
+    "decision": "keep",
+    "source": "claude-visual",
+    "note": "claude-visual (ảnh crop từ detector, chưa người xác nhận)"
+   }
   },
   {
    "id": "s2",
-   "sign": "P.130",
+   "sign": "P.131a",
    "sign_frame": 770,
    "frame_start": 785,
    "pass_source": "model",
@@ -477,7 +483,14 @@
     "reason": "intersection",
     "evidence": "per existing m1 end (corner street ~f1080-1100)"
    },
-   "needs_human": true
+   "needs_human": true,
+   "review_round4": {
+    "status": "ok",
+    "decision": "alt",
+    "source": "claude-visual",
+    "note": "claude-visual (ảnh crop từ detector, chưa người xác nhận)",
+    "code_before": "P.130"
+   }
   },
   {
    "id": "s3",
@@ -502,7 +515,11 @@
    "label_source": "sonnet-inventory-E",
    "inventory_agent": "E1",
    "faces": "narrow street ahead on the right / ego street at the corner (trucks forbidden)",
-   "needs_human": true
+   "needs_human": true,
+   "review_round4": {
+    "status": "unresolved",
+    "source": "inventory_decisions.csv"
+   }
   },
   {
    "id": "s4",
@@ -527,7 +544,11 @@
    "label_source": "sonnet-inventory-E",
    "inventory_agent": "E1",
    "faces": "ego road ahead: vehicle class shown on disc forbidden",
-   "needs_human": true
+   "needs_human": true,
+   "review_round4": {
+    "status": "unresolved",
+    "source": "inventory_decisions.csv"
+   }
   },
   {
    "id": "s5",
@@ -552,7 +573,11 @@
    "label_source": "sonnet-inventory-E",
    "inventory_agent": "E1",
    "faces": "ego road ahead",
-   "needs_human": true
+   "needs_human": true,
+   "review_round4": {
+    "status": "unresolved",
+    "source": "inventory_decisions.csv"
+   }
   },
   {
    "id": "s6",

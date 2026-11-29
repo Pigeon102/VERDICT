@@ -83,7 +83,7 @@
  {
   "first": "MOVI1548|s5",
   "second": "MOVI1548|m2",
-  "first_sign": "P.131a",
+  "first_sign": "P.130",
   "second_sign": "P.131a",
   "relation": "overlap",
   "gap_s": 0.3,
@@ -128,7 +128,7 @@
  {
   "first": "MOVI1555|s2",
   "second": "MOVI1555|m1",
-  "first_sign": "P.130",
+  "first_sign": "P.131a",
   "second_sign": "P.131a",
   "relation": "overlap",
   "gap_s": 3.0,
@@ -201,7 +201,7 @@
   "first": "MOVI1566|s7",
   "second": "MOVI1567|s1",
   "first_sign": "P.130",
-  "second_sign": "P.131a",
+  "second_sign": "P.130",
   "relation": "overlap",
   "gap_s": 24.5,
   "split": "train"
@@ -249,24 +249,6 @@
   "second_sign": "P.131a",
   "relation": "overlap",
   "gap_s": 3.6,
-  "split": "train"
- },
- {
-  "first": "MOVI1571|s6",
-  "second": "MOVI1571|r3",
-  "first_sign": "P.131a",
-  "second_sign": "P.130",
-  "relation": "supplement",
-  "gap_s": 1.1,
-  "split": "train"
- },
- {
-  "first": "MOVI1571|s6",
-  "second": "MOVI1571|s7",
-  "first_sign": "P.131a",
-  "second_sign": "P.131a",
-  "relation": "overlap",
-  "gap_s": 1.1,
   "split": "train"
  },
  {
@@ -443,18 +425,18 @@
  {
   "first": "MOVI1583|s1",
   "second": "MOVI1583|r2",
-  "first_sign": "P.127",
+  "first_sign": "P.131a",
   "second_sign": "P.131a",
-  "relation": "supplement",
+  "relation": "overlap",
   "gap_s": 1.8,
   "split": "test"
  },
  {
   "first": "MOVI1583|s1",
   "second": "MOVI1583|s3",
-  "first_sign": "P.127",
+  "first_sign": "P.131a",
   "second_sign": "P.131a",
-  "relation": "supplement",
+  "relation": "overlap",
   "gap_s": 13.6,
   "split": "test"
  },
@@ -471,8 +453,8 @@
   "first": "MOVI1585|m3",
   "second": "MOVI1585|s10",
   "first_sign": "P.131a",
-  "second_sign": "P.131a",
-  "relation": "overlap",
+  "second_sign": "P.130",
+  "relation": "supplement",
   "gap_s": 0.2,
   "split": "test"
  },
@@ -483,6 +465,24 @@
   "second_sign": "P.131a",
   "relation": "overlap",
   "gap_s": 0.1,
+  "split": "test"
+ },
+ {
+  "first": "MOVI1585|s5",
+  "second": "MOVI1585|m1",
+  "first_sign": "P.131a",
+  "second_sign": "P.131a",
+  "relation": "overlap",
+  "gap_s": 2.4,
+  "split": "test"
+ },
+ {
+  "first": "MOVI1585|s5",
+  "second": "MOVI1585|s7",
+  "first_sign": "P.131a",
+  "second_sign": "P.131a",
+  "relation": "overlap",
+  "gap_s": 0.4,
   "split": "test"
  },
  {
@@ -519,15 +519,6 @@
   "second_sign": "P.131a",
   "relation": "overlap",
   "gap_s": 106.5,
-  "split": "test"
- },
- {
-  "first": "MOVI1596|s8",
-  "second": "MOVI1596|m2",
-  "first_sign": "P.131a",
-  "second_sign": "P.131a",
-  "relation": "overlap",
-  "gap_s": 19.9,
   "split": "test"
  }
 ]

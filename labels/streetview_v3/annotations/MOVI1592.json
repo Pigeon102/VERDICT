@@ -114,7 +114,11 @@
     "reason": "intersection",
     "evidence": "low confidence: zebra crossing with a side road opening on the right at f1650-1700"
    },
-   "needs_human": true
+   "needs_human": true,
+   "review_round4": {
+    "status": "unresolved",
+    "source": "inventory_decisions.csv"
+   }
   },
   {
    "id": "s2",
@@ -142,7 +146,11 @@
     "reason": "intersection",
     "evidence": "same as top disk, low confidence"
    },
-   "needs_human": true
+   "needs_human": true,
+   "review_round4": {
+    "status": "unresolved",
+    "source": "inventory_decisions.csv"
+   }
   },
   {
    "id": "s3",
@@ -170,7 +178,11 @@
     "evidence": "ego passes the crosswalk and enters the big junction (cross traffic f1380-1600)"
    },
    "ego_maneuver": "straight",
-   "needs_human": true
+   "needs_human": true,
+   "review_round4": {
+    "status": "unresolved",
+    "source": "inventory_decisions.csv"
+   }
   }
  ],
  "events": [],

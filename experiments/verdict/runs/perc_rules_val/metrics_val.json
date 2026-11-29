@@ -1,34 +1,34 @@
 {
  "run": "perc_rules_val",
  "split": "val",
- "n_preds_in_split": 52,
+ "n_preds_in_split": 54,
  "zone": {
   "n_gold": 23,
-  "n_pred": 39,
-  "matched": 21,
-  "missed": 2,
+  "n_pred": 41,
+  "matched": 22,
+  "missed": 1,
   "abstained": 1,
-  "decided": 20,
-  "false_positives": 18,
-  "precision": 0.5385,
-  "recall": 0.913,
-  "coverage": 0.8696,
-  "zone_iou_decided": 0.5231,
-  "zone_iou_e2e": 0.4549,
+  "decided": 21,
+  "false_positives": 19,
+  "precision": 0.5366,
+  "recall": 0.9565,
+  "coverage": 0.913,
+  "zone_iou_decided": 0.4994,
+  "zone_iou_e2e": 0.456,
   "correct_at_iou": 0.4348,
-  "end_type_acc": 0.95,
-  "end_type_evaluated": 20,
-  "aurc": 0.4644,
+  "end_type_acc": 0.9524,
+  "end_type_evaluated": 21,
+  "aurc": 0.4826,
   "iou_ok": 0.5,
   "abstain_reasons": {
    "earlier_valid_event_skipped": 1
   },
   "confidence_missing": 0,
-  "code_acc_matched": 0.5714,
+  "code_acc_matched": 0.5909,
   "end_err_median_abs_s": 14.592,
-  "end_within_tol": 0.4,
-  "end_early": 0.25,
-  "end_late_or_open": 0.35,
+  "end_within_tol": 0.381,
+  "end_early": 0.2381,
+  "end_late_or_open": 0.381,
   "open_correct": "0/0",
   "tol_s": 3.0,
   "gate_s": 5.0
@@ -47,14 +47,14 @@
  },
  "applies": {
   "n": 38,
-  "answered": 34,
-  "coverage": 0.8947,
+  "answered": 35,
+  "coverage": 0.9211,
   "balanced_acc": 0.5,
   "mcc": 0.0,
   "tpr": 1.0,
   "tnr": 0.0,
   "confusion": {
-   "tp": 21,
+   "tp": 22,
    "tn": 0,
    "fp": 13,
    "fn": 0
@@ -62,32 +62,33 @@
  },
  "ci95": {
   "zone_iou_e2e": {
-   "point": 0.45486449290378134,
-   "lo": 0.299,
+   "point": 0.45600403124683636,
+   "lo": 0.3019,
    "hi": 0.5972,
-   "n_boot": 500,
+   "n_boot": 1000,
    "clusters": 4
   },
   "correct_at_iou": {
    "point": 0.43478260869565216,
    "lo": 0.2188,
    "hi": 0.7143,
-   "n_boot": 500,
+   "n_boot": 1000,
    "clusters": 4
   },
   "recall": {
-   "point": 0.9130434782608695,
-   "lo": 0.7778,
+   "point": 0.9565217391304348,
+   "lo": 0.8889,
    "hi": 1.0,
-   "n_boot": 500,
+   "n_boot": 1000,
    "clusters": 4
   },
   "applies_balanced_acc": {
    "point": 0.5,
    "lo": 0.5,
    "hi": 0.5,
-   "n_boot": 500,
+   "n_boot": 998,
    "clusters": 6
   }
- }
+ },
+ "gate_s": 5.0
 }

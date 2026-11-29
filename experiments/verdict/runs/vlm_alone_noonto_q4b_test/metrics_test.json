@@ -5,13 +5,13 @@
  "zone": {
   "n_gold": 55,
   "n_pred": 61,
-  "matched": 21,
-  "missed": 34,
-  "abstained": 17,
+  "matched": 20,
+  "missed": 35,
+  "abstained": 16,
   "decided": 4,
-  "false_positives": 40,
-  "precision": 0.3443,
-  "recall": 0.3818,
+  "false_positives": 41,
+  "precision": 0.3279,
+  "recall": 0.3636,
   "coverage": 0.0727,
   "zone_iou_decided": 0.161,
   "zone_iou_e2e": 0.0117,
@@ -21,10 +21,10 @@
   "aurc": 1.0,
   "iou_ok": 0.5,
   "abstain_reasons": {
-   "no_zone": 17
+   "no_zone": 16
   },
   "confidence_missing": 0,
-  "code_acc_matched": 0.381,
+  "code_acc_matched": 0.3,
   "end_err_median_abs_s": 795.494,
   "end_within_tol": 0.0,
   "end_early": 0.0,
@@ -34,13 +34,13 @@
   "gate_s": 5.0
  },
  "false_zones": {
-  "n": 25,
+  "n": 24,
   "false_zones": 0,
   "rate": 0.0,
   "by_reason": {
    "road_entry": {
     "false_zones": 0,
-    "n": 23
+    "n": 22
    },
    "not_ego_road": {
     "false_zones": 0,
@@ -50,25 +50,25 @@
   "keys": []
  },
  "applies": {
-  "n": 80,
-  "answered": 31,
-  "coverage": 0.3875,
-  "balanced_acc": 0.7045,
-  "mcc": 0.4091,
-  "tpr": 0.4091,
+  "n": 79,
+  "answered": 30,
+  "coverage": 0.3797,
+  "balanced_acc": 0.7143,
+  "mcc": 0.4286,
+  "tpr": 0.4286,
   "tnr": 1.0,
   "confusion": {
    "tp": 9,
    "tn": 9,
    "fp": 0,
-   "fn": 13
+   "fn": 12
   }
  },
  "ci95": {
   "zone_iou_e2e": {
    "point": 0.011708721136295458,
    "lo": 0.0,
-   "hi": 0.0308,
+   "hi": 0.0317,
    "n_boot": 1000,
    "clusters": 16
   },
@@ -80,18 +80,19 @@
    "clusters": 16
   },
   "recall": {
-   "point": 0.38181818181818183,
-   "lo": 0.3016,
-   "hi": 0.4706,
+   "point": 0.36363636363636365,
+   "lo": 0.2857,
+   "hi": 0.451,
    "n_boot": 1000,
    "clusters": 16
   },
   "applies_balanced_acc": {
-   "point": 0.7045,
-   "lo": 0.619,
-   "hi": 0.8043,
+   "point": 0.7143,
+   "lo": 0.625,
+   "hi": 0.8214,
    "n_boot": 1000,
    "clusters": 16
   }
- }
+ },
+ "gate_s": 5.0
 }

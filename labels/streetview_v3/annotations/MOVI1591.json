@@ -27,7 +27,11 @@
    "label_source": "sonnet-inventory-E",
    "inventory_agent": "E4",
    "faces": "entrance/gate on the left side (property or lane), not the main road",
-   "needs_human": true
+   "needs_human": true,
+   "review_round4": {
+    "status": "unresolved",
+    "source": "inventory_decisions.csv"
+   }
   }
  ],
  "events": [],

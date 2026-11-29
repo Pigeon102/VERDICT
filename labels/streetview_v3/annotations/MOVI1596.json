@@ -265,7 +265,18 @@
     "reason": "unsure",
     "evidence": "low confidence: no clear end checked; ego is in the junction queue here"
    },
-   "needs_human": true
+   "needs_human": true,
+   "review": {
+    "decision": "not_a_sign",
+    "reason": "round-4 review (human)",
+    "by": "human"
+   },
+   "review_round4": {
+    "status": "ok",
+    "decision": "not_sign",
+    "source": "human",
+    "note": ""
+   }
   },
   {
    "id": "s4",
@@ -288,7 +299,13 @@
    "label_source": "sonnet-inventory-E",
    "inventory_agent": "E4",
    "faces": "this street (no trucks)",
-   "needs_human": true
+   "needs_human": true,
+   "review_round4": {
+    "status": "ok",
+    "decision": "keep",
+    "source": "claude-visual",
+    "note": "claude-visual (ảnh crop từ detector, chưa người xác nhận)"
+   }
   },
   {
    "id": "s5",
@@ -311,7 +328,18 @@
    "label_source": "sonnet-inventory-E",
    "inventory_agent": "E4",
    "faces": "this street",
-   "needs_human": true
+   "needs_human": true,
+   "review": {
+    "decision": "duplicate",
+    "reason": "round-4 review (claude-visual)",
+    "by": "claude-visual"
+   },
+   "review_round4": {
+    "status": "ok",
+    "decision": "duplicate",
+    "source": "claude-visual",
+    "note": "claude-visual (ảnh crop từ detector, chưa người xác nhận); trùng 101 (cùng frame, cùng biển)"
+   }
   },
   {
    "id": "s6",
@@ -388,7 +416,18 @@
     "reason": "not determined",
     "evidence": "left side, not followed"
    },
-   "needs_human": true
+   "needs_human": true,
+   "review": {
+    "decision": "not_a_sign",
+    "reason": "round-4 review (human)",
+    "by": "human"
+   },
+   "review_round4": {
+    "status": "ok",
+    "decision": "not_sign",
+    "source": "human",
+    "note": ""
+   }
   },
   {
    "id": "s9",

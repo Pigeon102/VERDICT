@@ -121,7 +121,13 @@
     "reason": "lane-level sign (future work)",
     "by": "inventory-merge"
    },
-   "needs_human": true
+   "needs_human": true,
+   "review_round4": {
+    "status": "ok",
+    "decision": "keep",
+    "source": "claude-visual",
+    "note": "claude-visual (ảnh crop từ detector, chưa người xác nhận)"
+   }
   },
   {
    "id": "s4",
@@ -181,7 +187,13 @@
     "reason": "lane-level sign (future work)",
     "by": "inventory-merge"
    },
-   "needs_human": true
+   "needs_human": true,
+   "review_round4": {
+    "status": "ok",
+    "decision": "not_sign",
+    "source": "human",
+    "note": ""
+   }
   },
   {
    "id": "s6",
@@ -212,7 +224,7 @@
   },
   {
    "id": "s7",
-   "sign": "R.415a",
+   "sign": "P.131a",
    "sign_frame": 2968,
    "frame_start": 3010,
    "pass_source": "model",
@@ -241,7 +253,14 @@
     "reason": "lane-level sign (future work)",
     "by": "inventory-merge"
    },
-   "needs_human": true
+   "needs_human": true,
+   "review_round4": {
+    "status": "ok",
+    "decision": "other",
+    "source": "human",
+    "note": "",
+    "code_before": "R.415a"
+   }
   },
   {
    "id": "s8",
@@ -301,7 +320,13 @@
     "reason": "lane-level sign (future work)",
     "by": "inventory-merge"
    },
-   "needs_human": true
+   "needs_human": true,
+   "review_round4": {
+    "status": "ok",
+    "decision": "not_sign",
+    "source": "human",
+    "note": ""
+   }
   }
  ],
  "events": [],

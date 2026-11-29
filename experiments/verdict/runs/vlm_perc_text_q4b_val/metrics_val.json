@@ -1,32 +1,32 @@
 {
  "run": "vlm_perc_text_q4b_val",
  "split": "val",
- "n_preds_in_split": 52,
+ "n_preds_in_split": 54,
  "zone": {
   "n_gold": 23,
-  "n_pred": 37,
-  "matched": 20,
-  "missed": 3,
+  "n_pred": 39,
+  "matched": 21,
+  "missed": 2,
   "abstained": 0,
-  "decided": 20,
-  "false_positives": 17,
-  "precision": 0.5405,
-  "recall": 0.8696,
-  "coverage": 0.8696,
-  "zone_iou_decided": 0.4569,
+  "decided": 21,
+  "false_positives": 18,
+  "precision": 0.5385,
+  "recall": 0.913,
+  "coverage": 0.913,
+  "zone_iou_decided": 0.4352,
   "zone_iou_e2e": 0.3973,
   "correct_at_iou": 0.4348,
-  "end_type_acc": 0.75,
-  "end_type_evaluated": 20,
-  "aurc": 0.4277,
+  "end_type_acc": 0.7143,
+  "end_type_evaluated": 21,
+  "aurc": 0.4457,
   "iou_ok": 0.5,
   "abstain_reasons": {},
   "confidence_missing": 0,
-  "code_acc_matched": 0.75,
+  "code_acc_matched": 0.7619,
   "end_err_median_abs_s": 13.632,
-  "end_within_tol": 0.2,
+  "end_within_tol": 0.1905,
   "end_early": 0.0,
-  "end_late_or_open": 0.8,
+  "end_late_or_open": 0.8095,
   "open_correct": "0/0",
   "tol_s": 3.0,
   "gate_s": 5.0
@@ -45,14 +45,14 @@
  },
  "applies": {
   "n": 38,
-  "answered": 32,
-  "coverage": 0.8421,
+  "answered": 33,
+  "coverage": 0.8684,
   "balanced_acc": 1.0,
   "mcc": 1.0,
   "tpr": 1.0,
   "tnr": 1.0,
   "confusion": {
-   "tp": 20,
+   "tp": 21,
    "tn": 12,
    "fp": 0,
    "fn": 0
@@ -60,32 +60,33 @@
  },
  "ci95": {
   "zone_iou_e2e": {
-   "point": 0.39731166982859667,
-   "lo": 0.281,
+   "point": 0.3973408678320962,
+   "lo": 0.2811,
    "hi": 0.51,
-   "n_boot": 500,
+   "n_boot": 1000,
    "clusters": 4
   },
   "correct_at_iou": {
    "point": 0.43478260869565216,
    "lo": 0.3,
    "hi": 0.6364,
-   "n_boot": 500,
+   "n_boot": 1000,
    "clusters": 4
   },
   "recall": {
-   "point": 0.8695652173913043,
-   "lo": 0.6667,
+   "point": 0.9130434782608695,
+   "lo": 0.7778,
    "hi": 1.0,
-   "n_boot": 500,
+   "n_boot": 1000,
    "clusters": 4
   },
   "applies_balanced_acc": {
    "point": 1.0,
    "lo": 1.0,
    "hi": 1.0,
-   "n_boot": 500,
+   "n_boot": 995,
    "clusters": 6
   }
- }
+ },
+ "gate_s": 5.0
 }

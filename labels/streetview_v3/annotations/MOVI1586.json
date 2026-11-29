@@ -271,7 +271,13 @@
    "label_source": "sonnet-inventory-E",
    "inventory_agent": "E3",
    "faces": "truck ban, segment-like (ontology P.106a is road_entry)",
-   "needs_human": true
+   "needs_human": true,
+   "review_round4": {
+    "status": "ok",
+    "decision": "keep",
+    "source": "claude-visual",
+    "note": "claude-visual (ảnh crop từ detector, chưa người xác nhận)"
+   }
   },
   {
    "id": "s3",

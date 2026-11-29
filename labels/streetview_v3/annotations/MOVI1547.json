@@ -122,7 +122,13 @@
     "reason": "intersection",
     "evidence": "signalised junction: ego crosses stop line ~f150-160 of MOVI1548 (green light, crosswalk at f160); no junction between f3640 of MOVI1547 and then seen in sampled frames f3700-4500"
    },
-   "needs_human": true
+   "needs_human": true,
+   "review_round4": {
+    "status": "ok",
+    "decision": "keep",
+    "source": "human",
+    "note": ""
+   }
   }
  ],
  "events": [],

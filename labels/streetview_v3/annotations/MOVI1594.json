@@ -158,7 +158,18 @@
    "label_source": "sonnet-inventory-E",
    "inventory_agent": "E4",
    "faces": "the road-works area on the right kerb (temporary)",
-   "needs_human": true
+   "needs_human": true,
+   "review": {
+    "decision": "not_a_sign",
+    "reason": "round-4 review (human)",
+    "by": "human"
+   },
+   "review_round4": {
+    "status": "ok",
+    "decision": "not_sign",
+    "source": "human",
+    "note": ""
+   }
   },
   {
    "id": "s2",

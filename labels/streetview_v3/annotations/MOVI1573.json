@@ -417,7 +417,7 @@
   },
   {
    "id": "s9",
-   "sign": "R.415a",
+   "sign": "P.131a",
    "sign_frame": 3765,
    "frame_start": 3824,
    "pass_source": "model",
@@ -446,7 +446,14 @@
     "reason": "lane-level sign (future work)",
     "by": "inventory-merge"
    },
-   "needs_human": true
+   "needs_human": true,
+   "review_round4": {
+    "status": "ok",
+    "decision": "other",
+    "source": "human",
+    "note": "",
+    "code_before": "R.415a"
+   }
   },
   {
    "id": "s10",
@@ -525,7 +532,11 @@
     "reason": "intersection",
     "evidence": "crossing right after the pole"
    },
-   "needs_human": true
+   "needs_human": true,
+   "review_round4": {
+    "status": "unresolved",
+    "source": "inventory_decisions.csv"
+   }
   },
   {
    "id": "s13",
@@ -572,7 +583,18 @@
    "label_source": "sonnet-inventory-E",
    "inventory_agent": "E2",
    "faces": "ego road",
-   "needs_human": true
+   "needs_human": true,
+   "review": {
+    "decision": "not_a_sign",
+    "reason": "round-4 review (human)",
+    "by": "human"
+   },
+   "review_round4": {
+    "status": "ok",
+    "decision": "not_sign",
+    "source": "human",
+    "note": ""
+   }
   }
  ],
  "events": [],

@@ -1,71 +1,101 @@
 {
  "run": "hub_v3b_rb2_test_null",
  "split": "test",
- "n_preds_in_split": 129,
+ "n_preds_in_split": 138,
  "zone": {
   "n_gold": 55,
-  "n_pred": 103,
-  "matched": 46,
-  "missed": 9,
+  "n_pred": 112,
+  "matched": 49,
+  "missed": 6,
   "abstained": 1,
-  "decided": 45,
-  "false_positives": 57,
-  "precision": 0.4466,
-  "recall": 0.8364,
-  "coverage": 0.8182,
-  "zone_iou_decided": 0.5477,
-  "zone_iou_e2e": 0.4482,
-  "correct_at_iou": 0.4182,
-  "end_type_acc": 0.9111,
-  "end_type_evaluated": 45,
-  "aurc": 0.3399,
+  "decided": 48,
+  "false_positives": 63,
+  "precision": 0.4375,
+  "recall": 0.8909,
+  "coverage": 0.8727,
+  "zone_iou_decided": 0.5715,
+  "zone_iou_e2e": 0.4987,
+  "correct_at_iou": 0.4727,
+  "end_type_acc": 0.9375,
+  "end_type_evaluated": 48,
+  "aurc": 0.3319,
   "iou_ok": 0.5,
   "abstain_reasons": {
    "earlier_valid_event_skipped": 1
   },
   "confidence_missing": 0,
-  "code_acc_matched": 0.6739,
+  "code_acc_matched": 0.7143,
   "end_err_median_abs_s": 5.271,
-  "end_within_tol": 0.4889,
-  "end_early": 0.1111,
-  "end_late_or_open": 0.4,
+  "end_within_tol": 0.5,
+  "end_early": 0.1042,
+  "end_late_or_open": 0.3958,
   "open_correct": "0/0",
   "tol_s": 3.0,
   "gate_s": 5.0
  },
  "false_zones": {
-  "n": 25,
-  "false_zones": 1,
-  "rate": 0.04,
+  "n": 24,
+  "false_zones": 2,
+  "rate": 0.0833,
   "by_reason": {
    "road_entry": {
     "false_zones": 0,
-    "n": 23
+    "n": 22
    },
    "not_ego_road": {
-    "false_zones": 1,
+    "false_zones": 2,
     "n": 2
    }
   },
   "keys": [
+   "MOVI1587|m1",
    "MOVI1595|r3"
   ]
  },
  "applies": {
-  "n": 80,
-  "answered": 66,
-  "coverage": 0.825,
-  "balanced_acc": 0.963,
-  "mcc": 0.9261,
-  "tpr": 0.9787,
-  "tnr": 0.9474,
+  "n": 79,
+  "answered": 70,
+  "coverage": 0.8861,
+  "balanced_acc": 0.94,
+  "mcc": 0.894,
+  "tpr": 0.98,
+  "tnr": 0.9,
   "confusion": {
-   "tp": 46,
+   "tp": 49,
    "tn": 18,
-   "fp": 1,
+   "fp": 2,
    "fn": 1
   }
  },
- "ci95": {},
+ "ci95": {
+  "zone_iou_e2e": {
+   "point": 0.49874036512313136,
+   "lo": 0.3991,
+   "hi": 0.5868,
+   "n_boot": 1000,
+   "clusters": 16
+  },
+  "correct_at_iou": {
+   "point": 0.4727272727272727,
+   "lo": 0.3542,
+   "hi": 0.5882,
+   "n_boot": 1000,
+   "clusters": 16
+  },
+  "recall": {
+   "point": 0.8909090909090909,
+   "lo": 0.8276,
+   "hi": 0.9608,
+   "n_boot": 1000,
+   "clusters": 16
+  },
+  "applies_balanced_acc": {
+   "point": 0.94,
+   "lo": 0.8689,
+   "hi": 1.0,
+   "n_boot": 1000,
+   "clusters": 16
+  }
+ },
  "gate_s": 5.0
 }

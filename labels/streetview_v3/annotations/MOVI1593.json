@@ -211,7 +211,13 @@
    "needs_human": true,
    "possible_duplicate_of": [
     "m1"
-   ]
+   ],
+   "review_round4": {
+    "status": "ok",
+    "decision": "keep",
+    "source": "claude-visual",
+    "note": "claude-visual (ảnh crop từ detector, chưa người xác nhận)"
+   }
   },
   {
    "id": "s5",

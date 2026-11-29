@@ -248,7 +248,13 @@
    "label_source": "sonnet-inventory-E",
    "inventory_agent": "E3",
    "faces": "road entry for cars (ego is a car and drove on, so it probably refers to something else, e.g. this lane/time)",
-   "needs_human": true
+   "needs_human": true,
+   "review_round4": {
+    "status": "ok",
+    "decision": "keep",
+    "source": "claude-visual",
+    "note": "claude-visual (ảnh crop từ detector, chưa người xác nhận)"
+   }
   },
   {
    "id": "s3",
@@ -275,11 +281,18 @@
     "reason": "lane-level sign (future work)",
     "by": "inventory-merge"
    },
-   "needs_human": true
+   "needs_human": true,
+   "review_round4": {
+    "status": "ok",
+    "decision": "other",
+    "source": "human",
+    "note": "trên cấm xe tải? dưới 130 dưới nữa 411",
+    "code_before": "R.411"
+   }
   },
   {
    "id": "s4",
-   "sign": "P.124c",
+   "sign": "P.123a",
    "sign_frame": 2736,
    "frame_start": 2780,
    "pass_source": "model",
@@ -303,7 +316,14 @@
     "evidence": "ego queues f2600-3000 behind motorbikes and crosses the stop line ~f3000"
    },
    "ego_maneuver": "unknown",
-   "needs_human": true
+   "needs_human": true,
+   "review_round4": {
+    "status": "ok",
+    "decision": "alt",
+    "source": "claude-visual",
+    "note": "claude-visual (ảnh crop từ detector, chưa người xác nhận)",
+    "code_before": "P.124c"
+   }
   },
   {
    "id": "s5",
@@ -330,7 +350,13 @@
     "reason": "lane-level sign (future work)",
     "by": "inventory-merge"
    },
-   "needs_human": true
+   "needs_human": true,
+   "review_round4": {
+    "status": "ok",
+    "decision": "keep",
+    "source": "claude-visual",
+    "note": "claude-visual (ảnh crop từ detector, chưa người xác nhận)"
+   }
   }
  ],
  "events": [],

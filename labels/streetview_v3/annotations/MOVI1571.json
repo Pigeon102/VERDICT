@@ -151,7 +151,14 @@
     "evidence": "ego crosses the stop line/crosswalk of this junction ~f2140-2200 (existing r4 end region); ego continues straight"
    },
    "ego_maneuver": "straight",
-   "needs_human": true
+   "needs_human": true,
+   "review_round4": {
+    "status": "ok",
+    "decision": "other",
+    "source": "human",
+    "note": "",
+    "code_before": "P.123b"
+   }
   },
   {
    "id": "s2",
@@ -179,7 +186,14 @@
     "reason": "intersection",
     "evidence": "assumed same segment as r3 (next junction MOVI1572 ~f590)"
    },
-   "needs_human": true
+   "needs_human": true,
+   "review_round4": {
+    "status": "ok",
+    "decision": "other",
+    "source": "human",
+    "note": "",
+    "code_before": "P.106a"
+   }
   },
   {
    "id": "s3",
@@ -212,7 +226,14 @@
     "reason": "lane-level sign (future work)",
     "by": "inventory-merge"
    },
-   "needs_human": true
+   "needs_human": true,
+   "review_round4": {
+    "status": "ok",
+    "decision": "other",
+    "source": "human",
+    "note": "",
+    "code_before": "R.415a"
+   }
   },
   {
    "id": "s4",
@@ -242,7 +263,14 @@
     "evidence": "assumed the big junction at f2720-2790 (ego straight)"
    },
    "ego_maneuver": "straight",
-   "needs_human": true
+   "needs_human": true,
+   "review_round4": {
+    "status": "ok",
+    "decision": "other",
+    "source": "human",
+    "note": "",
+    "code_before": "P.137"
+   }
   },
   {
    "id": "s5",
@@ -297,7 +325,18 @@
     "reason": "intersection",
     "evidence": "assumed same segment as r3"
    },
-   "needs_human": true
+   "needs_human": true,
+   "review": {
+    "decision": "not_a_sign",
+    "reason": "round-4 review (human)",
+    "by": "human"
+   },
+   "review_round4": {
+    "status": "ok",
+    "decision": "not_sign",
+    "source": "human",
+    "note": ""
+   }
   },
   {
    "id": "s7",
@@ -330,7 +369,18 @@
    "needs_human": true,
    "possible_duplicate_of": [
     "s6"
-   ]
+   ],
+   "review": {
+    "decision": "not_a_sign",
+    "reason": "round-4 review (human)",
+    "by": "human"
+   },
+   "review_round4": {
+    "status": "ok",
+    "decision": "not_sign",
+    "source": "human",
+    "note": ""
+   }
   },
   {
    "id": "s8",

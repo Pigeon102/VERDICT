@@ -236,7 +236,11 @@
    "needs_human": true,
    "possible_duplicate_of": [
     "m1"
-   ]
+   ],
+   "review_round4": {
+    "status": "unresolved",
+    "source": "inventory_decisions.csv"
+   }
   },
   {
    "id": "s2",

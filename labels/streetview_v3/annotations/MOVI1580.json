@@ -125,7 +125,14 @@
     "evidence": "ego queues at red light f1300-2250 and crosses the stop line at f~2290 (crosswalk f2330)"
    },
    "ego_maneuver": "straight",
-   "needs_human": true
+   "needs_human": true,
+   "review_round4": {
+    "status": "ok",
+    "decision": "other",
+    "source": "human",
+    "note": "",
+    "code_before": "P.124a"
+   }
   },
   {
    "id": "s2",
@@ -153,7 +160,13 @@
     "reason": "intersection",
     "evidence": "same as r1"
    },
-   "needs_human": true
+   "needs_human": true,
+   "review_round4": {
+    "status": "ok",
+    "decision": "keep",
+    "source": "claude-visual",
+    "note": "claude-visual (ảnh crop từ detector, chưa người xác nhận)"
+   }
   },
   {
    "id": "s3",
@@ -181,7 +194,11 @@
     "reason": "intersection",
     "evidence": "straight street f3240-3600; crosswalk of a cross street at f3650-3730 (street opens left and right), ego crosses ~f3720; another no-park pole (m1) right after it"
    },
-   "needs_human": true
+   "needs_human": true,
+   "review_round4": {
+    "status": "unresolved",
+    "source": "inventory_decisions.csv"
+   }
   },
   {
    "id": "s4",
@@ -212,7 +229,11 @@
    "needs_human": true,
    "possible_duplicate_of": [
     "s3"
-   ]
+   ],
+   "review_round4": {
+    "status": "unresolved",
+    "source": "inventory_decisions.csv"
+   }
   },
   {
    "id": "s5",
@@ -240,7 +261,11 @@
     "reason": "intersection",
     "evidence": "same as m1"
    },
-   "needs_human": true
+   "needs_human": true,
+   "review_round4": {
+    "status": "unresolved",
+    "source": "inventory_decisions.csv"
+   }
   }
  ],
  "events": [],

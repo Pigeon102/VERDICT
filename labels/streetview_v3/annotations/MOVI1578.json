@@ -30,7 +30,7 @@
   },
   {
    "id": "s2",
-   "sign": "P.124a",
+   "sign": "P.124b",
    "sign_frame": 1850,
    "frame_start": 1900,
    "pass_source": "model",
@@ -54,7 +54,14 @@
     "evidence": "first stop line / crosswalk of the signalised junction at f2640-2700; ego_maneuver unknown, ego goes straight (f2740 straight arrow lane)"
    },
    "ego_maneuver": "straight",
-   "needs_human": true
+   "needs_human": true,
+   "review_round4": {
+    "status": "ok",
+    "decision": "other",
+    "source": "human",
+    "note": "",
+    "code_before": "P.124a"
+   }
   },
   {
    "id": "s3",
@@ -82,7 +89,11 @@
     "evidence": "crosswalk and signal stop line at f2640-2700"
    },
    "ego_maneuver": "straight",
-   "needs_human": true
+   "needs_human": true,
+   "review_round4": {
+    "status": "unresolved",
+    "source": "inventory_decisions.csv"
+   }
   }
  ],
  "events": [],

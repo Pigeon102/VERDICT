@@ -70,7 +70,11 @@
     "evidence": "ego passes the junction stop line / crosswalk f1830-1850"
    },
    "ego_maneuver": "straight",
-   "needs_human": true
+   "needs_human": true,
+   "review_round4": {
+    "status": "unresolved",
+    "source": "inventory_decisions.csv"
+   }
   },
   {
    "id": "s2",
@@ -101,7 +105,11 @@
    "needs_human": true,
    "possible_duplicate_of": [
     "s1"
-   ]
+   ],
+   "review_round4": {
+    "status": "unresolved",
+    "source": "inventory_decisions.csv"
+   }
   },
   {
    "id": "s3",
@@ -131,7 +139,13 @@
     "evidence": "junction ahead at about f2900-3000 (right turn lane arrow on road; crossing area near the underpass)"
    },
    "ego_maneuver": "straight",
-   "needs_human": true
+   "needs_human": true,
+   "review_round4": {
+    "status": "ok",
+    "decision": "keep",
+    "source": "claude-visual",
+    "note": "claude-visual (ảnh crop từ detector, chưa người xác nhận)"
+   }
   }
  ],
  "events": [],

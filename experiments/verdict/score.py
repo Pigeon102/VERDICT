@@ -49,11 +49,17 @@ def golds_for(split):
     return zone, nozone, ignore, applies, (t_lo, t_hi)
 
 
-def drop_ignored(preds, ignore):
+def drop_ignored(preds, ignore, keep=()):
+    """Remove predictions that fall on an excluded gold (unsure / duplicate / not a sign), so they are not counted as
+    false positives. A prediction that also lies on a VALID gold of the same family (`keep`: zone and no-zone golds) is
+    kept: a duplicate entry on the same pole must not delete the prediction of the real sign (bug found 30/11 when the
+    round-4 review marked duplicates at the same instant as kept signs: MOVI1584 r1/r2, MOVI1581 m2, MOVI1582 s6)."""
     fam = vm.family
-    return [p for p in preds if not any(p["clip_id"] == g["clip_id"] and fam(p.get("sign")) == fam(g["sign"])
-                                        and p.get("start_s") is not None and abs(p["start_s"] - g["start_s"]) <= GATE_S
-                                        for g in ignore)]
+
+    def near(p, gs):
+        return any(p["clip_id"] == g["clip_id"] and fam(p.get("sign")) == fam(g["sign"])
+                   and p.get("start_s") is not None and abs(p["start_s"] - g["start_s"]) <= GATE_S for g in gs)
+    return [p for p in preds if not near(p, ignore) or near(p, keep)]
 
 
 def applies_pairs(applies, preds):
@@ -79,7 +85,7 @@ def main():
     preds = [p for p in json.load(open(os.path.join(d, "preds.json")))
              if p.get("start_s") is not None and t_lo - GATE_S <= p["start_s"] <= t_hi + GATE_S]
     preds = [p for p in preds if p.get("sign") in SCOPE]
-    preds = drop_ignored(preds, ignore)
+    preds = drop_ignored(preds, ignore, keep=zone + nozone)
     zp = [p for p in preds if p.get("sign") != "P.102"]
     zs = vm.zone_scores(zone, zp, gate_s=GATE_S)
     fz = vm.false_zone_rate(nozone, preds, gate_s=GATE_S)
