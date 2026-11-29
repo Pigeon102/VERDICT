@@ -411,3 +411,21 @@ Mỗi dòng ghi một việc đã làm thật: ngày, id việc trong [PLAN.md](
     - → VLM chưa dùng được gợi ý P5 (P5 v3 đúng 0,674 khi đứng riêng); ghi là phát hiện.
   - **AURC:** 0,19–0,40 tuỳ run (zero-shot 0,277, Perception + luật 0,237).
 - **Latent v4** (`LATENT_V4_RESEARCH.md`, `latent_v4.py`): cổng R1 cho 4 câu hỏi (nút giao, áp cho đường mình, mã, cùng một biển hay không); đang chạy.
+- **[P7 v2, fine-tune, thất bại → không dùng]** YOLO11-m fine-tune trên "Mean of transportation" v16 (CC BY 4.0, 1.646 ảnh camera giao thông TP.HCM; Kaggle khoakait/transportation-in-ho-chi-minh-city), đóng băng 10 tầng đầu, 60 epoch, chọn theo val của bộ đó (`perception_vehicles_ft.py`, `vehicles_ft*.json`).
+  - Test của chính bộ đó: mAP50 0,601 (xe máy 0,406, ô tô 0,493).
+  - Trên 40 frame streetview đếm tay (cùng ảnh 960 × 540, conf 0,25, imgsz 960):
+
+    | Model | Xe máy recall / precision | Ô tô recall / precision |
+    | --- | --- | --- |
+    | COCO | 0,686 / 0,979 | 0,936 / 0,811 |
+    | Fine-tune | 0,058 / 1,00 | 0,692 / 0,923 |
+
+  - → Lệch góc nhìn (camera trên cao so với dashcam), nhãn xe máy của bộ đó kém. **Giữ COCO.**
+  - Phát hiện phụ: không qua ByteTrack, recall xe máy là 0,69, so với 0,55 khi đếm qua track → tracker làm rơi xe. Không chỉnh ngưỡng trên chính mẫu 40 frame (đó là tập đánh giá).
+  - Không có bộ công khai dashcam VN (CCTV Đà Nẵng chỉ cấp theo yêu cầu; Roboflow cần đăng nhập) → muốn P7 tốt hơn cần gán box trên streetview.
+- **[Nhãn vi phạm]** Agent Sonnet đề xuất xong 77 vùng (`labels/violations/proposals.json`): 22 có, 25 không, 30 chưa chắc. Có 5 vùng lệch bên đường (MOVI1584, MOVI1589) và 1 vùng thiếu `side`. Đã thêm vào `questions_for_human.md`; chờ Nhân duyệt trước khi chấm test.
+- **[R1 v4, 3 câu hỏi]** (`latent_v4_r1_all`, CV 5 fold theo clip trên train + val, test chỉ tham khảo):
+  - nút giao: AUROC 0,872 → bối cảnh viết tay 0,874 / bước quan hệ 0,884, hiệu +0,012 [−0,027; +0,061];
+  - áp cho đường mình: 0,959 → 0,953 / 0,988, +0,029 [−0,008; +0,077];
+  - mã: 0,781 → 0,766 / 0,781.
+  - **Chưa câu nào qua.** Câu "cùng một biển hay không" đang chạy lại (lần đầu lỗi trước khi ghi file).
