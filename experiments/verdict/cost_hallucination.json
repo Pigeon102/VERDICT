@@ -213,5 +213,21 @@
   "pipeline_cited_unavailable_id": 0,
   "pipeline_unparsed": 0,
   "pipeline_sign_answers": 145
+ },
+ "asp_rejected": {
+  "vlm_alone_onto_q4b_test": {
+   "end_type_not_allowed": 16,
+   "accepted": 26,
+   "earlier_valid_event_skipped": 1
+  },
+  "vlm_alone_onto_q27b_test": {
+   "earlier_valid_event_skipped": 7,
+   "accepted": 27,
+   "end_type_not_allowed": 1
+  },
+  "vlm_perc_text_q4b_test_v3": {
+   "accepted": 95,
+   "earlier_valid_event_skipped": 1
+  }
  }
 }

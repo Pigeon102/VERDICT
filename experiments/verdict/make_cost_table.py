@@ -161,6 +161,22 @@ def main():
     a27 = res["vlm_alone"].get("vlm_alone_onto_q27b_test", {})
     res["hallucination"] = {"vlm_alone_extra_prediction_review": dict(rv), "pipeline_cited_unavailable_id": halluc_ids,
                             "pipeline_unparsed": unparsed_p, "pipeline_sign_answers": len(sign_rows)}
+    def rej(run):
+        """Zone claims (in-scope segment signs that govern the road) the ASP check rejected, with the main reason."""
+        p = json.load(open(os.path.join(R, run, "preds.json")))
+        c = collections.Counter()
+        for x in p:
+            if x.get("sign") == "P.102" or x.get("end_type") in ("road_entry", "not_ego_road"):
+                continue
+            if x.get("zone"):
+                c["accepted"] += 1
+            else:
+                for a_ in (x.get("abstain") or ["no_zone"]):
+                    c[a_] += 1
+        n = sum(c.values()); bad = n - c["accepted"]
+        top = max(((k, v) for k, v in c.items() if k != "accepted"), key=lambda kv: kv[1], default=("–", 0))
+        res.setdefault("asp_rejected", {})[run] = dict(c)
+        return f"{bad}/{n} ({top[0]} {top[1]})"
     md += ["", "## H. Hallucination và lỗi bịa (test)", "",
            "| Loại lỗi | VLM đơn 4B có ontology | VLM đơn 27B có ontology | VLM + perception 4B |", "| --- | --- | --- | --- |",
            f"| Trả lời không parse được | {a4.get('unparsed')}/{a4.get('calls')} | {a27.get('unparsed')}/{a27.get('calls')} | {unparsed_p}/{len(sign_rows)} |",
@@ -168,6 +184,7 @@ def main():
            f"| Dự đoán biển không khớp đáp án (± 5 s) | {a4.get('false_positives')}/{a4.get('n_pred')} | {a27.get('false_positives')}/{a27.get('n_pred')} | {mp['false_positives']}/{mp['n_pred']} |",
            f"| Vùng trên biển không có vùng (P.102, không áp) | {a4.get('false_zones')} | {a27.get('false_zones')} | {mp['false_zones']} |",
            f"| Đúng mã trên biển đã khớp | {a4.get('code_acc_matched')} | {a27.get('code_acc_matched')} | {mp['code_acc_matched']} |",
+           f"| Kết luận vùng bị ASP từ chối (không hợp lệ theo ontology) | {rej('vlm_alone_onto_q4b_test')} | {rej('vlm_alone_onto_q27b_test')} | {rej('vlm_perc_text_q4b_test_v3')} |",
            "",
            f"Dự đoán thừa của VLM đơn (gộp các run VLM đơn có lúc audit, mỗi vị trí ghi số run đã báo nó, tối đa 4; "
            f"không khớp đáp án trong ±15 s; 51 vị trí, agent xem lại video, AUDIT C1a): "

@@ -69,6 +69,7 @@ VERDICT = perception (khoảng 0,27 B tham số) + Qwen3.5-4B, so với VLM đơ
 | Dự đoán biển không khớp đáp án (± 5 s) | 27/42 | 25/37 | 57/103 |
 | Vùng trên biển không có vùng (P.102, không áp) | 0/25 | 0/25 | 1/25 |
 | Đúng mã trên biển đã khớp | 0.4 | 0.8333 | 0.6739 |
+| Kết luận vùng bị ASP từ chối (không hợp lệ theo ontology) | 17/43 (end_type_not_allowed 16) | 8/35 (earlier_valid_event_skipped 7) | 1/96 (earlier_valid_event_skipped 1) |
 
 Dự đoán thừa của VLM đơn (gộp các run VLM đơn có lúc audit, mỗi vị trí ghi số run đã báo nó, tối đa 4; không khớp đáp án trong ±15 s; 51 vị trí, agent xem lại video, AUDIT C1a): 5 không có biển nào (bịa hoàn toàn), 27 là biển khác loại (sai mã), 15 là biển thật (phần lớn đã có nhãn nhưng báo sai thời điểm), 4 không chắc.
 
