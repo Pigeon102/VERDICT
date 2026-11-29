@@ -7,6 +7,7 @@ Cập nhật 29/11/2026. Thư mục này chứa toàn bộ thực nghiệm của
 | Thứ tự | File | Để làm gì |
 | --- | --- | --- |
 | 1 | `RESULTS.md` | **Bản tổng hợp để viết paper**: bảng chính, claim nào đứng / không đứng, latent, ablation, chất lượng perception, hạn chế |
+| 1b | `EXPERIMENTS.md` | **Danh mục đầy đủ mọi thí nghiệm**: mục đích, lệnh chạy lại, run, kết quả, trạng thái (paper / phụ / bỏ) |
 | 2 | `RESULTS_TABLES.md` | Bảng đầy đủ T1–T12 (có CI, có tên run) |
 | 3 | `METRICS.md` | Định nghĩa metric, vì sao dùng, kiểm định ra sao (viết phần Evaluation) |
 | 4 | `DESIGN.md` | Dữ liệu, các bộ perception, cách VLM nhận thông tin (viết phần Method) |
