@@ -603,6 +603,140 @@
    "p": 0.032
   }
  },
+ "claims": {
+  "ontology gi\u00fap VLM \u0111\u01a1n (4B)": {
+   "A": "vlm_alone_onto_q4b_test",
+   "B": "vlm_alone_noonto_q4b_test",
+   "iou": {
+    "diff": 0.0468,
+    "lo": -0.0105,
+    "hi": 0.1169,
+    "p": 0.14
+   },
+   "early": {
+    "diff": 0.5455,
+    "lo": 0.3,
+    "hi": 0.8889,
+    "p": 0.002
+   },
+   "applies_correct": {
+    "diff": 0.075,
+    "lo": -0.0455,
+    "hi": 0.1765,
+    "p": 0.229
+   }
+  },
+  "ontology gi\u00fap VLM \u0111\u01a1n (9B)": {
+   "A": "vlm_alone_onto_q9b_test",
+   "B": "vlm_alone_noonto_q9b_test",
+   "iou": {
+    "diff": 0.0419,
+    "lo": -0.0266,
+    "hi": 0.0989,
+    "p": 0.235
+   },
+   "early": {
+    "diff": 0.15,
+    "lo": -0.5238,
+    "hi": 0.6667,
+    "p": 0.573
+   },
+   "applies_correct": {
+    "diff": 0.175,
+    "lo": 0.0933,
+    "hi": 0.2603,
+    "p": 0.0
+   }
+  },
+  "ontology gi\u00fap VLM \u0111\u01a1n (27B)": {
+   "A": "vlm_alone_onto_q27b_test",
+   "B": "vlm_alone_noonto_q27b_test",
+   "iou": {
+    "diff": 0.0615,
+    "lo": 0.0075,
+    "hi": 0.1185,
+    "p": 0.02
+   },
+   "early": {
+    "diff": 0.4444,
+    "lo": 0.1429,
+    "hi": 0.75,
+    "p": 0.019
+   },
+   "applies_correct": {
+    "diff": 0.0125,
+    "lo": -0.0588,
+    "hi": 0.0723,
+    "p": 0.897
+   }
+  },
+  "perception gi\u00fap VLM 4B (th\u00ed nghi\u1ec7m 2)": {
+   "A": "vlm_perc_text_q4b_test_v3",
+   "B": "vlm_alone_onto_q4b_test",
+   "iou": {
+    "diff": 0.39,
+    "lo": 0.3031,
+    "hi": 0.4916,
+    "p": 0.0
+   },
+   "early": {
+    "diff": -0.5222,
+    "lo": -0.8438,
+    "hi": -0.2857,
+    "p": 0.002
+   },
+   "applies_correct": {
+    "diff": 0.475,
+    "lo": 0.3768,
+    "hi": 0.5942,
+    "p": 0.0
+   }
+  },
+  "4B + perception h\u01a1n VLM \u0111\u01a1n 27B": {
+   "A": "vlm_perc_text_q4b_test_v3",
+   "B": "vlm_alone_onto_q27b_test",
+   "iou": {
+    "diff": 0.3553,
+    "lo": 0.2504,
+    "hi": 0.4617,
+    "p": 0.0
+   },
+   "early": {
+    "diff": -0.4212,
+    "lo": -0.75,
+    "hi": -0.1,
+    "p": 0.02
+   },
+   "applies_correct": {
+    "diff": 0.525,
+    "lo": 0.4412,
+    "hi": 0.5972,
+    "p": 0.0
+   }
+  },
+  "VLM th\u00eam g\u00ec so v\u1edbi perception + lu\u1eadt": {
+   "A": "vlm_perc_text_q4b_test_v3",
+   "B": "perc_rules_cls_test",
+   "iou": {
+    "diff": -0.0663,
+    "lo": -0.1835,
+    "hi": 0.0732,
+    "p": 0.322
+   },
+   "early": {
+    "diff": -0.2625,
+    "lo": -0.4377,
+    "hi": -0.1304,
+    "p": 0.0
+   },
+   "applies_correct": {
+    "diff": 0.1875,
+    "lo": 0.0588,
+    "hi": 0.3077,
+    "p": 0.005
+   }
+  }
+ },
  "ablation_no_asp": {
   "recall": 0.8364,
   "precision": 0.4466,

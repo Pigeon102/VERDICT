@@ -46,6 +46,19 @@
 | hub_enc_rb2_s2 | 0.453 / 0.440 / 0.424 | 0.787 / 0.773 / 0.776 | +0.014 [-0.003, +0.046] p=0.147 |
 | hub_v3b_rb2 | 0.411 / 0.448 / 0.382 | 0.778 / 0.784 / 0.778 | -0.006 [-0.013, -0.001] p=0.032 |
 
+## T6. Kiểm định cho các claim (test, paired clip bootstrap, hiệu A − B [CI95] p)
+
+| Claim | A | B | Δ Zone IoU | Δ kết thúc sớm (thấp hơn là tốt) | Δ tỉ lệ biển vàng trả lời đúng "áp cho đường mình" |
+| --- | --- | --- | --- | --- | --- |
+| ontology giúp VLM đơn (4B) | vlm_alone_onto_q4b_test | vlm_alone_noonto_q4b_test | +0.047 [-0.011, +0.117] p=0.14 | +0.545 [+0.300, +0.889] p=0.002 | +0.075 [-0.045, +0.176] p=0.229 |
+| ontology giúp VLM đơn (9B) | vlm_alone_onto_q9b_test | vlm_alone_noonto_q9b_test | +0.042 [-0.027, +0.099] p=0.235 | +0.150 [-0.524, +0.667] p=0.573 | +0.175 [+0.093, +0.260] p=0.0 |
+| ontology giúp VLM đơn (27B) | vlm_alone_onto_q27b_test | vlm_alone_noonto_q27b_test | +0.061 [+0.007, +0.118] p=0.02 | +0.444 [+0.143, +0.750] p=0.019 | +0.013 [-0.059, +0.072] p=0.897 |
+| perception giúp VLM 4B (thí nghiệm 2) | vlm_perc_text_q4b_test_v3 | vlm_alone_onto_q4b_test | +0.390 [+0.303, +0.492] p=0.0 | -0.522 [-0.844, -0.286] p=0.002 | +0.475 [+0.377, +0.594] p=0.0 |
+| 4B + perception hơn VLM đơn 27B | vlm_perc_text_q4b_test_v3 | vlm_alone_onto_q27b_test | +0.355 [+0.250, +0.462] p=0.0 | -0.421 [-0.750, -0.100] p=0.02 | +0.525 [+0.441, +0.597] p=0.0 |
+| VLM thêm gì so với perception + luật | vlm_perc_text_q4b_test_v3 | perc_rules_cls_test | -0.066 [-0.183, +0.073] p=0.322 | -0.263 [-0.438, -0.130] p=0.0 | +0.188 [+0.059, +0.308] p=0.005 |
+
+"Áp cho đường mình" ở T6: tỉ lệ biển vàng (có nhãn yes / no) được trả lời đúng; không trả lời = sai (khác BA ở T1 / T2, vốn chỉ tính trên biển đã trả lời).
+
 ## T3. Ablation (test, từ câu trả lời đã lưu của `hub_enc_rb2_test`)
 
 | Biến thể | Recall | Zone IoU đầu–cuối | Đúng @IoU0,5 | Vùng sai | Áp cho đường mình BA |

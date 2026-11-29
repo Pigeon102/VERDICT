@@ -62,7 +62,7 @@ def evaluate(preds, split="test", gate=5.0):
         rows.append({"key": m.gold["key"], "iou": iou, "early": early, "code": code})
     out = {k: zs.get(k) for k in KEYS}
     out.update({"false_zones": f"{fz['false_zones']}/{fz['n']}", "applies_ba": bs["balanced_acc"],
-                "applies_mcc": bs["mcc"], "applies_cov": bs["coverage"], "_rows": rows})
+                "applies_mcc": bs["mcc"], "applies_cov": bs["coverage"], "_rows": rows, "_ap": ap})
     return out
 
 
@@ -186,7 +186,7 @@ def main():
             if p is None:
                 md.append(f"| {m} | {onto} | missing | | | | {run} |"); continue
             e = evaluate(p)
-            out[run] = {k: v for k, v in e.items() if k != "_rows"}
+            out[run] = {k: v for k, v in e.items() if not k.startswith("_")}
             md.append(f"| {m} | {'có' if onto == 'onto' else 'không'} | {fmt(e['recall'])} | {fmt(e['zone_iou_e2e'])} "
                       f"{ci(e['_rows'])} | {fmt(e['correct_at_iou'])} | {fmt(e['applies_ba'])} ({fmt(e['applies_cov'], 2)}) | {run} |")
     # T2
@@ -214,7 +214,7 @@ def main():
         sd = statistics.pstdev([e["zone_iou_e2e"] for _, e in es]) if len(es) > 1 else 0.0
         auc_s = f"{statistics.mean(aucs):.3f} ± {statistics.pstdev(aucs):.3f}" if aucs else "–"
         out[name] = {"runs": [r for r, _ in es], "auroc": aucs,
-                     "per_run": {r: {k: v for k, v in e.items() if k != "_rows"} for r, e in es}}
+                     "per_run": {r: {k: v for k, v in e.items() if not k.startswith("_")} for r, e in es}}
         md.append(f"| {name} | {fmt(mean('recall'))} | {fmt(mean('zone_iou_e2e'))} ± {sd:.3f}; {ci(es[0][1]['_rows'])} | "
                   f"{fmt(mean('correct_at_iou'))} | {fmt(mean('end_within_tol'))} | {fmt(mean('end_early'))} | "
                   f"{es[0][1]['false_zones']} | {fmt(mean('applies_ba'))} | {auc_s} | {len(es)} run |")
@@ -246,6 +246,33 @@ def main():
         pb = paired_runs([(js[0], js[1])], "auroc") if js[0] and js[1] else {}
         out[f"control_{base}"] = {"iou": ious, "auroc": aucs, "normal_minus_null": pb}
         md.append(f"| {base} | {' / '.join(ious)} | {' / '.join(aucs)} | {fmt_pb(pb) if pb else '–'} |")
+    # T6: the paired tests behind the claims (RESULTS.md); A - B on the same gold zones, clip bootstrap
+    md += ["", "## T6. Kiểm định cho các claim (test, paired clip bootstrap, hiệu A − B [CI95] p)", "",
+           "| Claim | A | B | Δ Zone IoU | Δ kết thúc sớm (thấp hơn là tốt) | Δ tỉ lệ biển vàng trả lời đúng \"áp cho đường mình\" |",
+           "| --- | --- | --- | --- | --- | --- |"]
+    out["claims"] = {}
+    tests = [("ontology giúp VLM đơn (4B)", "vlm_alone_onto_q4b_test", "vlm_alone_noonto_q4b_test"),
+             ("ontology giúp VLM đơn (9B)", "vlm_alone_onto_q9b_test", "vlm_alone_noonto_q9b_test"),
+             ("ontology giúp VLM đơn (27B)", "vlm_alone_onto_q27b_test", "vlm_alone_noonto_q27b_test"),
+             ("perception giúp VLM 4B (thí nghiệm 2)", "vlm_perc_text_q4b_test_v3", "vlm_alone_onto_q4b_test"),
+             ("4B + perception hơn VLM đơn 27B", "vlm_perc_text_q4b_test_v3", "vlm_alone_onto_q27b_test"),
+             ("VLM thêm gì so với perception + luật", "vlm_perc_text_q4b_test_v3", "perc_rules_cls_test")]
+    for name, ra, rb in tests:
+        pa, pb_ = load(ra), load(rb)
+        if pa is None or pb_ is None:
+            md.append(f"| {name} | {ra} | {rb} | missing | | |"); continue
+        ea, eb = evaluate(pa), evaluate(pb_)
+        pi = paired_runs([(ea["_rows"], eb["_rows"])], "iou")
+        pe = paired_runs([(ea["_rows"], eb["_rows"])], "early")
+        ap_a = {x["key"]: x for x in ea["_ap"]}
+        ap_b = {x["key"]: x for x in eb["_ap"]}
+        rows_a = [{"key": k, "ok": (int(v["pred"] == v["gold"]) if v["pred"] else 0)} for k, v in ap_a.items()]
+        rows_b = [{"key": k, "ok": (int(v["pred"] == v["gold"]) if v["pred"] else 0)} for k, v in ap_b.items()]
+        pap = paired_runs([(rows_a, rows_b)], "ok")
+        out["claims"][name] = {"A": ra, "B": rb, "iou": pi, "early": pe, "applies_correct": pap}
+        md.append(f"| {name} | {ra} | {rb} | {fmt_pb(pi)} | {fmt_pb(pe)} | {fmt_pb(pap)} |")
+    md += ["", "\"Áp cho đường mình\" ở T6: tỉ lệ biển vàng (có nhãn yes / no) được trả lời đúng; không trả lời = sai "
+               "(khác BA ở T1 / T2, vốn chỉ tính trên biển đã trả lời)."]
     # T3
     frozen = os.environ.get("VERDICT_FROZEN", "hub_enc_rb2_test")
     fd = os.path.join(R, frozen)
@@ -257,7 +284,7 @@ def main():
         for kind, label in (("no_asp", "Không ASP / ontology"), ("no_pass_point", "Bắt đầu từ lúc thấy biển"),
                             ("no_abstain", "Không abstain")):
             e = evaluate(ablate(fd, kind))
-            out[f"ablation_{kind}"] = {k: v for k, v in e.items() if k != "_rows"}
+            out[f"ablation_{kind}"] = {k: v for k, v in e.items() if not k.startswith("_")}
             md.append(f"| {label} | {fmt(e['recall'])} | {fmt(e['zone_iou_e2e'])} | {fmt(e['correct_at_iou'])} | {e['false_zones']} | {fmt(e['applies_ba'])} |")
         md.append("| Không quy tắc quan hệ | không đổi vùng trên dữ liệu này (0 ca bác bỏ) | | | | |")
     else:

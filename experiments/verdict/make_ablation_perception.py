@@ -87,7 +87,7 @@ def main():
     fv = T.evaluate(T.load(full_val), split="val")
     cf, rf = cost("abl_full_test"), reliability("abl_full_test")
     jf = T.junction_items("abl_full_test")
-    out = {"full": {"test": {k: v for k, v in full_t.items() if k != "_rows"}, "cost": cf, "reliability": rf,
+    out = {"full": {"test": {k: v for k, v in full_t.items() if not k.startswith("_")}, "cost": cf, "reliability": rf,
                     "val_run": full_val}}
     md = ["# Ablation theo từng perception (sinh tự động bởi `experiments/verdict/make_ablation_perception.py`)", "",
           "Hệ nền: kênh văn bản zero-shot, Qwen3.5-4B, ngưỡng P(nút giao) khớp tỉ lệ nền của train (không dùng nhãn). "
@@ -133,7 +133,7 @@ def main():
                        f"{rel['hallucinated']} | {rel['unparsed']} | {rel['abstain']} | {rel['vlm_changes_code']} |")
         md_v.append(f"| {mod} | **{v}** | {', '.join(up) or '–'} | {', '.join(down) or '–'} | {dtok:+.1%} |")
         out[tag] = {"module": mod, "kind": kind, "verdict": v, "up": up, "down": down, "d_tokens": round(dtok, 4),
-                    "effects": {n: pb for n, pb, _ in effects}, "test": {k: x for k, x in ev.items() if k != "_rows"},
+                    "effects": {n: pb for n, pb, _ in effects}, "test": {k: x for k, x in ev.items() if not k.startswith("_")},
                     "cost": cv, "reliability": reliability(rt), "auroc_with_without": [a_with, a_without]}
     md_cost.append("")
     md_cost.append("Độ tin cậy ở cột \"bớt\" là của hệ đầy đủ (bộ đó có mặt); ở cột \"thêm\" là của hệ đã thêm bộ đó.")

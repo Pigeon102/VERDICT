@@ -1,0 +1,217 @@
+{
+ "vlm_alone": {
+  "vlm_alone_noonto_q4b_test": {
+   "calls": 210,
+   "prompt_tokens": 1645157,
+   "vlm_seconds": 187.6,
+   "unparsed": 1,
+   "unknown_ids": 0,
+   "dropped": 0,
+   "n_pred": 61,
+   "false_positives": 40,
+   "precision": 0.3443,
+   "recall": 0.3818,
+   "zone_iou_e2e": 0.0117,
+   "code_acc_matched": 0.381,
+   "false_zones": "0/25"
+  },
+  "vlm_alone_onto_q4b_test": {
+   "calls": 210,
+   "prompt_tokens": 1711556,
+   "vlm_seconds": 218.4,
+   "unparsed": 1,
+   "unknown_ids": 0,
+   "dropped": 0,
+   "n_pred": 42,
+   "false_positives": 27,
+   "precision": 0.3571,
+   "recall": 0.2727,
+   "zone_iou_e2e": 0.0585,
+   "code_acc_matched": 0.4,
+   "false_zones": "0/25"
+  },
+  "vlm_alone_noonto_q9b_test": {
+   "calls": 210,
+   "prompt_tokens": 1627058,
+   "vlm_seconds": 321.0,
+   "unparsed": 0,
+   "unknown_ids": 0,
+   "dropped": 0,
+   "n_pred": 46,
+   "false_positives": 36,
+   "precision": 0.2174,
+   "recall": 0.1818,
+   "zone_iou_e2e": 0.0318,
+   "code_acc_matched": 0.9,
+   "false_zones": "0/25"
+  },
+  "vlm_alone_onto_q9b_test": {
+   "calls": 210,
+   "prompt_tokens": 1712349,
+   "vlm_seconds": 350.8,
+   "unparsed": 0,
+   "unknown_ids": 0,
+   "dropped": 0,
+   "n_pred": 34,
+   "false_positives": 18,
+   "precision": 0.4706,
+   "recall": 0.2909,
+   "zone_iou_e2e": 0.0737,
+   "code_acc_matched": 0.1875,
+   "false_zones": "0/25"
+  },
+  "vlm_alone_noonto_q27b_test": {
+   "calls": 210,
+   "prompt_tokens": 1628280,
+   "vlm_seconds": 415.2,
+   "unparsed": 0,
+   "unknown_ids": 0,
+   "dropped": 0,
+   "n_pred": 51,
+   "false_positives": 35,
+   "precision": 0.3137,
+   "recall": 0.2909,
+   "zone_iou_e2e": 0.0318,
+   "code_acc_matched": 0.8125,
+   "false_zones": "0/25"
+  },
+  "vlm_alone_onto_q27b_test": {
+   "calls": 210,
+   "prompt_tokens": 1713072,
+   "vlm_seconds": 463.6,
+   "unparsed": 1,
+   "unknown_ids": 0,
+   "dropped": 0,
+   "n_pred": 37,
+   "false_positives": 25,
+   "precision": 0.3243,
+   "recall": 0.2182,
+   "zone_iou_e2e": 0.0933,
+   "code_acc_matched": 0.8333,
+   "false_zones": "0/25"
+  }
+ },
+ "pipeline": {
+  "sign_events": 145,
+  "vlm_calls": 406,
+  "sign_calls": 145,
+  "junction_calls": 261,
+  "prompt_tokens": 534516,
+  "vlm_seconds": 23.3,
+  "n_pred": 103,
+  "false_positives": 57,
+  "precision": 0.4466,
+  "recall": 0.8364,
+  "zone_iou_e2e": 0.4486,
+  "code_acc_matched": 0.6739,
+  "false_zones": "1/25"
+ },
+ "perception_timing": {
+  "clip": "MOVI1580",
+  "n_frames_measured": 200,
+  "test_frames": 85582,
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "P1": {
+   "s_per_frame": 0.0107,
+   "stride": 2,
+   "test_seconds": 458.2
+  },
+  "P7": {
+   "s_per_frame": 0.0202,
+   "stride": 2,
+   "test_seconds": 864.2
+  },
+  "P2": {
+   "s_per_crop": 0.0036
+  },
+  "P5": {
+   "s_per_crop": 0.0038
+  },
+  "P0": {
+   "s_per_frame": 0.0257,
+   "stride": 10,
+   "test_seconds": 219.7
+  },
+  "total_perception_test_seconds": 1542.1,
+  "total_without_P7": 677.9
+ },
+ "total_gpu_seconds": {
+  "pipeline_perception": 680.0,
+  "pipeline_total": 703.3,
+  "vlm_alone_4b": 218.4,
+  "vlm_alone_27b": 463.6
+ },
+ "jobs": {
+  "VLM alone, one test run (4B)": {
+   "n": 2,
+   "median_min": 5.3,
+   "min": 4.8,
+   "max": 5.3
+  },
+  "VLM alone, one test run (9B)": {
+   "n": 2,
+   "median_min": 7.9,
+   "min": 7.6,
+   "max": 7.9
+  },
+  "LoRA train + val/test inference (text)": {
+   "n": 5,
+   "median_min": 32.5,
+   "min": 22.4,
+   "max": 43.6
+  },
+  "LoRA train + val/test inference (latent)": {
+   "n": 8,
+   "median_min": 31.4,
+   "min": 28.4,
+   "max": 55.1
+  },
+  "LoRA train + val/test inference (text_serial)": {
+   "n": 4,
+   "median_min": 37.2,
+   "min": 26.1,
+   "max": 37.4
+  },
+  "LoRA train + val/test inference (latent3)": {
+   "n": 4,
+   "median_min": 41.3,
+   "min": 30.3,
+   "max": 42.7
+  },
+  "P5 v3 build + train (60 epochs) + eval": {
+   "n": 1,
+   "median_min": 2.9,
+   "min": 2.9,
+   "max": 2.9
+  },
+  "VLM alone, one test run (27B)": {
+   "n": 2,
+   "median_min": 9.8,
+   "min": 9.2,
+   "max": 9.8
+  },
+  "VLM + perception zero-shot, one test run (4B)": {
+   "n": 10,
+   "median_min": 2.6,
+   "min": 2.5,
+   "max": 3.8
+  },
+  "LoRA train + val/test inference (latent3, distill)": {
+   "n": 1,
+   "median_min": 32.7,
+   "min": 32.7,
+   "max": 32.7
+  }
+ },
+ "hallucination": {
+  "vlm_alone_extra_prediction_review": {
+   "other_sign": 27,
+   "unsure": 4,
+   "real_sign": 15,
+   "nothing": 5
+  },
+  "pipeline_cited_unavailable_id": 0,
+  "pipeline_unparsed": 0,
+  "pipeline_sign_answers": 145
+ }
+}

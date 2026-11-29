@@ -81,10 +81,20 @@ def job_durations():
     return {k: {"n": len(v), "median_min": sorted(v)[len(v) // 2], "min": min(v), "max": max(v)} for k, v in out.items()}
 
 
+def test_minutes():
+    sys.path.insert(0, os.path.join(ROOT, "src")); sys.path.insert(0, os.path.join(ROOT, "scripts"))
+    import yaml
+    import sv_bench as B
+    _, (idx, _) = B._index()
+    test = yaml.safe_load(open(os.path.join(ROOT, "configs/datasets/streetview_splits.yaml")))["test"]
+    return len(test), round(sum(idx[c].duration for c in test) / 60, 1)
+
+
 def main():
     res = {"vlm_alone": {}, "pipeline": {}}
+    n_clips, minutes = test_minutes()
     md = ["# Chi phí và hallucination (sinh tự động bởi `experiments/verdict/make_cost_table.py`)", "",
-          "## C1. Chi phí suy luận trên test (19 clip, khoảng 32 phút video)", "",
+          f"## C1. Chi phí suy luận trên test ({n_clips} clip, {minutes} phút video)", "",
           "| Phương pháp | VLM | Lần gọi VLM | Token đầu vào | Thời gian VLM (s, vLLM, 1 × RTX 5090) | Zone IoU đầu–cuối |",
           "| --- | --- | --- | --- | --- | --- |"]
     for tag, name in (("q4b", "Qwen3.5-4B (bf16)"), ("q9b", "Qwen3.5-9B (bf16)"), ("q27b", "Qwen3.8-27B (NVFP4)")):
@@ -102,8 +112,30 @@ def main():
     md.append(f"| VLM + perception (kênh văn bản, zero-shot) | Qwen3.5-4B (bf16) | {cp['vlm_calls']} form "
               f"({cp['sign_calls']} biển + {cp['junction_calls']} nút giao) | {cp['prompt_tokens']:,} | {cp['vlm_seconds']} | "
               f"{mp['zone_iou_e2e']:.3f} |")
-    md += ["", "Perception chạy một lần cho mỗi clip, trước VLM; thời gian perception không nằm trong cột thời gian VLM "
-               "(P0 chạy trên Kaggle, P1 / P7 trên server, chưa đo thời gian riêng).", "",
+    tm = json.load(open(os.path.join(R, "perception", "timing.json")))
+    res["perception_timing"] = tm
+    p2 = round(cp["sign_events"] * 4 * tm["P2"]["s_per_crop"], 1)          # 4 crops per sign event (latent_hub / P2)
+    perc = round(tm["P0"]["test_seconds"] + tm["P1"]["test_seconds"] + p2, 1)
+    pipe = round(perc + cp["vlm_seconds"], 1)
+    a4 = res["vlm_alone"].get("vlm_alone_onto_q4b_test", {}).get("vlm_seconds")
+    a27 = res["vlm_alone"].get("vlm_alone_onto_q27b_test", {}).get("vlm_seconds")
+    res["total_gpu_seconds"] = {"pipeline_perception": perc, "pipeline_total": pipe, "vlm_alone_4b": a4, "vlm_alone_27b": a27}
+    md += ["", "### C1b. Tổng thời gian GPU trên test, có cả perception (đo 29/11, `perception_timing.py`)", "",
+           "Đo trên 200 frame đầu của MOVI1580 (sau 10 lần chạy làm nóng), đúng cấu hình pipeline, mỗi lần một ảnh như script "
+           "của pipeline (P0 theo lô 4); tổng test = giây mỗi frame × số frame mỗi model xử lý "
+           f"({tm['test_frames']:,} frame test / bước nhảy). Đây là phép tính từ số đo, không phải chạy lại toàn bộ.", "",
+           "| Thành phần | Bước nhảy | Giây mỗi frame | Giây trên test |", "| --- | --- | --- | --- |",
+           f"| P0 Mask2Former | 10 | {tm['P0']['s_per_frame']} | {tm['P0']['test_seconds']} |",
+           f"| P1 YOLO26-M | 2 | {tm['P1']['s_per_frame']} | {tm['P1']['test_seconds']} |",
+           f"| P2 phân loại mã ({cp['sign_events']} mốc × 4 crop) | — | {tm['P2']['s_per_crop']} mỗi crop | {p2} |",
+           f"| VLM 4B (406 form) | — | — | {cp['vlm_seconds']} |",
+           f"| **Tổng VERDICT (không P7)** | | | **{pipe}** |",
+           f"| (P7 YOLO11-m + ByteTrack, không dùng trong hệ chính) | 2 | {tm['P7']['s_per_frame']} | {tm['P7']['test_seconds']} |",
+           f"| VLM đơn 4B có ontology | | | {a4} |", f"| VLM đơn 27B có ontology | | | {a27} |", "",
+           f"→ Với perception chạy tuần tự, mỗi lần một ảnh như hiện tại, **VERDICT tốn nhiều thời gian GPU hơn** VLM đơn "
+           f"({pipe} s so với {a4} s / {a27} s). Phần rẻ hơn là phía VLM: ít hơn khoảng 3,2 lần token, model 4B thay vì 27B "
+           f"(trọng số 9,3 GB so với 23,4 GB). P1 chiếm phần lớn thời gian (bước nhảy 2 frame); chưa thử chạy theo lô hay bước "
+           "nhảy lớn hơn, nên không ghi con số đã tối ưu.", "",
            "## C2. Kích thước model", "", "| Thành phần | Tham số | Ghi chú |", "| --- | --- | --- |"]
     for k, v in PARAMS.items():
         md.append(f"| {k} | {v / 1e6:.1f} M | đếm từ trọng số |")

@@ -370,3 +370,22 @@ Mỗi dòng ghi một việc đã làm thật: ngày, id việc trong [PLAN.md](
   - P0 vạch qua đường ở vùng gần: precision 0,90, recall 1,00 (trên mẫu phân tầng).
   - Ứng viên nút giao P4 (vạch qua đường HOẶC mở một bên): recall 1,00, precision 0,56 với frame có nút giao. Riêng "mở một bên": 0,46 / 0,43; luật chặt "mở cả hai bên" chỉ bắt 1 / 14.
   - Hạn chế: một người đếm (agent), số xe trong dòng xe dày sai khoảng ±2.
+- **[P5 v3, ablation]** `abl_plates3_test`: vẫn "không đo được" (mọi CI chứa 0; token +1,0 %), giống v2. Lý do: các metric trong bảng (vùng, áp cho đường mình, mã) không phụ thuộc loại biển phụ. Giá trị của P5 chỉ hiện ở metric khung giờ / loại xe, mà paper chưa chấm. Ghi là hạn chế.
+- **[§12 G1, bộ biển = biển chính + biển phụ]** (`latent_gates.py plate_feats / g1` → `latent_g1.json`; train 115 = train + RoadBuddy, val 43, test 93):
+  - Áp cho đường mình (BA): văn bản 0,964 / văn bản + thô 1,000 trên val; hiệu +0,036 [0,000; +0,083] → **không qua** (CI chạm 0, cận biên); test 0,916 / 0,930.
+  - Đúng mã: 0,767 / 0,721; hiệu −0,047 [−0,125; 0,000] → **không qua** (thô còn kém hơn); test 0,774 / 0,753.
+  - → Bộ biển không cần latent: xác suất P2 + hình học + xác suất loại P5 (đều có trong văn bản) đã chứa gần hết thông tin.
+- **[§12 kết luận latent theo từng bộ]**
+  - Biển (+ biển phụ): không qua G1 → văn bản.
+  - Nút giao: văn bản serial2 đã chứa đủ bảng 9 × 18 (thông tin như nhau). Adapter v3b đã train 3 seed + chưng cất: không qua G2 (token rỗng ≥ bình thường) và G3 → văn bản.
+  - Giao thông (P7): chưa có mục tiêu có nhãn cho G1, và bản thân P7 yếu (xe máy recall 0,55, luật nối có hại) → không làm latent; cần sửa P7 trước.
+  - Điểm đi ngang (P3): một số → văn bản.
+  - → **Không bộ nào qua cổng, nên không có gì để gắn dần.** Kết luận C4 giữ: ở quy mô này kênh văn bản là đủ, và lý do đã được kiểm theo từng bộ.
+- **[chi phí, đo 29/11]** `perception_timing.py` (200 frame MOVI1580, đúng cấu hình pipeline): P0 0,0257 s / frame (bước 10) → 220 s trên test; P1 0,0107 s / frame (bước 2) → 458 s; P7 0,0202 s / frame → 864 s; P2 / P5 khoảng 0,004 s / crop. Test = 19 clip, **57,2 phút** (bản nháp bảng chi phí ghi nhầm 32 phút, đã sửa).
+  - Tổng VERDICT (không P7) khoảng **703 s** GPU, so với VLM đơn 4B 218 s và 27B 464 s → **claim "rẻ hơn" chỉ đúng phía VLM** (3,2 lần ít token, 4B thay vì 27B), không đúng tổng thời gian khi perception chạy tuần tự từng ảnh. `COST_HALLUCINATION.md`.
+- **[T6] Kiểm định paired cho các claim** (`make_tables.py`):
+  - Ontology ở VLM đơn: IoU +0,047 / +0,042 / +0,061 (chỉ 27B có CI không chứa 0), nhưng kết thúc sớm tăng (4B +0,545, 27B +0,444).
+  - 4B + perception so với 4B đơn: IoU +0,390 [+0,303; +0,492].
+  - 4B + perception so với 27B đơn: IoU +0,355 [+0,250; +0,462].
+  - So với Perception + luật: IoU −0,066 (không khác), kết thúc sớm −0,263, đúng "áp cho đường mình" +0,188.
+- **`RESULTS.md`**: bảng claim đứng / không đứng, ablation, chất lượng perception, hạn chế.

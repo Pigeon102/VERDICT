@@ -259,4 +259,6 @@ Mỗi bộ đi qua cùng 3 cổng, theo thứ tự; bộ nào không qua thì d�
 
 Sau đó gắn dần: chỉ những bộ đã qua G2, thêm từng bộ một, mỗi bước so với bước trước (paired, cùng seed).
 
+**Trạng thái §12 (29/11):** biển (+ biển phụ) không qua G1 (`latent_g1.json`); nút giao không qua G2 / G3 (v3b, v3bd); P7 chưa có mục tiêu có nhãn và tự nó còn yếu; P3 không cần. Không bộ nào qua → không gắn dần; văn bản là đủ (LOG 29/11).
+
 **Quyết định 29/11 (người dùng):** (1) perception: train lại P5, đo P7 và P0 trên mẫu có nhãn, OCR báo đúng mức hiện tại; (2) latent: gộp biển chính + biển phụ thành một bộ "biển"; thứ tự: kiểm chứng ontology xong → train lại P5 → bộ biển qua G1–G3 → gắn với bộ nút giao (đã có v3b).
