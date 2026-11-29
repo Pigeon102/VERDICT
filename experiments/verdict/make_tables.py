@@ -214,7 +214,9 @@ def main():
     # T1
     md += ["## T1. VLM đơn (test)", "", "| Model | Ontology | Recall | Zone IoU đầu–cuối | Đúng @IoU0,5 | Áp cho đường mình BA (coverage) | Run |",
            "| --- | --- | --- | --- | --- | --- | --- |"]
-    for m, tag in (("Qwen3.5-4B", "q4b"), ("Qwen3.5-9B", "q9b"), ("Qwen3.8-27B (NVFP4)", "q27b")):
+    MODELS = (("Qwen3.5-4B", "q4b"), ("Qwen3.5-9B", "q9b"), ("Qwen3.8-27B (NVFP4)", "q27b"), ("Gemma-4-E4B", "gemma4e4b"),
+              ("Idefics3-8B", "idefics3"))
+    for m, tag in MODELS:
         for onto in ("noonto", "onto"):
             run = f"vlm_alone_{onto}_{tag}_test"
             p = load(run)
@@ -308,6 +310,23 @@ def main():
         md.append(f"| {name} | {ra} | {rb} | {fmt_pb(pi)} | {fmt_pb(pe)} | {fmt_pb(pap)} |")
     md += ["", "\"Áp cho đường mình\" ở T6: tỉ lệ biển vàng (có nhãn yes / no) được trả lời đúng; không trả lời = sai "
                "(khác BA ở T1 / T2, vốn chỉ tính trên biển đã trả lời)."]
+    # T9: experiment 2 per model (with / without perception), same text channel, zero-shot
+    md += ["", "## T9. Thí nghiệm 2 theo model: VLM đơn (có ontology) so với VLM + perception (test, zero-shot)", "",
+           "| Model | VLM đơn: Zone IoU | VLM + perception: Zone IoU [CI] | Δ [CI95] p | Kết thúc sớm | Áp cho đường mình BA | AUROC nút giao | Run |",
+           "| --- | --- | --- | --- | --- | --- | --- | --- |"]
+    out["exp2_per_model"] = {}
+    for m, tag in MODELS:
+        ra, rb = f"vlm_alone_onto_{tag}_test", ("vlm_perc_text_q4b_test_v3" if tag == "q4b" else f"vlm_perc_text_{tag}_test")
+        pa, pb_ = load(ra), load(rb)
+        if pb_ is None:
+            md.append(f"| {m} | {fmt(evaluate(pa)['zone_iou_e2e']) if pa else 'missing'} | missing | | | | | {rb} |"); continue
+        eb = evaluate(pb_)
+        ea = evaluate(pa) if pa else None
+        pi = paired_runs([(eb["_rows"], ea["_rows"])], "iou") if ea else {}
+        j = junction_items(rb)
+        out["exp2_per_model"][tag] = {"alone": ea["zone_iou_e2e"] if ea else None, "perception": eb["zone_iou_e2e"], "diff": pi}
+        md.append(f"| {m} | {fmt(ea['zone_iou_e2e']) if ea else 'missing'} | {fmt(eb['zone_iou_e2e'])} {ci(eb['_rows'])} | "
+                  f"{fmt_pb(pi) if pi else '–'} | {fmt(eb['end_early'])} | {fmt(eb['applies_ba'])} | {fmt(auroc(j)) if j else '–'} | {rb} |")
     # T8: the stage metrics of METRICS.md not reported before: relations, plate type end to end, AURC
     md += ["", "## T8. Metric từng bước còn lại của METRICS.md (test)", "",
            "| Phương pháp | Quan hệ đúng (cặp vàng có cả hai biển được ghép) | Quan hệ đúng khi cả hai mã đúng | Phủ quan hệ | Loại biển phụ đúng, đầu–cuối (biển phụ đã duyệt, biển chính được ghép) | AURC (thấp hơn là tốt) | Run |",
