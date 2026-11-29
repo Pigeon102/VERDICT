@@ -252,13 +252,23 @@ def plate_info(vid, events, weights, drafts):
     from ultralytics import YOLO
     m = YOLO(weights)
     info = {}
+    v3 = "plates_v3" in weights            # v3: star092304 crop geometry, mean over the K closest frames (P5 v3)
+    if v3:
+        import perception_plates as PL
     for e in events:
-        parts = sign_images(vid, e)
-        if not parts:
-            continue
-        r = m.predict(parts[0][1], imgsz=160, verbose=False)[0]
         d = drafts.get(f"{e['clip']}|{e['first_f']}", {})
-        info[e["id"]] = {"plate_type": m.names[int(r.probs.top1)], "plate_p": round(float(r.probs.top1conf), 2),
+        if v3:
+            crops = PL.plate_crops(vid, e)
+            if not crops:
+                continue
+            cls, p = PL.predict_plate(m, crops)
+        else:                              # v2 path, kept to reproduce the runs made with it
+            parts = sign_images(vid, e)
+            if not parts:
+                continue
+            r = m.predict(parts[0][1], imgsz=160, verbose=False)[0]
+            cls, p = m.names[int(r.probs.top1)], float(r.probs.top1conf)
+        info[e["id"]] = {"plate_type": cls, "plate_p": round(p, 2),
                          "ocr_draft": d.get("text", ""), "ocr_conf": d.get("conf", 0.0)}
     return info
 

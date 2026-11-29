@@ -175,10 +175,166 @@ def train():
     print(json.dumps(out, indent=1))
 
 
+# ------------------------------------------------------------------------------------------------- v3 (29/11)
+# v2 reached type 0.435 on streetview test, mostly plates read as "none" (S.508 -> none 11/26). Two causes found:
+#   (1) geometry mismatch: star092304 crops are tight (sign + text below, +-0.4 sign widths, down to 1.6 sign heights),
+#       the streetview crop was the VLM close-up (+-1.2 widths, from one height above to 2.5 below, resized to 256 px):
+#       the plate is small and surrounded by background;
+#   (2) one crop per plate: 18 streetview training crops, 4 for selection.
+# v3: the SAME geometry as star092304 for streetview (plate_crops), K closest frames per plate (training and test-time
+# mean of the class probabilities), and a dashcam-degraded copy of every star092304 training / validation crop.
+OUT3 = "data/verdict_plates_v3"
+K_FRAMES = 5
+
+
+def plate_crops(vid, e, k=K_FRAMES):
+    """Crops of the sign + the region below, star092304 geometry, at native resolution, from the k closest frames."""
+    from verdict.sv import evidence as EV
+    out = []
+    for f in EV.best_frames(e["boxes"], k):
+        im = vid.frame(e["clip"], f)
+        if im is None:
+            continue
+        x1, y1, x2, y2 = e["boxes"][str(f)]
+        w, h = x2 - x1, y2 - y1
+        H, W_ = im.shape[:2]
+        c = im[int(max(0, y1 - 0.05 * h)):int(min(H, y2 + 1.6 * h)), int(max(0, x1 - 0.4 * w)):int(min(W_, x2 + 0.4 * w))]
+        if c.shape[0] >= 8 and c.shape[1] >= 8:
+            out.append((f, c))
+    return out
+
+
+def degrade(img, rng):
+    """Dashcam-like copy of a web crop: down-scale to a 20-70 px tall crop and back, light blur, JPEG 30-75."""
+    import cv2
+    h, w = img.shape[:2]
+    t = rng.randint(20, 70)
+    s = min(1.0, t / max(1, h))
+    small = cv2.resize(img, (max(4, int(w * s)), max(4, int(h * s))), interpolation=cv2.INTER_AREA)
+    up = cv2.resize(small, (w, h), interpolation=cv2.INTER_CUBIC)
+    if rng.random() < 0.5:
+        up = cv2.GaussianBlur(up, (3, 3), rng.uniform(0.3, 1.0))
+    ok, buf = cv2.imencode(".jpg", up, [cv2.IMWRITE_JPEG_QUALITY, rng.randint(30, 75)])
+    return cv2.imdecode(buf, cv2.IMREAD_COLOR)
+
+
+def build_v3():
+    import random as _r
+    import cv2
+    import run_vlm_perception as RV
+    import sv_bench as B
+    from streetview_tracks_vs_labels import build_tracks
+    from verdict.eval import streetview as sv
+    from verdict.eval.streetview import load_config
+    from verdict.ontology.loader import load_ontology
+    from verdict.sv import evidence as EV
+    from verdict.sv import forms as FM
+    rng = _r.Random(0)
+    n = Counter()
+    # star092304: clean copy in every split, + a degraded copy in train and val (test stays clean: the public score)
+    for s in ("train", "val", "test"):
+        for c in CLASSES:
+            for f in glob.glob(os.path.join(OUT, s, c, "*")):
+                d = os.path.join(OUT3, s, c)
+                os.makedirs(d, exist_ok=True)
+                shutil.copy(f, os.path.join(d, os.path.basename(f)))
+                n[(s, c)] += 1
+                if s in ("train", "val"):
+                    im = cv2.imread(f)
+                    if im is not None:
+                        cv2.imwrite(os.path.join(d, "deg_" + os.path.basename(f).rsplit(".", 1)[0] + ".jpg"), degrade(im, rng))
+                        n[(s + "_degraded", c)] += 1
+    # streetview: reviewed plates, K frames each, same matching as v2
+    onto = load_ontology("ontology")
+    cfg = load_config("configs/datasets/streetview.yaml")
+    _, (idx, _) = B._index()
+    splits = yaml.safe_load(open("configs/datasets/streetview_splits.yaml"))
+    split_of = {c: s for s in splits for c in splits[s]}
+    labels = {r["key"]: r for r in sv.load_labels(B.LABELS, idx, {c: onto.extent_kind(c) for c in onto.main_codes()})}
+    events = EV.sign_events(idx, list(idx), "results/streetview/dets_gpu", onto.class_map(), build_tracks)
+    codes = json.load(open("results/verdict/perception/event_codes.json"))
+    for e in events:
+        e["code"] = codes.get(f"{e['clip']}|{e['first_f']}", e["detector_code"])
+    vid = RV.Video(cfg)
+    miss = 0
+    for r in csv.DictReader(open("labels/streetview_v3/plates_review.csv", encoding="utf-8-sig")):
+        if r["status"] != "ok" or r["human_type"] not in HUMAN or r["item"] not in labels:
+            continue
+        g = labels[r["item"]]
+        s = split_of[g["clip"]]
+        e = next((e for e in events if e["chain"] == g["chain"] and abs(e["pass_t"] - g["pass_t"]) <= FM.GATE_S
+                  and FM.family(e["code"]) == FM.family(g["sign"])), None)
+        crops = plate_crops(vid, e) if e else []
+        if not crops:
+            miss += 1
+            continue
+        c = HUMAN[r["human_type"]]
+        d = os.path.join(OUT3, f"sv_{s}", c)
+        os.makedirs(d, exist_ok=True)
+        for f, im in crops:
+            cv2.imwrite(os.path.join(d, f"{r['item'].replace('|', '_')}__f{f}.jpg"), im)
+        n[(f"sv_{s}", c)] += 1
+        n[(f"sv_{s}_crops", c)] += len(crops)
+    n[("streetview_unmatched", "-")] = miss
+    return n
+
+
+def predict_plate(model, crops, imgsz=160):
+    """Mean class probabilities over the crops of one plate -> (class, probability)."""
+    import numpy as np
+    rs = model.predict([c for _, c in crops], imgsz=imgsz, verbose=False)
+    p = np.mean([r.probs.data.cpu().numpy() for r in rs], axis=0)
+    return model.names[int(p.argmax())], float(p.max())
+
+
+def train_v3(imgsz=160, epochs=60):
+    from ultralytics import YOLO
+    import cv2
+    ds = os.path.join(OUT3, "_ds")
+    src = {"train": ["train", "sv_train"], "val": ["val", "sv_val"], "test": ["test"]}
+    for s in ("train", "val", "test"):
+        for c in CLASSES:
+            os.makedirs(os.path.join(ds, s, c), exist_ok=True)
+            for f in [f for d in src[s] for f in glob.glob(os.path.join(OUT3, d, c, "*"))]:
+                t = os.path.join(ds, s, c, os.path.basename(f))
+                if not os.path.exists(t):
+                    os.symlink(os.path.abspath(f), t)
+    m = YOLO("yolo11s-cls.pt")
+    m.train(data=ds, epochs=epochs, imgsz=imgsz, batch=128, project=os.path.abspath("results/verdict/perception"),
+            name="plates_v3", exist_ok=True, seed=0, deterministic=True, verbose=False, plots=False)
+    best = YOLO(str(m.trainer.best))
+    out = {"weights": str(m.trainer.best), "imgsz": imgsz, "k_frames": K_FRAMES}
+    for s in ("test", "sv_val", "sv_test"):
+        crops_by = defaultdict(list)                      # plate -> crops (star092304: one crop per plate)
+        for c in CLASSES:
+            for f in glob.glob(os.path.join(OUT3, s, c, "*")):
+                crops_by[(c, os.path.basename(f).split("__f")[0])].append((0, cv2.imread(f)))
+        if not crops_by:
+            continue
+        pairs = [(c, predict_plate(best, cr, imgsz)[0]) for (c, _), cr in sorted(crops_by.items())]
+        pres = [(g != "none", p != "none") for g, p in pairs]
+        out[s] = {"n_plates": len(pairs), "type_acc": round(sum(g == p for g, p in pairs) / len(pairs), 4),
+                  "presence_acc": round(sum(a == b for a, b in pres) / len(pres), 4),
+                  "gold": dict(Counter(g for g, _ in pairs)),
+                  "confusion": dict(Counter(f"{g}->{p}" for g, p in pairs if g != p))}
+    json.dump(out, open("results/verdict/perception/plates_v3.json", "w"), indent=1)
+    print(json.dumps(out, indent=1))
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["build", "train"])
+    ap.add_argument("cmd", choices=["build", "train", "build_v3", "train_v3"])
+    ap.add_argument("--imgsz", type=int, default=160)
     a = ap.parse_args()
+    if a.cmd == "build_v3":
+        n = build_v3()
+        summary = {f"{s}/{c}": v for (s, c), v in sorted(n.items())}
+        json.dump(summary, open("results/verdict/perception/plates_v3_data.json", "w"), indent=1)
+        print(json.dumps(summary, indent=1))
+        return
+    if a.cmd == "train_v3":
+        train_v3(a.imgsz)
+        return
     if a.cmd == "build":
         n = build_public()
         n.update(build_streetview())
