@@ -435,3 +435,16 @@ Mỗi dòng ghi một việc đã làm thật: ngày, id việc trong [PLAN.md](
   - **bước quan hệ v4: 0,903, hiệu +0,267 [+0,091; +0,408] → QUA R1** (câu duy nhất qua).
   - Test chỉ tham khảo (43 cặp): 0,813 / 0,872 / 0,828, nên phần hơn trên test nhỏ hơn nhiều so với CV.
   - Câu này hiện do luật nối của P7 xử lý (3 đúng / 4 nhầm), không phải câu hỏi cho VLM. Bước tiếp theo là quyết định đường đi (xem tin nhắn cho người dùng).
+- **[v4 (A): bộ "cùng một biển?" làm bộ nối mốc]** (`latent_v4.py merge_eval` → `LATENT_V4_MERGE.md`; train trên mọi cặp có nhãn của train + val, ngưỡng 0,5 đặt trước; lắp ráp lại câu trả lời đã lưu của hệ chính trên test).
+  - 62 cặp, 33 có nhãn; AUROC logistic 0,865, bước quan hệ 0,830.
+
+  | Biến thể | Zone IoU | Recall | Precision | Δ IoU |
+  | --- | --- | --- | --- | --- |
+  | Không nối | 0,449 | 0,836 | 0,447 | — |
+  | Logistic | 0,421 | 0,782 | 0,558 | −0,028 [−0,079; +0,021] |
+  | Quan hệ v4 | 0,405 | 0,746 | 0,631 | −0,044 [−0,109; +0,020] |
+  | **Nhãn vàng (trần)** | **0,392** | 0,764 | 0,500 | −0,056 [−0,123; +0,016] |
+
+  - → Nối làm tăng precision nhưng giảm recall: điểm đi ngang sau khi nối trượt khỏi cổng ±5 s, và mốc trùng vốn đang "bù" cho nhau. Ngay cả nối đúng tuyệt đối cũng không giúp Zone IoU.
+  - Nhãn "cùng một biển" lấy theo biển vàng gần nhất, nên có thể gộp hai biển khác nhau trên cùng cột (P.130 / P.131a chung họ).
+  - **Quyết định: không làm (B)** (câu hỏi VLM mới), vì trả lời đúng câu này không cải thiện metric cuối. Latent v4 dừng ở đây; kết luận C4 không đổi.

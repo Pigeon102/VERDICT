@@ -452,9 +452,102 @@ def r1_all(n_boot=2000, tasks=("junction", "applies", "code", "duplicate")):
     json.dump({**old, **res}, open(fp, "w"), indent=1)          # merge: a run with --tasks keeps the other tasks
 
 
+# ------------------------------------------------------------------------------------------------- (A) merger end to end
+def merge_eval(thr=0.5, seeds=3):
+    """Use the 'same physical sign?' model (passed R1) as the event merger instead of P7's rule, then re-assemble the
+    main system's stored answers (vlm_perc_text_q4b_test_v3 = abl_full_test) and score it. Fixed threshold 0.5, chosen in
+    advance. Variants: no merge (main system), item-only logistic merge, relational merge, gold merge (upper bound)."""
+    import shutil
+    sys.path.insert(0, os.path.join(ROOT, "src")); sys.path.insert(0, os.path.join(ROOT, "scripts"))
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import make_tables as T
+    import run_vlm_perception as RV
+    from verdict.sv import vlm_window as W
+    tr = task_rows("train")["duplicate"] + task_rows("val")["duplicate"]
+    signs, juncs = load_split("test")
+    S = {json.loads(l)["id"]: json.loads(l) for l in open(os.path.join(H, "test", "samples.jsonl"))}
+    gk = {i: s.get("gold_key") for i, s in S.items() if s["kind"] == "sign"}
+    fam = lambda c: FAMILY.get(c, c)
+    pairs = []
+    by = {}
+    for s in signs:
+        by.setdefault(s["chain"], []).append(s)
+    for ss in by.values():
+        ss.sort(key=lambda s: s["t"])
+        for i in range(1, len(ss)):
+            a, b = ss[i - 1], ss[i]
+            if fam(a["code"]) == fam(b["code"]) and 0 < b["t"] - a["t"] <= 15:
+                pairs.append({"a": a["id"], "b": b["id"], "item": _pair_vec(a, b),
+                              "items": _tensor_items(_sign_ctx_items(b, signs, juncs, partner=a), b),
+                              "gold": (int(gk.get(a["id"]) == gk.get(b["id"])) if gk.get(a["id"]) and gk.get(b["id"]) else None)})
+    ytr = [r["y"] for r in tr]
+    p_item = _lr(np.stack([r["item"] for r in tr]), ytr, np.stack([p["item"] for p in pairs]), False)
+    p_rel = np.mean([fit_relational_mc([(r["items"], r["y"]) for r in tr], 1, seed=s)([p["items"] for p in pairs])
+                     for s in range(seeds)], 0)
+    d = os.path.join(ROOT, "results/verdict/abl_full_test")
+    pk = json.load(open(os.path.join(d, "packets.json")))
+    thr_j = json.load(open(os.path.join(d, "thr.json")))["thr"]
+    forms = {}
+    for l in open(os.path.join(d, "raw_sign.jsonl")):
+        r = json.loads(l)
+        forms[r["id"]] = W.parse_json(r["answer"]) or {}
+    pint = {json.loads(l)["id"]: json.loads(l)["p"] for l in open(os.path.join(d, "raw_junction.jsonl"))}
+    conf = RV.junction_events(pk["junction_candidates"], pint, thr_j)
+
+    def merged_events(merge_set):
+        ev = {e["id"]: dict(e) for e in pk["events"]}
+        parent = {}
+        for a, b in sorted(merge_set, key=lambda x: ev[x[1]]["pass_t"]):
+            ra = parent.get(a, a)
+            if ra not in ev or b not in ev:
+                continue
+            ev[ra]["last_t"] = max(ev[ra]["last_t"], ev[b]["last_t"])
+            ev[ra]["pass_t"] = max(ev[ra]["pass_t"], ev[b]["pass_t"])
+            ev[ra]["score"] = max(ev[ra]["score"], ev[b]["score"])
+            parent[b] = ra
+            del ev[b]
+        return list(ev.values())
+
+    tmp = os.path.join(ROOT, "results/verdict/_merge_tmp")
+    out, md = {}, []
+    base = T.evaluate(T.load("vlm_perc_text_q4b_test_v3"))
+    variants = {"không nối (hệ chính)": set(),
+                "nối bằng logistic chỉ dùng cặp": {(p["a"], p["b"]) for p, q in zip(pairs, p_item) if q >= thr},
+                "nối bằng bước quan hệ v4": {(p["a"], p["b"]) for p, q in zip(pairs, p_rel) if q >= thr},
+                "nối theo nhãn vàng (trần)": {(p["a"], p["b"]) for p in pairs if p["gold"] == 1}}
+    lab = [i for i, p in enumerate(pairs) if p["gold"] is not None]
+    for name, ms in variants.items():
+        shutil.rmtree(tmp, ignore_errors=True); os.makedirs(tmp)
+        preds = RV.assemble(merged_events(ms), forms, conf, tmp)
+        e = T.evaluate(preds)
+        pb = T.paired_runs([(e["_rows"], base["_rows"])], "iou")
+        right = sum(1 for i in lab if (pairs[i]["a"], pairs[i]["b"]) in ms and pairs[i]["gold"] == 1)
+        wrong = sum(1 for i in lab if (pairs[i]["a"], pairs[i]["b"]) in ms and pairs[i]["gold"] == 0)
+        out[name] = {"merges": len(ms), "merges_right": right, "merges_wrong": wrong,
+                     **{k: e[k] for k in ("recall", "precision", "zone_iou_e2e", "end_early", "code_acc_matched", "false_zones")},
+                     "iou_vs_main": pb}
+        md.append(f"| {name} | {len(ms)} | {right} / {wrong} | {e['recall']:.3f} | {e['precision']:.3f} | {e['zone_iou_e2e']:.3f} | "
+                  f"{T.fmt_pb(pb) if name != 'không nối (hệ chính)' else '–'} | {e['false_zones']} |")
+    lab_auc = {"item": auroc([pairs[i]["gold"] for i in lab], [p_item[i] for i in lab]),
+               "relational": auroc([pairs[i]["gold"] for i in lab], [p_rel[i] for i in lab])}
+    out["test_pairs"] = {"all": len(pairs), "labelled": len(lab), "auroc_labelled": lab_auc, "threshold": thr}
+    json.dump(out, open(os.path.join(ROOT, "experiments/verdict/latent_v4_merge.json"), "w"), indent=1, default=str)
+    head = ["## (A) Bộ \"cùng một biển?\" làm bộ nối mốc biển (test, lắp ráp lại câu trả lời đã lưu của hệ chính)", "",
+            f"{len(pairs)} cặp mốc liên tiếp cùng họ ≤ 15 s; {len(lab)} cặp có nhãn; ngưỡng 0,5 đặt trước. AUROC trên cặp có nhãn: "
+            f"logistic {lab_auc['item']:.3f}, bước quan hệ {lab_auc['relational']:.3f}.", "",
+            "| Biến thể | Số lần nối | Nối đúng / nhầm (cặp có nhãn) | Recall | Precision | Zone IoU đầu–cuối | Δ IoU so với hệ chính [CI95] | Vùng sai |",
+            "| --- | --- | --- | --- | --- | --- | --- | --- |"]
+    open(os.path.join(ROOT, "experiments/verdict/LATENT_V4_MERGE.md"), "w", encoding="utf-8").write("\n".join(head + md) + "\n")
+    print("\n".join(head + md))
+
+
 if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["r1", "r1_all"])
+    ap.add_argument("cmd", choices=["r1", "r1_all", "merge_eval"])
     ap.add_argument("--tasks", nargs="*", default=["junction", "applies", "code", "duplicate"])
     a = ap.parse_args()
-    r1(None) if a.cmd == "r1" else r1_all(tasks=tuple(a.tasks))
+    if a.cmd == "merge_eval":
+        merge_eval()
+    else:
+        r1(None) if a.cmd == "r1" else r1_all(tasks=tuple(a.tasks))
