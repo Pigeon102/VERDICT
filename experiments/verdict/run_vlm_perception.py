@@ -336,6 +336,8 @@ def main():
     ap.add_argument("--run", required=True)
     ap.add_argument("--codes", default=None, help="json {clip|first_frame: code} from the P2 classifier")
     ap.add_argument("--max_model_len", type=int, default=32768)
+    ap.add_argument("--max_num_seqs", type=int, default=32, help="lower for hybrid / large models (27B: 8)")
+    ap.add_argument("--mm_kwargs", default=None, help="JSON for the image processor (e.g. Idefics3 without image splitting)")
     ap.add_argument("--thinking", action="store_true")
     ap.add_argument("--junction_thr", type=float, default=0.5, help="P(intersection) threshold (chosen on val)")
     ap.add_argument("--reuse_raw", action="store_true", help="re-assemble from the stored VLM answers (no VLM call)")
@@ -415,7 +417,8 @@ def main():
                                                   "pass_t", "first_t", "last_t")} for e in events]},
                   open(os.path.join(out, "packets.json"), "w"), indent=0)
         llm = LLM(a.vlm, max_model_len=a.max_model_len, limit_mm_per_prompt={"image": 6},
-                  gpu_memory_utilization=0.88, seed=0, max_num_seqs=32)
+                  gpu_memory_utilization=0.88, seed=0, max_num_seqs=a.max_num_seqs,
+                  mm_processor_kwargs=json.loads(a.mm_kwargs) if a.mm_kwargs else None)
         kw = {"chat_template_kwargs": {"enable_thinking": a.thinking}}
         t = time.time()
         s_out = llm.chat(s_msgs, SamplingParams(temperature=0, max_tokens=512), **kw)
