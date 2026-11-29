@@ -1,0 +1,29 @@
+﻿item,sign,code_alt,decision,code_final,status,note
+MOVI1540|s4,P.124b,,other,P.124b,ok,
+MOVI1548|s7,P.131a,,,,skip,"đây là biển cấm dừng, cấm đậu cho xe bus và cấm dừng cho tất cả"
+MOVI1548|s8,P.131a,,,,skip,cùng trường hợp
+MOVI1555|s3,P.106a,,not_sign,,ok,đây là biển cấm xe bus nhé P.107a
+MOVI1555|s4,P.106a,,,,skip,
+MOVI1555|s5,P.106a,,,,skip,"cái này biển khác mà, đâu có liên quan gì biển cấm xe"
+MOVI1556|s4,P.106a,,other,P.104,ok,
+MOVI1556|s6,P.106a,,other,P.104,ok,
+MOVI1557|s1,P.123a,,,,,
+MOVI1557|s2,P.123a,,,,,
+MOVI1566|s4,P.130,,,,,
+MOVI1568|s5,P.131a,,,,,
+MOVI1568|s6,P.131a,,,,,
+MOVI1569|s3,P.131a,,,,,
+MOVI1572|s8,P.131a,,,,,
+MOVI1573|s12,P.131a,,,,,
+MOVI1576|s7,P.123a,,,,,
+MOVI1576|s8,P.131a,,,,,
+MOVI1578|s3,P.124a,,,,,
+MOVI1580|s3,P.130,,,,,
+MOVI1580|s4,P.130,,,,,
+MOVI1580|s5,P.130,,,,,
+MOVI1581|s1,P.130,,,,,
+MOVI1587|s1,P.131a,,,,,
+MOVI1591|s1,P.103a,,,,,
+MOVI1592|s1,P.131a,,,,,
+MOVI1592|s2,P.130,,,,,
+MOVI1592|s3,P.123a,,,,,
