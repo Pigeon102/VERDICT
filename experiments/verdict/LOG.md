@@ -247,3 +247,5 @@ Mỗi dòng ghi một việc đã làm thật: ngày, id việc trong [PLAN.md](
   - `hub_serial2_rb2_s1` (chữ đủ thông tin): val AUROC 0,778, IoU 0,497; test AUROC 0,784, IoU 0,459, sớm 0,089.
   - `hub_text_rb2_s2`: val 0,784 / 0,505; test 0,794 / 0,459.
   - Hai run trùng IoU test 0,4589 → **đã kiểm**: xác suất thô khác, ngưỡng khác (0,755 / 0,881), 40/145 vùng khác nhau → trùng do ngẫu nhiên trên 55 vùng được chấm, không phải lỗi đọc file.
+- **[C3 v3b, val]** Nút giao AUROC 0,733, NLL 0,582; Zone IoU 0,505. Kênh latent đã được dùng (cổng ≠ 0) nhưng chưa hơn kênh văn bản trên val (0,78–0,92; val không đáng tin để xếp hạng).
+  - Đã xếp đầu GPU0: v3b infer test + token rỗng + xáo đặc trưng; v3b seed 1, 2 (train → val → test). `hub_v3bd_rb2` (có chưng cất) vẫn ở GPU1.
