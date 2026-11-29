@@ -1,0 +1,47 @@
+{
+ "p7_motorbike": {
+  "gold_total": 207,
+  "pred_total": 113,
+  "count_recall": 0.546,
+  "count_precision": 1.0,
+  "mae": 2.35
+ },
+ "p7_car": {
+  "gold_total": 156,
+  "pred_total": 152,
+  "count_recall": 0.878,
+  "count_precision": 0.901,
+  "mae": 0.85
+ },
+ "p0_crosswalk": {
+  "tp": 18,
+  "fp": 2,
+  "fn": 0,
+  "tn": 20,
+  "precision": 0.9,
+  "recall": 1.0
+ },
+ "p0_cross_street": {
+  "tp": 1,
+  "fp": 1,
+  "fn": 13,
+  "tn": 25,
+  "precision": 0.5,
+  "recall": 0.071
+ },
+ "p0_side_open_any_vs_junction": {
+  "tp": 6,
+  "fp": 7,
+  "fn": 8,
+  "precision": 0.462,
+  "recall": 0.429
+ },
+ "p0_p4_candidate_vs_junction": {
+  "tp": 14,
+  "fp": 11,
+  "fn": 0,
+  "precision": 0.56,
+  "recall": 1.0
+ },
+ "note": "sample stratified 50/50 on P0's crosswalk flag, so P0 precision / recall are on the stratified sample, not the population; counts by one annotator (the agent), clearly visible vehicles only"
+}

@@ -448,3 +448,43 @@ Mỗi dòng ghi một việc đã làm thật: ngày, id việc trong [PLAN.md](
   - → Nối làm tăng precision nhưng giảm recall: điểm đi ngang sau khi nối trượt khỏi cổng ±5 s, và mốc trùng vốn đang "bù" cho nhau. Ngay cả nối đúng tuyệt đối cũng không giúp Zone IoU.
   - Nhãn "cùng một biển" lấy theo biển vàng gần nhất, nên có thể gộp hai biển khác nhau trên cùng cột (P.130 / P.131a chung họ).
   - **Quyết định: không làm (B)** (câu hỏi VLM mới), vì trả lời đúng câu này không cải thiện metric cuối. Latent v4 dừng ở đây; kết luận C4 không đổi.
+
+## 29/11 (tiếp): so sánh với paper khác: chỉ khi chạy được baseline của chính họ
+
+- **Người dùng:** so sánh với paper khác phải dùng chính baseline của họ chạy thử trên bài này; không chạy được thì không đưa vào.
+- **Kiểm tra:**
+  - **MapDR / RuleVLM** (ModelScope MIV-XJTU/RuleVLM, CC BY-NC-SA 4.0): có adapter + `evaluate.py`. Nhưng đầu vào bắt buộc gồm:
+    - ảnh biển đã cắt;
+    - ảnh nhìn trước có **đường tâm làn chiếu từ HD map** (cần bản đồ vector + hiệu chỉnh camera);
+    - token đường tâm làn qua MEE.
+
+    Prompt tiếng Trung, đầu ra theo lược đồ luật làn của MapDR, không có phạm vi. Dữ liệu dashcam không có HD map → không chạy được nguyên bản. VLE-MEE không có trọng số công khai.
+  - **DriveReg** (arXiv 2410.04759): repo `Vickycth/driving-with-regulation` chỉ có README rỗng → không có code.
+  - → **Không có hàng "paper khác" nào trong bảng.**
+- **Hai bản cài theo ý tưởng** đổi thành ablation của chính hệ (không gắn tên paper):
+  - `make_extent_ablation.py` (độ dài hằng số, trước gọi là "kiểu MapDR") → `EXTENT_ABLATION.md`, run `const_extent_test`;
+  - `run_llm_end_ablation.py` (VLM tự quyết điểm kết thúc theo luật truy xuất, không ASP; trước gọi là "kiểu DriveReg") → run `llm_end_q4b_test`.
+  - T10 = ablation "điểm kết thúc được quyết định thế nào".
+- **Khác:** VLM + perception với 9B 0,449, 27B 0,424 (4B 0,449); chưa áp ngưỡng / chấm Gemma, Idefics (đang chạy).
+
+## 29/11 (tối): 5 model, ablation điểm kết thúc, đẩy kết quả
+
+- **Model mới:** Qwen3.5-9B + perception, Qwen3.8-27B + perception (`--max_num_seqs 8`); Gemma-4-E4B (google/gemma-4-E4B-it, Apache-2.0) VLM đơn × 2 + perception; Idefics3-8B (HuggingFaceM4/Idefics3-8B-Llama3, Apache-2.0, `--max_model_len 8192`, ảnh không cắt `longest_edge 364`) VLM đơn × 2 + perception. Ngưỡng nút giao khớp tỉ lệ nền của train.
+- **T9** (thí nghiệm 2 theo model), Zone IoU VLM đơn có ontology → + perception:
+
+  | Model | VLM đơn | + perception | Δ |
+  | --- | --- | --- | --- |
+  | Qwen 4B | 0,059 | 0,449 | +0,390 |
+  | Qwen 9B | 0,074 | 0,449 | +0,376 |
+  | Qwen 27B | 0,093 | 0,424 | +0,331 |
+  | Gemma-4-E4B | 0,000 | 0,498 | +0,498 |
+  | Idefics3-8B | 0,000 | 0,015 | +0,015 (không có ý nghĩa) |
+
+- **[parser]** Idefics3 trả lời bằng dict kiểu Python → thêm phương án dự phòng `ast.literal_eval` (+ `null` / `true` / `false`) vào `vlm_window.parse_json`, áp cho mọi model (test mới). Kiểm bằng `replay_vlm_window.py --check`: 10 run VLM đơn dựng lại **giống hệt**. Chỉ run Idefics3 + perception đổi: đọc được 1 → 86 / 145, nhưng 82 / 86 nói "không áp" → IoU 0,015. Bản cũ lưu ở `preds_before_literal_parser.json`.
+- **T10, ablation điểm kết thúc** (cùng perception, cùng câu trả lời VLM):
+  - VLM tự quyết theo luật truy xuất từ ontology: **0,018** (chọn "open" 81 / 94 lần, lý do sai luật như "chưa gặp DP.135");
+  - độ dài hằng số: 0,412 (trong ±3 s 0,114, sớm 0,386);
+  - luật cứng không ASP: 0,465;
+  - VERDICT: 0,449 (trong ±3 s 0,535, sớm 0,023).
+- **So sánh với paper khác: không đưa vào** (không chạy được baseline của họ: RuleVLM cần HD map, DriveReg không có code). `RESULTS.md` §1b.
+- **Đẩy kết quả:** `export_runs.py` → `experiments/verdict/runs/` (mọi run: dự đoán, metric, cấu hình, câu trả lời thô).

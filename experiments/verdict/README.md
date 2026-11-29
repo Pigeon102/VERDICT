@@ -7,7 +7,7 @@ Cập nhật 29/11/2026. Thư mục này chứa toàn bộ thực nghiệm của
 | Thứ tự | File | Để làm gì |
 | --- | --- | --- |
 | 1 | `RESULTS.md` | **Bản tổng hợp để viết paper**: bảng chính, claim nào đứng / không đứng, latent, ablation, chất lượng perception, hạn chế |
-| 2 | `RESULTS_TABLES.md` | Bảng đầy đủ T1–T8 (có CI, có tên run) |
+| 2 | `RESULTS_TABLES.md` | Bảng đầy đủ T1–T10 (có CI, có tên run) |
 | 3 | `METRICS.md` | Định nghĩa metric, vì sao dùng, kiểm định ra sao (viết phần Evaluation) |
 | 4 | `DESIGN.md` | Dữ liệu, các bộ perception, cách VLM nhận thông tin (viết phần Method) |
 | 5 | `REASONING.md` | ASP: phép toán, tính đúng, những gì được đảm bảo (viết phần Method / reasoning) |
@@ -25,12 +25,13 @@ Cập nhật 29/11/2026. Thư mục này chứa toàn bộ thực nghiệm của
 | Dataset | 61 clip streetview (3 chuỗi, khoảng 183 phút), chia liền mạch train / val / test (52 / 23 / 55 vùng); 24 clip RoadBuddy chỉ để train; quan hệ vàng 45 chồng lấp / 14 bổ sung / 0 bác bỏ | `DESIGN.md` §1, `PLAN.md` §2, `../../configs/datasets/streetview_splits.yaml` |
 | Ontology | 60 mục (53 mã chính, 7 biển phụ), loại phạm vi, sự kiện kết thúc, quan hệ; kiểm chứng | `../../ontology/`, `ONTOLOGY_CHECK.md` |
 | Method | perception P0–P7 → kênh văn bản (form biển, form nút giao) → ASP (`../../asp/zone.lp`, `relations.lp`) | `DESIGN.md` §2–3, `REASONING.md` |
-| Thí nghiệm 1: VLM đơn, có / không ontology (4B, 9B, 27B) | T1, T6 | `RESULTS_TABLES.md` |
-| Thí nghiệm 2: có / không perception (4B) | T1 so với T2; T6 dòng "perception giúp VLM 4B" | `RESULTS_TABLES.md` |
+| Thí nghiệm 1: VLM đơn, có / không ontology (Qwen3.5-4B, 9B, Qwen3.8-27B, Gemma-4-E4B, Idefics3-8B) | T1, T6 | `RESULTS_TABLES.md` |
+| Thí nghiệm 2: có / không perception (5 model) | **T9** (theo model, so cặp có CI); T6 | `RESULTS_TABLES.md` |
 | Thí nghiệm 3: latent so với văn bản | T2, T2b, T5; latent theo từng bộ; v4 | `RESULTS_TABLES.md`, `RESULTS.md` §3 |
-| Ablation | perception (thêm / bớt từng bộ), ASP / pass point / abstain (T3), độ nhạy cổng ghép (T4), biên 1 s (T7) | `ABLATION_PERCEPTION.md`, `RESULTS_TABLES.md` |
+| Ablation | perception (thêm / bớt từng bộ); ASP / pass point / abstain (T3); **điểm kết thúc được quyết định thế nào (T10)**; độ nhạy cổng ghép (T4); biên 1 s (T7) | `ABLATION_PERCEPTION.md`, `RESULTS_TABLES.md`, `EXTENT_ABLATION.md` |
 | Từng bước suy luận | quan hệ, biển phụ đầu–cuối, AURC (T8) | `RESULTS_TABLES.md` |
 | Chi phí và hallucination | | `COST_HALLUCINATION.md` |
+| So sánh với paper khác | Không có (không chạy được baseline của họ); lý do ghi ở `RESULTS.md` §1b, viết trong Related work | `RESULTS.md` §1b |
 | Limitations | | `RESULTS.md` §5, `AUDIT.md` |
 
 ## 3. Kết quả chính trong một đoạn
@@ -49,6 +50,8 @@ VLM 4B + perception nhỏ (khoảng 0,27 B tham số) + ASP:
 
 Các kết quả khác:
 
+- **Nhiều model (T9):** có perception, Qwen 9B 0,449, 27B 0,424, Gemma-4-E4B 0,498 (VLM đơn của chúng 0,000–0,093). Model lớn hơn không giúp. Idefics3-8B không làm được kể cả khi có perception (0,015).
+- **Suy luận phạm vi (T10):** để chính VLM tự quyết điểm kết thúc theo luật truy xuất từ ontology chỉ đạt 0,018; bỏ suy luận phạm vi (độ dài hằng số) đạt IoU 0,412 nhưng chỉ 11 % kết thúc đúng ±3 s (VERDICT 54 %).
 - **So với Perception + luật** (không VLM): VLM không làm tăng IoU. VLM đóng góp ở "áp hay không" và giảm kết thúc sớm.
 - **Latent:** không phiên bản nào hơn kênh văn bản cùng lượng thông tin. Phiên bản có bước quan hệ chung (v4) chỉ giúp câu "hai mốc có phải cùng một biển", và câu đó không cải thiện metric cuối.
 - **Ontology + ASP:** kiểm chứng đạt mọi bước tự động. Trên dữ liệu này ASP không làm tăng IoU (0 ca bác bỏ).
@@ -64,9 +67,13 @@ Chạy từ thư mục gốc repo, với `PYTHONPATH=src` (Windows: `PYTHONPATH=
 | `COST_HALLUCINATION.md` | `python experiments/verdict/make_cost_table.py` | `results/verdict/perception/timing.json`, `server_logs/` |
 | `ONTOLOGY_CHECK.md` | `python scripts/ontology_check.py --n 5000 --mutation` | clingo |
 | Latent v4 | `python experiments/verdict/latent_v4.py r1_all` / `merge_eval` | `results/verdict/hub/` |
+| `EXTENT_ABLATION.md` | `python experiments/verdict/make_extent_ablation.py` | `abl_full_test` |
+| Ablation VLM tự quyết điểm kết thúc | `python experiments/verdict/run_llm_end_ablation.py --run llm_end_q4b_test` | GPU |
+| Dựng lại dự đoán VLM đơn từ câu trả lời thô | `python experiments/verdict/replay_vlm_window.py --run <run> --check` | `raw.jsonl` |
+| Xuất kết quả các run vào git | `python experiments/verdict/export_runs.py` | `results/verdict/` |
 | Test ASP + ontology | `python -m pytest tests/test_asp_zone.py tests/test_ontology_check.py` | clingo |
 
-- **Kết quả đã lưu:** `results/verdict/` không đưa lên git vì nặng. Mỗi run có `preds.json`, `raw_*.jsonl`, `config.json` (kèm commit), `thr.json`. Bản đầy đủ nằm trên server (`~/projects/verdict/results/verdict/`); nhờ Nhựt chép nếu cần.
+- **Kết quả đã lưu:** `experiments/verdict/runs/<run>/` (có trên git, khoảng 9 MB) chứa cho mỗi run `preds.json`, metric, `config.json` (kèm commit), `thr.json`, `cost.json`, câu trả lời thô `raw*.jsonl`, `packets.json`. Đủ để chấm lại mọi bảng mà không cần server: chép `experiments/verdict/runs/*` vào `results/verdict/`, rồi chạy các lệnh trên. Ảnh, trọng số và cache chỉ có trên server.
 - **Chạy lại một run** (GPU, vLLM): xem lệnh trong `config.json` của run đó, hoặc trong `LOG.md`.
 
 ## 5. Việc cần Nhân

@@ -1,0 +1,16 @@
+{
+ "cmd": "train",
+ "channel": "text",
+ "hub": "encoder",
+ "run": "hub_text_rb",
+ "seed": 0,
+ "epochs": 6,
+ "stage1_epochs": 3,
+ "accum": 8,
+ "with_rb": true,
+ "commit": "89742ee",
+ "model": "Qwen/Qwen3.5-4B",
+ "infer_split": "val",
+ "thr": 0.15,
+ "feat": "normal"
+}

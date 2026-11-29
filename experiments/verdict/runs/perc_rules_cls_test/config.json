@@ -1,0 +1,15 @@
+{
+ "vlm": "none",
+ "split": "test",
+ "run": "perc_rules_cls_test",
+ "codes": "results/verdict/perception/event_codes.json",
+ "max_model_len": 32768,
+ "thinking": false,
+ "commit": "2e1355a",
+ "pass_offset": 36,
+ "loose": {
+  "xwalk": 0.02,
+  "open": 0.5,
+  "merge_s": 3.0
+ }
+}

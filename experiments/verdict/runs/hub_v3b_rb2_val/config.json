@@ -1,0 +1,22 @@
+{
+ "cmd": "train",
+ "channel": "latent3",
+ "hub": "encoder",
+ "run": "hub_v3b_rb2",
+ "seed": 0,
+ "epochs": 6,
+ "stage1_epochs": 3,
+ "accum": 8,
+ "with_rb": true,
+ "distill_from": null,
+ "distill_w": 1.0,
+ "feat_drop": 0.3,
+ "img_drop": 0.3,
+ "gate_lr": 0.01,
+ "adapter_lr": 0.001,
+ "commit": "a873ca0",
+ "model": "Qwen/Qwen3.5-4B",
+ "infer_split": "val",
+ "thr": 0.15,
+ "feat": "normal"
+}

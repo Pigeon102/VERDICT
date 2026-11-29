@@ -1,0 +1,29 @@
+{
+ "clip": "MOVI1580",
+ "n_frames_measured": 200,
+ "test_frames": 85582,
+ "gpu": "NVIDIA GeForce RTX 5090",
+ "P1": {
+  "s_per_frame": 0.0107,
+  "stride": 2,
+  "test_seconds": 458.2
+ },
+ "P7": {
+  "s_per_frame": 0.0202,
+  "stride": 2,
+  "test_seconds": 864.2
+ },
+ "P2": {
+  "s_per_crop": 0.0036
+ },
+ "P5": {
+  "s_per_crop": 0.0038
+ },
+ "P0": {
+  "s_per_frame": 0.0257,
+  "stride": 10,
+  "test_seconds": 219.7
+ },
+ "total_perception_test_seconds": 1542.1,
+ "total_without_P7": 677.9
+}

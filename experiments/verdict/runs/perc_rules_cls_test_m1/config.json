@@ -1,0 +1,25 @@
+{
+ "vlm": "none",
+ "split": "test",
+ "run": "perc_rules_cls_test_m1",
+ "codes": "results/verdict/perception/event_codes.json",
+ "max_model_len": 32768,
+ "thinking": false,
+ "junction_thr": 0.5,
+ "reuse_raw": false,
+ "code_source": "p2",
+ "pass_offset": 36,
+ "start_at_first": false,
+ "junction_source": "seg",
+ "no_cues": false,
+ "plates": null,
+ "traffic": false,
+ "end_margin": 1.0,
+ "commit": "e5249a3",
+ "loose": {
+  "xwalk": 0.02,
+  "open": 0.5,
+  "merge_s": 3.0
+ },
+ "protocol": "v2"
+}

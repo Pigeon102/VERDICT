@@ -1,0 +1,35 @@
+{
+ "coco_yolo11m": {
+  "motorbike": {
+   "gold": 207,
+   "pred": 145,
+   "count_recall": 0.686,
+   "count_precision": 0.979,
+   "mae": 1.7
+  },
+  "car": {
+   "gold": 156,
+   "pred": 180,
+   "count_recall": 0.936,
+   "count_precision": 0.811,
+   "mae": 1.1
+  }
+ },
+ "ft_vn": {
+  "motorbike": {
+   "gold": 207,
+   "pred": 12,
+   "count_recall": 0.058,
+   "count_precision": 1.0,
+   "mae": 4.88
+  },
+  "car": {
+   "gold": 156,
+   "pred": 117,
+   "count_recall": 0.692,
+   "count_precision": 0.923,
+   "mae": 1.43
+  }
+ },
+ "note": "same 960x540 sample images, conf 0.25, imgsz 960 for both; counts by one annotator (agent)"
+}

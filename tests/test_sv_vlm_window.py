@@ -52,3 +52,13 @@ def test_ontology_variant_through_asp():
     # the VLM skipped the earlier intersection at t=12: ASP rejects its choice
     assert p["P.131a"]["zone"] is None and p["P.131a"]["abstain"] == ["earlier_valid_event_skipped"]
     assert p["P.102"]["zone"] is None and p["P.102"]["end_type"] == "road_entry"
+
+
+def test_parse_json_python_literal_fallback():
+    """Idefics3 answers in Python dict syntax (29/11); JSON answers are read as before."""
+    from verdict.sv import vlm_window as W
+    assert W.parse_json('{"code": "P.130", "x": null}') == {"code": "P.130", "x": None}
+    assert W.parse_json(" {'code': 'P.131a', 'speed_kmh': None, 'evidence': ['S1']}.") == \
+        {"code": "P.131a", "speed_kmh": None, "evidence": ["S1"]}
+    assert W.parse_json("{'a': null, 'b': 'nullable', 'c': true}") == {"a": None, "b": "nullable", "c": True}
+    assert W.parse_json(" no.") is None

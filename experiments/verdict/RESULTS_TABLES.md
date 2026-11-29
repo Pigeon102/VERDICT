@@ -10,6 +10,10 @@
 | Qwen3.5-9B | có | 0.291 | 0.074 [0.021, 0.122] | 0.091 | 0.971 (0.40) | vlm_alone_onto_q9b_test |
 | Qwen3.8-27B (NVFP4) | không | 0.291 | 0.032 [0.009, 0.070] | 0.018 | 0.765 (0.34) | vlm_alone_noonto_q27b_test |
 | Qwen3.8-27B (NVFP4) | có | 0.218 | 0.093 [0.036, 0.157] | 0.127 | 0.885 (0.29) | vlm_alone_onto_q27b_test |
+| Gemma-4-E4B | không | 0.073 | 0.000 [0.000, 0.000] | 0.000 | 0.400 (0.07) | vlm_alone_noonto_gemma4e4b_test |
+| Gemma-4-E4B | có | 0.073 | 0.000 [0.000, 0.001] | 0.000 | 0.686 (0.15) | vlm_alone_onto_gemma4e4b_test |
+| Idefics3-8B | không | 0.255 | 0.000 [0.000, 0.000] | 0.000 | 0.500 (0.35) | vlm_alone_noonto_idefics3_test |
+| Idefics3-8B | có | 0.036 | 0.000 [0.000, 0.000] | 0.000 | 0.500 (0.04) | vlm_alone_onto_idefics3_test |
 
 ## T2. So sánh chính (test; ngưỡng P(nút giao) khớp tỉ lệ nền của train, không dùng nhãn)
 
@@ -58,6 +62,25 @@
 | VLM thêm gì so với perception + luật | vlm_perc_text_q4b_test_v3 | perc_rules_cls_test | -0.066 [-0.183, +0.073] p=0.322 | -0.263 [-0.438, -0.130] p=0.0 | +0.188 [+0.059, +0.308] p=0.005 |
 
 "Áp cho đường mình" ở T6: tỉ lệ biển vàng (có nhãn yes / no) được trả lời đúng; không trả lời = sai (khác BA ở T1 / T2, vốn chỉ tính trên biển đã trả lời).
+
+## T9. Thí nghiệm 2 theo model: VLM đơn (có ontology) so với VLM + perception (test, zero-shot)
+
+| Model | VLM đơn: Zone IoU | VLM + perception: Zone IoU [CI] | Δ [CI95] p | Kết thúc sớm | Áp cho đường mình BA | AUROC nút giao | Run |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Qwen3.5-4B | 0.059 | 0.449 [0.349, 0.556] | +0.390 [+0.303, +0.492] p=0.0 | 0.023 | 0.942 | 0.833 | vlm_perc_text_q4b_test_v3 |
+| Qwen3.5-9B | 0.074 | 0.449 [0.327, 0.569] | +0.376 [+0.258, +0.504] p=0.0 | 0.067 | 0.963 | 0.798 | vlm_perc_text_q9b_test |
+| Qwen3.8-27B (NVFP4) | 0.093 | 0.424 [0.298, 0.543] | +0.331 [+0.208, +0.435] p=0.0 | 0.067 | 0.979 | 0.775 | vlm_perc_text_q27b_test |
+| Gemma-4-E4B | 0.000 | 0.498 [0.404, 0.599] | +0.498 [+0.404, +0.598] p=0.0 | 0.089 | 0.752 | 0.802 | vlm_perc_text_gemma4e4b_test |
+| Idefics3-8B | 0.000 | 0.015 [0.000, 0.053] | +0.015 [+0.000, +0.053] p=0.71 | 1.000 | 0.524 | 0.707 | vlm_perc_text_idefics3_test |
+
+## T10. Ablation: điểm kết thúc được quyết định thế nào (test; cùng perception, cùng câu trả lời VLM)
+
+| Cách quyết điểm kết thúc | Zone IoU đầu–cuối [CI] | Trong ±3 s | Kết thúc sớm | Vùng sai | Áp BA | Δ IoU so với VERDICT | Run |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Không suy luận phạm vi: độ dài hằng số W = trung vị train (17,9 s) | 0.412 [0.320, 0.494] | 0.114 | 0.386 | 1/25 | 0.942 | -0.036 [-0.152, +0.061] p=0.494 | const_extent_test |
+| VLM tự quyết điểm kết thúc theo luật truy xuất từ ontology (không ASP) | 0.018 [0.010, 0.031] | 0.000 | 0.023 | 1/25 | 0.942 | -0.430 [-0.532, -0.333] p=0.0 | llm_end_q4b_test |
+| Không ASP: nút giao xác nhận đầu tiên, không kiểm nhất quán (T3) | 0.465 [0.366, 0.569] | 0.545 | 0.023 | 1/25 | 0.942 | +0.017 [-0.001, +0.058] p=0.666 | (T3, no_asp) |
+| VERDICT: ASP chọn sự kiện kết thúc hợp lệ sớm nhất, có kiểm và abstain | 0.449 [0.349, 0.556] | 0.535 | 0.023 | 1/25 | 0.942 | – | vlm_perc_text_q4b_test_v3 |
 
 ## T8. Metric từng bước còn lại của METRICS.md (test)
 

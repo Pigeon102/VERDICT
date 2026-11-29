@@ -1,0 +1,2246 @@
+{
+"signs": [
+{
+"sign": {
+"id": "S1",
+"perception_code": "P.131a",
+"perception_confidence": 0.83,
+"t_pass": 1291.6
+}
+},
+{
+"sign": {
+"id": "S2",
+"perception_code": "P.102",
+"perception_confidence": 0.91,
+"t_pass": 1293.9
+}
+},
+{
+"sign": {
+"id": "S3",
+"perception_code": "P.131a",
+"perception_confidence": 0.48,
+"t_pass": 1303.9
+}
+},
+{
+"sign": {
+"id": "S4",
+"perception_code": "P.131a",
+"perception_confidence": 0.81,
+"t_pass": 1302.4
+}
+},
+{
+"sign": {
+"id": "S5",
+"perception_code": "P.102",
+"perception_confidence": 0.91,
+"t_pass": 1308.7
+}
+},
+{
+"sign": {
+"id": "S6",
+"perception_code": "P.131a",
+"perception_confidence": 0.68,
+"t_pass": 1310.2
+}
+},
+{
+"sign": {
+"id": "S7",
+"perception_code": "P.131a",
+"perception_confidence": 0.8,
+"t_pass": 1318.4
+}
+},
+{
+"sign": {
+"id": "S8",
+"perception_code": "P.131a",
+"perception_confidence": 0.63,
+"t_pass": 1328.6
+}
+},
+{
+"sign": {
+"id": "S9",
+"perception_code": "P.102",
+"perception_confidence": 0.9,
+"t_pass": 1326.0
+}
+},
+{
+"sign": {
+"id": "S10",
+"perception_code": "P.130",
+"perception_confidence": 0.9,
+"t_pass": 1344.8
+}
+},
+{
+"sign": {
+"id": "S11",
+"perception_code": "P.131a",
+"perception_confidence": 0.87,
+"t_pass": 1344.9
+}
+},
+{
+"sign": {
+"id": "S12",
+"perception_code": "P.131a",
+"perception_confidence": 0.84,
+"t_pass": 1392.9
+}
+},
+{
+"sign": {
+"id": "S13",
+"perception_code": "P.130",
+"perception_confidence": 0.89,
+"t_pass": 1391.0
+}
+},
+{
+"sign": {
+"id": "S14",
+"perception_code": "P.130",
+"perception_confidence": 0.31,
+"t_pass": 1402.1
+}
+},
+{
+"sign": {
+"id": "S15",
+"perception_code": "P.102",
+"perception_confidence": 0.91,
+"t_pass": 1392.7
+}
+},
+{
+"sign": {
+"id": "S16",
+"perception_code": "P.130",
+"perception_confidence": 0.44,
+"t_pass": 1547.3
+}
+},
+{
+"sign": {
+"id": "S17",
+"perception_code": "P.130",
+"perception_confidence": 0.91,
+"t_pass": 1547.3
+}
+},
+{
+"sign": {
+"id": "S18",
+"perception_code": "P.130",
+"perception_confidence": 0.85,
+"t_pass": 1547.4
+}
+},
+{
+"sign": {
+"id": "S19",
+"perception_code": "P.102",
+"perception_confidence": 0.93,
+"t_pass": 1563.4
+}
+},
+{
+"sign": {
+"id": "S20",
+"perception_code": "P.131a",
+"perception_confidence": 0.9,
+"t_pass": 1566.3
+}
+},
+{
+"sign": {
+"id": "S21",
+"perception_code": "P.102",
+"perception_confidence": 0.91,
+"t_pass": 1582.5
+}
+},
+{
+"sign": {
+"id": "S22",
+"perception_code": "P.102",
+"perception_confidence": 0.25,
+"t_pass": 1596.3
+}
+},
+{
+"sign": {
+"id": "S23",
+"perception_code": "P.131a",
+"perception_confidence": 0.89,
+"t_pass": 1595.0
+}
+},
+{
+"sign": {
+"id": "S24",
+"perception_code": "P.102",
+"perception_confidence": 0.89,
+"t_pass": 1595.5
+}
+},
+{
+"sign": {
+"id": "S25",
+"perception_code": "P.127",
+"perception_confidence": 0.37,
+"t_pass": 1611.3
+}
+},
+{
+"sign": {
+"id": "S26",
+"perception_code": "P.130",
+"perception_confidence": 0.52,
+"t_pass": 1617.1
+}
+},
+{
+"sign": {
+"id": "S27",
+"perception_code": "P.130",
+"perception_confidence": 0.88,
+"t_pass": 1610.6
+}
+},
+{
+"sign": {
+"id": "S28",
+"perception_code": "P.131a",
+"perception_confidence": 0.27,
+"t_pass": 1620.7
+}
+},
+{
+"sign": {
+"id": "S29",
+"perception_code": "P.102",
+"perception_confidence": 0.9,
+"t_pass": 1618.3
+}
+},
+{
+"sign": {
+"id": "S30",
+"perception_code": "P.130",
+"perception_confidence": 0.59,
+"t_pass": 1623.7
+}
+},
+{
+"sign": {
+"id": "S31",
+"perception_code": "P.130",
+"perception_confidence": 0.9,
+"t_pass": 1621.5
+}
+},
+{
+"sign": {
+"id": "S32",
+"perception_code": "P.102",
+"perception_confidence": 0.91,
+"t_pass": 1656.5
+}
+},
+{
+"sign": {
+"id": "S33",
+"perception_code": "P.102",
+"perception_confidence": 0.92,
+"t_pass": 1701.7
+}
+},
+{
+"sign": {
+"id": "S34",
+"perception_code": "P.130",
+"perception_confidence": 0.85,
+"t_pass": 1729.0
+}
+},
+{
+"sign": {
+"id": "S35",
+"perception_code": "P.102",
+"perception_confidence": 0.9,
+"t_pass": 1730.1
+}
+},
+{
+"sign": {
+"id": "S36",
+"perception_code": "P.131a",
+"perception_confidence": 0.52,
+"t_pass": 1982.2
+}
+},
+{
+"sign": {
+"id": "S37",
+"perception_code": "P.130",
+"perception_confidence": 0.43,
+"t_pass": 1988.0
+}
+},
+{
+"sign": {
+"id": "S38",
+"perception_code": "P.130",
+"perception_confidence": 0.9,
+"t_pass": 1988.2
+}
+},
+{
+"sign": {
+"id": "S39",
+"perception_code": "P.131a",
+"perception_confidence": 0.41,
+"t_pass": 2004.1
+}
+},
+{
+"sign": {
+"id": "S40",
+"perception_code": "P.130",
+"perception_confidence": 0.88,
+"t_pass": 2003.6
+}
+},
+{
+"sign": {
+"id": "S41",
+"perception_code": "P.130",
+"perception_confidence": 0.9,
+"t_pass": 2052.6
+}
+},
+{
+"sign": {
+"id": "S42",
+"perception_code": "P.130",
+"perception_confidence": 0.9,
+"t_pass": 2063.5
+}
+},
+{
+"sign": {
+"id": "S43",
+"perception_code": "P.130",
+"perception_confidence": 0.89,
+"t_pass": 2076.4
+}
+},
+{
+"sign": {
+"id": "S44",
+"perception_code": "P.130",
+"perception_confidence": 0.9,
+"t_pass": 2082.5
+}
+},
+{
+"sign": {
+"id": "S45",
+"perception_code": "P.127",
+"perception_confidence": 0.88,
+"t_pass": 2090.6
+}
+},
+{
+"sign": {
+"id": "S46",
+"perception_code": "P.130",
+"perception_confidence": 0.88,
+"t_pass": 2095.7
+}
+},
+{
+"sign": {
+"id": "S47",
+"perception_code": "P.130",
+"perception_confidence": 0.44,
+"t_pass": 2102.0
+}
+},
+{
+"sign": {
+"id": "S48",
+"perception_code": "P.127",
+"perception_confidence": 0.73,
+"t_pass": 2144.1
+}
+},
+{
+"sign": {
+"id": "S49",
+"perception_code": "P.130",
+"perception_confidence": 0.83,
+"t_pass": 2146.8
+}
+},
+{
+"sign": {
+"id": "S50",
+"perception_code": "P.130",
+"perception_confidence": 0.91,
+"t_pass": 2167.4
+}
+},
+{
+"sign": {
+"id": "S51",
+"perception_code": "P.130",
+"perception_confidence": 0.8,
+"t_pass": 2169.3
+}
+},
+{
+"sign": {
+"id": "S52",
+"perception_code": "P.130",
+"perception_confidence": 0.89,
+"t_pass": 2343.7
+}
+},
+{
+"sign": {
+"id": "S53",
+"perception_code": "P.127",
+"perception_confidence": 0.36,
+"t_pass": 2376.7
+}
+},
+{
+"sign": {
+"id": "S54",
+"perception_code": "P.127",
+"perception_confidence": 0.51,
+"t_pass": 2386.7
+}
+},
+{
+"sign": {
+"id": "S55",
+"perception_code": "P.127",
+"perception_confidence": 0.37,
+"t_pass": 2394.1
+}
+},
+{
+"sign": {
+"id": "S56",
+"perception_code": "P.130",
+"perception_confidence": 0.55,
+"t_pass": 2396.4
+}
+},
+{
+"sign": {
+"id": "S57",
+"perception_code": "P.102",
+"perception_confidence": 0.32,
+"t_pass": 2700.6
+}
+},
+{
+"sign": {
+"id": "S58",
+"perception_code": "P.102",
+"perception_confidence": 0.26,
+"t_pass": 2705.3
+}
+},
+{
+"sign": {
+"id": "S59",
+"perception_code": "P.102",
+"perception_confidence": 0.61,
+"t_pass": 2704.4
+}
+}
+],
+"junction_candidates": [
+{
+"clip": "MOVI1572",
+"chain": "chain3",
+"frame": 770,
+"t": 1296.3758222222223,
+"cues": [
+"crosswalk",
+"side_opening"
+],
+"id": "J7"
+},
+{
+"clip": "MOVI1572",
+"chain": "chain3",
+"frame": 920,
+"t": 1302.3944888888889,
+"cues": [
+"side_opening"
+],
+"id": "J8"
+},
+{
+"clip": "MOVI1572",
+"chain": "chain3",
+"frame": 1050,
+"t": 1307.6106666666667,
+"cues": [
+"side_opening"
+],
+"id": "J9"
+},
+{
+"clip": "MOVI1572",
+"chain": "chain3",
+"frame": 1130,
+"t": 1310.8206222222223,
+"cues": [
+"crosswalk"
+],
+"id": "J10"
+},
+{
+"clip": "MOVI1572",
+"chain": "chain3",
+"frame": 1210,
+"t": 1314.0305777777778,
+"cues": [
+"side_opening"
+],
+"id": "J11"
+},
+{
+"clip": "MOVI1572",
+"chain": "chain3",
+"frame": 1310,
+"t": 1318.0430222222221,
+"cues": [
+"side_opening"
+],
+"id": "J12"
+},
+{
+"clip": "MOVI1572",
+"chain": "chain3",
+"frame": 1440,
+"t": 1323.2592,
+"cues": [
+"crosswalk",
+"side_opening"
+],
+"id": "J13"
+},
+{
+"clip": "MOVI1572",
+"chain": "chain3",
+"frame": 1560,
+"t": 1328.0741333333333,
+"cues": [
+"side_opening"
+],
+"id": "J14"
+},
+{
+"clip": "MOVI1572",
+"chain": "chain3",
+"frame": 1650,
+"t": 1331.6853333333333,
+"cues": [
+"side_opening"
+],
+"id": "J15"
+},
+{
+"clip": "MOVI1572",
+"chain": "chain3",
+"frame": 2380,
+"t": 1360.9761777777778,
+"cues": [
+"side_opening"
+],
+"id": "J16"
+},
+{
+"clip": "MOVI1572",
+"chain": "chain3",
+"frame": 2460,
+"t": 1364.1861333333334,
+"cues": [
+"side_opening"
+],
+"id": "J17"
+},
+{
+"clip": "MOVI1572",
+"chain": "chain3",
+"frame": 2690,
+"t": 1373.4147555555555,
+"cues": [
+"side_opening"
+],
+"id": "J18"
+},
+{
+"clip": "MOVI1572",
+"chain": "chain3",
+"frame": 2770,
+"t": 1376.624711111111,
+"cues": [
+"side_opening"
+],
+"id": "J19"
+},
+{
+"clip": "MOVI1572",
+"chain": "chain3",
+"frame": 2880,
+"t": 1381.0384,
+"cues": [
+"side_opening"
+],
+"id": "J20"
+},
+{
+"clip": "MOVI1572",
+"chain": "chain3",
+"frame": 3070,
+"t": 1388.6620444444445,
+"cues": [
+"crosswalk",
+"side_opening"
+],
+"id": "J21"
+},
+{
+"clip": "MOVI1572",
+"chain": "chain3",
+"frame": 3240,
+"t": 1395.4832000000001,
+"cues": [
+"side_opening"
+],
+"id": "J22"
+},
+{
+"clip": "MOVI1572",
+"chain": "chain3",
+"frame": 3420,
+"t": 1402.7056,
+"cues": [
+"crosswalk",
+"side_opening"
+],
+"id": "J23"
+},
+{
+"clip": "MOVI1572",
+"chain": "chain3",
+"frame": 3530,
+"t": 1407.1192888888888,
+"cues": [
+"side_opening"
+],
+"id": "J24"
+},
+{
+"clip": "MOVI1572",
+"chain": "chain3",
+"frame": 4140,
+"t": 1431.5952,
+"cues": [
+"side_opening"
+],
+"id": "J25"
+},
+{
+"clip": "MOVI1573",
+"chain": "chain3",
+"frame": 2600,
+"t": 1550.3635555555554,
+"cues": [
+"side_opening"
+],
+"id": "J27"
+},
+{
+"clip": "MOVI1573",
+"chain": "chain3",
+"frame": 2800,
+"t": 1558.3884444444443,
+"cues": [
+"crosswalk",
+"side_opening"
+],
+"id": "J28"
+},
+{
+"clip": "MOVI1573",
+"chain": "chain3",
+"frame": 2980,
+"t": 1565.6108444444444,
+"cues": [
+"crosswalk",
+"side_opening"
+],
+"id": "J29"
+},
+{
+"clip": "MOVI1573",
+"chain": "chain3",
+"frame": 3450,
+"t": 1584.4693333333332,
+"cues": [
+"crosswalk"
+],
+"id": "J30"
+},
+{
+"clip": "MOVI1573",
+"chain": "chain3",
+"frame": 3670,
+"t": 1593.296711111111,
+"cues": [
+"crosswalk",
+"side_opening"
+],
+"id": "J31"
+},
+{
+"clip": "MOVI1573",
+"chain": "chain3",
+"frame": 3780,
+"t": 1597.7104,
+"cues": [
+"crosswalk"
+],
+"id": "J32"
+},
+{
+"clip": "MOVI1573",
+"chain": "chain3",
+"frame": 3930,
+"t": 1603.7290666666665,
+"cues": [
+"side_opening"
+],
+"id": "J33"
+},
+{
+"clip": "MOVI1573",
+"chain": "chain3",
+"frame": 4250,
+"t": 1616.5688888888888,
+"cues": [
+"side_opening"
+],
+"id": "J34"
+},
+{
+"clip": "MOVI1574",
+"chain": "chain3",
+"frame": 850,
+"t": 1660.6828166519042,
+"cues": [
+"side_opening"
+],
+"id": "J35"
+},
+{
+"clip": "MOVI1574",
+"chain": "chain3",
+"frame": 940,
+"t": 1664.2915854738706,
+"cues": [
+"crosswalk",
+"side_opening"
+],
+"id": "J36"
+},
+{
+"clip": "MOVI1574",
+"chain": "chain3",
+"frame": 1180,
+"t": 1673.914968999114,
+"cues": [
+"side_opening"
+],
+"id": "J37"
+},
+{
+"clip": "MOVI1574",
+"chain": "chain3",
+"frame": 1480,
+"t": 1685.9441984056687,
+"cues": [
+"side_opening"
+],
+"id": "J38"
+},
+{
+"clip": "MOVI1574",
+"chain": "chain3",
+"frame": 1710,
+"t": 1695.1666076173603,
+"cues": [
+"side_opening"
+],
+"id": "J39"
+},
+{
+"clip": "MOVI1574",
+"chain": "chain3",
+"frame": 1790,
+"t": 1698.3744021257748,
+"cues": [
+"side_opening"
+],
+"id": "J40"
+},
+{
+"clip": "MOVI1574",
+"chain": "chain3",
+"frame": 1900,
+"t": 1702.7851195748449,
+"cues": [
+"crosswalk",
+"side_opening"
+],
+"id": "J41"
+},
+{
+"clip": "MOVI1574",
+"chain": "chain3",
+"frame": 2000,
+"t": 1706.794862710363,
+"cues": [
+"side_opening"
+],
+"id": "J42"
+},
+{
+"clip": "MOVI1574",
+"chain": "chain3",
+"frame": 2250,
+"t": 1716.8192205491584,
+"cues": [
+"side_opening"
+],
+"id": "J43"
+},
+{
+"clip": "MOVI1574",
+"chain": "chain3",
+"frame": 2370,
+"t": 1721.6309123117803,
+"cues": [
+"crosswalk",
+"side_opening"
+],
+"id": "J44"
+},
+{
+"clip": "MOVI1574",
+"chain": "chain3",
+"frame": 2460,
+"t": 1725.2396811337467,
+"cues": [
+"side_opening"
+],
+"id": "J45"
+},
+{
+"clip": "MOVI1574",
+"chain": "chain3",
+"frame": 2540,
+"t": 1728.4474756421612,
+"cues": [
+"crosswalk",
+"side_opening"
+],
+"id": "J46"
+},
+{
+"clip": "MOVI1574",
+"chain": "chain3",
+"frame": 2620,
+"t": 1731.6552701505757,
+"cues": [
+"side_opening"
+],
+"id": "J47"
+},
+{
+"clip": "MOVI1574",
+"chain": "chain3",
+"frame": 2740,
+"t": 1736.4669619131973,
+"cues": [
+"side_opening"
+],
+"id": "J48"
+},
+{
+"clip": "MOVI1574",
+"chain": "chain3",
+"frame": 4230,
+"t": 1796.212134632418,
+"cues": [
+"side_opening"
+],
+"id": "J49"
+},
+{
+"clip": "MOVI1575",
+"chain": "chain3",
+"frame": 1030,
+"t": 1848.9989957787157,
+"cues": [
+"crosswalk"
+],
+"id": "J50"
+},
+{
+"clip": "MOVI1575",
+"chain": "chain3",
+"frame": 4400,
+"t": 1984.1883314818926,
+"cues": [
+"crosswalk"
+],
+"id": "J63"
+},
+{
+"clip": "MOVI1576",
+"chain": "chain3",
+"frame": 130,
+"t": 1993.4526660761735,
+"cues": [
+"crosswalk",
+"side_opening"
+],
+"id": "J64"
+},
+{
+"clip": "MOVI1576",
+"chain": "chain3",
+"frame": 260,
+"t": 1998.665332152347,
+"cues": [
+"side_opening"
+],
+"id": "J65"
+},
+{
+"clip": "MOVI1576",
+"chain": "chain3",
+"frame": 360,
+"t": 2002.6750752878652,
+"cues": [
+"side_opening"
+],
+"id": "J66"
+},
+{
+"clip": "MOVI1576",
+"chain": "chain3",
+"frame": 820,
+"t": 2021.1198937112488,
+"cues": [
+"side_opening"
+],
+"id": "J67"
+},
+{
+"clip": "MOVI1576",
+"chain": "chain3",
+"frame": 900,
+"t": 2024.3276882196633,
+"cues": [
+"crosswalk",
+"side_opening"
+],
+"id": "J68"
+},
+{
+"clip": "MOVI1576",
+"chain": "chain3",
+"frame": 1060,
+"t": 2030.7432772364923,
+"cues": [
+"side_opening"
+],
+"id": "J69"
+},
+{
+"clip": "MOVI1576",
+"chain": "chain3",
+"frame": 1340,
+"t": 2041.9705580159432,
+"cues": [
+"side_opening"
+],
+"id": "J70"
+},
+{
+"clip": "MOVI1576",
+"chain": "chain3",
+"frame": 1650,
+"t": 2054.4007617360494,
+"cues": [
+"side_opening"
+],
+"id": "J71"
+},
+{
+"clip": "MOVI1576",
+"chain": "chain3",
+"frame": 1770,
+"t": 2059.212453498671,
+"cues": [
+"side_opening"
+],
+"id": "J72"
+},
+{
+"clip": "MOVI1576",
+"chain": "chain3",
+"frame": 1890,
+"t": 2064.024145261293,
+"cues": [
+"side_opening"
+],
+"id": "J73"
+},
+{
+"clip": "MOVI1576",
+"chain": "chain3",
+"frame": 1970,
+"t": 2067.2319397697074,
+"cues": [
+"side_opening"
+],
+"id": "J74"
+},
+{
+"clip": "MOVI1576",
+"chain": "chain3",
+"frame": 2080,
+"t": 2071.6426572187775,
+"cues": [
+"side_opening"
+],
+"id": "J75"
+},
+{
+"clip": "MOVI1576",
+"chain": "chain3",
+"frame": 2220,
+"t": 2077.256297608503,
+"cues": [
+"crosswalk",
+"side_opening"
+],
+"id": "J76"
+},
+{
+"clip": "MOVI1576",
+"chain": "chain3",
+"frame": 2390,
+"t": 2084.072860938884,
+"cues": [
+"side_opening"
+],
+"id": "J77"
+},
+{
+"clip": "MOVI1576",
+"chain": "chain3",
+"frame": 2560,
+"t": 2090.8894242692645,
+"cues": [
+"side_opening"
+],
+"id": "J78"
+},
+{
+"clip": "MOVI1576",
+"chain": "chain3",
+"frame": 2680,
+"t": 2095.7011160318866,
+"cues": [
+"side_opening"
+],
+"id": "J79"
+},
+{
+"clip": "MOVI1576",
+"chain": "chain3",
+"frame": 2800,
+"t": 2100.5128077945083,
+"cues": [
+"side_opening"
+],
+"id": "J80"
+},
+{
+"clip": "MOVI1576",
+"chain": "chain3",
+"frame": 2880,
+"t": 2103.7206023029225,
+"cues": [
+"side_opening"
+],
+"id": "J81"
+},
+{
+"clip": "MOVI1576",
+"chain": "chain3",
+"frame": 3230,
+"t": 2117.7547032772363,
+"cues": [
+"side_opening"
+],
+"id": "J82"
+},
+{
+"clip": "MOVI1576",
+"chain": "chain3",
+"frame": 3840,
+"t": 2142.214136403897,
+"cues": [
+"side_opening"
+],
+"id": "J83"
+},
+{
+"clip": "MOVI1576",
+"chain": "chain3",
+"frame": 4350,
+"t": 2162.6638263950395,
+"cues": [
+"side_opening"
+],
+"id": "J84"
+},
+{
+"clip": "MOVI1577",
+"chain": "chain3",
+"frame": 20,
+"t": 2170.1226672593907,
+"cues": [
+"side_opening"
+],
+"id": "J85"
+},
+{
+"clip": "MOVI1577",
+"chain": "chain3",
+"frame": 200,
+"t": 2177.3466725939093,
+"cues": [
+"side_opening"
+],
+"id": "J86"
+},
+{
+"clip": "MOVI1577",
+"chain": "chain3",
+"frame": 370,
+"t": 2184.1693442987325,
+"cues": [
+"side_opening"
+],
+"id": "J87"
+},
+{
+"clip": "MOVI1577",
+"chain": "chain3",
+"frame": 500,
+"t": 2189.3866814847743,
+"cues": [
+"side_opening"
+],
+"id": "J88"
+},
+{
+"clip": "MOVI1577",
+"chain": "chain3",
+"frame": 620,
+"t": 2194.20268504112,
+"cues": [
+"side_opening"
+],
+"id": "J89"
+},
+{
+"clip": "MOVI1577",
+"chain": "chain3",
+"frame": 730,
+"t": 2198.6173549677706,
+"cues": [
+"crosswalk",
+"side_opening"
+],
+"id": "J90"
+},
+{
+"clip": "MOVI1577",
+"chain": "chain3",
+"frame": 860,
+"t": 2203.834692153812,
+"cues": [
+"crosswalk",
+"side_opening"
+],
+"id": "J91"
+},
+{
+"clip": "MOVI1577",
+"chain": "chain3",
+"frame": 1010,
+"t": 2209.854696599244,
+"cues": [
+"side_opening"
+],
+"id": "J92"
+},
+{
+"clip": "MOVI1577",
+"chain": "chain3",
+"frame": 1090,
+"t": 2213.065365636808,
+"cues": [
+"side_opening"
+],
+"id": "J93"
+},
+{
+"clip": "MOVI1577",
+"chain": "chain3",
+"frame": 1610,
+"t": 2233.934714380973,
+"cues": [
+"side_opening"
+],
+"id": "J94"
+},
+{
+"clip": "MOVI1577",
+"chain": "chain3",
+"frame": 1710,
+"t": 2237.948050677928,
+"cues": [
+"side_opening"
+],
+"id": "J95"
+},
+{
+"clip": "MOVI1577",
+"chain": "chain3",
+"frame": 1830,
+"t": 2242.764054234274,
+"cues": [
+"side_opening"
+],
+"id": "J96"
+},
+{
+"clip": "MOVI1577",
+"chain": "chain3",
+"frame": 1910,
+"t": 2245.974723271838,
+"cues": [
+"side_opening"
+],
+"id": "J97"
+},
+{
+"clip": "MOVI1577",
+"chain": "chain3",
+"frame": 2110,
+"t": 2254.001395865748,
+"cues": [
+"side_opening"
+],
+"id": "J98"
+},
+{
+"clip": "MOVI1577",
+"chain": "chain3",
+"frame": 2280,
+"t": 2260.824067570571,
+"cues": [
+"side_opening"
+],
+"id": "J99"
+},
+{
+"clip": "MOVI1577",
+"chain": "chain3",
+"frame": 2410,
+"t": 2266.0414047566123,
+"cues": [
+"side_opening"
+],
+"id": "J100"
+},
+{
+"clip": "MOVI1577",
+"chain": "chain3",
+"frame": 2550,
+"t": 2271.6600755723493,
+"cues": [
+"side_opening"
+],
+"id": "J101"
+},
+{
+"clip": "MOVI1577",
+"chain": "chain3",
+"frame": 2820,
+"t": 2282.496083574127,
+"cues": [
+"side_opening"
+],
+"id": "J102"
+},
+{
+"clip": "MOVI1577",
+"chain": "chain3",
+"frame": 2970,
+"t": 2288.5160880195594,
+"cues": [
+"side_opening"
+],
+"id": "J103"
+},
+{
+"clip": "MOVI1577",
+"chain": "chain3",
+"frame": 4400,
+"t": 2345.9067970660144,
+"cues": [
+"side_opening"
+],
+"id": "J110"
+},
+{
+"clip": "MOVI1578",
+"chain": "chain3",
+"frame": 0,
+"t": 2349.8799999999997,
+"cues": [
+"side_opening"
+],
+"id": "J111"
+},
+{
+"clip": "MOVI1578",
+"chain": "chain3",
+"frame": 130,
+"t": 2355.0927026426825,
+"cues": [
+"side_opening"
+],
+"id": "J112"
+},
+{
+"clip": "MOVI1578",
+"chain": "chain3",
+"frame": 240,
+"t": 2359.5034510326445,
+"cues": [
+"side_opening"
+],
+"id": "J113"
+},
+{
+"clip": "MOVI1578",
+"chain": "chain3",
+"frame": 400,
+"t": 2365.919085054408,
+"cues": [
+"side_opening"
+],
+"id": "J114"
+},
+{
+"clip": "MOVI1578",
+"chain": "chain3",
+"frame": 800,
+"t": 2381.958170108816,
+"cues": [
+"side_opening"
+],
+"id": "J115"
+},
+{
+"clip": "MOVI1578",
+"chain": "chain3",
+"frame": 1010,
+"t": 2390.3786897623804,
+"cues": [
+"side_opening"
+],
+"id": "J116"
+},
+{
+"clip": "MOVI1578",
+"chain": "chain3",
+"frame": 1420,
+"t": 2406.8187519431485,
+"cues": [
+"side_opening"
+],
+"id": "J117"
+},
+{
+"clip": "MOVI1578",
+"chain": "chain3",
+"frame": 1820,
+"t": 2422.8578369975567,
+"cues": [
+"side_opening"
+],
+"id": "J118"
+},
+{
+"clip": "MOVI1578",
+"chain": "chain3",
+"frame": 2030,
+"t": 2431.278356651121,
+"cues": [
+"side_opening"
+],
+"id": "J119"
+},
+{
+"clip": "MOVI1578",
+"chain": "chain3",
+"frame": 2400,
+"t": 2446.114510326449,
+"cues": [
+"side_opening"
+],
+"id": "J120"
+},
+{
+"clip": "MOVI1578",
+"chain": "chain3",
+"frame": 2720,
+"t": 2458.9457783699754,
+"cues": [
+"crosswalk",
+"side_opening"
+],
+"id": "J121"
+},
+{
+"clip": "MOVI1578",
+"chain": "chain3",
+"frame": 3020,
+"t": 2470.9750921607815,
+"cues": [
+"side_opening"
+],
+"id": "J122"
+},
+{
+"clip": "MOVI1578",
+"chain": "chain3",
+"frame": 3300,
+"t": 2482.202451698867,
+"cues": [
+"side_opening"
+],
+"id": "J123"
+},
+{
+"clip": "MOVI1578",
+"chain": "chain3",
+"frame": 3500,
+"t": 2490.2219942260713,
+"cues": [
+"side_opening"
+],
+"id": "J124"
+},
+{
+"clip": "MOVI1578",
+"chain": "chain3",
+"frame": 3710,
+"t": 2498.6425138796353,
+"cues": [
+"side_opening"
+],
+"id": "J125"
+},
+{
+"clip": "MOVI1578",
+"chain": "chain3",
+"frame": 3800,
+"t": 2502.2513080168774,
+"cues": [
+"side_opening"
+],
+"id": "J126"
+},
+{
+"clip": "MOVI1578",
+"chain": "chain3",
+"frame": 3900,
+"t": 2506.2610792804794,
+"cues": [
+"side_opening"
+],
+"id": "J127"
+},
+{
+"clip": "MOVI1578",
+"chain": "chain3",
+"frame": 3980,
+"t": 2509.468896291361,
+"cues": [
+"side_opening"
+],
+"id": "J128"
+},
+{
+"clip": "MOVI1578",
+"chain": "chain3",
+"frame": 4060,
+"t": 2512.6767133022427,
+"cues": [
+"crosswalk",
+"side_opening"
+],
+"id": "J129"
+}
+],
+"events": [
+{
+"id": "S1",
+"clip": "MOVI1572",
+"chain": "chain3",
+"code": "P.131a",
+"detector_code": "P.130",
+"score": 0.833,
+"first_f": 650,
+"pass_t": 1291.560888888889,
+"first_t": 1291.560888888889,
+"last_t": 1295.5733333333333
+},
+{
+"id": "S2",
+"clip": "MOVI1572",
+"chain": "chain3",
+"code": "P.102",
+"detector_code": "P.102",
+"score": 0.907,
+"first_f": 708,
+"pass_t": 1293.8881066666668,
+"first_t": 1293.8881066666668,
+"last_t": 1296.3758222222223
+},
+{
+"id": "S3",
+"clip": "MOVI1572",
+"chain": "chain3",
+"code": "P.131a",
+"detector_code": "P.131a",
+"score": 0.479,
+"first_f": 958,
+"pass_t": 1303.9192177777777,
+"first_t": 1303.9192177777777,
+"last_t": 1304.6414577777778
+},
+{
+"id": "S4",
+"clip": "MOVI1572",
+"chain": "chain3",
+"code": "P.131a",
+"detector_code": "P.130",
+"score": 0.812,
+"first_f": 920,
+"pass_t": 1302.3944888888889,
+"first_t": 1302.3944888888889,
+"last_t": 1305.5241955555555
+},
+{
+"id": "S5",
+"clip": "MOVI1572",
+"chain": "chain3",
+"code": "P.102",
+"detector_code": "P.102",
+"score": 0.905,
+"first_f": 1078,
+"pass_t": 1308.734151111111,
+"first_t": 1308.734151111111,
+"last_t": 1311.2218666666668
+},
+{
+"id": "S6",
+"clip": "MOVI1572",
+"chain": "chain3",
+"code": "P.131a",
+"detector_code": "P.130",
+"score": 0.681,
+"first_f": 1114,
+"pass_t": 1310.1786311111111,
+"first_t": 1310.1786311111111,
+"last_t": 1312.6663466666666
+},
+{
+"id": "S7",
+"clip": "MOVI1572",
+"chain": "chain3",
+"code": "P.131a",
+"detector_code": "P.130",
+"score": 0.804,
+"first_f": 1320,
+"pass_t": 1318.4442666666666,
+"first_t": 1318.4442666666666,
+"last_t": 1320.9319822222221
+},
+{
+"id": "S8",
+"clip": "MOVI1572",
+"chain": "chain3",
+"code": "P.131a",
+"detector_code": "P.130",
+"score": 0.626,
+"first_f": 1574,
+"pass_t": 1328.6358755555557,
+"first_t": 1328.6358755555557,
+"last_t": 1328.7161244444444
+},
+{
+"id": "S9",
+"clip": "MOVI1572",
+"chain": "chain3",
+"code": "P.102",
+"detector_code": "P.102",
+"score": 0.902,
+"first_f": 1508,
+"pass_t": 1325.9876622222223,
+"first_t": 1325.9876622222223,
+"last_t": 1329.03712
+},
+{
+"id": "S10",
+"clip": "MOVI1572",
+"chain": "chain3",
+"code": "P.130",
+"detector_code": "P.130",
+"score": 0.901,
+"first_f": 1976,
+"pass_t": 1344.7659022222222,
+"first_t": 1344.7659022222222,
+"last_t": 1347.3338666666666
+},
+{
+"id": "S11",
+"clip": "MOVI1572",
+"chain": "chain3",
+"code": "P.131a",
+"detector_code": "P.131a",
+"score": 0.873,
+"first_f": 1980,
+"pass_t": 1344.9264,
+"first_t": 1344.9264,
+"last_t": 1347.3338666666666
+},
+{
+"id": "S12",
+"clip": "MOVI1572",
+"chain": "chain3",
+"code": "P.131a",
+"detector_code": "P.131a",
+"score": 0.839,
+"first_f": 3176,
+"pass_t": 1392.9152355555557,
+"first_t": 1392.9152355555557,
+"last_t": 1400.1376355555556
+},
+{
+"id": "S13",
+"clip": "MOVI1572",
+"chain": "chain3",
+"code": "P.130",
+"detector_code": "P.130",
+"score": 0.888,
+"first_f": 3128,
+"pass_t": 1390.9892622222224,
+"first_t": 1390.9892622222224,
+"last_t": 1400.2981333333332
+},
+{
+"id": "S14",
+"clip": "MOVI1572",
+"chain": "chain3",
+"code": "P.130",
+"detector_code": "P.127",
+"score": 0.31,
+"first_f": 3406,
+"pass_t": 1402.1438577777778,
+"first_t": 1402.1438577777778,
+"last_t": 1402.2241066666666
+},
+{
+"id": "S15",
+"clip": "MOVI1572",
+"chain": "chain3",
+"code": "P.102",
+"detector_code": "P.102",
+"score": 0.913,
+"first_f": 3170,
+"pass_t": 1392.6744888888888,
+"first_t": 1392.6744888888888,
+"last_t": 1403.1068444444445
+},
+{
+"id": "S16",
+"clip": "MOVI1573",
+"chain": "chain3",
+"code": "P.130",
+"detector_code": "P.127",
+"score": 0.438,
+"first_f": 2524,
+"pass_t": 1547.3140977777778,
+"first_t": 1547.3140977777778,
+"last_t": 1548.8388266666666
+},
+{
+"id": "S17",
+"clip": "MOVI1573",
+"chain": "chain3",
+"code": "P.130",
+"detector_code": "P.130",
+"score": 0.911,
+"first_f": 2524,
+"pass_t": 1547.3140977777778,
+"first_t": 1547.3140977777778,
+"last_t": 1551.326542222222
+},
+{
+"id": "S18",
+"clip": "MOVI1573",
+"chain": "chain3",
+"code": "P.130",
+"detector_code": "P.131a",
+"score": 0.855,
+"first_f": 2526,
+"pass_t": 1547.3943466666667,
+"first_t": 1547.3943466666667,
+"last_t": 1551.326542222222
+},
+{
+"id": "S19",
+"clip": "MOVI1573",
+"chain": "chain3",
+"code": "P.102",
+"detector_code": "P.102",
+"score": 0.927,
+"first_f": 2924,
+"pass_t": 1563.3638755555555,
+"first_t": 1563.3638755555555,
+"last_t": 1566.9750755555556
+},
+{
+"id": "S20",
+"clip": "MOVI1573",
+"chain": "chain3",
+"code": "P.131a",
+"detector_code": "P.130",
+"score": 0.897,
+"first_f": 2998,
+"pass_t": 1566.3330844444445,
+"first_t": 1566.3330844444445,
+"last_t": 1568.4195555555555
+},
+{
+"id": "S21",
+"clip": "MOVI1573",
+"chain": "chain3",
+"code": "P.102",
+"detector_code": "P.102",
+"score": 0.914,
+"first_f": 3400,
+"pass_t": 1582.4631111111112,
+"first_t": 1582.4631111111112,
+"last_t": 1586.5558044444444
+},
+{
+"id": "S22",
+"clip": "MOVI1573",
+"chain": "chain3",
+"code": "P.102",
+"detector_code": "P.127",
+"score": 0.251,
+"first_f": 3746,
+"pass_t": 1596.3461688888888,
+"first_t": 1596.3461688888888,
+"last_t": 1596.4264177777777
+},
+{
+"id": "S23",
+"clip": "MOVI1573",
+"chain": "chain3",
+"code": "P.131a",
+"detector_code": "P.130",
+"score": 0.888,
+"first_f": 3712,
+"pass_t": 1594.9819377777778,
+"first_t": 1594.9819377777778,
+"last_t": 1598.1918933333334
+},
+{
+"id": "S24",
+"clip": "MOVI1573",
+"chain": "chain3",
+"code": "P.102",
+"detector_code": "P.102",
+"score": 0.892,
+"first_f": 3724,
+"pass_t": 1595.463431111111,
+"first_t": 1595.463431111111,
+"last_t": 1598.43264
+},
+{
+"id": "S25",
+"clip": "MOVI1573",
+"chain": "chain3",
+"code": "P.127",
+"detector_code": "P.127",
+"score": 0.371,
+"first_f": 4118,
+"pass_t": 1611.2724622222222,
+"first_t": 1611.2724622222222,
+"last_t": 1612.5564444444444
+},
+{
+"id": "S26",
+"clip": "MOVI1573",
+"chain": "chain3",
+"code": "P.130",
+"detector_code": "P.127",
+"score": 0.518,
+"first_f": 4264,
+"pass_t": 1617.1306311111111,
+"first_t": 1617.1306311111111,
+"last_t": 1617.5318755555554
+},
+{
+"id": "S27",
+"clip": "MOVI1573",
+"chain": "chain3",
+"code": "P.130",
+"detector_code": "P.130",
+"score": 0.884,
+"first_f": 4102,
+"pass_t": 1610.630471111111,
+"first_t": 1610.630471111111,
+"last_t": 1617.5318755555554
+},
+{
+"id": "S28",
+"clip": "MOVI1573",
+"chain": "chain3",
+"code": "P.131a",
+"detector_code": "P.131a",
+"score": 0.269,
+"first_f": 4354,
+"pass_t": 1620.741831111111,
+"first_t": 1620.741831111111,
+"last_t": 1621.0628266666665
+},
+{
+"id": "S29",
+"clip": "MOVI1573",
+"chain": "chain3",
+"code": "P.102",
+"detector_code": "P.102",
+"score": 0.903,
+"first_f": 4294,
+"pass_t": 1618.3343644444444,
+"first_t": 1618.3343644444444,
+"last_t": 1623.3097955555554
+},
+{
+"id": "S30",
+"clip": "MOVI1573",
+"chain": "chain3",
+"code": "P.130",
+"detector_code": "P.131a",
+"score": 0.593,
+"first_f": 4428,
+"pass_t": 1623.71104,
+"first_t": 1623.71104,
+"last_t": 1623.8715377777778
+},
+{
+"id": "S31",
+"clip": "MOVI1573",
+"chain": "chain3",
+"code": "P.130",
+"detector_code": "P.130",
+"score": 0.896,
+"first_f": 4374,
+"pass_t": 1621.54432,
+"first_t": 1621.54432,
+"last_t": 1625.7975111111111
+},
+{
+"id": "S32",
+"clip": "MOVI1574",
+"chain": "chain3",
+"code": "P.102",
+"detector_code": "P.102",
+"score": 0.906,
+"first_f": 746,
+"pass_t": 1656.5126837909654,
+"first_t": 1656.5126837909654,
+"last_t": 1664.2915854738706
+},
+{
+"id": "S33",
+"clip": "MOVI1574",
+"chain": "chain3",
+"code": "P.102",
+"detector_code": "P.102",
+"score": 0.92,
+"first_f": 1874,
+"pass_t": 1701.7425863596102,
+"first_t": 1701.7425863596102,
+"last_t": 1706.554278122232
+},
+{
+"id": "S34",
+"clip": "MOVI1574",
+"chain": "chain3",
+"code": "P.130",
+"detector_code": "P.130",
+"score": 0.848,
+"first_f": 2554,
+"pass_t": 1729.0088396811336,
+"first_t": 1729.0088396811336,
+"last_t": 1732.2166341895481
+},
+{
+"id": "S35",
+"clip": "MOVI1574",
+"chain": "chain3",
+"code": "P.102",
+"detector_code": "P.102",
+"score": 0.895,
+"first_f": 2580,
+"pass_t": 1730.0513728963683,
+"first_t": 1730.0513728963683,
+"last_t": 1733.3393622674932
+},
+{
+"id": "S36",
+"clip": "MOVI1575",
+"chain": "chain3",
+"code": "P.131a",
+"detector_code": "P.130",
+"score": 0.518,
+"first_f": 4350,
+"pass_t": 1982.1825549877803,
+"first_t": 1982.1825549877803,
+"last_t": 1982.3430171073094
+},
+{
+"id": "S37",
+"clip": "MOVI1575",
+"chain": "chain3",
+"code": "P.130",
+"detector_code": "P.130",
+"score": 0.43,
+"first_f": 4496,
+"pass_t": 1988.0394223505887,
+"first_t": 1988.0394223505887,
+"last_t": 1988.1998844701175
+},
+{
+"id": "S38",
+"clip": "MOVI1576",
+"chain": "chain3",
+"code": "P.130",
+"detector_code": "P.130",
+"score": 0.896,
+"first_f": 0,
+"pass_t": 1988.2399999999998,
+"first_t": 1988.2399999999998,
+"last_t": 1990.48545615589
+},
+{
+"id": "S39",
+"clip": "MOVI1576",
+"chain": "chain3",
+"code": "P.131a",
+"detector_code": "P.130",
+"score": 0.412,
+"first_f": 396,
+"pass_t": 2004.1185828166517,
+"first_t": 2004.1185828166517,
+"last_t": 2004.1987776793621
+},
+{
+"id": "S40",
+"clip": "MOVI1576",
+"chain": "chain3",
+"code": "P.130",
+"detector_code": "P.131a",
+"score": 0.884,
+"first_f": 382,
+"pass_t": 2003.557218777679,
+"first_t": 2003.557218777679,
+"last_t": 2006.7650132860936
+},
+{
+"id": "S41",
+"clip": "MOVI1576",
+"chain": "chain3",
+"code": "P.130",
+"detector_code": "P.130",
+"score": 0.902,
+"first_f": 1604,
+"pass_t": 2052.5562798937112,
+"first_t": 2052.5562798937112,
+"last_t": 2060.1747918511956
+},
+{
+"id": "S42",
+"clip": "MOVI1576",
+"chain": "chain3",
+"code": "P.130",
+"detector_code": "P.130",
+"score": 0.899,
+"first_f": 1876,
+"pass_t": 2063.4627812223202,
+"first_t": 2063.4627812223202,
+"last_t": 2064.665704162976
+},
+{
+"id": "S43",
+"clip": "MOVI1576",
+"chain": "chain3",
+"code": "P.130",
+"detector_code": "P.130",
+"score": 0.892,
+"first_f": 2198,
+"pass_t": 2076.3741541186887,
+"first_t": 2076.3741541186887,
+"last_t": 2078.6998051372893
+},
+{
+"id": "S44",
+"clip": "MOVI1576",
+"chain": "chain3",
+"code": "P.130",
+"detector_code": "P.102",
+"score": 0.899,
+"first_f": 2352,
+"pass_t": 2082.549158547387,
+"first_t": 2082.549158547387,
+"last_t": 2084.8748095659876
+},
+{
+"id": "S45",
+"clip": "MOVI1576",
+"chain": "chain3",
+"code": "P.127",
+"detector_code": "P.130",
+"score": 0.883,
+"first_f": 2554,
+"pass_t": 2090.6488396811337,
+"first_t": 2090.6488396811337,
+"last_t": 2092.974490699734
+},
+{
+"id": "S46",
+"clip": "MOVI1576",
+"chain": "chain3",
+"code": "P.130",
+"detector_code": "P.130",
+"score": 0.875,
+"first_f": 2680,
+"pass_t": 2095.7011160318866,
+"first_t": 2095.7011160318866,
+"last_t": 2098.3475465013285
+},
+{
+"id": "S47",
+"clip": "MOVI1576",
+"chain": "chain3",
+"code": "P.130",
+"detector_code": "P.130",
+"score": 0.442,
+"first_f": 2838,
+"pass_t": 2102.036510186005,
+"first_t": 2102.036510186005,
+"last_t": 2102.196899911426
+},
+{
+"id": "S48",
+"clip": "MOVI1576",
+"chain": "chain3",
+"code": "P.127",
+"detector_code": "P.127",
+"score": 0.732,
+"first_f": 3888,
+"pass_t": 2144.1388131089457,
+"first_t": 2144.1388131089457,
+"last_t": 2147.1862178919396
+},
+{
+"id": "S49",
+"clip": "MOVI1576",
+"chain": "chain3",
+"code": "P.130",
+"detector_code": "P.130",
+"score": 0.835,
+"first_f": 3954,
+"pass_t": 2146.785243578388,
+"first_t": 2146.785243578388,
+"last_t": 2148.0683613817537
+},
+{
+"id": "S50",
+"clip": "MOVI1576",
+"chain": "chain3",
+"code": "P.130",
+"detector_code": "P.130",
+"score": 0.914,
+"first_f": 4468,
+"pass_t": 2167.395323294951,
+"first_t": 2167.395323294951,
+"last_t": 2169.2398051372893
+},
+{
+"id": "S51",
+"clip": "MOVI1577",
+"chain": "chain3",
+"code": "P.130",
+"detector_code": "P.130",
+"score": 0.802,
+"first_f": 0,
+"pass_t": 2169.3199999999997,
+"first_t": 2169.3199999999997,
+"last_t": 2169.4002667259388
+},
+{
+"id": "S52",
+"clip": "MOVI1577",
+"chain": "chain3",
+"code": "P.130",
+"detector_code": "P.130",
+"score": 0.89,
+"first_f": 4346,
+"pass_t": 2343.7395954656586,
+"first_t": 2343.7395954656586,
+"last_t": 2344.5422627250496
+},
+{
+"id": "S53",
+"clip": "MOVI1578",
+"chain": "chain3",
+"code": "P.127",
+"detector_code": "P.127",
+"score": 0.36,
+"first_f": 670,
+"pass_t": 2376.7454674661335,
+"first_t": 2376.7454674661335,
+"last_t": 2380.274066178103
+},
+{
+"id": "S54",
+"clip": "MOVI1578",
+"chain": "chain3",
+"code": "P.127",
+"detector_code": "P.127",
+"score": 0.506,
+"first_f": 918,
+"pass_t": 2386.6897001998664,
+"first_t": 2386.6897001998664,
+"last_t": 2389.0955629580276
+},
+{
+"id": "S55",
+"clip": "MOVI1578",
+"chain": "chain3",
+"code": "P.127",
+"detector_code": "P.127",
+"score": 0.371,
+"first_f": 1102,
+"pass_t": 2394.067679324894,
+"first_t": 2394.067679324894,
+"last_t": 2395.671587830335
+},
+{
+"id": "S56",
+"clip": "MOVI1578",
+"chain": "chain3",
+"code": "P.130",
+"detector_code": "P.130",
+"score": 0.546,
+"first_f": 1160,
+"pass_t": 2396.3933466577832,
+"first_t": 2396.3933466577832,
+"last_t": 2403.370348656451
+},
+{
+"id": "S57",
+"clip": "MOVI1579",
+"chain": "chain3",
+"code": "P.102",
+"detector_code": "P.130",
+"score": 0.319,
+"first_f": 4242,
+"pass_t": 2700.570976744186,
+"first_t": 2700.570976744186,
+"last_t": 2701.2928903654483
+},
+{
+"id": "S58",
+"clip": "MOVI1579",
+"chain": "chain3",
+"code": "P.102",
+"detector_code": "P.130",
+"score": 0.261,
+"first_f": 4360,
+"pass_t": 2705.303521594684,
+"first_t": 2705.303521594684,
+"last_t": 2707.6296877076406
+},
+{
+"id": "S59",
+"clip": "MOVI1579",
+"chain": "chain3",
+"code": "P.102",
+"detector_code": "P.102",
+"score": 0.613,
+"first_f": 4338,
+"pass_t": 2704.421182724252,
+"first_t": 2704.421182724252,
+"last_t": 2709.233940199335
+}
+]
+}

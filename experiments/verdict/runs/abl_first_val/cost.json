@@ -1,0 +1,8 @@
+{
+ "sign_events": 59,
+ "vlm_calls": 163,
+ "sign_calls": 59,
+ "junction_calls": 104,
+ "prompt_tokens": 214403,
+ "vlm_seconds": 9.4
+}

@@ -327,6 +327,29 @@ def main():
         out["exp2_per_model"][tag] = {"alone": ea["zone_iou_e2e"] if ea else None, "perception": eb["zone_iou_e2e"], "diff": pi}
         md.append(f"| {m} | {fmt(ea['zone_iou_e2e']) if ea else 'missing'} | {fmt(eb['zone_iou_e2e'])} {ci(eb['_rows'])} | "
                   f"{fmt_pb(pi) if pi else '–'} | {fmt(eb['end_early'])} | {fmt(eb['applies_ba'])} | {fmt(auroc(j)) if j else '–'} | {rb} |")
+    # T10: how the zone END is decided (ablation of our own system; same perception and same stored VLM answers).
+    # User 29/11: compare with other papers only by running THEIR released baselines; MapDR's RuleVLM needs HD-map
+    # centerlines (not available on dashcam video) and DriveReg has no released code, so no other-paper row is reported.
+    md += ["", "## T10. Ablation: điểm kết thúc được quyết định thế nào (test; cùng perception, cùng câu trả lời VLM)", "",
+           "| Cách quyết điểm kết thúc | Zone IoU đầu–cuối [CI] | Trong ±3 s | Kết thúc sớm | Vùng sai | Áp BA | Δ IoU so với VERDICT | Run |",
+           "| --- | --- | --- | --- | --- | --- | --- | --- |"]
+    out["end_decision_ablation"] = {}
+    base_e = evaluate(load("vlm_perc_text_q4b_test_v3"))
+    for name, run in (("Không suy luận phạm vi: độ dài hằng số W = trung vị train (17,9 s)", "const_extent_test"),
+                      ("VLM tự quyết điểm kết thúc theo luật truy xuất từ ontology (không ASP)", "llm_end_q4b_test"),
+                      ("Không ASP: nút giao xác nhận đầu tiên, không kiểm nhất quán (T3)", None),
+                      ("VERDICT: ASP chọn sự kiện kết thúc hợp lệ sớm nhất, có kiểm và abstain", "vlm_perc_text_q4b_test_v3")):
+        if run is None:
+            e = evaluate(ablate(os.path.join(R, "vlm_perc_text_q4b_test_v3"), "no_asp")); run_s = "(T3, no_asp)"
+        else:
+            p = load(run)
+            if p is None:
+                md.append(f"| {name} | missing | | | | | | {run} |"); continue
+            e = evaluate(p); run_s = run
+        pb = paired_runs([(e["_rows"], base_e["_rows"])], "iou") if run != "vlm_perc_text_q4b_test_v3" else {}
+        out["end_decision_ablation"][run_s] = {k: e[k] for k in ("zone_iou_e2e", "end_within_tol", "end_early", "false_zones", "applies_ba")}
+        md.append(f"| {name} | {fmt(e['zone_iou_e2e'])} {ci(e['_rows'])} | {fmt(e['end_within_tol'])} | {fmt(e['end_early'])} | "
+                  f"{e['false_zones']} | {fmt(e['applies_ba'])} | {fmt_pb(pb) if pb else '–'} | {run_s} |")
     # T8: the stage metrics of METRICS.md not reported before: relations, plate type end to end, AURC
     md += ["", "## T8. Metric từng bước còn lại của METRICS.md (test)", "",
            "| Phương pháp | Quan hệ đúng (cặp vàng có cả hai biển được ghép) | Quan hệ đúng khi cả hai mã đúng | Phủ quan hệ | Loại biển phụ đúng, đầu–cuối (biển phụ đã duyệt, biển chính được ghép) | AURC (thấp hơn là tốt) | Run |",

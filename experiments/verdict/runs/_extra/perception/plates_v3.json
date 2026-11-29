@@ -1,0 +1,60 @@
+{
+ "weights": "/home/longstnguyen/projects/verdict/results/verdict/perception/plates_v3/weights/best.pt",
+ "imgsz": 160,
+ "k_frames": 5,
+ "test": {
+  "n_plates": 363,
+  "type_acc": 0.9532,
+  "presence_acc": 0.9669,
+  "gold": {
+   "S.501": 4,
+   "S.503": 2,
+   "S.505a": 86,
+   "S.508": 26,
+   "S.509": 35,
+   "none": 210
+  },
+  "confusion": {
+   "S.503->none": 1,
+   "S.503->S.505a": 1,
+   "S.505a->S.509": 1,
+   "S.505a->none": 1,
+   "S.508->S.505a": 1,
+   "S.508->S.509": 1,
+   "S.509->S.505a": 1,
+   "S.509->none": 6,
+   "none->S.509": 3,
+   "none->S.508": 1
+  }
+ },
+ "sv_val": {
+  "n_plates": 4,
+  "type_acc": 0.75,
+  "presence_acc": 0.75,
+  "gold": {
+   "S.508": 3,
+   "none": 1
+  },
+  "confusion": {
+   "S.508->none": 1
+  }
+ },
+ "sv_test": {
+  "n_plates": 46,
+  "type_acc": 0.6739,
+  "presence_acc": 0.8261,
+  "gold": {
+   "S.508": 26,
+   "S.509": 8,
+   "none": 12
+  },
+  "confusion": {
+   "S.508->S.505a": 4,
+   "S.508->none": 1,
+   "S.509->none": 4,
+   "S.509->S.508": 2,
+   "S.509->S.505a": 1,
+   "none->S.509": 3
+  }
+ }
+}

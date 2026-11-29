@@ -1,0 +1,12 @@
+{
+ "weights": "/home/longstnguyen/projects/verdict/results/verdict/perception/vehicles_ft/weights/best.pt",
+ "test_map50": 0.6012,
+ "test_map50_95": 0.3915,
+ "per_class_map50": {
+  "bus": 0.9174,
+  "car": 0.4925,
+  "motorbike": 0.4063,
+  "person": 0.2914,
+  "truck": 0.8984
+ }
+}

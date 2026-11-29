@@ -1,0 +1,16 @@
+{
+ "vlm": "Qwen/Qwen3.5-4B",
+ "split": "val",
+ "run": "vlm_perc_text_q4b_val",
+ "codes": "results/verdict/perception/event_codes.json",
+ "max_model_len": 32768,
+ "thinking": false,
+ "commit": "ba8a00a",
+ "pass_offset": 36,
+ "loose": {
+  "xwalk": 0.02,
+  "open": 0.5,
+  "merge_s": 3.0
+ },
+ "protocol": "v2"
+}

@@ -1,0 +1,19 @@
+{
+ "model": "HuggingFaceM4/Idefics3-8B-Llama3",
+ "variant": "no_ontology",
+ "split": "test",
+ "run": "vlm_alone_noonto_idefics3_test",
+ "frames": "results/verdict/frames_2fps",
+ "win_s": 16.0,
+ "max_frames": 32,
+ "max_model_len": 8192,
+ "tp": 1,
+ "quantization": null,
+ "mm_kwargs": "{\"size\": {\"longest_edge\": 364}}",
+ "thinking": false,
+ "max_tokens": 1024,
+ "max_num_seqs": 8,
+ "limit_windows": 0,
+ "commit": "00c6690",
+ "started": "2026-11-29 15:44:02"
+}

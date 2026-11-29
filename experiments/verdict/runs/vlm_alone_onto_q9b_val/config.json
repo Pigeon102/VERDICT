@@ -1,0 +1,17 @@
+{
+ "model": "Qwen/Qwen3.5-9B",
+ "variant": "ontology",
+ "split": "val",
+ "run": "vlm_alone_onto_q9b_val",
+ "frames": "results/verdict/frames_2fps",
+ "win_s": 16.0,
+ "max_frames": 32,
+ "max_model_len": 32768,
+ "tp": 1,
+ "quantization": null,
+ "thinking": false,
+ "max_tokens": 1024,
+ "limit_windows": 0,
+ "commit": "787aba5",
+ "started": "2026-11-28 17:36:14"
+}

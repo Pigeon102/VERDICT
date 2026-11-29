@@ -1,0 +1,16 @@
+{
+ "cmd": "train",
+ "channel": "latent",
+ "hub": "encoder",
+ "run": "hub_enc_rb2_s1",
+ "seed": 1,
+ "epochs": 6,
+ "stage1_epochs": 3,
+ "accum": 8,
+ "with_rb": true,
+ "commit": "37f650f",
+ "model": "Qwen/Qwen3.5-4B",
+ "infer_split": "test",
+ "thr": 0.15,
+ "feat": "null"
+}

@@ -1,0 +1,6 @@
+{
+ "vlm_calls": 94,
+ "prompt_tokens": 180870,
+ "vlm_seconds": 8.4,
+ "note": "end-decision calls only; sign and junction answers reused from results/verdict/abl_full_test"
+}

@@ -1,0 +1,70 @@
+{
+ "run": "vlm_alone_onto_q4b_test",
+ "split": "test",
+ "n_preds_in_split": 64,
+ "zone": {
+  "n_gold": 55,
+  "n_pred": 41,
+  "matched": 20,
+  "missed": 35,
+  "abstained": 6,
+  "decided": 14,
+  "false_positives": 21,
+  "precision": 0.4878,
+  "recall": 0.3636,
+  "coverage": 0.2545,
+  "zone_iou_decided": 0.23,
+  "zone_iou_e2e": 0.0585,
+  "correct_at_iou": 0.0727,
+  "end_type_acc": 0.9286,
+  "end_type_evaluated": 14,
+  "aurc": 0.7873,
+  "iou_ok": 0.5,
+  "abstain_reasons": {
+   "end_type_not_allowed": 5,
+   "earlier_valid_event_skipped": 1
+  },
+  "confidence_missing": 0,
+  "code_acc_matched": 0.35,
+  "end_err_median_abs_s": 13.577,
+  "end_within_tol": 0.3571,
+  "end_early": 0.6429,
+  "end_late_or_open": 0.0,
+  "open_correct": "0/0",
+  "tol_s": 3.0,
+  "gate_s": 15.0
+ },
+ "false_zones": {
+  "n": 25,
+  "false_zones": 0,
+  "rate": 0.0,
+  "by_reason": {
+   "road_entry": {
+    "false_zones": 0,
+    "n": 23
+   },
+   "not_ego_road": {
+    "false_zones": 0,
+    "n": 2
+   }
+  },
+  "keys": []
+ },
+ "applies": {
+  "n": 80,
+  "answered": 33,
+  "coverage": 0.4125,
+  "balanced_acc": 0.9762,
+  "mcc": 0.9376,
+  "tpr": 0.9524,
+  "tnr": 1.0,
+  "confusion": {
+   "tp": 20,
+   "tn": 12,
+   "fp": 0,
+   "fn": 1
+  }
+ },
+ "ci95": {},
+ "gate_s": 15.0
+}

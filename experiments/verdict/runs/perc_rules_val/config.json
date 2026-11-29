@@ -1,0 +1,15 @@
+{
+ "vlm": "none",
+ "split": "val",
+ "run": "perc_rules_val",
+ "codes": null,
+ "max_model_len": 32768,
+ "thinking": false,
+ "commit": "717e6b1",
+ "pass_offset": 36,
+ "loose": {
+  "xwalk": 0.02,
+  "open": 0.5,
+  "merge_s": 3.0
+ }
+}

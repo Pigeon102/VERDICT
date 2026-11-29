@@ -1,0 +1,318 @@
+{
+ "by_split": {
+  "train": {
+   "unverifiable": 2,
+   "right": 2,
+   "wrong": 2,
+   "gold_found_before": 81,
+   "gold_in_scope": 109,
+   "events_before": 107,
+   "gold_found_after": 80,
+   "events_after": 101
+  },
+  "val": {
+   "wrong": 2,
+   "unverifiable": 1,
+   "gold_found_before": 33,
+   "gold_in_scope": 41,
+   "events_before": 59,
+   "gold_found_after": 31,
+   "events_after": 56
+  },
+  "test": {
+   "right": 1,
+   "unverifiable": 4,
+   "gold_found_before": 70,
+   "gold_in_scope": 87,
+   "events_before": 145,
+   "gold_found_after": 70,
+   "events_after": 139
+  }
+ },
+ "merges": [
+  {
+   "clip": "MOVI1538",
+   "code": "P.102",
+   "fragments": [
+    [
+     716,
+     718
+    ],
+    [
+     800,
+     864
+    ]
+   ],
+   "gold": [
+    "MOVI1538|s1"
+   ],
+   "verdict": "unverifiable",
+   "occluded_s": 3.3
+  },
+  {
+   "clip": "MOVI1538",
+   "code": "P.102",
+   "fragments": [
+    [
+     1986,
+     2022
+    ],
+    [
+     2154,
+     2158
+    ]
+   ],
+   "gold": [
+    "MOVI1538|r1"
+   ],
+   "verdict": "unverifiable",
+   "occluded_s": 5.3
+  },
+  {
+   "clip": "MOVI1538",
+   "code": "P.102",
+   "fragments": [
+    [
+     3668,
+     3782
+    ],
+    [
+     3862,
+     3868
+    ]
+   ],
+   "gold": [
+    "MOVI1538|s3"
+   ],
+   "verdict": "right",
+   "occluded_s": 3.2
+  },
+  {
+   "clip": "MOVI1547",
+   "code": "P.131a",
+   "fragments": [
+    [
+     2954,
+     3080
+    ],
+    [
+     3154,
+     3274
+    ],
+    [
+     3154,
+     3302
+    ]
+   ],
+   "gold": [
+    "MOVI1547|m2"
+   ],
+   "verdict": "right",
+   "occluded_s": 3.0
+  },
+  {
+   "clip": "MOVI1558",
+   "code": "P.131a",
+   "fragments": [
+    [
+     2964,
+     2976
+    ],
+    [
+     3058,
+     3070
+    ]
+   ],
+   "gold": [
+    "MOVI1558|s6",
+    "MOVI1558|s7"
+   ],
+   "verdict": "wrong",
+   "occluded_s": 3.3
+  },
+  {
+   "clip": "MOVI1568",
+   "code": "P.131a",
+   "fragments": [
+    [
+     3574,
+     3576
+    ],
+    [
+     3584,
+     3718
+    ]
+   ],
+   "gold": [
+    "MOVI1568|m2",
+    "MOVI1568|s5"
+   ],
+   "verdict": "wrong",
+   "occluded_s": 0.3
+  },
+  {
+   "clip": "MOVI1572",
+   "code": "P.131a",
+   "fragments": [
+    [
+     1114,
+     1176
+    ],
+    [
+     1320,
+     1382
+    ]
+   ],
+   "gold": [
+    "MOVI1572|m1",
+    "MOVI1572|s5"
+   ],
+   "verdict": "wrong",
+   "occluded_s": 5.8
+  },
+  {
+   "clip": "MOVI1576",
+   "code": "P.130",
+   "fragments": [
+    [
+     2680,
+     2746
+    ],
+    [
+     2838,
+     2842
+    ]
+   ],
+   "gold": [
+    "MOVI1576|s5",
+    "MOVI1576|s8"
+   ],
+   "verdict": "wrong",
+   "occluded_s": 3.7
+  },
+  {
+   "clip": "MOVI1578",
+   "code": "P.127",
+   "fragments": [
+    [
+     918,
+     978
+    ],
+    [
+     1102,
+     1142
+    ]
+   ],
+   "gold": [],
+   "verdict": "unverifiable",
+   "occluded_s": 5.0
+  },
+  {
+   "clip": "MOVI1586",
+   "code": "P.130",
+   "fragments": [
+    [
+     318,
+     358
+    ],
+    [
+     502,
+     514
+    ],
+    [
+     990,
+     1034
+    ],
+    [
+     1482,
+     1492
+    ],
+    [
+     498,
+     1536
+    ]
+   ],
+   "gold": [
+    "MOVI1586|r3"
+   ],
+   "verdict": "right",
+   "occluded_s": 5.6
+  },
+  {
+   "clip": "MOVI1587",
+   "code": "P.131a",
+   "fragments": [
+    [
+     1762,
+     1810
+    ],
+    [
+     1868,
+     1880
+    ],
+    [
+     2022,
+     2028
+    ]
+   ],
+   "gold": [],
+   "verdict": "unverifiable",
+   "occluded_s": 8.0
+  },
+  {
+   "clip": "MOVI1595",
+   "code": "P.131a",
+   "fragments": [
+    [
+     464,
+     472
+    ],
+    [
+     480,
+     544
+    ]
+   ],
+   "gold": [],
+   "verdict": "unverifiable",
+   "occluded_s": 0.3
+  },
+  {
+   "clip": "MOVI1598",
+   "code": "P.131a",
+   "fragments": [
+    [
+     1836,
+     1856
+    ],
+    [
+     2012,
+     2018
+    ],
+    [
+     1956,
+     2036
+    ]
+   ],
+   "gold": [],
+   "verdict": "unverifiable",
+   "occluded_s": 4.0
+  },
+  {
+   "clip": "MOVI1598",
+   "code": "P.131a",
+   "fragments": [
+    [
+     2188,
+     2222
+    ],
+    [
+     2306,
+     2312
+    ]
+   ],
+   "gold": [],
+   "verdict": "unverifiable",
+   "occluded_s": 3.4
+  }
+ ]
+}

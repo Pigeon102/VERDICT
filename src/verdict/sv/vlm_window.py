@@ -111,6 +111,15 @@ def parse_json(text: str) -> Optional[Dict[str, Any]]:
     try:
         return json.loads(m.group(0))
     except json.JSONDecodeError:
+        pass
+    # Python-literal fallback (29/11): Idefics3 answers with dict syntax ('...' quotes, None, True). Same structure, so it
+    # is read the same way for every model; models that already answer JSON are unaffected.
+    try:
+        import ast
+        lit = re.sub(r"\bnull\b", "None", re.sub(r"\btrue\b", "True", re.sub(r"\bfalse\b", "False", m.group(0))))
+        v = ast.literal_eval(lit)
+        return v if isinstance(v, dict) else None
+    except (ValueError, SyntaxError, MemoryError, RecursionError):
         return None
 
 

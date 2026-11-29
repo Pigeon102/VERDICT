@@ -1,0 +1,3246 @@
+[
+{
+"clip_id": "chain1",
+"sign": "P.102",
+"start_s": 321.4089223946785,
+"confidence": 0.284,
+"zone": null,
+"end_type": "road_entry"
+},
+{
+"clip_id": "chain1",
+"sign": "P.130",
+"start_s": 184.65537915742794,
+"confidence": 0.269,
+"zone": [
+184.65537915742794,
+206.6580044345898
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain1",
+"sign": "P.130",
+"start_s": 276.03854545454544,
+"confidence": 0.507,
+"zone": [
+276.03854545454544,
+317.47414634146344
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain1",
+"sign": "P.102",
+"start_s": 449.29359982234064,
+"confidence": 0.699,
+"zone": null,
+"end_type": "road_entry"
+},
+{
+"clip_id": "chain1",
+"sign": "P.102",
+"start_s": 484.0984143904064,
+"confidence": 0.26,
+"zone": null,
+"end_type": "road_entry"
+},
+{
+"clip_id": "chain1",
+"sign": "P.102",
+"start_s": 514.4122851432378,
+"confidence": 0.802,
+"zone": null,
+"end_type": "road_entry"
+},
+{
+"clip_id": "chain1",
+"sign": "P.102",
+"start_s": 517.8606884299356,
+"confidence": 0.727,
+"zone": null,
+"end_type": "road_entry"
+},
+{
+"clip_id": "chain1",
+"sign": "P.130",
+"start_s": 391.55289362647125,
+"confidence": 0.279,
+"zone": [
+391.55289362647125,
+394.5201243615368
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain1",
+"sign": "P.130",
+"start_s": 397.4071596713302,
+"confidence": 0.395,
+"zone": [
+397.4071596713302,
+405.34650677326226
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain1",
+"sign": "P.130",
+"start_s": 443.8403109038419,
+"confidence": 0.627,
+"zone": [
+443.8403109038419,
+484.33900066622255
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain1",
+"sign": "P.102",
+"start_s": 611.3745422222223,
+"confidence": 0.917,
+"zone": null,
+"end_type": "road_entry"
+},
+{
+"clip_id": "chain1",
+"sign": "P.102",
+"start_s": 712.2473955555556,
+"confidence": 0.434,
+"zone": null,
+"end_type": "road_entry"
+},
+{
+"clip_id": "chain1",
+"sign": "P.130",
+"start_s": 651.1779911111112,
+"confidence": 0.467,
+"zone": [
+651.1779911111112,
+662.9745777777778
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain1",
+"sign": "P.102",
+"start_s": 755.9465838509317,
+"confidence": 0.804,
+"zone": null,
+"end_type": "road_entry"
+},
+{
+"clip_id": "chain1",
+"sign": "P.130",
+"start_s": 735.8578527062999,
+"confidence": 0.539,
+"zone": [
+735.8578527062999,
+751.6877728482698
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain1",
+"sign": "P.130",
+"start_s": 784.0708074534161,
+"confidence": 0.337,
+"zone": [
+784.0708074534161,
+792.2670097604259
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain1",
+"sign": "P.102",
+"start_s": 932.7632,
+"confidence": 0.54,
+"zone": null,
+"end_type": "road_entry"
+},
+{
+"clip_id": "chain1",
+"sign": "P.130",
+"start_s": 909.7368711111111,
+"confidence": 0.295,
+"zone": [
+909.7368711111111,
+930.7574222222222
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain1",
+"sign": "P.130",
+"start_s": 975.4461511111111,
+"confidence": 0.826,
+"zone": [
+975.4461511111111,
+987.3203555555556
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain1",
+"sign": "P.130",
+"start_s": 987.64128,
+"confidence": 0.674,
+"zone": [
+987.64128,
+1036.2613333333334
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain1",
+"sign": "P.130",
+"start_s": 1062.4166755555555,
+"confidence": 0.683,
+"zone": [
+1062.4166755555555,
+1078.7838222222222
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain1",
+"sign": "P.130",
+"start_s": 1080.3884444444445,
+"confidence": 0.776,
+"zone": [
+1080.3884444444445,
+1123.765180749612
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain1",
+"sign": "P.102",
+"start_s": 1227.641055666445,
+"confidence": 0.308,
+"zone": null,
+"end_type": "road_entry"
+},
+{
+"clip_id": "chain1",
+"sign": "P.130",
+"start_s": 1092.2730361499225,
+"confidence": 0.79,
+"zone": [
+1092.2730361499225,
+1123.765180749612
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain1",
+"sign": "P.130",
+"start_s": 1119.6679884675095,
+"confidence": 0.354,
+"zone": [
+1119.6679884675095,
+1123.765180749612
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain1",
+"sign": "P.130",
+"start_s": 1207.8781281880683,
+"confidence": 0.337,
+"zone": [
+1207.8781281880683,
+1221.7764471057885
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain1",
+"sign": "P.130",
+"start_s": 1252.0635351519186,
+"confidence": 0.331,
+"zone": [
+1252.0635351519186,
+1257.1247726768686
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain1",
+"sign": "P.102",
+"start_s": 1393.7008309264606,
+"confidence": 0.905,
+"zone": null,
+"end_type": "road_entry"
+},
+{
+"clip_id": "chain1",
+"sign": "P.127",
+"start_s": 1402.3638658075984,
+"confidence": 0.412,
+"zone": [
+1402.3638658075984,
+1458.085363575717
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain1",
+"sign": "P.127",
+"start_s": 1467.721654436291,
+"confidence": 0.846,
+"zone": [
+1467.721654436291,
+1640.6589931248614
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain1",
+"sign": "P.130",
+"start_s": 1466.356513231043,
+"confidence": 0.903,
+"zone": [
+1466.356513231043,
+1640.6589931248614
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain1",
+"sign": "P.130",
+"start_s": 1471.9776828997108,
+"confidence": 0.908,
+"zone": [
+1471.9776828997108,
+1640.6589931248614
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain1",
+"sign": "P.102",
+"start_s": 1791.451736526946,
+"confidence": 0.929,
+"zone": null,
+"end_type": "road_entry"
+},
+{
+"clip_id": "chain1",
+"sign": "P.127",
+"start_s": 1655.8427056997116,
+"confidence": 0.272,
+"zone": [
+1655.8427056997116,
+1710.9539587491681
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain1",
+"sign": "P.130",
+"start_s": 1632.3842714570858,
+"confidence": 0.882,
+"zone": [
+1632.3842714570858,
+1640.6589931248614
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain1",
+"sign": "P.102",
+"start_s": 1827.532681626305,
+"confidence": 0.916,
+"zone": null,
+"end_type": "road_entry"
+},
+{
+"clip_id": "chain1",
+"sign": "P.102",
+"start_s": 1847.1047233948009,
+"confidence": 0.865,
+"zone": null,
+"end_type": "road_entry"
+},
+{
+"clip_id": "chain1",
+"sign": "P.130",
+"start_s": 2060.4631233362907,
+"confidence": 0.607,
+"zone": [
+2060.4631233362907,
+2066.1670629991127
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain1",
+"sign": "P.130",
+"start_s": 2120.8766814551905,
+"confidence": 0.366,
+"zone": [
+2120.8766814551905,
+2125.616574977817
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain1",
+"sign": "P.131a",
+"start_s": 2057.8923336291036,
+"confidence": 0.813,
+"zone": [
+2057.8923336291036,
+2066.1670629991127
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain1",
+"sign": "P.131a",
+"start_s": 2113.0839751552794,
+"confidence": 0.865,
+"zone": [
+2113.0839751552794,
+2125.616574977817
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain1",
+"sign": "P.131a",
+"start_s": 2122.001401952085,
+"confidence": 0.844,
+"zone": [
+2122.001401952085,
+2125.616574977817
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain1",
+"sign": "P.131a",
+"start_s": 2135.257036379769,
+"confidence": 0.369,
+"zone": [
+2135.257036379769,
+2178.9520071126913
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain1",
+"sign": "P.127",
+"start_s": 2266.4427383863076,
+"confidence": 0.635,
+"zone": [
+2266.4427383863076,
+2283.298750833518
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain1",
+"sign": "P.130",
+"start_s": 2247.820857968437,
+"confidence": 0.921,
+"zone": [
+2247.820857968437,
+2261.626734829962
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain1",
+"sign": "P.130",
+"start_s": 2265.5598044009776,
+"confidence": 0.726,
+"zone": [
+2265.5598044009776,
+2283.298750833518
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain1",
+"sign": "P.130",
+"start_s": 2310.027570571238,
+"confidence": 0.885,
+"zone": [
+2310.027570571238,
+2352.2880017781727
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain1",
+"sign": "P.130",
+"start_s": 2329.050784618804,
+"confidence": 0.819,
+"zone": [
+2329.050784618804,
+2352.2880017781727
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain1",
+"sign": "P.130",
+"start_s": 2343.5790620137805,
+"confidence": 0.829,
+"zone": [
+2343.5790620137805,
+2352.2880017781727
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain1",
+"sign": "P.131a",
+"start_s": 2178.309873305179,
+"confidence": 0.344,
+"zone": [
+2178.309873305179,
+2198.216021338075
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain1",
+"sign": "P.131a",
+"start_s": 2213.3061658146253,
+"confidence": 0.738,
+"zone": [
+2213.3061658146253,
+2237.948050677928
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain1",
+"sign": "P.131a",
+"start_s": 2310.027570571238,
+"confidence": 0.656,
+"zone": [
+2310.027570571238,
+2352.2880017781727
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain1",
+"sign": "P.131a",
+"start_s": 2319.6595776839295,
+"confidence": 0.818,
+"zone": [
+2319.6595776839295,
+2352.2880017781727
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain1",
+"sign": "P.131a",
+"start_s": 2344.4619959991105,
+"confidence": 0.612,
+"zone": [
+2344.4619959991105,
+2352.2880017781727
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain1",
+"sign": "P.102",
+"start_s": 3379.8604088888883,
+"confidence": 0.44,
+"zone": null,
+"end_type": "road_entry"
+},
+{
+"clip_id": "chain1",
+"sign": "P.102",
+"start_s": 3515.9625244444437,
+"confidence": 0.815,
+"zone": null,
+"end_type": "road_entry"
+},
+{
+"clip_id": "chain1",
+"sign": "P.127",
+"start_s": 3423.917048888888,
+"confidence": 0.677,
+"zone": [
+3423.917048888888,
+3429.855466666666
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain1",
+"sign": "P.127",
+"start_s": 3442.3742933333324,
+"confidence": 0.778,
+"zone": [
+3442.3742933333324,
+3508.0981333333325
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain1",
+"sign": "P.130",
+"start_s": 3405.4598044444438,
+"confidence": 0.753,
+"zone": [
+3405.4598044444438,
+3407.7870222222214
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain1",
+"sign": "P.130",
+"start_s": 3442.775537777777,
+"confidence": 0.905,
+"zone": [
+3442.775537777777,
+3508.0981333333325
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain1",
+"sign": "P.130",
+"start_s": 3516.6847644444438,
+"confidence": 0.857,
+"zone": [
+3516.6847644444438,
+3587.9605941033024
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain1",
+"sign": "P.130",
+"start_s": 3538.3519644444436,
+"confidence": 0.661,
+"zone": [
+3538.3519644444436,
+3587.9605941033024
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain1",
+"sign": "P.131a",
+"start_s": 3383.471608888888,
+"confidence": 0.757,
+"zone": [
+3383.471608888888,
+3399.7621333333327
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain1",
+"sign": "P.131a",
+"start_s": 3408.108017777777,
+"confidence": 0.883,
+"zone": [
+3408.108017777777,
+3429.855466666666
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain1",
+"sign": "P.102",
+"start_s": 3629.226442030591,
+"confidence": 0.891,
+"zone": null,
+"end_type": "road_entry"
+},
+{
+"clip_id": "chain1",
+"sign": "P.127",
+"start_s": 3617.5852981600524,
+"confidence": 0.772,
+"zone": [
+3617.5852981600524,
+3624.891119485701
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain1",
+"sign": "P.127",
+"start_s": 3623.5262957215687,
+"confidence": 0.486,
+"zone": [
+3623.5262957215687,
+3624.891119485701
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain1",
+"sign": "P.127",
+"start_s": 3628.8250232764344,
+"confidence": 0.482,
+"zone": [
+3628.8250232764344,
+3809.518311861394
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain1",
+"sign": "P.130",
+"start_s": 3618.307851917534,
+"confidence": 0.912,
+"zone": [
+3618.307851917534,
+3624.891119485701
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain1",
+"sign": "P.130",
+"start_s": 3629.8687120372415,
+"confidence": 0.901,
+"zone": [
+3629.8687120372415,
+3809.518311861394
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain1",
+"sign": "P.102",
+"start_s": 3815.6145179920027,
+"confidence": 0.8,
+"zone": null,
+"end_type": "road_entry"
+},
+{
+"clip_id": "chain1",
+"sign": "P.102",
+"start_s": 3954.1596188787935,
+"confidence": 0.895,
+"zone": null,
+"end_type": "road_entry"
+},
+{
+"clip_id": "chain1",
+"sign": "P.130",
+"start_s": 3979.9192820740077,
+"confidence": 0.852,
+"zone": [
+3979.9192820740077,
+4006.1604343009076
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain1",
+"sign": "P.130",
+"start_s": 3993.4009749612223,
+"confidence": 0.867,
+"zone": [
+3993.4009749612223,
+4006.1604343009076
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain1",
+"sign": "P.130",
+"start_s": 4015.067981387103,
+"confidence": 0.886,
+"zone": [
+4015.067981387103,
+4038.2597030799902
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain1",
+"sign": "P.130",
+"start_s": 4036.0127542654545,
+"confidence": 0.731,
+"zone": [
+4036.0127542654545,
+4038.2597030799902
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain1",
+"sign": "P.130",
+"start_s": 4039.7844183469965,
+"confidence": 0.915,
+"zone": [
+4039.7844183469965,
+4059.9267095058713
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain1",
+"sign": "P.131a",
+"start_s": 3929.523430090848,
+"confidence": 0.311,
+"zone": [
+3929.523430090848,
+3943.968101041435
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain1",
+"sign": "P.131a",
+"start_s": 4036.093002437402,
+"confidence": 0.875,
+"zone": [
+4036.093002437402,
+4038.2597030799902
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain1",
+"sign": "P.131a",
+"start_s": 4042.3523598493234,
+"confidence": 0.846,
+"zone": [
+4042.3523598493234,
+4059.9267095058713
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.102",
+"start_s": 274.9911140642304,
+"confidence": 0.633,
+"zone": null,
+"end_type": "road_entry"
+},
+{
+"clip_id": "chain3",
+"sign": "P.102",
+"start_s": 305.9600265780731,
+"confidence": 0.934,
+"zone": null,
+"end_type": "road_entry"
+},
+{
+"clip_id": "chain3",
+"sign": "P.127",
+"start_s": 196.52583831672203,
+"confidence": 0.296,
+"zone": [
+196.52583831672203,
+237.9246954595792
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.127",
+"start_s": 240.4118361018826,
+"confidence": 0.835,
+"zone": [
+240.4118361018826,
+256.37767441860467
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.130",
+"start_s": 196.12468660022148,
+"confidence": 0.472,
+"zone": [
+196.12468660022148,
+197.40837209302327
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.130",
+"start_s": 239.68976301218163,
+"confidence": 0.345,
+"zone": [
+239.68976301218163,
+256.37767441860467
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.130",
+"start_s": 244.6640442967885,
+"confidence": 0.893,
+"zone": [
+244.6640442967885,
+256.37767441860467
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.130",
+"start_s": 269.77614174972314,
+"confidence": 0.934,
+"zone": [
+269.77614174972314,
+304.91703211517165
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.130",
+"start_s": 317.1922746400886,
+"confidence": 0.912,
+"zone": [
+317.1922746400886,
+335.40456256921374
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.130",
+"start_s": 340.6195348837209,
+"confidence": 0.798,
+"zone": [
+340.6195348837209,
+342.6252934662237
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.130",
+"start_s": 364.88924444444444,
+"confidence": 0.39,
+"zone": [
+364.88924444444444,
+366.0927111111111
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.130",
+"start_s": 372.83212444444445,
+"confidence": 0.633,
+"zone": [
+372.83212444444445,
+380.13315555555556
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.127",
+"start_s": 609.1417593618436,
+"confidence": 0.493,
+"zone": [
+609.1417593618436,
+620.459251052515
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.130",
+"start_s": 584.0987990250388,
+"confidence": 0.817,
+"zone": [
+584.0987990250388,
+620.459251052515
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.130",
+"start_s": 629.4490316862398,
+"confidence": 0.84,
+"zone": [
+629.4490316862398,
+689.086594283182
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.130",
+"start_s": 692.5380279193441,
+"confidence": 0.88,
+"zone": [
+692.5380279193441,
+819.5759431237503
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.131a",
+"start_s": 583.8580013294926,
+"confidence": 0.528,
+"zone": [
+583.8580013294926,
+620.459251052515
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.131a",
+"start_s": 628.2450432085088,
+"confidence": 0.346,
+"zone": [
+628.2450432085088,
+689.086594283182
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.131a",
+"start_s": 686.8391491247507,
+"confidence": 0.255,
+"zone": [
+686.8391491247507,
+689.086594283182
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.130",
+"start_s": 823.4261808487004,
+"confidence": 0.917,
+"zone": [
+823.4261808487004,
+1035.8787641698154
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.131a",
+"start_s": 823.2657542768275,
+"confidence": 0.571,
+"zone": [
+823.2657542768275,
+1035.8787641698154
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.130",
+"start_s": 1040.9355679039786,
+"confidence": 0.892,
+"zone": [
+1040.9355679039786,
+1170.227508305648
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.102",
+"start_s": 1222.445926910299,
+"confidence": 0.908,
+"zone": null,
+"end_type": "road_entry"
+},
+{
+"clip_id": "chain3",
+"sign": "P.127",
+"start_s": 1123.2229102990034,
+"confidence": 0.293,
+"zone": [
+1123.2229102990034,
+1170.227508305648
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.127",
+"start_s": 1215.948704318937,
+"confidence": 0.795,
+"zone": [
+1215.948704318937,
+1217.5529568106313
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.130",
+"start_s": 1173.5162259136214,
+"confidence": 0.606,
+"zone": [
+1173.5162259136214,
+1196.6976744186047
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.130",
+"start_s": 1222.0448637873756,
+"confidence": 0.502,
+"zone": [
+1222.0448637873756,
+1249.2369435215949
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.102",
+"start_s": 1297.4993066666666,
+"confidence": 0.907,
+"zone": null,
+"end_type": "road_entry"
+},
+{
+"clip_id": "chain3",
+"sign": "P.102",
+"start_s": 1312.345351111111,
+"confidence": 0.905,
+"zone": null,
+"end_type": "road_entry"
+},
+{
+"clip_id": "chain3",
+"sign": "P.102",
+"start_s": 1330.1606044444445,
+"confidence": 0.902,
+"zone": null,
+"end_type": "road_entry"
+},
+{
+"clip_id": "chain3",
+"sign": "P.102",
+"start_s": 1404.2303288888888,
+"confidence": 0.913,
+"zone": null,
+"end_type": "road_entry"
+},
+{
+"clip_id": "chain3",
+"sign": "P.127",
+"start_s": 1403.3475911111111,
+"confidence": 0.31,
+"zone": [
+1403.3475911111111,
+1558.3884444444443
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.130",
+"start_s": 1296.6968177777778,
+"confidence": 0.833,
+"zone": [
+1296.6968177777778,
+1325.2654222222222
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.130",
+"start_s": 1306.64768,
+"confidence": 0.812,
+"zone": [
+1306.64768,
+1325.2654222222222
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.130",
+"start_s": 1313.7898311111112,
+"confidence": 0.681,
+"zone": [
+1313.7898311111112,
+1325.2654222222222
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.130",
+"start_s": 1322.0554666666667,
+"confidence": 0.804,
+"zone": [
+1322.0554666666667,
+1325.2654222222222
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.130",
+"start_s": 1329.839608888889,
+"confidence": 0.626,
+"zone": [
+1329.839608888889,
+1391.069511111111
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.130",
+"start_s": 1348.4573511111112,
+"confidence": 0.901,
+"zone": [
+1348.4573511111112,
+1391.069511111111
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.130",
+"start_s": 1401.4216177777778,
+"confidence": 0.888,
+"zone": [
+1401.4216177777778,
+1402.7056
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.131a",
+"start_s": 1305.7649422222223,
+"confidence": 0.479,
+"zone": [
+1305.7649422222223,
+1325.2654222222222
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.131a",
+"start_s": 1348.4573511111112,
+"confidence": 0.873,
+"zone": [
+1348.4573511111112,
+1391.069511111111
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.131a",
+"start_s": 1401.2611200000001,
+"confidence": 0.839,
+"zone": [
+1401.2611200000001,
+1402.7056
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.102",
+"start_s": 1568.09856,
+"confidence": 0.927,
+"zone": null,
+"end_type": "road_entry"
+},
+{
+"clip_id": "chain3",
+"sign": "P.102",
+"start_s": 1587.6792888888888,
+"confidence": 0.914,
+"zone": null,
+"end_type": "road_entry"
+},
+{
+"clip_id": "chain3",
+"sign": "P.102",
+"start_s": 1599.5561244444443,
+"confidence": 0.892,
+"zone": null,
+"end_type": "road_entry"
+},
+{
+"clip_id": "chain3",
+"sign": "P.102",
+"start_s": 1624.43328,
+"confidence": 0.903,
+"zone": null,
+"end_type": "road_entry"
+},
+{
+"clip_id": "chain3",
+"sign": "P.127",
+"start_s": 1549.9623111111111,
+"confidence": 0.438,
+"zone": [
+1549.9623111111111,
+1558.3884444444443
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.127",
+"start_s": 1597.5499022222223,
+"confidence": 0.251,
+"zone": [
+1597.5499022222223,
+1664.2915854738706
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.127",
+"start_s": 1613.6799288888888,
+"confidence": 0.371,
+"zone": [
+1613.6799288888888,
+1664.2915854738706
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.127",
+"start_s": 1618.65536,
+"confidence": 0.518,
+"zone": [
+1618.65536,
+1664.2915854738706
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.130",
+"start_s": 1552.4500266666666,
+"confidence": 0.911,
+"zone": [
+1552.4500266666666,
+1558.3884444444443
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.130",
+"start_s": 1569.54304,
+"confidence": 0.897,
+"zone": [
+1569.54304,
+1584.4693333333332
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.130",
+"start_s": 1599.3153777777777,
+"confidence": 0.888,
+"zone": [
+1599.3153777777777,
+1664.2915854738706
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.130",
+"start_s": 1618.65536,
+"confidence": 0.884,
+"zone": [
+1618.65536,
+1664.2915854738706
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.130",
+"start_s": 1626.9209955555555,
+"confidence": 0.896,
+"zone": [
+1626.9209955555555,
+1664.2915854738706
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.131a",
+"start_s": 1552.4500266666666,
+"confidence": 0.855,
+"zone": [
+1552.4500266666666,
+1558.3884444444443
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.131a",
+"start_s": 1622.186311111111,
+"confidence": 0.269,
+"zone": [
+1622.186311111111,
+1664.2915854738706
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.131a",
+"start_s": 1624.9950222222221,
+"confidence": 0.593,
+"zone": [
+1624.9950222222221,
+1664.2915854738706
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.102",
+"start_s": 1665.4143135518157,
+"confidence": 0.906,
+"zone": null,
+"end_type": "road_entry"
+},
+{
+"clip_id": "chain3",
+"sign": "P.102",
+"start_s": 1707.677006200177,
+"confidence": 0.92,
+"zone": null,
+"end_type": "road_entry"
+},
+{
+"clip_id": "chain3",
+"sign": "P.102",
+"start_s": 1734.4620903454384,
+"confidence": 0.895,
+"zone": null,
+"end_type": "road_entry"
+},
+{
+"clip_id": "chain3",
+"sign": "P.130",
+"start_s": 1733.3393622674932,
+"confidence": 0.848,
+"zone": [
+1733.3393622674932,
+1848.9989957787157
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.130",
+"start_s": 1983.4662519440124,
+"confidence": 0.518,
+"zone": [
+1983.4662519440124,
+1993.4526660761735
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.130",
+"start_s": 1989.3231193068204,
+"confidence": 0.43,
+"zone": [
+1989.3231193068204,
+1993.4526660761735
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.102",
+"start_s": 2085.9975376439324,
+"confidence": 0.899,
+"zone": null,
+"end_type": "road_entry"
+},
+{
+"clip_id": "chain3",
+"sign": "P.127",
+"start_s": 2148.3089459698845,
+"confidence": 0.732,
+"zone": [
+2148.3089459698845,
+2202.630691264725
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.130",
+"start_s": 1991.6081842338351,
+"confidence": 0.896,
+"zone": [
+1991.6081842338351,
+1993.4526660761735
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.130",
+"start_s": 2005.321505757307,
+"confidence": 0.412,
+"zone": [
+2005.321505757307,
+2024.728662533215
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.130",
+"start_s": 2061.2975199291404,
+"confidence": 0.902,
+"zone": [
+2061.2975199291404,
+2077.256297608503
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.130",
+"start_s": 2065.788432240921,
+"confidence": 0.899,
+"zone": [
+2065.788432240921,
+2077.256297608503
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.130",
+"start_s": 2079.8225332152347,
+"confidence": 0.892,
+"zone": [
+2079.8225332152347,
+2202.630691264725
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.130",
+"start_s": 2094.0972187776792,
+"confidence": 0.883,
+"zone": [
+2094.0972187776792,
+2202.630691264725
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.130",
+"start_s": 2099.4702745792733,
+"confidence": 0.875,
+"zone": [
+2099.4702745792733,
+2202.630691264725
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.130",
+"start_s": 2103.319627989371,
+"confidence": 0.442,
+"zone": [
+2103.319627989371,
+2202.630691264725
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.130",
+"start_s": 2149.1910894596986,
+"confidence": 0.835,
+"zone": [
+2149.1910894596986,
+2202.630691264725
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.130",
+"start_s": 2170.3625332152346,
+"confidence": 0.914,
+"zone": [
+2170.3625332152346,
+2202.630691264725
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.131a",
+"start_s": 2007.8877413640387,
+"confidence": 0.884,
+"zone": [
+2007.8877413640387,
+2024.728662533215
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.130",
+"start_s": 2170.524000889086,
+"confidence": 0.802,
+"zone": [
+2170.524000889086,
+2202.630691264725
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.130",
+"start_s": 2345.6659968881972,
+"confidence": 0.89,
+"zone": [
+2345.6659968881972,
+2421.253928492116
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.127",
+"start_s": 2381.3968021319115,
+"confidence": 0.36,
+"zone": [
+2381.3968021319115,
+2421.253928492116
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.127",
+"start_s": 2390.2182989118364,
+"confidence": 0.506,
+"zone": [
+2390.2182989118364,
+2421.253928492116
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.127",
+"start_s": 2396.7943237841437,
+"confidence": 0.371,
+"zone": [
+2396.7943237841437,
+2421.253928492116
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.130",
+"start_s": 2404.4930846102593,
+"confidence": 0.546,
+"zone": [
+2404.4930846102593,
+2421.253928492116
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.102",
+"start_s": 2710.3569169435214,
+"confidence": 0.613,
+"zone": null,
+"end_type": "road_entry"
+},
+{
+"clip_id": "chain3",
+"sign": "P.130",
+"start_s": 2702.4158671096343,
+"confidence": 0.319,
+"zone": [
+2702.4158671096343,
+2708.9130897009964
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.130",
+"start_s": 2708.752664451827,
+"confidence": 0.261,
+"zone": [
+2708.752664451827,
+2805.369489115948
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.130",
+"start_s": 2827.9094091514876,
+"confidence": 0.893,
+"zone": [
+2827.9094091514876,
+2838.2569169258104
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.130",
+"start_s": 2841.0643802754325,
+"confidence": 0.769,
+"zone": [
+2841.0643802754325,
+2861.1176899155926
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.130",
+"start_s": 2863.2032341181693,
+"confidence": 0.78,
+"zone": [
+2863.2032341181693,
+2917.346961913197
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.130",
+"start_s": 2866.572190137716,
+"confidence": 0.661,
+"zone": [
+2866.572190137716,
+2917.346961913197
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.131a",
+"start_s": 2827.829195912927,
+"confidence": 0.756,
+"zone": [
+2827.829195912927,
+2838.2569169258104
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.131a",
+"start_s": 2861.197903154153,
+"confidence": 0.632,
+"zone": [
+2861.197903154153,
+2917.346961913197
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.102",
+"start_s": 2940.127333923826,
+"confidence": 0.783,
+"zone": null,
+"end_type": "road_entry"
+},
+{
+"clip_id": "chain3",
+"sign": "P.130",
+"start_s": 2928.656935341009,
+"confidence": 0.882,
+"zone": [
+2928.656935341009,
+2944.218175376439
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.131a",
+"start_s": 2928.3360850310005,
+"confidence": 0.29,
+"zone": [
+2928.3360850310005,
+2944.218175376439
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.131a",
+"start_s": 3038.5481665190428,
+"confidence": 0.909,
+"zone": [
+3038.5481665190428,
+3075.6090747330954
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.131a",
+"start_s": 3061.9702391496894,
+"confidence": 0.717,
+"zone": [
+3061.9702391496894,
+3075.6090747330954
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.102",
+"start_s": 3157.5176156583625,
+"confidence": 0.924,
+"zone": null,
+"end_type": "road_entry"
+},
+{
+"clip_id": "chain3",
+"sign": "P.130",
+"start_s": 3158.240338078291,
+"confidence": 0.605,
+"zone": [
+3158.240338078291,
+3174.782651245551
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.130",
+"start_s": 3169.6432918149458,
+"confidence": 0.363,
+"zone": [
+3169.6432918149458,
+3174.782651245551
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.130",
+"start_s": 3206.823345195729,
+"confidence": 0.607,
+"zone": [
+3206.823345195729,
+3334.3522150633185
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.131a",
+"start_s": 3193.6537366548037,
+"confidence": 0.261,
+"zone": [
+3193.6537366548037,
+3206.1006227758003
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.127",
+"start_s": 3394.9266651855137,
+"confidence": 0.709,
+"zone": [
+3394.9266651855137,
+3408.9671006443004
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.130",
+"start_s": 3395.889437902688,
+"confidence": 0.536,
+"zone": [
+3395.889437902688,
+3408.9671006443004
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.131a",
+"start_s": 3395.969668962452,
+"confidence": 0.871,
+"zone": [
+3395.969668962452,
+3408.9671006443004
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.131a",
+"start_s": 3407.7636347478333,
+"confidence": 0.368,
+"zone": [
+3407.7636347478333,
+3408.9671006443004
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.130",
+"start_s": 3550.321966341895,
+"confidence": 0.84,
+"zone": [
+3550.321966341895,
+3567.00249778565
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.130",
+"start_s": 3571.2528255092993,
+"confidence": 0.81,
+"zone": [
+3571.2528255092993,
+3583.041470327723
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.131a",
+"start_s": 3540.5381930912304,
+"confidence": 0.88,
+"zone": [
+3540.5381930912304,
+3547.755730735163
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.130",
+"start_s": 3644.711541537094,
+"confidence": 0.847,
+"zone": [
+3644.711541537094,
+3661.472394491336
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.130",
+"start_s": 3673.982887605508,
+"confidence": 0.902,
+"zone": [
+3673.982887605508,
+3684.3281030653034
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.130",
+"start_s": 3692.347649933362,
+"confidence": 0.815,
+"zone": [
+3692.347649933362,
+3706.3818569524647
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.130",
+"start_s": 3709.9104575744104,
+"confidence": 0.89,
+"zone": [
+3709.9104575744104,
+3744.8756819191462
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.130",
+"start_s": 3747.3617414482446,
+"confidence": 0.78,
+"zone": [
+3747.3617414482446,
+3771.34018658374
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.131a",
+"start_s": 3643.508609506885,
+"confidence": 0.91,
+"zone": [
+3643.508609506885,
+3661.472394491336
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.131a",
+"start_s": 3673.982887605508,
+"confidence": 0.904,
+"zone": [
+3673.982887605508,
+3684.3281030653034
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.131a",
+"start_s": 3691.625890715237,
+"confidence": 0.485,
+"zone": [
+3691.625890715237,
+3706.3818569524647
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.131a",
+"start_s": 3746.9607641048415,
+"confidence": 0.383,
+"zone": [
+3746.9607641048415,
+3771.34018658374
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.102",
+"start_s": 3922.3549445676267,
+"confidence": 0.894,
+"zone": null,
+"end_type": "road_entry"
+},
+{
+"clip_id": "chain3",
+"sign": "P.102",
+"start_s": 3938.0137472283805,
+"confidence": 0.898,
+"zone": null,
+"end_type": "road_entry"
+},
+{
+"clip_id": "chain3",
+"sign": "P.130",
+"start_s": 3811.37819955654,
+"confidence": 0.56,
+"zone": [
+3811.37819955654,
+3868.9544124168506
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.130",
+"start_s": 3817.6417206208416,
+"confidence": 0.35,
+"zone": [
+3817.6417206208416,
+3868.9544124168506
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.130",
+"start_s": 3838.5201241685136,
+"confidence": 0.365,
+"zone": [
+3838.5201241685136,
+3868.9544124168506
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.130",
+"start_s": 3856.909179600886,
+"confidence": 0.596,
+"zone": [
+3856.909179600886,
+3868.9544124168506
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.130",
+"start_s": 3874.013410199556,
+"confidence": 0.868,
+"zone": [
+3874.013410199556,
+3930.3850997782697
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.130",
+"start_s": 3892.7236718403537,
+"confidence": 0.894,
+"zone": [
+3892.7236718403537,
+3930.3850997782697
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.130",
+"start_s": 3935.2031929046557,
+"confidence": 0.886,
+"zone": [
+3935.2031929046557,
+3936.407716186252
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.131a",
+"start_s": 3858.6758137472275,
+"confidence": 0.937,
+"zone": [
+3858.6758137472275,
+3868.9544124168506
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.131a",
+"start_s": 3873.290696230598,
+"confidence": 0.477,
+"zone": [
+3873.290696230598,
+3930.3850997782697
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.131a",
+"start_s": 3890.475228381374,
+"confidence": 0.356,
+"zone": [
+3890.475228381374,
+3930.3850997782697
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.127",
+"start_s": 4041.239359999999,
+"confidence": 0.92,
+"zone": [
+4041.239359999999,
+4089.3084444444435
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.127",
+"start_s": 4111.93863111111,
+"confidence": 0.811,
+"zone": [
+4111.93863111111,
+4122.611733333332
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.130",
+"start_s": 4009.0595555555547,
+"confidence": 0.878,
+"zone": [
+4009.0595555555547,
+4089.3084444444435
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.130",
+"start_s": 4064.9127822222213,
+"confidence": 0.873,
+"zone": [
+4064.9127822222213,
+4089.3084444444435
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.130",
+"start_s": 4080.88231111111,
+"confidence": 0.84,
+"zone": [
+4080.88231111111,
+4089.3084444444435
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.130",
+"start_s": 4094.845617777777,
+"confidence": 0.689,
+"zone": [
+4094.845617777777,
+4099.7408
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.130",
+"start_s": 4158.5632355555545,
+"confidence": 0.885,
+"zone": [
+4158.5632355555545,
+4160.732094264117
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.131a",
+"start_s": 4009.0595555555547,
+"confidence": 0.921,
+"zone": [
+4009.0595555555547,
+4089.3084444444435
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.131a",
+"start_s": 4050.708728888888,
+"confidence": 0.416,
+"zone": [
+4050.708728888888,
+4089.3084444444435
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.131a",
+"start_s": 4053.517439999999,
+"confidence": 0.29,
+"zone": [
+4053.517439999999,
+4089.3084444444435
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.131a",
+"start_s": 4059.455857777777,
+"confidence": 0.318,
+"zone": [
+4059.455857777777,
+4089.3084444444435
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.131a",
+"start_s": 4078.5550933333325,
+"confidence": 0.314,
+"zone": [
+4078.5550933333325,
+4089.3084444444435
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.131a",
+"start_s": 4094.9258666666656,
+"confidence": 0.913,
+"zone": [
+4094.9258666666656,
+4099.7408
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.127",
+"start_s": 4180.325869275233,
+"confidence": 0.354,
+"zone": [
+4180.325869275233,
+4232.602703423743
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.130",
+"start_s": 4170.12746998666,
+"confidence": 0.876,
+"zone": [
+4170.12746998666,
+4232.602703423743
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.130",
+"start_s": 4241.917776789684,
+"confidence": 0.918,
+"zone": [
+4241.917776789684,
+4244.246545131169
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.130",
+"start_s": 4250.911640729212,
+"confidence": 0.902,
+"zone": [
+4250.911640729212,
+4257.496433970653
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.130",
+"start_s": 4285.682561138283,
+"confidence": 0.879,
+"zone": [
+4285.682561138283,
+4305.276336149399
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.131a",
+"start_s": 4169.725958203646,
+"confidence": 0.498,
+"zone": [
+4169.725958203646,
+4232.602703423743
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.131a",
+"start_s": 4280.222000889284,
+"confidence": 0.33,
+"zone": [
+4280.222000889284,
+4305.276336149399
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.130",
+"start_s": 4380.561851605758,
+"confidence": 0.615,
+"zone": [
+4380.561851605758,
+4386.659357696567
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.131a",
+"start_s": 4391.232487264673,
+"confidence": 0.872,
+"zone": [
+4391.232487264673,
+4401.501971207087
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.130",
+"start_s": 4562.673987102513,
+"confidence": 0.561,
+"zone": [
+4562.673987102513,
+4605.9474049366245
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.130",
+"start_s": 4579.6943295530355,
+"confidence": 0.293,
+"zone": [
+4579.6943295530355,
+4605.9474049366245
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.102",
+"start_s": 4943.5823487544485,
+"confidence": 0.554,
+"zone": null,
+"end_type": "road_entry"
+},
+{
+"clip_id": "chain3",
+"sign": "P.130",
+"start_s": 4946.633167259786,
+"confidence": 0.72,
+"zone": [
+4946.633167259786,
+4947.917722419929
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.130",
+"start_s": 4975.937081850534,
+"confidence": 0.47,
+"zone": [
+4975.937081850534,
+5120.032897196262
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.131a",
+"start_s": 4976.338505338078,
+"confidence": 0.869,
+"zone": [
+4976.338505338078,
+5120.032897196262
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.102",
+"start_s": 5132.571214953271,
+"confidence": 0.896,
+"zone": null,
+"end_type": "road_entry"
+},
+{
+"clip_id": "chain3",
+"sign": "P.102",
+"start_s": 5213.186168224299,
+"confidence": 0.905,
+"zone": null,
+"end_type": "road_entry"
+},
+{
+"clip_id": "chain3",
+"sign": "P.127",
+"start_s": 5138.920747663551,
+"confidence": 0.814,
+"zone": [
+5138.920747663551,
+5140.126355140186
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.130",
+"start_s": 5124.774953271028,
+"confidence": 0.551,
+"zone": [
+5124.774953271028,
+5129.275887850467
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.130",
+"start_s": 5192.449719626168,
+"confidence": 0.653,
+"zone": [
+5192.449719626168,
+5193.976822429906
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.131a",
+"start_s": 5133.616074766354,
+"confidence": 0.904,
+"zone": [
+5133.616074766354,
+5140.126355140186
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.131a",
+"start_s": 5194.45906542056,
+"confidence": 0.877,
+"zone": [
+5194.45906542056,
+5252.788704318937
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.102",
+"start_s": 5266.585275747509,
+"confidence": 0.907,
+"zone": null,
+"end_type": "road_entry"
+},
+{
+"clip_id": "chain3",
+"sign": "P.102",
+"start_s": 5421.7967043189365,
+"confidence": 0.911,
+"zone": null,
+"end_type": "road_entry"
+},
+{
+"clip_id": "chain3",
+"sign": "P.130",
+"start_s": 5262.6548571428575,
+"confidence": 0.305,
+"zone": [
+5262.6548571428575,
+5264.820598006644
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.130",
+"start_s": 5375.834870431894,
+"confidence": 0.286,
+"zone": [
+5375.834870431894,
+5447.093297801465
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.131a",
+"start_s": 5266.104,
+"confidence": 0.92,
+"zone": [
+5266.104,
+5372.305514950166
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.131a",
+"start_s": 5379.524651162791,
+"confidence": 0.929,
+"zone": [
+5379.524651162791,
+5447.093297801465
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.102",
+"start_s": 5428.492080834999,
+"confidence": 0.414,
+"zone": null,
+"end_type": "road_entry"
+},
+{
+"clip_id": "chain3",
+"sign": "P.102",
+"start_s": 5441.721394625805,
+"confidence": 0.264,
+"zone": null,
+"end_type": "road_entry"
+},
+{
+"clip_id": "chain3",
+"sign": "P.102",
+"start_s": 5459.119946702199,
+"confidence": 0.927,
+"zone": null,
+"end_type": "road_entry"
+},
+{
+"clip_id": "chain3",
+"sign": "P.102",
+"start_s": 5494.317939151677,
+"confidence": 0.907,
+"zone": null,
+"end_type": "road_entry"
+},
+{
+"clip_id": "chain3",
+"sign": "P.102",
+"start_s": 5507.146364645791,
+"confidence": 0.903,
+"zone": null,
+"end_type": "road_entry"
+},
+{
+"clip_id": "chain3",
+"sign": "P.102",
+"start_s": 5511.155247612703,
+"confidence": 0.552,
+"zone": null,
+"end_type": "road_entry"
+},
+{
+"clip_id": "chain3",
+"sign": "P.102",
+"start_s": 5523.582784810126,
+"confidence": 0.909,
+"zone": null,
+"end_type": "road_entry"
+},
+{
+"clip_id": "chain3",
+"sign": "P.102",
+"start_s": 5559.342020874972,
+"confidence": 0.896,
+"zone": null,
+"end_type": "road_entry"
+},
+{
+"clip_id": "chain3",
+"sign": "P.102",
+"start_s": 5568.161563402176,
+"confidence": 0.882,
+"zone": null,
+"end_type": "road_entry"
+},
+{
+"clip_id": "chain3",
+"sign": "P.127",
+"start_s": 5486.861416833222,
+"confidence": 0.354,
+"zone": [
+5486.861416833222,
+5491.1910104374865
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.130",
+"start_s": 5445.9708105707305,
+"confidence": 0.47,
+"zone": [
+5445.9708105707305,
+5447.093297801465
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.130",
+"start_s": 5452.785911614479,
+"confidence": 0.364,
+"zone": [
+5452.785911614479,
+5454.309287141906
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.130",
+"start_s": 5476.678854097268,
+"confidence": 0.413,
+"zone": [
+5476.678854097268,
+5491.1910104374865
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.130",
+"start_s": 5495.52060404175,
+"confidence": 0.904,
+"zone": [
+5495.52060404175,
+5504.821212524983
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.130",
+"start_s": 5517.248749722407,
+"confidence": 0.815,
+"zone": [
+5517.248749722407,
+5521.257632689319
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.130",
+"start_s": 5559.662731512325,
+"confidence": 0.291,
+"zone": [
+5559.662731512325,
+5566.958898512103
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.131a",
+"start_s": 5431.218121252498,
+"confidence": 0.732,
+"zone": [
+5431.218121252498,
+5447.093297801465
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.131a",
+"start_s": 5443.084414834555,
+"confidence": 0.735,
+"zone": [
+5443.084414834555,
+5447.093297801465
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.131a",
+"start_s": 5453.026444592494,
+"confidence": 0.827,
+"zone": [
+5453.026444592494,
+5454.309287141906
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.131a",
+"start_s": 5477.96169664668,
+"confidence": 0.896,
+"zone": [
+5477.96169664668,
+5491.1910104374865
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.131a",
+"start_s": 5493.435984898956,
+"confidence": 0.354,
+"zone": [
+5493.435984898956,
+5504.821212524983
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.131a",
+"start_s": 5517.168572063069,
+"confidence": 0.542,
+"zone": [
+5517.168572063069,
+5521.257632689319
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.131a",
+"start_s": 5560.945574061737,
+"confidence": 0.911,
+"zone": [
+5560.945574061737,
+5566.958898512103
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.102",
+"start_s": 5655.228216503993,
+"confidence": 0.795,
+"zone": null,
+"end_type": "road_entry"
+},
+{
+"clip_id": "chain3",
+"sign": "P.102",
+"start_s": 5691.227222715173,
+"confidence": 0.289,
+"zone": null,
+"end_type": "road_entry"
+},
+{
+"clip_id": "chain3",
+"sign": "P.102",
+"start_s": 5702.798331854481,
+"confidence": 0.603,
+"zone": null,
+"end_type": "road_entry"
+},
+{
+"clip_id": "chain3",
+"sign": "P.102",
+"start_s": 5762.582395740906,
+"confidence": 0.905,
+"zone": null,
+"end_type": "road_entry"
+},
+{
+"clip_id": "chain3",
+"sign": "P.130",
+"start_s": 5660.772706299912,
+"confidence": 0.805,
+"zone": [
+5660.772706299912,
+5689.137994676132
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.130",
+"start_s": 5703.441171251109,
+"confidence": 0.744,
+"zone": [
+5703.441171251109,
+5724.092386867791
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.130",
+"start_s": 5741.60976042591,
+"confidence": 0.617,
+"zone": [
+5741.60976042591,
+5755.029032830524
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.130",
+"start_s": 5759.930683229814,
+"confidence": 0.551,
+"zone": [
+5759.930683229814,
+5761.457426796806
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.130",
+"start_s": 5778.331960958297,
+"confidence": 0.894,
+"zone": [
+5778.331960958297,
+5785.482132859365
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.131a",
+"start_s": 5703.682236024845,
+"confidence": 0.396,
+"zone": [
+5703.682236024845,
+5724.092386867791
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.131a",
+"start_s": 5743.3775687666375,
+"confidence": 0.905,
+"zone": [
+5743.3775687666375,
+5755.029032830524
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.131a",
+"start_s": 5776.082023070098,
+"confidence": 0.59,
+"zone": [
+5776.082023070098,
+5785.482132859365
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.102",
+"start_s": 5849.973614752277,
+"confidence": 0.552,
+"zone": null,
+"end_type": "road_entry"
+},
+{
+"clip_id": "chain3",
+"sign": "P.102",
+"start_s": 5854.625985336592,
+"confidence": 0.896,
+"zone": null,
+"end_type": "road_entry"
+},
+{
+"clip_id": "chain3",
+"sign": "P.130",
+"start_s": 5833.449677849367,
+"confidence": 0.631,
+"zone": [
+5833.449677849367,
+5864.0911530770945
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.130",
+"start_s": 5854.706198622529,
+"confidence": 0.923,
+"zone": [
+5854.706198622529,
+5864.0911530770945
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.130",
+"start_s": 5871.550988669185,
+"confidence": 0.915,
+"zone": [
+5871.550988669185,
+5901.390331037547
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.131a",
+"start_s": 5811.952517218396,
+"confidence": 0.892,
+"zone": [
+5811.952517218396,
+5820.775978671407
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.131a",
+"start_s": 5833.61010442124,
+"confidence": 0.87,
+"zone": [
+5833.61010442124,
+5864.0911530770945
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.131a",
+"start_s": 5849.7329748944685,
+"confidence": 0.543,
+"zone": [
+5849.7329748944685,
+5864.0911530770945
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.131a",
+"start_s": 5852.380013330371,
+"confidence": 0.316,
+"zone": [
+5852.380013330371,
+5864.0911530770945
+],
+"end_type": "intersection"
+},
+{
+"clip_id": "chain3",
+"sign": "P.130",
+"start_s": 6019.978434163701,
+"confidence": 0.553,
+"zone": [
+6019.978434163701,
+null
+],
+"end_type": "open"
+},
+{
+"clip_id": "chain3",
+"sign": "P.130",
+"start_s": 6025.440213523132,
+"confidence": 0.632,
+"zone": [
+6025.440213523132,
+null
+],
+"end_type": "open"
+},
+{
+"clip_id": "chain3",
+"sign": "P.130",
+"start_s": 6033.311601423488,
+"confidence": 0.284,
+"zone": [
+6033.311601423488,
+null
+],
+"end_type": "open"
+},
+{
+"clip_id": "chain3",
+"sign": "P.130",
+"start_s": 6037.648896797154,
+"confidence": 0.448,
+"zone": [
+6037.648896797154,
+null
+],
+"end_type": "open"
+},
+{
+"clip_id": "chain3",
+"sign": "P.130",
+"start_s": 6040.861708185054,
+"confidence": 0.699,
+"zone": [
+6040.861708185054,
+null
+],
+"end_type": "open"
+},
+{
+"clip_id": "chain3",
+"sign": "P.130",
+"start_s": 6048.09053380783,
+"confidence": 0.881,
+"zone": [
+6048.09053380783,
+null
+],
+"end_type": "open"
+},
+{
+"clip_id": "chain3",
+"sign": "P.130",
+"start_s": 6055.560320284698,
+"confidence": 0.878,
+"zone": [
+6055.560320284698,
+null
+],
+"end_type": "open"
+},
+{
+"clip_id": "chain3",
+"sign": "P.130",
+"start_s": 6059.174733096086,
+"confidence": 0.837,
+"zone": [
+6059.174733096086,
+null
+],
+"end_type": "open"
+},
+{
+"clip_id": "chain3",
+"sign": "P.130",
+"start_s": 6081.182491103204,
+"confidence": 0.44,
+"zone": [
+6081.182491103204,
+null
+],
+"end_type": "open"
+},
+{
+"clip_id": "chain3",
+"sign": "P.130",
+"start_s": 6089.134199288257,
+"confidence": 0.486,
+"zone": [
+6089.134199288257,
+null
+],
+"end_type": "open"
+},
+{
+"clip_id": "chain3",
+"sign": "P.130",
+"start_s": 6094.1943772242,
+"confidence": 0.461,
+"zone": [
+6094.1943772242,
+null
+],
+"end_type": "open"
+},
+{
+"clip_id": "chain3",
+"sign": "P.130",
+"start_s": 6102.788647686833,
+"confidence": 0.538,
+"zone": [
+6102.788647686833,
+null
+],
+"end_type": "open"
+},
+{
+"clip_id": "chain3",
+"sign": "P.131a",
+"start_s": 6025.600854092528,
+"confidence": 0.951,
+"zone": [
+6025.600854092528,
+null
+],
+"end_type": "open"
+},
+{
+"clip_id": "chain3",
+"sign": "P.131a",
+"start_s": 6037.809537366549,
+"confidence": 0.813,
+"zone": [
+6037.809537366549,
+null
+],
+"end_type": "open"
+},
+{
+"clip_id": "chain3",
+"sign": "P.131a",
+"start_s": 6047.367651245552,
+"confidence": 0.289,
+"zone": [
+6047.367651245552,
+null
+],
+"end_type": "open"
+},
+{
+"clip_id": "chain3",
+"sign": "P.131a",
+"start_s": 6103.591850533809,
+"confidence": 0.902,
+"zone": [
+6103.591850533809,
+null
+],
+"end_type": "open"
+}
+]
