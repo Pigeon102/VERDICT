@@ -237,3 +237,8 @@ Mỗi dòng ghi một việc đã làm thật: ngày, id việc trong [PLAN.md](
     - (2) Về Zone IoU, VLM chưa vượt "Perception + luật". Lợi thế của VLM: "áp cho đường mình" và ít kết thúc sớm (0,02 so với 0,29), đổi lại kết thúc muộn hơn → đánh đổi.
     - (3) Latent so với text: dao động giữa các seed (0,41–0,50 cùng cấu hình) lớn hơn hiệu ứng → chờ đủ 3 seed và paired bootstrap.
 - `hub_v3_rb2` đang train lại sau khi sửa lỗi (chưa lỗi).
+- **[C3 v3]** `hub_v3_rb2` train xong (loss val tốt nhất 0,139). Val: nút giao AUROC 0,769, Zone IoU 0,471.
+  - **Chẩn đoán:** cổng chèn ở lớp 11/15/19 học được −0,0018 / −0,0009 / −0,0002 (gần như vẫn 0), cổng đầu vào 0,0955 (khởi tạo 0,1) → **kênh latent gần như không được dùng**.
+  - Nguyên nhân: cổng vô hướng khởi tạo 0 học với lr 2e-4, qua khoảng 140 lần cập nhật chỉ đổi được ≤ 0,03.
+  - **v3b:** cổng lr 1e-2, adapter lr 1e-3 (cờ `--gate_lr`, `--adapter_lr`). Xếp `hub_v3b_rb2` lên đầu GPU0; run có chưng cất đổi tên thành `hub_v3bd_rb2` (GPU1). Sau mỗi run sẽ đọc lại giá trị cổng để xác nhận latent có được dùng.
+- **[X3] Latent MLP seed 1:** val AUROC 0,760, IoU 0,471; test AUROC 0,792, IoU 0,505, sớm 0,156.
