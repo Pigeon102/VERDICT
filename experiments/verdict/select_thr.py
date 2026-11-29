@@ -48,12 +48,15 @@ def main():
                     help="prior = label-free: threshold at the quantile that calls the TRAIN intersection rate of this "
                          "run's own candidates (primary protocol from 29/11, chosen before any final hub test result)")
     ap.add_argument("--dir_any", default=None, help="with --mode prior: the run dir to re-assemble (val or test)")
+    ap.add_argument("--rate", type=float, default=None,
+                    help="prior rate override, computed on TRAIN for the run's candidate type (uniform candidates: "
+                         "0.1318, LOG 29/11); default: rate of the segmentation candidates on train")
     a = ap.parse_args()
     if a.mode == "prior":
         d = a.dir_any
         tr = [json.loads(l) for l in open("results/verdict/hub/train/samples.jsonl")]
         lab = [s["target"] for s in tr if s["kind"] == "junction" and s["target"] is not None]
-        rate = sum(t == "intersection" for t in lab) / len(lab)
+        rate = a.rate if a.rate is not None else sum(t == "intersection" for t in lab) / len(lab)
         ps = sorted((json.loads(l)["p"].get("intersection", 0.0) for l in open(os.path.join(d, "raw_junction.jsonl"))),
                     reverse=True)
         k = max(1, int(round(rate * len(ps))))
