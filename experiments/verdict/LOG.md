@@ -265,3 +265,21 @@ Mỗi dòng ghi một việc đã làm thật: ngày, id việc trong [PLAN.md](
 - `abl_nocues_val` đang chạy.
 - **[§8] Tỉ lệ nền của ứng viên đều trên train = 0,1318** (1.142 ứng viên, 645 có nhãn: 85 dương / 560 âm), so với 0,22 của ứng viên segmentation. Chấm lại `abl_uniform_val` với `--rate 0,1318` (ngưỡng 0,0645): IoU 0,504 (bản đầy đủ zero-shot 0,497), **kết thúc sớm 0,421** (bản đầy đủ 0,056), 566 lần gọi VLM (bản đầy đủ khoảng 159).
   - Kết luận tạm cho P4 (segmentation): **lợi thật**: chi phí giảm khoảng 3,5 lần và ít kết thúc sớm hơn hẳn, IoU không giảm. Chờ test để xác nhận.
+- **[C3 v3b, test]**
+  - Bình thường: AUROC 0,778, IoU 0,411.
+  - Token rỗng: 0,784 / 0,448.
+  - Xáo đặc trưng: 0,778 / 0,382.
+  - → Dù cổng ≠ 0, **bỏ token latent không làm tệ đi**; xáo chỉ làm IoU giảm nhẹ, AUROC không đổi → v3b chưa mang lại lợi ích đo được. Còn v3b seed 1–2 và `hub_v3bd_rb2`.
+- **[lỗi]** `hub_v3bd_rb2` (chưng cất): lệch kích thước từ vựng giữa thầy và trò (248.078 / 248.320, do trò thêm token placeholder). Sửa: tính KL trên từ vựng của thầy. Đã xếp lại.
+- **[§8 ablation, val]** (mốc zero-shot đầy đủ: IoU 0,497, kết thúc sớm 0,056, 159 lần gọi VLM):
+
+  | Biến thể | IoU | Kết thúc sớm | Recall | Lần gọi VLM | Token |
+  | --- | --- | --- | --- | --- | --- |
+  | Bỏ gợi ý segmentation | 0,500 | 0,105 | 0,87 | 159 | 206 nghìn |
+  | Bỏ P3 (độ lệch 0) | 0,455 | 0,105 | 0,87 | 162 | 213 nghìn |
+  | Thêm P5 + OCR | 0,497 | 0,056 | 0,87 | 159 | 211 nghìn |
+  | Thêm P7 | 0,462 | 0,059 | 0,83 | 156 | 208 nghìn |
+  | Bỏ segmentation | 0,504 | 0,421 | 0,87 | 566 | 760 nghìn |
+
+  - P7 gộp 59 → 56 mốc và làm mất một biển thật (recall 0,87 → 0,83): luật gộp khi bị che quá rộng.
+  - Val chỉ có 23 vùng → chưa kết luận. Đã xếp 8 biến thể trên test (chia 2 GPU).
