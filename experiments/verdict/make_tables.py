@@ -5,9 +5,13 @@
 Every row names its run directories; a missing run is printed as "missing", never estimated.
 Tables
   T1  VLM alone (test): 3 models x {no ontology, ontology}
-  T2  main comparison (test): Perception + rules | VLM + perception zero-shot | LoRA text | LoRA text-serialised |
-      latent MLP | latent encoder; LoRA rows = mean +- sd over seeds, CI from the clip bootstrap of seed 0, and a paired
-      bootstrap (latent encoder - text) pooled over seeds
+  T2  main comparison (test): Perception + rules | VLM + perception zero-shot | LoRA text | LoRA text-serialised (v2,
+      information-matched) | latent v2 MLP | latent v2 encoder | latent v3b | latent v3b + distillation; LoRA rows =
+      mean +- sd over seeds, CI from the clip bootstrap of seed 0, junction AUROC mean +- sd (threshold-free, primary
+      metric for channels). T2b: paired clip bootstrap of each latent variant against the information-matched text
+      control and plain text, paired by seed and gold key / candidate id (Zone IoU and junction AUROC)
+  T5  latent-path controls: the same model with perception tokens replaced at inference (null / shuffled)
+  Thresholds: every run is re-assembled first with select_thr.py --mode prior (label-free, LOG 29/11).
   T3  ablations of the frozen VERDICT run (computed offline from its stored answers): no ASP, start at first sighting
       (no pass point), no abstention. "No relation rules" cannot change any zone on this data: there is no override
       case (gold relations: 45 overlap, 14 supplement, 0 override), and overlap / supplement leave zones unchanged by
@@ -48,11 +52,14 @@ def evaluate(preds, split="test", gate=5.0):
     res = vm.match_family(zone, zp, gate)
     rows = []
     for m in res.matches:
-        iou = 0.0
+        iou, early = 0.0, None
         if m.status == "decided":
             z = m.pred["zone"]
             iou = zone_iou((z[0], z[1]), (m.gold["zone"][0], m.gold["zone"][1]), m.gold["clip_end"])
-        rows.append({"key": m.gold["key"], "iou": iou})
+            if m.gold["zone"][1] is not None:          # same definition as vm.zone_scores (tol 3 s)
+                early = int(z[1] is not None and z[1] - m.gold["zone"][1] < -3.0)
+        code = int(m.pred["code"] == m.gold["code"]) if m.pred is not None else None
+        rows.append({"key": m.gold["key"], "iou": iou, "early": early, "code": code})
     out = {k: zs.get(k) for k in KEYS}
     out.update({"false_zones": f"{fz['false_zones']}/{fz['n']}", "applies_ba": bs["balanced_acc"],
                 "applies_mcc": bs["mcc"], "applies_cov": bs["coverage"], "_rows": rows})
@@ -71,6 +78,65 @@ def fmt(v, nd=3):
 def ci(rows, n=2000):
     c = vm.bootstrap_ci(rows, lambda xs: sum(x["iou"] for x in xs) / len(xs), vm.clip_of, n)
     return f"[{c['lo']:.3f}, {c['hi']:.3f}]" if c["lo"] is not None else "–"
+
+
+_ZONE = {}
+
+
+def junction_items(run, split="test"):
+    """Labelled junction candidates of a run (junction_check labelling): [{key 'clip|id', y, p}]. None if missing."""
+    from junction_check import labels_for
+    d = os.path.join(R, run)
+    if not os.path.exists(os.path.join(d, "raw_junction.jsonl")):
+        return None
+    if split not in _ZONE:
+        _ZONE[split] = SC.golds_for(split)[0]
+    cands = json.load(open(os.path.join(d, "packets.json")))["junction_candidates"]
+    p = {}
+    for l in open(os.path.join(d, "raw_junction.jsonl")):
+        r = json.loads(l)
+        p[r["id"]] = (r.get("p") or {}).get("intersection", 1.0 if r.get("verdict") == "intersection" else 0.0)
+    clip = {c["id"]: c["clip"] for c in cands}
+    return [{"key": f"{clip[k]}|{k}", "y": int(v == "intersection"), "p": p.get(k, 0.0)}
+            for k, v in sorted(labels_for(cands, _ZONE[split]).items())]
+
+
+def auroc(xs):
+    pos = [x["p"] for x in xs if x["y"]]
+    neg = [x["p"] for x in xs if not x["y"]]
+    if not pos or not neg:
+        return None
+    return sum((a > b) + 0.5 * (a == b) for a in pos for b in neg) / (len(pos) * len(neg))
+
+
+def paired_runs(pairs, field, n=2000):
+    """Paired clip bootstrap of A - B. pairs = [(rows_a, rows_b)], one per seed (rows keyed by 'key' = 'clip|...');
+    rows are aligned by key, the statistic is the mean over seeds of the per-seed value (field 'auroc' = AUROC of the
+    junction items, otherwise the mean of the non-missing field)."""
+    items = []
+    for i, (ra, rb) in enumerate(pairs):
+        bb = {r["key"]: r for r in rb}
+        items += [{"seed": i, "clip": r["key"].split("|")[0], "a": r, "b": bb[r["key"]]} for r in ra if r["key"] in bb]
+
+    def stat(side):
+        def f(xs):
+            per = []
+            for i in range(len(pairs)):
+                sub = [x[side] for x in xs if x["seed"] == i]
+                if field == "auroc":
+                    v = auroc(sub)
+                else:
+                    vals = [s[field] for s in sub if s.get(field) is not None]
+                    v = sum(vals) / len(vals) if vals else None
+                if v is not None:
+                    per.append(v)
+            return sum(per) / len(per) if per else None
+        return f
+    return vm.paired_bootstrap(items, stat("a"), stat("b"), lambda x: x["clip"], n)
+
+
+def fmt_pb(pb):
+    return f"{pb['diff']:+.3f} [{pb['lo']:+.3f}, {pb['hi']:+.3f}] p={pb['p']}" if pb.get("lo") is not None else "–"
 
 
 # ---------------------------------------------------------------- ablations (offline, from stored answers)
@@ -124,35 +190,62 @@ def main():
             md.append(f"| {m} | {'có' if onto == 'onto' else 'không'} | {fmt(e['recall'])} | {fmt(e['zone_iou_e2e'])} "
                       f"{ci(e['_rows'])} | {fmt(e['correct_at_iou'])} | {fmt(e['applies_ba'])} ({fmt(e['applies_cov'], 2)}) | {run} |")
     # T2
-    md += ["", "## T2. So sánh chính (test)", "",
-           "| Phương pháp | Recall | Zone IoU đầu–cuối (mean ± sd; CI seed 0) | Đúng @IoU0,5 | Trong ±3 s | Kết thúc sớm | Vùng sai | Áp cho đường mình BA | Run |",
-           "| --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
-    rows_by = {}
+    md += ["", "## T2. So sánh chính (test; ngưỡng P(nút giao) khớp tỉ lệ nền của train, không dùng nhãn)", "",
+           "| Phương pháp | Recall | Zone IoU đầu–cuối (mean ± sd; CI seed 0) | Đúng @IoU0,5 | Trong ±3 s | Kết thúc sớm | Vùng sai | Áp cho đường mình BA | AUROC nút giao (mean ± sd) | Run |",
+           "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
+    seeds = lambda base: [f"{base}_test", f"{base}_s1_test", f"{base}_s2_test"]
+    rows_by, junc_by = {}, {}
     for name, runs in (("Perception + luật (không VLM)", ["perc_rules_cls_test"]),
                        ("VLM + perception, zero-shot (văn bản)", ["vlm_perc_text_q4b_test_v3"]),
-                       ("LoRA, kênh văn bản", ["hub_text_rb2_test", "hub_text_rb2_s1_test", "hub_text_rb2_s2_test"]),
-                       ("LoRA, perception viết thành chữ", ["hub_serial_rb2_test", "hub_serial_rb2_s1_test", "hub_serial_rb2_s2_test"]),
-                       ("Latent hub MLP", ["hub_mlp_rb2_test", "hub_mlp_rb2_s1_test", "hub_mlp_rb2_s2_test"]),
-                       ("Latent hub encoder (VERDICT)", ["hub_enc_rb2_test", "hub_enc_rb2_s1_test", "hub_enc_rb2_s2_test"])):
+                       ("LoRA, kênh văn bản", seeds("hub_text_rb2")),
+                       ("LoRA, perception viết thành chữ (khớp thông tin)", seeds("hub_serial2_rb2")),
+                       ("Latent v2, MLP", seeds("hub_mlp_rb2")),
+                       ("Latent v2, encoder", seeds("hub_enc_rb2")),
+                       ("Latent v3b, adapter nút giao + chèn giữa tầng", seeds("hub_v3b_rb2")),
+                       ("Latent v3b + chưng cất từ text", ["hub_v3bd_rb2_test"])):
         es = [(r, evaluate(load(r))) for r in runs if load(r) is not None]
         if not es:
-            md.append(f"| {name} | missing | | | | | | | {', '.join(runs)} |"); continue
+            md.append(f"| {name} | missing | | | | | | | | {', '.join(runs)} |"); continue
         rows_by[name] = [e["_rows"] for _, e in es]
+        js = [junction_items(r) for r, _ in es]
+        junc_by[name] = js if all(j is not None for j in js) else None
+        aucs = [auroc(j) for j in js if j is not None]
         mean = lambda k: statistics.mean([e[k] for _, e in es if e[k] is not None]) if any(e[k] is not None for _, e in es) else None
         sd = statistics.pstdev([e["zone_iou_e2e"] for _, e in es]) if len(es) > 1 else 0.0
-        out[name] = {"runs": [r for r, _ in es], "per_run": {r: {k: v for k, v in e.items() if k != "_rows"} for r, e in es}}
+        auc_s = f"{statistics.mean(aucs):.3f} ± {statistics.pstdev(aucs):.3f}" if aucs else "–"
+        out[name] = {"runs": [r for r, _ in es], "auroc": aucs,
+                     "per_run": {r: {k: v for k, v in e.items() if k != "_rows"} for r, e in es}}
         md.append(f"| {name} | {fmt(mean('recall'))} | {fmt(mean('zone_iou_e2e'))} ± {sd:.3f}; {ci(es[0][1]['_rows'])} | "
                   f"{fmt(mean('correct_at_iou'))} | {fmt(mean('end_within_tol'))} | {fmt(mean('end_early'))} | "
-                  f"{es[0][1]['false_zones']} | {fmt(mean('applies_ba'))} | {len(es)} run |")
-    if "Latent hub encoder (VERDICT)" in rows_by and "LoRA, kênh văn bản" in rows_by:
-        a = [x for rs in rows_by["Latent hub encoder (VERDICT)"] for x in rs]
-        b = [x for rs in rows_by["LoRA, kênh văn bản"] for x in rs]
-        if len(a) == len(b):
-            items = [{"key": x["key"], "a": x["iou"], "b": y["iou"]} for x, y in zip(a, b)]
-            pb = vm.paired_bootstrap(items, lambda xs: sum(x["a"] for x in xs) / len(xs),
-                                     lambda xs: sum(x["b"] for x in xs) / len(xs), vm.clip_of)
-            out["paired_latent_enc_minus_text"] = pb
-            md += ["", f"Paired bootstrap (latent encoder − text, gộp seed): hiệu {pb['diff']}, CI95 [{pb['lo']}, {pb['hi']}], p = {pb['p']}"]
+                  f"{es[0][1]['false_zones']} | {fmt(mean('applies_ba'))} | {auc_s} | {len(es)} run |")
+    # channel comparison: each latent variant against the information-matched text control (primary) and plain text;
+    # paired by seed and gold key / candidate id, clip bootstrap
+    md += ["", "### T2b. Latent so với văn bản (paired clip bootstrap, ghép theo seed; hiệu A − B [CI95] p)", "",
+           "| A | B | Δ Zone IoU | Δ AUROC nút giao |", "| --- | --- | --- | --- |"]
+    out["paired"] = {}
+    for a_name in ("Latent v2, MLP", "Latent v2, encoder", "Latent v3b, adapter nút giao + chèn giữa tầng",
+                   "Latent v3b + chưng cất từ text"):
+        for b_name in ("LoRA, perception viết thành chữ (khớp thông tin)", "LoRA, kênh văn bản"):
+            if a_name not in rows_by or b_name not in rows_by:
+                continue
+            k = min(len(rows_by[a_name]), len(rows_by[b_name]))
+            pi = paired_runs(list(zip(rows_by[a_name][:k], rows_by[b_name][:k])), "iou")
+            pa = (paired_runs(list(zip(junc_by[a_name][:k], junc_by[b_name][:k])), "auroc")
+                  if junc_by.get(a_name) and junc_by.get(b_name) else {})
+            out["paired"][f"{a_name} - {b_name}"] = {"iou": pi, "auroc": pa, "seeds": k}
+            md.append(f"| {a_name} | {b_name} | {fmt_pb(pi)} | {fmt_pb(pa) if pa else '–'} |")
+    # T5: does the latent path carry information? same trained model, perception tokens replaced at inference
+    md += ["", "## T5. Kiểm tra kênh latent có được dùng không (test; cùng model, thay token lúc suy luận)", "",
+           "| Model | Zone IoU bình thường / rỗng / xáo | AUROC bình thường / rỗng / xáo | Δ AUROC bình thường − rỗng |",
+           "| --- | --- | --- | --- |"]
+    for base in ("hub_enc_rb2", "hub_enc_rb2_s1", "hub_enc_rb2_s2", "hub_v3b_rb2"):
+        runs = [f"{base}_test", f"{base}_test_null", f"{base}_test_shuffle"]
+        ious = [fmt(evaluate(load(r))["zone_iou_e2e"]) if load(r) is not None else "missing" for r in runs]
+        js = [junction_items(r) for r in runs]
+        aucs = [fmt(auroc(j)) if j else "missing" for j in js]
+        pb = paired_runs([(js[0], js[1])], "auroc") if js[0] and js[1] else {}
+        out[f"control_{base}"] = {"iou": ious, "auroc": aucs, "normal_minus_null": pb}
+        md.append(f"| {base} | {' / '.join(ious)} | {' / '.join(aucs)} | {fmt_pb(pb) if pb else '–'} |")
     # T3
     frozen = os.environ.get("VERDICT_FROZEN", "hub_enc_rb2_test")
     fd = os.path.join(R, frozen)
@@ -181,4 +274,5 @@ def main():
 
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")
     main()

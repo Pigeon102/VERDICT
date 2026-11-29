@@ -283,3 +283,44 @@ Mỗi dòng ghi một việc đã làm thật: ngày, id việc trong [PLAN.md](
 
   - P7 gộp 59 → 56 mốc và làm mất một biển thật (recall 0,87 → 0,83): luật gộp khi bị che quá rộng.
   - Val chỉ có 23 vùng → chưa kết luận. Đã xếp 8 biến thể trên test (chia 2 GPU).
+
+## 29/11 (tiếp): hàng đợi chạy xong, bảng ablation và bảng chính
+
+- **[lỗi, đã sửa]** `hub_v3bd_rb2` lần 2 chết vì **hết bộ nhớ GPU** khi backward (thầy + trò trên một card 32 GB, logits đầy đủ L × V, 4,5 GB bị phân mảnh). Lỗi từ vựng đã sửa trước đó không phải nguyên nhân.
+  - Sửa (commit f195a8c): ở nhánh chưng cất chỉ chiếu logits trên phần đáp án (`logits_to_keep`), cho cả thầy lẫn trò. CE tính tay, bằng đúng CE kiểu HF (test `tests/test_latent_hub_distill.py`).
+  - Sửa luôn lỗi lệch vị trí: logits ở vị trí t dự đoán token t+1; bản cũ so KL ở vị trí nhãn, bỏ sót token đầu của đáp án.
+  - Chạy lại với `PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True` trên GPU1.
+- **Tính tất định:** `abl_full_test` cho đúng kết quả của `vlm_perc_text_q4b_test_v3` (IoU 0,4486), `abl_full_val` đúng bằng `vlm_perc_text_q4b_val_v3` (0,4972).
+- **[§8, test] Ablation theo perception:** `make_ablation_perception.py` → `ABLATION_PERCEPTION.md` + `ablation_perception.json`. Hiệu ứng = có − không; paired clip bootstrap 2000 lần.
+
+  | Bộ | Kết luận | Bằng chứng chính |
+  | --- | --- | --- |
+  | P2 phân loại mã | lợi thật | đúng mã +0,185 [+0,018; +0,343]; IoU −0,012 [−0,040; 0] (không giảm có ý nghĩa) |
+  | P3 độ lệch 36 frame | lợi thật | IoU +0,033 [+0,011; +0,064] |
+  | P3 mốc bắt đầu (điểm đi ngang so với lúc thấy biển) | lợi thật | IoU +0,172 [+0,078; +0,263]; recall 0,84 so với 0,64 |
+  | P4 segmentation | lợi thật (chỉ giảm chi phí) | IoU −0,004 [−0,041; +0,050]; kết thúc sớm 0,023 so với 0,049 (CI chứa 0); 406 so với 1.575 lần gọi VLM, −74,8 % token |
+  | Gợi ý segmentation trong prompt | lợi thật | IoU +0,033 [+0,002; +0,075]; AUROC 0,834 so với 0,762; token +1,3 % |
+  | P5 biển phụ + OCR | không đo được | mọi CI chứa 0; token +1,0 % |
+  | P7 giao thông hỗn hợp | không đo được | test trung tính (IoU +0,014 [0; +0,041]); val 0,462 so với 0,497 do gộp nhầm |
+
+  - Độ tin cậy: 0 % bịa id, 0 % không parse được, 0 % abstain ở mọi biến thể; VLM đổi mã của perception 2,8 % (2,2 % khi có P7).
+  - Hiệu ứng kết thúc sớm của segmentation thấy rõ trên val (0,056 so với 0,421) nhưng không có ý nghĩa trên test.
+  - Thời gian chạy Mask2Former không nằm trong `cost.json`, nên quy tắc không tính phần này.
+- **[C4, test] Latent so với văn bản** (`make_tables.py`, T2 / T2b / T5; mọi run đã áp ngưỡng khớp tỉ lệ nền):
+
+  | Kênh | IoU (mean ± sd, 3 seed) | AUROC nút giao |
+  | --- | --- | --- |
+  | Text | 0,455 ± 0,034 | 0,786 |
+  | Text serial2 (khớp thông tin) | 0,473 ± 0,010 | 0,790 |
+  | MLP v2 | 0,496 ± 0,033 | 0,775 |
+  | Encoder v2 | 0,446 ± 0,015 | 0,783 |
+  | v3b | 0,469 ± 0,048 | 0,790 |
+
+  - Paired so với serial2 (đối chứng chính): MLP ΔIoU +0,024 [−0,014; +0,073], ΔAUROC −0,015 [−0,036; −0,000] p = 0,049; encoder −0,027 [−0,068; +0,009] / −0,007; v3b −0,004 / +0,001. Không biến thể latent nào hơn văn bản khớp thông tin.
+  - MLP hơn text thường về IoU (+0,041 [+0,021; +0,060]), nhưng không hơn serial2 → phần lợi đến từ việc đưa thông tin perception đầy đủ vào, không phải từ kênh latent.
+  - Đối chứng (T5): encoder s0 / s1 / s2 thay token bằng rỗng → ΔAUROC +0,002 / +0,005 / +0,014, mọi CI chứa 0. v3b: bình thường − rỗng = −0,006 [−0,013; −0,001], tức token latent hơi có hại.
+  - → **C4 (latent hơn văn bản) không đứng** ở quy mô này: kênh văn bản là đủ. Còn chờ `hub_v3bd_rb2`.
+- **[T3, phát hiện]** "Không ASP" cho IoU 0,477, cao hơn bản đầy đủ (0,460). Toàn bộ chênh lệch là **một** biển (`MOVI1586|m3`):
+  - nút giao xác nhận J123 nằm 0,88 s sau điểm đi ngang;
+  - bộ chọn điểm kết thúc bỏ qua nó (biên 1 s), nhưng `zone.lp` vẫn coi là hợp lệ → abstain `earlier_valid_event_skipped`;
+  - không sửa sau khi thấy test (AUDIT B8). Trên dữ liệu này ASP không làm tăng IoU; vai trò của nó là kiểm tra nhất quán và xử lý P.102 / biển không áp cho đường mình.

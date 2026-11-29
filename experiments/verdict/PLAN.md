@@ -190,7 +190,7 @@ Mọi run đều: chỉnh trên val, chạy test một lần, ghi kết quả th
 
 **Kết quả:** `experiments/verdict/ABLATION_PERCEPTION.md`, sinh bởi `make_ablation_perception.py` từ các run `abl_*`.
 
-**Trạng thái:** [ ] cài cờ cho runner; [ ] chạy val; [ ] chạy test; [ ] bảng và kết luận.
+**Trạng thái (29/11):** [x] cài cờ cho runner; [x] chạy val; [x] chạy test; [x] bảng và kết luận (`ABLATION_PERCEPTION.md`). Chưa làm: biến thể latent token rỗng theo từng bộ (chỉ có bộ nút giao, xem T5 trong `RESULTS_TABLES.md`).
 
 ## 9. Kiểm chứng ontology: đáng tin, mọi path có ích và đều đi tới được (yêu cầu 29/11)
 

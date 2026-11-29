@@ -1,0 +1,461 @@
+{
+ "full": {
+  "test": {
+   "recall": 0.8364,
+   "precision": 0.4466,
+   "zone_iou_e2e": 0.4486,
+   "correct_at_iou": 0.4182,
+   "end_within_tol": 0.5349,
+   "end_early": 0.0233,
+   "code_acc_matched": 0.6739,
+   "false_zones": "1/25",
+   "applies_ba": 0.9418,
+   "applies_mcc": 0.8589,
+   "applies_cov": 0.825
+  },
+  "cost": {
+   "sign_events": 145,
+   "vlm_calls": 406,
+   "sign_calls": 145,
+   "junction_calls": 261,
+   "prompt_tokens": 534516,
+   "vlm_seconds": 23.3
+  },
+  "reliability": {
+   "n": 145,
+   "hallucinated": 0.0,
+   "unparsed": 0.0,
+   "abstain": 0.0,
+   "vlm_changes_code": 0.028
+  },
+  "val_run": "abl_full_val"
+ },
+ "detcodes": {
+  "module": "P2 ph\u00e2n lo\u1ea1i m\u00e3 bi\u1ec3n",
+  "kind": "b\u1edbt",
+  "verdict": "l\u1ee3i th\u1eadt",
+  "up": [
+   "\u0111\u00fang m\u00e3"
+  ],
+  "down": [],
+  "d_tokens": -0.0101,
+  "effects": {
+   "Zone IoU": {
+    "diff": -0.0123,
+    "lo": -0.0399,
+    "hi": 0.0,
+    "p": 0.769
+   },
+   "k\u1ebft th\u00fac s\u1edbm": {
+    "diff": 0.0005,
+    "lo": 0.0,
+    "hi": 0.003,
+    "p": 1.0
+   },
+   "\u0111\u00fang m\u00e3": {
+    "diff": 0.1846,
+    "lo": 0.0178,
+    "hi": 0.3431,
+    "p": 0.041
+   }
+  },
+  "test": {
+   "recall": 0.8545,
+   "precision": 0.4476,
+   "zone_iou_e2e": 0.4609,
+   "correct_at_iou": 0.4364,
+   "end_within_tol": 0.5455,
+   "end_early": 0.0227,
+   "code_acc_matched": 0.4894,
+   "false_zones": "1/25",
+   "applies_ba": 0.9424,
+   "applies_mcc": 0.8598,
+   "applies_cov": 0.8375
+  },
+  "cost": {
+   "sign_events": 145,
+   "vlm_calls": 410,
+   "sign_calls": 145,
+   "junction_calls": 265,
+   "prompt_tokens": 539990,
+   "vlm_seconds": 23.5
+  },
+  "reliability": {
+   "n": 145,
+   "hallucinated": 0.0,
+   "unparsed": 0.0,
+   "abstain": 0.0,
+   "vlm_changes_code": 0.028
+  },
+  "auroc_with_without": [
+   0.8336734693877551,
+   0.83625
+  ]
+ },
+ "off0": {
+  "module": "P3 \u0111i\u1ec3m \u0111i ngang: \u0111\u1ed9 l\u1ec7ch 36 frame",
+  "kind": "b\u1edbt",
+  "verdict": "l\u1ee3i th\u1eadt",
+  "up": [
+   "Zone IoU"
+  ],
+  "down": [],
+  "d_tokens": -0.0051,
+  "effects": {
+   "Zone IoU": {
+    "diff": 0.0332,
+    "lo": 0.0115,
+    "hi": 0.0641,
+    "p": 0.0
+   },
+   "k\u1ebft th\u00fac s\u1edbm": {
+    "diff": -0.0244,
+    "lo": -0.0823,
+    "hi": 0.0,
+    "p": 0.273
+   },
+   "\u0111\u00fang m\u00e3": {
+    "diff": -0.015,
+    "lo": -0.0695,
+    "hi": 0.0222,
+    "p": 0.774
+   }
+  },
+  "test": {
+   "recall": 0.8182,
+   "precision": 0.4369,
+   "zone_iou_e2e": 0.4153,
+   "correct_at_iou": 0.4,
+   "end_within_tol": 0.5238,
+   "end_early": 0.0476,
+   "code_acc_matched": 0.6889,
+   "false_zones": "1/25",
+   "applies_ba": 0.9302,
+   "applies_mcc": 0.827,
+   "applies_cov": 0.8125
+  },
+  "cost": {
+   "sign_events": 145,
+   "vlm_calls": 408,
+   "sign_calls": 145,
+   "junction_calls": 263,
+   "prompt_tokens": 537264,
+   "vlm_seconds": 23.5
+  },
+  "reliability": {
+   "n": 145,
+   "hallucinated": 0.0,
+   "unparsed": 0.0,
+   "abstain": 0.0,
+   "vlm_changes_code": 0.028
+  },
+  "auroc_with_without": [
+   0.8336734693877551,
+   0.83225
+  ]
+ },
+ "first": {
+  "module": "P3 \u0111i\u1ec3m \u0111i ngang: c\u1ea3 m\u1ed1c b\u1eaft \u0111\u1ea7u",
+  "kind": "b\u1edbt",
+  "verdict": "l\u1ee3i th\u1eadt",
+  "up": [
+   "Zone IoU"
+  ],
+  "down": [],
+  "d_tokens": -0.0127,
+  "effects": {
+   "Zone IoU": {
+    "diff": 0.1724,
+    "lo": 0.0783,
+    "hi": 0.2632,
+    "p": 0.0
+   },
+   "k\u1ebft th\u00fac s\u1edbm": {
+    "diff": -0.0101,
+    "lo": -0.0968,
+    "hi": 0.0612,
+    "p": 0.894
+   },
+   "\u0111\u00fang m\u00e3": {
+    "diff": -0.0118,
+    "lo": -0.0795,
+    "hi": 0.0579,
+    "p": 0.791
+   }
+  },
+  "test": {
+   "recall": 0.6364,
+   "precision": 0.3182,
+   "zone_iou_e2e": 0.2761,
+   "correct_at_iou": 0.2727,
+   "end_within_tol": 0.5667,
+   "end_early": 0.0333,
+   "code_acc_matched": 0.6857,
+   "false_zones": "1/25",
+   "applies_ba": 0.9028,
+   "applies_mcc": 0.7525,
+   "applies_cov": 0.6
+  },
+  "cost": {
+   "sign_events": 145,
+   "vlm_calls": 411,
+   "sign_calls": 145,
+   "junction_calls": 266,
+   "prompt_tokens": 541376,
+   "vlm_seconds": 23.6
+  },
+  "reliability": {
+   "n": 145,
+   "hallucinated": 0.0,
+   "unparsed": 0.0,
+   "abstain": 0.0,
+   "vlm_changes_code": 0.021
+  },
+  "auroc_with_without": [
+   0.8336734693877551,
+   0.832
+  ]
+ },
+ "uniform": {
+  "module": "P4 \u1ee9ng vi\u00ean n\u00fat giao (segmentation)",
+  "kind": "b\u1edbt",
+  "verdict": "l\u1ee3i th\u1eadt (ch\u1ec9 gi\u1ea3m chi ph\u00ed)",
+  "up": [],
+  "down": [],
+  "d_tokens": -0.7476,
+  "effects": {
+   "Zone IoU": {
+    "diff": -0.0037,
+    "lo": -0.0408,
+    "hi": 0.0499,
+    "p": 0.834
+   },
+   "k\u1ebft th\u00fac s\u1edbm": {
+    "diff": -0.0255,
+    "lo": -0.1224,
+    "hi": 0.05,
+    "p": 0.411
+   },
+   "\u0111\u00fang m\u00e3": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "p": 1.0
+   }
+  },
+  "test": {
+   "recall": 0.8364,
+   "precision": 0.4466,
+   "zone_iou_e2e": 0.4522,
+   "correct_at_iou": 0.4545,
+   "end_within_tol": 0.5366,
+   "end_early": 0.0488,
+   "code_acc_matched": 0.6739,
+   "false_zones": "1/25",
+   "applies_ba": 0.9418,
+   "applies_mcc": 0.8589,
+   "applies_cov": 0.825
+  },
+  "cost": {
+   "sign_events": 145,
+   "vlm_calls": 1575,
+   "sign_calls": 145,
+   "junction_calls": 1430,
+   "prompt_tokens": 2118102,
+   "vlm_seconds": 90.1
+  },
+  "reliability": {
+   "n": 145,
+   "hallucinated": 0.0,
+   "unparsed": 0.0,
+   "abstain": 0.0,
+   "vlm_changes_code": 0.021
+  },
+  "auroc_with_without": [
+   0.8336734693877551,
+   0.8510279830322933
+  ]
+ },
+ "nocues": {
+  "module": "G\u1ee3i \u00fd segmentation trong prompt",
+  "kind": "b\u1edbt",
+  "verdict": "l\u1ee3i th\u1eadt",
+  "up": [
+   "Zone IoU"
+  ],
+  "down": [],
+  "d_tokens": 0.0131,
+  "effects": {
+   "Zone IoU": {
+    "diff": 0.033,
+    "lo": 0.0015,
+    "hi": 0.0751,
+    "p": 0.039
+   },
+   "k\u1ebft th\u00fac s\u1edbm": {
+    "diff": -0.0698,
+    "lo": -0.1714,
+    "hi": 0.0,
+    "p": 0.066
+   },
+   "\u0111\u00fang m\u00e3": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "p": 1.0
+   }
+  },
+  "test": {
+   "recall": 0.8364,
+   "precision": 0.4466,
+   "zone_iou_e2e": 0.4156,
+   "correct_at_iou": 0.3636,
+   "end_within_tol": 0.4186,
+   "end_early": 0.093,
+   "code_acc_matched": 0.6739,
+   "false_zones": "1/25",
+   "applies_ba": 0.9418,
+   "applies_mcc": 0.8589,
+   "applies_cov": 0.825
+  },
+  "cost": {
+   "sign_events": 145,
+   "vlm_calls": 406,
+   "sign_calls": 145,
+   "junction_calls": 261,
+   "prompt_tokens": 527595,
+   "vlm_seconds": 23.1
+  },
+  "reliability": {
+   "n": 145,
+   "hallucinated": 0.0,
+   "unparsed": 0.0,
+   "abstain": 0.0,
+   "vlm_changes_code": 0.021
+  },
+  "auroc_with_without": [
+   0.8336734693877551,
+   0.7622448979591837
+  ]
+ },
+ "plates": {
+  "module": "P5 bi\u1ec3n ph\u1ee5 + OCR nh\u00e1p",
+  "kind": "th\u00eam",
+  "verdict": "kh\u00f4ng \u0111o \u0111\u01b0\u1ee3c",
+  "up": [],
+  "down": [],
+  "d_tokens": 0.0103,
+  "effects": {
+   "Zone IoU": {
+    "diff": 0.0018,
+    "lo": 0.0,
+    "hi": 0.0063,
+    "p": 0.704
+   },
+   "k\u1ebft th\u00fac s\u1edbm": {
+    "diff": -0.0005,
+    "lo": -0.0033,
+    "hi": 0.0,
+    "p": 1.0
+   },
+   "\u0111\u00fang m\u00e3": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "p": 1.0
+   }
+  },
+  "test": {
+   "recall": 0.8364,
+   "precision": 0.4466,
+   "zone_iou_e2e": 0.4504,
+   "correct_at_iou": 0.4182,
+   "end_within_tol": 0.5227,
+   "end_early": 0.0227,
+   "code_acc_matched": 0.6739,
+   "false_zones": "1/25",
+   "applies_ba": 0.9524,
+   "applies_mcc": 0.8914,
+   "applies_cov": 0.825
+  },
+  "cost": {
+   "sign_events": 145,
+   "vlm_calls": 406,
+   "sign_calls": 145,
+   "junction_calls": 261,
+   "prompt_tokens": 540045,
+   "vlm_seconds": 23.4
+  },
+  "reliability": {
+   "n": 145,
+   "hallucinated": 0.0,
+   "unparsed": 0.0,
+   "abstain": 0.0,
+   "vlm_changes_code": 0.028
+  },
+  "auroc_with_without": [
+   0.8336734693877551,
+   0.8336734693877551
+  ]
+ },
+ "traffic": {
+  "module": "P7 giao th\u00f4ng h\u1ed7n h\u1ee3p",
+  "kind": "th\u00eam",
+  "verdict": "kh\u00f4ng \u0111o \u0111\u01b0\u1ee3c",
+  "up": [],
+  "down": [],
+  "d_tokens": -0.0018,
+  "effects": {
+   "Zone IoU": {
+    "diff": 0.0142,
+    "lo": 0.0,
+    "hi": 0.041,
+    "p": 0.261
+   },
+   "k\u1ebft th\u00fac s\u1edbm": {
+    "diff": -0.001,
+    "lo": -0.0051,
+    "hi": 0.0,
+    "p": 0.897
+   },
+   "\u0111\u00fang m\u00e3": {
+    "diff": -0.0217,
+    "lo": -0.0732,
+    "hi": 0.0,
+    "p": 0.704
+   }
+  },
+  "test": {
+   "recall": 0.8364,
+   "precision": 0.4742,
+   "zone_iou_e2e": 0.4627,
+   "correct_at_iou": 0.4364,
+   "end_within_tol": 0.5333,
+   "end_early": 0.0222,
+   "code_acc_matched": 0.6522,
+   "false_zones": "1/25",
+   "applies_ba": 0.963,
+   "applies_mcc": 0.9261,
+   "applies_cov": 0.825
+  },
+  "cost": {
+   "sign_events": 139,
+   "vlm_calls": 400,
+   "sign_calls": 139,
+   "junction_calls": 261,
+   "prompt_tokens": 533532,
+   "vlm_seconds": 23.3
+  },
+  "reliability": {
+   "n": 139,
+   "hallucinated": 0.0,
+   "unparsed": 0.0,
+   "abstain": 0.0,
+   "vlm_changes_code": 0.022
+  },
+  "auroc_with_without": [
+   0.8336734693877551,
+   0.8336734693877551
+  ]
+ }
+}
