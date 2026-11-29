@@ -17,3 +17,16 @@ VLM đơn báo biển ở các vị trí sau; agent xem video thấy biển th�
 | L14 | | | P.131a | bên phải, quay mặt về đường xe đi |
 | L21 | | | P.102 | góc trái nút giao |
 | L15/16, L19, L20 | | | P.102 / P.131a | có thể là biển đã có nhãn (VLM báo sớm 15–20 s); nhờ kiểm |
+
+## Nhãn kết thúc trái ontology (kiểm chứng ontology O2b, 29/11)
+
+4 vùng đang ghi kết thúc ở "biển cùng họ" (`same_family_sign`). Nhưng P.130 / P.131a trong ontology chỉ hết ở nút giao, DP.135 hoặc vị trí quy định dừng đỗ (QCVN 41 B.30 b). Theo quy tắc 28/11, gặp lại biển cùng loại trước nút giao là **chồng lấp**, vùng vẫn chạy tới nút giao. Nhờ xác nhận nên sửa điểm kết thúc về nút giao, hay ontology / quy tắc thiếu một trường hợp:
+
+| Tập | Biển | Mã | Vùng hiện tại (s, trục thời gian chuỗi) |
+| --- | --- | --- | --- |
+| val | MOVI1572 m3 | P.130 | 1404,3 – 1551,2 |
+| val | MOVI1572 s14 | P.131a | 1404,3 – 1551,2 |
+| test | MOVI1586 m1 | P.131a | 3874,3 – 3891,6 |
+| test | MOVI1592 m1 | P.131a | 4976,5 – 5132,6 |
+
+Ngoài ra, để đối chiếu văn bản luật (O3c): nhờ kiểm `source.quote` của P.130, P.131a, P.127, P.102, DP.135 trong `ontology/entries/`, rồi đổi `verified: false` thành `true` nếu đúng.

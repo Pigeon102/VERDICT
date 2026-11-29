@@ -329,3 +329,21 @@ Mỗi dòng ghi một việc đã làm thật: ngày, id việc trong [PLAN.md](
   - Paired seed 0 so với serial2: ΔIoU +0,016 [−0,026; +0,073], ΔAUROC −0,009 [−0,035; +0,012]. So với text: −0,003 / +0,001.
   - → Chưng cất cũng không làm latent hơn văn bản. **Kết luận C4 chốt: không đứng; kênh văn bản là đủ ở quy mô này.**
   - Hàng đợi trống, không còn job nào trên server.
+
+## 29/11 (tiếp): đối chiếu lại goal.md và kiểm chứng ontology (PLAN §9, §11, §12)
+
+- **Đối chiếu goal.md** (PLAN §11), theo yêu cầu người dùng:
+  - Còn thiếu: perception chưa đều tốt (P5 0,435, OCR CER khoảng 0,6, P7 / P0 / P6 chưa đo); latent chưa làm theo từng bộ; chưa có bảng chi phí; chưa có số so sánh hallucination với VLM đơn; chưa có `RESULTS.md`.
+  - Quyết định của người dùng: train lại P5, đo P7 / P0; latent làm từng bộ, **gộp biển chính + biển phụ thành một bộ "biển"** (PLAN §12).
+- **Kiểm chứng ontology** (`scripts/ontology_check.py --n 5000 --mutation` → `ONTOLOGY_CHECK.md`, `ontology_check.json`):
+  - Bản cài độc lập bằng Python viết theo đặc tả: `src/verdict/ontology/reference.py`. Test: `tests/test_ontology_check.py`.
+  - O1: 0 lỗi; 4 ghi chú (DP.133 / DP.135 trỏ tới P.121 / P.126 chưa có mục; họ night_speed_limit chỉ có 1 mã).
+  - O2a: 642 tình huống theo path (53/53 mã), 0 sai; 3.315 cặp mã, ASP trùng tham chiếu.
+  - O3b: 0/5.000 khác biệt giữa ASP và bản tham chiếu.
+  - O3a: mutation mở rộng sang `relations.lp`: **27/27** mutant bị bắt, sau 2 sửa:
+    - **[phát hiện] mệnh đề chết:** "override khi biển sau là biển hết cấm" không bao giờ kích hoạt được (biển DP là `marker` → `no_zone` → không là biển sau đang có hiệu lực). Đã bỏ khỏi `relations.lp`; biển hết cấm vẫn kết thúc vùng qua `ends_at` (test L06, L20). Lắp ráp lại `vlm_perc_text_q4b_test_v3` và `hub_enc_rb2_test` với ASP mới: dự đoán **giống hệt**.
+    - **[lỗ hổng test]** điều kiện "cùng mã nhưng khác tham số thì không chồng lấp" chưa được kiểm. Đã thêm ca: biển làn R.412a khác làn → bổ sung, cùng làn → chồng lấp (`asp/tests/relations/10_...`).
+  - O2b: pipeline chỉ đi qua path "kết thúc ở nút giao" (+ mở, không vùng, chồng lấp / bổ sung). DP.134, DP.135, vị trí dừng đỗ, biển cùng họ chỉ được kiểm bằng tình huống. Quan hệ vàng 59/59 khớp quy tắc 28/11.
+  - **[phát hiện, chờ Nhân]** 4 vùng vàng kết thúc ở `same_family_sign` (val MOVI1572 m3, s14; test MOVI1586 m1, MOVI1592 m1), trái ontology và quy tắc 28/11. Đã thêm vào `questions_for_human.md`; không tự sửa nhãn.
+  - O3c (đối chiếu văn bản luật) cần người.
+  - Sửa phụ: `asp_mutation_check.py` giữ nguyên kiểu xuống dòng của file (bản cũ đổi CRLF / LF khi khôi phục).

@@ -211,7 +211,7 @@ Mọi run đều: chỉnh trên val, chạy test một lần, ghi kết quả th
 | O3c. Đúng văn bản luật | Mỗi mục trong phạm vi khớp QCVN 41:2024 | Người (Nhân) đối chiếu điều khoản, ghi `verified: true` kèm trích dẫn | 4 mã trong phạm vi + DP.135 đã kiểm |
 | O4. Báo cáo | | `experiments/verdict/ONTOLOGY_CHECK.md` sinh tự động | Có bảng cho O1–O3 |
 
-**Trạng thái:** [ ] O1  [ ] O2a  [ ] O2b  [ ] O2c  [ ] O3a  [ ] O3b  [ ] O3c (người)  [ ] O4
+**Trạng thái (29/11):** [x] O1  [x] O2a  [x] O2b  [x] O2c  [x] O3a  [x] O3b  [ ] O3c (người: Nhân)  [x] O4 → `ONTOLOGY_CHECK.md` (`scripts/ontology_check.py --mutation`)
 
 ## 10. Kênh latent v3: thiết kế lại cách trao đổi perception → VLM (yêu cầu 29/11)
 
@@ -223,3 +223,40 @@ Mọi run đều: chỉnh trên val, chạy test một lần, ghi kết quả th
 | L2. Probe "chữ hay latent" cho từng perception | Huấn luyện probe đọc lại đại lượng (ví dụ độ rộng đường theo thời gian, vị trí biển) từ (a) chữ, (b) token latent; chỉ dùng latent cho đại lượng mà chữ làm mất | Bảng quyết định cho từng perception |
 | L3. Thiết kế v3 | Adapter riêng cho từng perception + cách chèn được chọn theo L1/L2; thử cả sửa lớp bên trong (cross-attention có cổng) | Code + test |
 | L4. So sánh | v3 so với v2, hub MLP, chữ viết thành chữ, kênh chữ; ≥ 3 seed; xáo đặc trưng / token rỗng; ablation từng perception | Bảng có CI; kết luận claim C4 đúng hay sai |
+
+## 11. Đối chiếu lại goal.md (29/11, theo yêu cầu "xem kĩ lại")
+
+| Yêu cầu trong goal.md | Hiện trạng | Thiếu gì |
+| --- | --- | --- |
+| Gom dữ liệu, chia train / val / test | Xong (DESIGN §1, `configs/datasets/streetview_splits.yaml`, AUDIT A) | — |
+| Metric: là gì, vì sao, kiểm định ở đâu, vì sao đúng | Xong (METRICS.md, REASONING.md) | Cập nhật AUROC nút giao là metric chính khi so kênh |
+| **Mỗi perception được huấn luyện tốt, kiểm chứng đúng** | P1, P2, P3, P4 có số trên tập giữ lại | **P5 yếu** (loại biển phụ trên streetview test 0,435); **OCR yếu** (CER 0,56–0,67); **P7 chưa đo** trên dữ liệu VN (xe máy), không fine-tune; **P0 chưa đo** riêng (chỉ đo gián tiếp qua độ phủ P4); **P6 chưa đo** AUC. Thiếu một bảng chất lượng perception đầy đủ |
+| VLM tận dụng tối đa thông tin perception | Kênh văn bản zero-shot, LoRA text, text serial2 | — |
+| ASP: phép toán, chứng minh gì, tin cậy gì | REASONING.md; kiểm chứng ontology §9 đang làm (so sánh ngẫu nhiên: 0/2.000 khác biệt) | Hoàn tất §9 |
+| Thí nghiệm 1: VLM đơn, có / không ontology, 4B / 9B / 27B | Xong (T1) | — |
+| Thí nghiệm 2: có / không perception trên 4B | Xong (T1 so với T2; ablation theo bộ trong `ABLATION_PERCEPTION.md`) | — |
+| Thí nghiệm 3: latent hub so với kênh văn bản | Đã thử hub chung (v2) và chỉ bộ nút giao (v3b, v3bd): không hơn văn bản | **Theo chỉ đạo mới: làm latent tốt cho từng perception một, kiểm chứng riêng, rồi mới gắn dần từng bộ** (§12) |
+| Claim "mô hình nhỏ chuyên biệt rẻ hơn" | Có dữ liệu thô (cost.json, `secs` / `prompt_tokens` trong raw của VLM đơn) | **Chưa có bảng chi phí**: tham số, thời gian train, VRAM, thời gian suy luận / token, so với 27B |
+| Claim "giảm hallucination" | Pipeline: 0 % bịa id | **Chưa có số so sánh** với VLM đơn (`unknown_ids`, vùng sai, precision) |
+| Tổng hợp: claim nào đúng, claim nào sai | Chưa | `RESULTS.md` |
+
+## 12. Latent theo từng perception (chỉ đạo 29/11: làm tốt từng bộ một rồi mới gắn)
+
+Mỗi bộ đi qua cùng 3 cổng, theo thứ tự; bộ nào không qua thì dùng văn bản cho bộ đó ("chỗ nào không cần latent").
+
+| Cổng | Kiểm gì | Tiêu chí qua |
+| --- | --- | --- |
+| G1. Có thông tin ngoài văn bản không | Probe nhỏ (logistic / MLP, train trên train, chọn trên val) dự đoán mục tiêu của bộ đó từ (a) đặc trưng thô, (b) các trường văn bản của bộ đó, (c) cả hai | (c) hơn (b) có ý nghĩa trên val (paired bootstrap). Không qua → bộ đó không cần latent |
+| G2. Adapter riêng đã train tốt | Chỉ bộ đó dùng latent, các bộ khác dùng văn bản serial2; 3 seed; đối chứng token rỗng / xáo | Metric của bộ đó (biển: BA "áp cho đường mình", đúng mã; nút giao: AUROC; biển phụ: đúng loại) hơn đối chứng rỗng (CI không chứa 0) |
+| G3. Hơn văn bản cùng lượng thông tin | So với LoRA serial2, cùng seed | CI của hiệu không chứa 0 theo hướng tốt |
+
+| Bộ | Đặc trưng thô | Mục tiêu | Ghi chú |
+| --- | --- | --- | --- |
+| **Biển = biển chính + biển phụ đi kèm** (P1 crop, P2 xác suất, P6 hình học, P5 crop + loại, OCR nháp) | embedding crop biển chính 1280-d × 3, 15 số hình học, embedding crop biển phụ, xác suất loại biển phụ | đúng mã, "áp cho đường mình", loại biển phụ | Gộp theo chỉ đạo 29/11: biển phụ thuộc về biển chính nên chung một bộ. Làm sau khi train lại P5. Feature ceiling cũ: crop embedding thêm khoảng +0,007 BA
+| Nút giao (P0 / P4) | chuỗi 9 × 18 tỉ lệ lớp segmentation | nút giao hay không | Đã làm v3b: không qua G3 |
+| Giao thông (P7) | track xe quanh biển | biển bị che / loại xe | Chưa có mục tiêu có nhãn: cần quyết định |
+| Điểm đi ngang (P3) | một số (thời điểm) | — | Không cần latent: đại lượng rời rạc, văn bản chính xác tuyệt đối |
+
+Sau đó gắn dần: chỉ những bộ đã qua G2, thêm từng bộ một, mỗi bước so với bước trước (paired, cùng seed).
+
+**Quyết định 29/11 (người dùng):** (1) perception: train lại P5, đo P7 và P0 trên mẫu có nhãn, OCR báo đúng mức hiện tại; (2) latent: gộp biển chính + biển phụ thành một bộ "biển"; thứ tự: kiểm chứng ontology xong → train lại P5 → bộ biển qua G1–G3 → gắn với bộ nút giao (đã có v3b).

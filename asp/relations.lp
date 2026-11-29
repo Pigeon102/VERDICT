@@ -5,8 +5,11 @@
 %
 % Rule of 28/11: a segment sign ends at the first intersection after its pass point. If another
 % in-scope sign is passed before that, the two are related in exactly one way:
-%   override   - same family with a different parameter (a new speed limit), or the later sign
-%                terminates the earlier one (DP.*): the earlier zone ends at the later sign's pass point
+%   override   - same family with a different parameter (a new speed limit): the earlier zone ends at
+%                the later sign's pass point
+%   (End signs DP.* are markers with no zone of their own: they end a zone as an ends_at EVENT, never as
+%    a relation. A former clause "override if the later sign terminates the earlier" could never fire for
+%    that reason and was removed after the ontology check, experiments/verdict/ONTOLOGY_CHECK.md, 29/11.)
 %   overlap    - same code and same parameter (a reminder), or the later sign's action is included in
 %                the earlier sign's action (P.131a inside a P.130 zone): nothing changes
 %   supplement - anything else (P.130 after P.131a adds "no stopping"; P.127 inside a no-parking zone):
@@ -43,7 +46,6 @@ param_differs(R1, R2) :- param(R1, V1), param(R2, V2), V1 != V2.
 
 relation(R1, R2, override) :- active_at(R1, R2), reg_sign(R1, C1), reg_sign(R2, C2),
                               family(C1, F), family(C2, F), param_differs(R1, R2).
-relation(R1, R2, override) :- active_at(R1, R2), reg_sign(R1, C1), reg_sign(R2, C2), terminates(C2, C1).
 overlap_ok(R1, R2) :- active_at(R1, R2), reg_sign(R1, C), reg_sign(R2, C), not param_differs(R1, R2).
 overlap_ok(R1, R2) :- active_at(R1, R2), reg_sign(R1, C1), reg_sign(R2, C2), C1 != C2,
                       norm_action(C1, A1), norm_action(C2, A2), action_includes(A1, A2).
