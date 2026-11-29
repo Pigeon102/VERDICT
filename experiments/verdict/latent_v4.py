@@ -186,6 +186,7 @@ def auroc(y, p):
 
 
 def r1(n_boot=2000):
+    n_boot = n_boot or 2000
     sets = {}
     for sp in ("train", "val", "test"):
         signs, juncs = load_split(sp)
@@ -452,5 +453,6 @@ def r1_all(n_boot=2000, tasks=("junction", "applies", "code", "duplicate")):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("cmd", choices=["r1", "r1_all"])
+    ap.add_argument("--tasks", nargs="*", default=["junction", "applies", "code", "duplicate"])
     a = ap.parse_args()
-    {"r1": r1, "r1_all": r1_all}[a.cmd]()
+    r1(None) if a.cmd == "r1" else r1_all(tasks=tuple(a.tasks))

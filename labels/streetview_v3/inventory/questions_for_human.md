@@ -30,3 +30,17 @@ VLM đơn báo biển ở các vị trí sau; agent xem video thấy biển th�
 | test | MOVI1592 m1 | P.131a | 4976,5 – 5132,6 |
 
 Ngoài ra, để đối chiếu văn bản luật (O3c): nhờ kiểm `source.quote` của P.130, P.131a, P.127, P.102, DP.135 trong `ontology/entries/`, rồi đổi `verified: false` thành `true` nếu đúng.
+
+## Nhãn xe vi phạm: đề xuất của agent cần duyệt (29/11)
+
+File `labels/violations/proposals.json` do agent (Sonnet) đề xuất từ trang ảnh `results/verdict/violations/sheets/` (6 frame / trang, cách nhau 3 s). Gồm 77 vùng P.130 / P.131a của val + test; 22 có vi phạm, 25 không, **30 chưa chắc**. Agent không xem output nào của pipeline.
+
+Quy tắc: xe khác đỗ (P.131a) hoặc dừng / đỗ (P.130) ở lề phía biển, trong vùng.
+
+Nhờ duyệt (sửa trực tiếp trong file, đổi `labeller` thành `claude-sonnet + Nhân`), ưu tiên:
+1. **30 vùng `unsure`**.
+2. **Bên đường không khớp:** MOVI1584 r1, r2, m1, s4 và MOVI1589 r1 ghi biển bên phải nhưng xe đỗ ở lề trái. Biển thật sự bên nào (có thể nhãn `side` sai)?
+3. **MOVI1592 m1:** thiếu `side` (phố chợ hẹp, xe khách che khoảng 150 s).
+4. Các vùng nhìn kém (MOVI1572 m2, m3, s5, s8, s14; MOVI1574 m1; MOVI1576): số xe máy chỉ là ước lượng.
+
+Chỉ chấm test khi file đã duyệt.

@@ -289,3 +289,36 @@ Sau đó gắn dần: chỉ những bộ đã qua G2, thêm từng bộ một, m
 - **Nhãn:** gán trên các vùng vàng của test (và val để chỉnh). Mỗi vùng ghi danh sách xe đỗ / dừng bên lề (loại xe, khoảng thời gian thấy). Agent đề xuất, Nhân duyệt.
 - **Metric:** precision / recall theo xe vi phạm (ghép theo thời gian ±2 s và loại xe), và theo vùng: vùng có ≥ 1 vi phạm, tính BA.
 - **Trạng thái:** [ ] protocol nhãn; [ ] nhãn val / test; [ ] fine-tune P7 xe máy (cần box); [ ] bộ phát hiện xe đứng yên; [ ] chấm.
+
+## 14. Nhận diện biển theo thành phần (đề xuất của nhóm, 29/11)
+
+**Ý tưởng:**
+- Không phân loại thẳng ra mã (P.130, P.131a, P.127 50, …).
+- Nhận diện **loại biển** theo hình và màu: cấm = vòng đỏ, hiệu lệnh = tròn xanh, nguy hiểm = tam giác, hết cấm = vạch chéo xám.
+- Sau đó nhận diện **các thành phần hình vẽ** bên trong: chữ "P", một vạch chéo hay chữ X, chữ số, hình xe (ô tô, tải, xe máy), mũi tên rẽ / quay đầu.
+- Ontology ghép thành phần → ý nghĩa (hành vi bị cấm, tham số). Biển tốc độ đọc **số** thay vì học mỗi giá trị một lớp.
+
+**Lợi ích kỳ vọng:**
+- Tổng quát cho biển mới hoặc biển ít mẫu (biển ghép, biển địa phương), miễn là thành phần đã biết.
+- Ít phụ thuộc bảng mã.
+- Khớp với triết lý VERDICT: perception báo dữ kiện quan sát được, ontology / ASP suy ra luật.
+
+**Cần làm:**
+1. Thêm trường `components` cho mỗi mục ontology. Ví dụ:
+   - P.131a = {nhóm: cấm, nền: xanh, vạch: một chéo, ký hiệu: không};
+   - P.130 = {cấm, nền xanh, vạch X};
+   - P.127 = {cấm, nền trắng, số: tốc độ};
+   - P.102 = {cấm, nền đỏ, vạch ngang trắng}.
+
+   Kiểm bằng ontology_check: không có hai mã trùng tổ hợp thành phần.
+2. **Nhãn thành phần suy từ mã** (nhãn yếu, không cần gán tay) cho các bộ đã có: HF 82 lớp, VNTS, crop streetview của P2.
+3. **Model:** yolo11s-cls backbone + nhiều đầu, gồm nhóm (5), nền (4), vạch (3), ký hiệu (k lớp), có số hay không. Số tốc độ do bộ đọc chữ số đọc trên crop (PP-OCR rec hoặc đầu phân loại 2 chữ số).
+4. **Ghép mã** bằng ontology: tra tổ hợp thành phần → mã (hoặc "biển cấm chưa có trong ontology, hành vi = …").
+
+**Đánh giá** (cùng metric P2: đúng mã theo biển trên val / test streetview):
+- (a) Biển đã thấy: thành phần + ghép so với P2 hiện tại (0,80 / 0,80).
+- (b) **Tổng quát:** bỏ hẳn một số mã khỏi train (ví dụ P.131b, P.131c, P.127 60, một biển cấm loại xe) rồi đo xem có ghép đúng không. P2 kiểu cũ không làm được việc này.
+- (c) **Biển tốc độ:** đọc số so với phân loại theo giá trị.
+- Đầu–cuối: chạy lại VLM + perception với mã từ bộ mới, chấm theo thứ bậc metric §13.
+
+**Trạng thái:** [ ] trường components + kiểm; [ ] nhãn yếu; [ ] train; [ ] đánh giá (a)(b)(c); [ ] đầu–cuối.
