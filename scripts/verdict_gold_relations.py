@@ -87,11 +87,21 @@ def main():
     for o in out:
         by.setdefault(o["relation"], []).append(o)
     sample = [o for rel, xs in sorted(by.items()) for o in rng.sample(xs, min(len(xs), 8))]
-    with open("experiments/verdict/relations_check.csv", "w", encoding="utf-8-sig", newline="") as f:
+    # keep what a person already filled in (human_ok / note) when the file is regenerated (30/11)
+    chk = "experiments/verdict/relations_check.csv"
+    kept = {}
+    if os.path.exists(chk):
+        for r in csv.DictReader(open(chk, encoding="utf-8-sig")):
+            if r.get("human_ok") or r.get("note"):
+                kept[(r["first"], r["second"])] = r
+    sample_keys = {(o["first"], o["second"]) for o in sample}
+    sample += [o for o in out if (o["first"], o["second"]) in kept and (o["first"], o["second"]) not in sample_keys]
+    with open(chk, "w", encoding="utf-8-sig", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(out[0].keys()) + ["human_ok", "note"] if out else ["empty"])
         w.writeheader()
         for o in sample:
-            w.writerow({**o, "human_ok": "", "note": ""})
+            k = kept.get((o["first"], o["second"]), {})
+            w.writerow({**o, "human_ok": k.get("human_ok", ""), "note": k.get("note", "")})
     print(len(out), "relations", dict(Counter(o["relation"] for o in out)),
           {s: dict(Counter(o["relation"] for o in out if o["split"] == s)) for s in ("train", "val", "test")},
           "| check sample:", len(sample))

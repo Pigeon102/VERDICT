@@ -81,26 +81,17 @@ Chạy từ thư mục gốc repo, với `PYTHONPATH=src` (Windows: `PYTHONPATH=
 
 ## 5. Việc cần Nhân
 
-Chi tiết trong `../../labels/streetview_v3/inventory/questions_for_human.md`.
+**Toàn bộ hướng dẫn chi tiết, theo thứ tự ưu tiên: `NHAN_TODO.md`.** Tóm tắt:
 
-1. **28 mục `needs_human` còn lại** (75 / 103 đã áp vào nhãn ngày 30/11: 40 người, 35 claude-visual). Danh sách riêng: `labels/streetview_v3/review_28/unsure_items.json`. Duyệt bằng công cụ (cần video `data/` và Python có OpenCV):
-   ```
-   py scripts/streetview_unsure_tool.py serve --items labels/streetview_v3/review_28/unsure_items.json --videos data --port 8773
-   ```
-   rồi mở http://localhost:8773. Phím: Enter / Y = mã của model đúng, 1 = mã thay thế, X = không phải biển, D = trùng, U = chưa chắc. Kết quả tự lưu vào `labels/streetview_v3/review_28/inventory_review_human.csv`; push file đó lên, Nhựt / agent sẽ gộp vào `inventory_decisions.csv`, áp vào nhãn và chấm lại.
-   - 18 mục là nghi vấn P.130 (chữ X) hay P.131a (một vạch chéo): cùng họ nên Zone IoU không đổi, chỉ ảnh hưởng độ chính xác mã và quan hệ.
-   - 10 mục ngoài phạm vi bài.
-2. **Danh sách có thể thiếu nhãn** (L5, L9, L14, L21; có thể thêm L15/16, L19, L20).
-3. **4 vùng kết thúc ở "biển cùng họ"**, trái ontology: val MOVI1572 m3, s14; test MOVI1586 m1, MOVI1592 m1.
-4. **Nhãn xe vi phạm** (`labels/violations/proposals.json`, agent đề xuất):
-   - 30 vùng chưa chắc;
-   - 5 vùng lệch bên đường (MOVI1584 r1, r2, m1, s4; MOVI1589 r1);
-   - 1 vùng thiếu bên đường (MOVI1592 m1).
+1. Duyệt nhãn xe vi phạm: `labels/violations/review_sheet.csv` + ảnh `labels/violations/sheets/`.
+2. 28 mục `needs_human` còn lại: công cụ duyệt trên `labels/streetview_v3/review_28/`.
+3. Biển có thể thiếu nhãn ở test: L5, L9, L14, L21 (+ L15 / 16, L19, L20).
+4. 4 vùng kết thúc ở "biển cùng họ".
+5. 3 điểm agent không đồng ý với nhãn đã duyệt.
+6. Kiểm 16 cặp quan hệ (`relations_check.csv`).
+7. Đối chiếu QCVN cho 5 mã (`ontology/entries/`, `verified: true`).
 
-   Duyệt xong mới chấm được phần vi phạm.
-5. **Đối chiếu văn bản luật** (QCVN 41:2024) cho P.130, P.131a, P.127, P.102, DP.135 trong `ontology/entries/`. Nếu đúng thì đổi `verified: true`.
-
-Nếu nhãn thay đổi sau khi Nhân duyệt: chạy lại `make_tables.py` và các script ở mục 4. Mọi bảng tự cập nhật, không cần chạy lại VLM, trừ khi đổi mốc biển của perception.
+Push xong thì báo Nhựt. Agent gộp quyết định vào nhãn, chạy lại `make_tables.py` + `verify_results.py` (không cần chạy lại VLM) và cập nhật `RESULTS.md`.
 
 ## 6. Quy ước khi viết
 
