@@ -537,3 +537,8 @@ Mỗi dòng ghi một việc đã làm thật: ngày, id việc trong [PLAN.md](
   - Thứ tự 4B / 9B / 27B đổi theo ngưỡng → hạ claim "model lớn không giúp" thành "không kết luận được" (RESULTS C3b').
   - VERDICT với ngưỡng chọn trên val: 0,546 (giao thức 0,496); báo song song.
   - AUDIT B4 cập nhật.
+- **[30/11] T12, VLM đơn bật thinking** (`vlm_alone_onto_q4b_think_test`, Qwen3.5-4B có ontology, `--thinking --max_tokens 6144`):
+  - Zone IoU 0,002, recall 0,018 (mặc định 0,058 / 0,273).
+  - 57 / 210 cửa sổ đóng `</think>`, 153 cửa sổ hết token khi đang suy nghĩ; đọc được 24 / 210; trung bình 33 s và khoảng 15.500 ký tự mỗi cửa sổ; chỉ 2 cửa sổ báo có biển.
+  - → suy luận dài hơn không cứu được VLM đơn (RESULTS C3h). Hạn chế: giới hạn 6.144 token (nâng lên thì chi phí còn cao hơn, vốn đã khoảng 16 lần bản thường).
+  - Hàng đợi trống, không còn run nào.

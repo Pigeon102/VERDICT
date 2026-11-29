@@ -60,7 +60,8 @@ Quy ước:
 | C3d | VLM cần cho phần nào | **Một phần** | So với Perception + luật: IoU −0,064 [−0,181; +0,079] (không khác); kết thúc sớm −0,267 [−0,405; −0,138]; trả lời đúng "áp" +0,177 [+0,036; +0,306] |
 | C3e | Perception giúp nhiều họ VLM (7 model, T9) | **Đứng cho 6 / 7** | Δ IoU (đều có ý nghĩa): Qwen 4B +0,438, 9B +0,453, 27B +0,390, Gemma +0,544, LLaVA-OV +0,486, InternVL3.5 +0,455. Idefics3 +0,000 (mục 5) |
 | C3f | VLM thật sự dùng ảnh | **Đứng cho nút giao, không cho IoU** (T11, 2 model) | Bỏ ảnh, AUROC nút giao: Qwen 0,844 → 0,687, Gemma 0,811 → 0,682. Qwen: kết thúc sớm 0,022 → 0,229, đúng ±3 s 0,556 → 0,271. Zone IoU không khác có ý nghĩa: Qwen −0,042 [−0,150; +0,041], Gemma −0,126 [−0,270; +0,005]. "Áp" không cần ảnh |
-| C3g | VLM đơn kém không phải vì ảnh nhỏ (phản biện AUDIT C3) | **Đứng** (T12) | Qwen 4B có ontology, ảnh 1280 × 720 (16 frame): 0,059 so với 0,058 ở 640 × 360 (+0,001 [−0,073; +0,061]). Bản bật thinking: đang chạy |
+| C3g | VLM đơn kém không phải vì ảnh nhỏ (phản biện AUDIT C3) | **Đứng** (T12) | Qwen 4B có ontology, ảnh 1280 × 720 (16 frame): 0,059 so với 0,058 ở 640 × 360 (+0,001 [−0,073; +0,061]) |
+| C3h | Cho VLM suy luận nhiều hơn (thinking) không cứu được VLM đơn | **Đứng** (T12) | Bật thinking (tối đa 6.144 token): 0,002, recall 0,018, so với 0,058. Chỉ 57 / 210 cửa sổ suy nghĩ xong; 153 cửa sổ dùng hết token khi vẫn đang suy nghĩ; đọc được 24 / 210 câu; 33 s / cửa sổ (khoảng 16 lần bản thường). Hạn chế: giới hạn 6.144 token |
 | C4 | Latent hiệu quả hơn văn bản | **Không đứng** | Mục 3 |
 | C5 | Suy luận tất định giảm hallucination | **Đứng về cấu trúc, đo được một phần** | VLM đơn: trong 51 vị trí dự đoán thừa, 5 bịa hoàn toàn, 27 sai mã; LLaVA báo biển ở 210 / 210 cửa sổ (795 biển). Pipeline: 0 id bịa, 0 trả lời hỏng; VLM không tạo được mốc biển mới; vùng do ASP suy ra |
 | C6 | Phát hiện xe vi phạm | **Chưa có số** | Nhãn đề xuất (77 vùng), chờ Nhân duyệt |
@@ -190,5 +191,4 @@ Theo mã: P.130 (10 vùng) 0,519; P.131a (45 vùng) 0,491. Sau khi áp nhãn vò
 
 - **Nhân:** README §5.
 - **Để sau:** nhận diện biển theo thành phần (PLAN §14); bộ phát hiện xe vi phạm (sau khi nhãn được duyệt).
-- **Đang chạy:**
-  - VLM đơn 4B bật thinking (T12).
+- Không còn run nào đang chạy.

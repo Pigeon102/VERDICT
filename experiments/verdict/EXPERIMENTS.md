@@ -97,7 +97,7 @@ python experiments/verdict/run_vlm_window.py --split test --model <model> --vari
 | Biến thể | Mục đích | Lệnh thêm | Kết quả | Trạng thái |
 | --- | --- | --- | --- | --- |
 | Ảnh lớn | VLM đơn kém có phải vì ảnh nhỏ không | `--frames results/verdict/frames_1fps_1280 --max_frames 16`, run `vlm_alone_onto_q4b_hires_test` | 0,059 so với 0,058 → không | phụ |
-| Bật thinking | Cho model suy luận nhiều hơn có cứu được không | `--thinking --max_tokens 6144`, run `vlm_alone_onto_q4b_think_test` | **đang chạy**; phần suy nghĩ thường dùng hết token | phụ |
+| Bật thinking | Cho model suy luận nhiều hơn có cứu được không | `--thinking --max_tokens 6144`, run `vlm_alone_onto_q4b_think_test` | 0,002 (recall 0,018); 153 / 210 cửa sổ hết token khi đang suy nghĩ; đọc được 24 / 210; 33 s / cửa sổ → không | phụ |
 | Cổng ghép 15 s (T4) | VLM đơn bị thiệt vì báo sớm? | `score.py --gate 15` | Recall tăng, IoU ≤ 0,11 → kết luận giữ | phụ |
 
 ---

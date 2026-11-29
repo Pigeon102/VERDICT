@@ -1,0 +1,41 @@
+[
+ {
+  "clip_id": "chain3",
+  "sign": "P.127",
+  "start_s": 4692.2,
+  "zone": [
+   4692.2,
+   null
+  ],
+  "applies": "yes",
+  "end_type": "open",
+  "abstain": null,
+  "confidence": 1.0,
+  "rid": "s1"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.102",
+  "start_s": 4699.8,
+  "zone": null,
+  "applies": "no",
+  "end_type": "road_entry",
+  "abstain": null,
+  "confidence": 1.0,
+  "rid": "s2"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.130",
+  "start_s": 5378.2,
+  "zone": [
+   5378.2,
+   null
+  ],
+  "applies": "yes",
+  "end_type": "open",
+  "abstain": null,
+  "confidence": 1.0,
+  "rid": "s3"
+ }
+]
