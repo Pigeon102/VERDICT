@@ -154,6 +154,14 @@ def score_sample():
         out[f"p0_{key}"] = {"tp": tp, "fp": fp, "fn": fn, "tn": tn,
                             "precision": round(tp / (tp + fp), 3) if tp + fp else None,
                             "recall": round(tp / (tp + fn), 3) if tp + fn else None}
+    # the rules the pipeline actually uses (P4 loose candidates): side opening on EITHER side, and crosswalk OR side
+    for key, rule in (("side_open_any", lambda p: p["open_r"] >= 0.5 or p["open_l"] >= 0.5),
+                      ("p4_candidate", lambda p: p["xwalk"] >= 0.02 or p["open_r"] >= 0.5 or p["open_l"] >= 0.5)):
+        pairs = [(bool(lab[k]["cross_street"]), bool(rule(meta[k]["p0"]))) for k in lab]
+        tp = sum(a and b for a, b in pairs); fp = sum(b and not a for a, b in pairs); fn = sum(a and not b for a, b in pairs)
+        out[f"p0_{key}_vs_junction"] = {"tp": tp, "fp": fp, "fn": fn,
+                                        "precision": round(tp / (tp + fp), 3) if tp + fp else None,
+                                        "recall": round(tp / (tp + fn), 3) if tp + fn else None}
     out["note"] = ("sample stratified 50/50 on P0's crosswalk flag, so P0 precision / recall are on the stratified "
                    "sample, not the population; counts by one annotator (the agent), clearly visible vehicles only")
     json.dump(out, open(os.path.join(OUT, "sample_scores.json"), "w"), indent=1)

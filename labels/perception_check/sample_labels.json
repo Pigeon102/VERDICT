@@ -1,0 +1,252 @@
+{
+ "annotator": "agent (Claude), 29/11, looking at each frame before seeing any P7 / P0 output",
+ "protocol": {
+  "motorbike": "motorbikes and bicycles clearly visible (moving or parked), any size where the vehicle is identifiable",
+  "car": "cars, vans, buses, trucks clearly visible",
+  "crosswalk": "zebra stripes in the band just above the hood (about 55-85 % of the image height, central part)",
+  "cross_street": "a road opens at the ego position (junction), as opposed to a straight segment"
+ },
+ "caveats": "counts in dense traffic are approximate (+-2); single annotator; crosswalk borderline when the stripes sit at the top of the band",
+ "frames": {
+  "s00": {
+   "motorbike": 2,
+   "car": 3,
+   "crosswalk": false,
+   "cross_street": false
+  },
+  "s01": {
+   "motorbike": 10,
+   "car": 5,
+   "crosswalk": false,
+   "cross_street": false
+  },
+  "s02": {
+   "motorbike": 8,
+   "car": 4,
+   "crosswalk": true,
+   "cross_street": true
+  },
+  "s03": {
+   "motorbike": 0,
+   "car": 3,
+   "crosswalk": false,
+   "cross_street": false
+  },
+  "s04": {
+   "motorbike": 4,
+   "car": 1,
+   "crosswalk": false,
+   "cross_street": false
+  },
+  "s05": {
+   "motorbike": 6,
+   "car": 4,
+   "crosswalk": true,
+   "cross_street": true
+  },
+  "s06": {
+   "motorbike": 12,
+   "car": 0,
+   "crosswalk": false,
+   "cross_street": false
+  },
+  "s07": {
+   "motorbike": 3,
+   "car": 7,
+   "crosswalk": false,
+   "cross_street": false
+  },
+  "s08": {
+   "motorbike": 11,
+   "car": 3,
+   "crosswalk": true,
+   "cross_street": true
+  },
+  "s09": {
+   "motorbike": 6,
+   "car": 3,
+   "crosswalk": false,
+   "cross_street": false
+  },
+  "s10": {
+   "motorbike": 2,
+   "car": 4,
+   "crosswalk": false,
+   "cross_street": false
+  },
+  "s11": {
+   "motorbike": 4,
+   "car": 4,
+   "crosswalk": true,
+   "cross_street": true
+  },
+  "s12": {
+   "motorbike": 10,
+   "car": 5,
+   "crosswalk": true,
+   "cross_street": false
+  },
+  "s13": {
+   "motorbike": 6,
+   "car": 4,
+   "crosswalk": false,
+   "cross_street": false
+  },
+  "s14": {
+   "motorbike": 10,
+   "car": 3,
+   "crosswalk": true,
+   "cross_street": true
+  },
+  "s15": {
+   "motorbike": 1,
+   "car": 8,
+   "crosswalk": true,
+   "cross_street": true
+  },
+  "s16": {
+   "motorbike": 1,
+   "car": 8,
+   "crosswalk": true,
+   "cross_street": true
+  },
+  "s17": {
+   "motorbike": 4,
+   "car": 3,
+   "crosswalk": false,
+   "cross_street": false
+  },
+  "s18": {
+   "motorbike": 2,
+   "car": 3,
+   "crosswalk": true,
+   "cross_street": false
+  },
+  "s19": {
+   "motorbike": 3,
+   "car": 1,
+   "crosswalk": true,
+   "cross_street": true
+  },
+  "s20": {
+   "motorbike": 3,
+   "car": 4,
+   "crosswalk": false,
+   "cross_street": false
+  },
+  "s21": {
+   "motorbike": 16,
+   "car": 4,
+   "crosswalk": true,
+   "cross_street": true
+  },
+  "s22": {
+   "motorbike": 0,
+   "car": 6,
+   "crosswalk": false,
+   "cross_street": false
+  },
+  "s23": {
+   "motorbike": 1,
+   "car": 5,
+   "crosswalk": false,
+   "cross_street": false
+  },
+  "s24": {
+   "motorbike": 1,
+   "car": 8,
+   "crosswalk": false,
+   "cross_street": false
+  },
+  "s25": {
+   "motorbike": 2,
+   "car": 4,
+   "crosswalk": false,
+   "cross_street": false
+  },
+  "s26": {
+   "motorbike": 1,
+   "car": 9,
+   "crosswalk": false,
+   "cross_street": false
+  },
+  "s27": {
+   "motorbike": 2,
+   "car": 2,
+   "crosswalk": true,
+   "cross_street": false
+  },
+  "s28": {
+   "motorbike": 5,
+   "car": 5,
+   "crosswalk": true,
+   "cross_street": true
+  },
+  "s29": {
+   "motorbike": 0,
+   "car": 0,
+   "crosswalk": false,
+   "cross_street": false
+  },
+  "s30": {
+   "motorbike": 2,
+   "car": 6,
+   "crosswalk": true,
+   "cross_street": true
+  },
+  "s31": {
+   "motorbike": 8,
+   "car": 2,
+   "crosswalk": true,
+   "cross_street": false
+  },
+  "s32": {
+   "motorbike": 9,
+   "car": 4,
+   "crosswalk": false,
+   "cross_street": false
+  },
+  "s33": {
+   "motorbike": 15,
+   "car": 3,
+   "crosswalk": true,
+   "cross_street": true
+  },
+  "s34": {
+   "motorbike": 6,
+   "car": 4,
+   "crosswalk": false,
+   "cross_street": false
+  },
+  "s35": {
+   "motorbike": 4,
+   "car": 5,
+   "crosswalk": false,
+   "cross_street": false
+  },
+  "s36": {
+   "motorbike": 10,
+   "car": 2,
+   "crosswalk": false,
+   "cross_street": false
+  },
+  "s37": {
+   "motorbike": 4,
+   "car": 2,
+   "crosswalk": false,
+   "cross_street": false
+  },
+  "s38": {
+   "motorbike": 11,
+   "car": 1,
+   "crosswalk": true,
+   "cross_street": true
+  },
+  "s39": {
+   "motorbike": 2,
+   "car": 4,
+   "crosswalk": true,
+   "cross_street": true
+  }
+ }
+}
