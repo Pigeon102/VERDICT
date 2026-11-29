@@ -59,6 +59,24 @@
 
 "Áp cho đường mình" ở T6: tỉ lệ biển vàng (có nhãn yes / no) được trả lời đúng; không trả lời = sai (khác BA ở T1 / T2, vốn chỉ tính trên biển đã trả lời).
 
+## T8. Metric từng bước còn lại của METRICS.md (test)
+
+| Phương pháp | Quan hệ đúng (cặp vàng có cả hai biển được ghép) | Quan hệ đúng khi cả hai mã đúng | Phủ quan hệ | Loại biển phụ đúng, đầu–cuối (biển phụ đã duyệt, biển chính được ghép) | AURC (thấp hơn là tốt) | Run |
+| --- | --- | --- | --- | --- | --- | --- |
+| Perception + luật | 1/10 = 0.1 | 1/4 | 10/17 | – (không hỏi biển phụ) | 0.237 | perc_rules_cls_test |
+| VLM + perception zero-shot | 5/10 = 0.5 | 2/4 | 10/17 | 6/27 = 0.222 | 0.277 | vlm_perc_text_q4b_test_v3 |
+| VLM + perception zero-shot + P5 v3 | 5/10 = 0.5 | 2/4 | 10/17 | 5/27 = 0.185 | 0.359 | abl_plates3_test |
+| LoRA văn bản | 5/10 = 0.5 | 2/4 | 10/17 | – (không hỏi biển phụ) | 0.222 | hub_text_rb2_test |
+| LoRA serial2 | 5/10 = 0.5 | 2/4 | 10/17 | – (không hỏi biển phụ) | 0.257 | hub_serial2_rb2_test |
+| Latent v2 MLP | 2/10 = 0.2 | 1/4 | 10/17 | – (không hỏi biển phụ) | 0.187 | hub_mlp_rb2_test |
+| Latent v2 encoder | 5/10 = 0.5 | 2/4 | 10/17 | – (không hỏi biển phụ) | 0.349 | hub_enc_rb2_test |
+| Latent v3b | 5/10 = 0.5 | 2/4 | 10/17 | – (không hỏi biển phụ) | 0.395 | hub_v3b_rb2_test |
+| VLM đơn 27B có ontology | – (không có ASP quan hệ) | – | 0/17 | – (không hỏi biển phụ) | 0.231 | vlm_alone_onto_q27b_test |
+
+Lỗi quan hệ đến từ đầu vào của ASP, không từ ASP: nhầm mã P.130 ↔ P.131a (chồng lấp thành bổ sung), thứ tự điểm đi ngang bị đảo, hoặc hai biển có cùng điểm đi ngang. Cột "khi cả hai mã đúng" tách phần này ra.
+
+Quan hệ vàng của test chỉ có chồng lấp và bổ sung (0 bác bỏ). Biển phụ: nhãn đã duyệt ánh xạ về từ vựng của form (S.508 → time, S.505a → vehicle, S.509 / khác → text, S.501 / S.503 → other).
+
 ## T7. Độ nhạy theo biên 1 s giữa điểm đi ngang và điểm kết thúc (test; **làm sau khi đã thấy test**, AUDIT B8)
 
 Biên 1 s là giá trị của mọi run đã báo; 0 s làm bộ chọn điểm kết thúc khớp với `zone.lp` (mọi sự kiện sau điểm bắt đầu đều hợp lệ). Lắp ráp lại từ câu trả lời đã lưu, cùng ngưỡng; Perception + luật chạy lại với `--end_margin 0`.

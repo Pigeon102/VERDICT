@@ -262,3 +262,30 @@ Sau đó gắn dần: chỉ những bộ đã qua G2, thêm từng bộ một, m
 **Trạng thái §12 (29/11):** biển (+ biển phụ) không qua G1 (`latent_g1.json`); nút giao không qua G2 / G3 (v3b, v3bd); P7 chưa có mục tiêu có nhãn và tự nó còn yếu; P3 không cần. Không bộ nào qua → không gắn dần; văn bản là đủ (LOG 29/11).
 
 **Quyết định 29/11 (người dùng):** (1) perception: train lại P5, đo P7 và P0 trên mẫu có nhãn, OCR báo đúng mức hiện tại; (2) latent: gộp biển chính + biển phụ thành một bộ "biển"; thứ tự: kiểm chứng ontology xong → train lại P5 → bộ biển qua G1–G3 → gắn với bộ nút giao (đã có v3b).
+
+## 13. Thứ bậc metric: đo từng phần → metric cuối (chốt 29/11, theo METRICS.md) và bài toán xe vi phạm
+
+### 13.1 Thứ bậc
+
+| Tầng | Đo gì | Metric (định nghĩa ở METRICS.md) | Bảng |
+| --- | --- | --- | --- |
+| **1. Từng perception** | P1 phát hiện biển, P2 mã, P3 điểm đi ngang, P4 / P0 ứng viên nút giao, P5 biển phụ, P5b OCR, P7 nhận diện xe | P1 recall theo nhóm; P2 đúng mã theo biển; P3 sai số median (s); P4 phủ điểm kết thúc ±3 s + số ứng viên / phút; P0 vạch qua đường P / R; P5 đúng loại + có / không; OCR CER; **P7 recall / precision theo loại xe (xe máy, ô tô) + độ chính xác nối mảnh** | RESULTS.md §3 |
+| **2. Từng bước suy luận** | xác nhận nút giao, áp cho đường mình, mã, điểm kết thúc, quan hệ, biển phụ, **vi phạm** | AUROC / NLL nút giao; BA + MCC + coverage "áp"; đúng mã (đã khớp); sai số điểm kết thúc (median, ±3 s, sớm, muộn); tỉ lệ vùng sai; **độ chính xác quan hệ**; **đúng loại biển phụ đầu–cuối**; **vi phạm: precision / recall theo xe** | T2, T6, **T8** |
+| **3. Metric cuối** | toàn hệ: luật nào, áp ở đâu, từ đâu đến đâu | **Zone IoU đầu–cuối** (bỏ sót / abstain = 0), CI bootstrap theo clip; báo kèm tỉ lệ vùng sai (vì IoU đầu–cuối không phạt vùng thừa) | T1, T2 |
+| Độ tin cậy | — | AURC (coverage–risk), tỉ lệ bằng chứng bịa, tỉ lệ hợp lệ theo ontology | **T8**, COST_HALLUCINATION.md |
+| Chi phí | — | số lần gọi VLM, token, thời gian GPU (cả perception), tham số | COST_HALLUCINATION.md |
+
+### 13.2 Xe vi phạm (người dùng yêu cầu 29/11; trước đó ghi là ngoài phạm vi)
+
+- **Định nghĩa đo được từ dashcam:** trong vùng P.130 (cấm dừng, đỗ) hoặc P.131a (cấm đỗ) mà hệ đã suy ra, một **xe khác đang dừng hoặc đỗ** bên lề phía biển áp dụng là ứng viên vi phạm.
+  - Với P.131a, chỉ tính đỗ: xe đứng yên, không có người lái, không ở làn chạy.
+  - Với P.130, tính cả dừng.
+  - Xe mình: không đo (không có tốc độ / GPS). Vi phạm tốc độ của P.127: không đo.
+- **Cần:**
+  - (1) P7 nhận diện xe tốt hơn (xe máy recall hiện 0,55);
+  - (2) xác định xe đứng yên so với mặt đường khi xe mình đang chạy (vị trí box trôi theo luồng quang học của cảnh, không theo dòng xe);
+  - (3) bên đường so với biển;
+  - (4) **nhãn vi phạm**, hiện chưa có.
+- **Nhãn:** gán trên các vùng vàng của test (và val để chỉnh). Mỗi vùng ghi danh sách xe đỗ / dừng bên lề (loại xe, khoảng thời gian thấy). Agent đề xuất, Nhân duyệt.
+- **Metric:** precision / recall theo xe vi phạm (ghép theo thời gian ±2 s và loại xe), và theo vùng: vùng có ≥ 1 vi phạm, tính BA.
+- **Trạng thái:** [ ] protocol nhãn; [ ] nhãn val / test; [ ] fine-tune P7 xe máy (cần box); [ ] bộ phát hiện xe đứng yên; [ ] chấm.

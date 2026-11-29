@@ -20,6 +20,7 @@ Tables
 """
 from __future__ import annotations
 
+import csv
 import json
 import os
 import statistics
@@ -35,7 +36,7 @@ from verdict.eval import verdict_metrics as vm  # noqa: E402
 from verdict.eval.metrics import zone_iou  # noqa: E402
 
 R = "results/verdict"
-KEYS = ["recall", "precision", "zone_iou_e2e", "correct_at_iou", "end_within_tol", "end_early", "code_acc_matched"]
+KEYS = ["recall", "precision", "zone_iou_e2e", "correct_at_iou", "end_within_tol", "end_early", "code_acc_matched", "aurc"]
 
 
 def evaluate(preds, split="test", gate=5.0):
@@ -59,7 +60,8 @@ def evaluate(preds, split="test", gate=5.0):
             if m.gold["zone"][1] is not None:          # same definition as vm.zone_scores (tol 3 s)
                 early = int(z[1] is not None and z[1] - m.gold["zone"][1] < -3.0)
         code = int(m.pred["code"] == m.gold["code"]) if m.pred is not None else None
-        rows.append({"key": m.gold["key"], "iou": iou, "early": early, "code": code})
+        rows.append({"key": m.gold["key"], "iou": iou, "early": early, "code": code,
+                     "rid": m.pred.get("rid") if m.pred is not None else None})
     out = {k: zs.get(k) for k in KEYS}
     out.update({"false_zones": f"{fz['false_zones']}/{fz['n']}", "applies_ba": bs["balanced_acc"],
                 "applies_mcc": bs["mcc"], "applies_cov": bs["coverage"], "_rows": rows, "_ap": ap})
@@ -306,6 +308,61 @@ def main():
         md.append(f"| {name} | {ra} | {rb} | {fmt_pb(pi)} | {fmt_pb(pe)} | {fmt_pb(pap)} |")
     md += ["", "\"Áp cho đường mình\" ở T6: tỉ lệ biển vàng (có nhãn yes / no) được trả lời đúng; không trả lời = sai "
                "(khác BA ở T1 / T2, vốn chỉ tính trên biển đã trả lời)."]
+    # T8: the stage metrics of METRICS.md not reported before: relations, plate type end to end, AURC
+    md += ["", "## T8. Metric từng bước còn lại của METRICS.md (test)", "",
+           "| Phương pháp | Quan hệ đúng (cặp vàng có cả hai biển được ghép) | Quan hệ đúng khi cả hai mã đúng | Phủ quan hệ | Loại biển phụ đúng, đầu–cuối (biển phụ đã duyệt, biển chính được ghép) | AURC (thấp hơn là tốt) | Run |",
+           "| --- | --- | --- | --- | --- | --- | --- |"]
+    gold_rel = [r for r in json.load(open("experiments/verdict/gold_relations.json", encoding="utf-8")) if r["split"] == "test"]
+    plates = {r["item"]: r["human_type"] for r in csv.DictReader(open("labels/streetview_v3/plates_review.csv", encoding="utf-8-sig"))
+              if r["status"] == "ok" and r["human_type"]}
+    PL = {"S.508": "time", "S.505a": "vehicle", "S.509": "text", "other": "text", "S.501": "other", "S.503": "other", "none": "none"}
+    out["stage_metrics"] = {}
+    for name, run in (("Perception + luật", "perc_rules_cls_test"), ("VLM + perception zero-shot", "vlm_perc_text_q4b_test_v3"),
+                      ("VLM + perception zero-shot + P5 v3", "abl_plates3_test"), ("LoRA văn bản", "hub_text_rb2_test"),
+                      ("LoRA serial2", "hub_serial2_rb2_test"), ("Latent v2 MLP", "hub_mlp_rb2_test"),
+                      ("Latent v2 encoder", "hub_enc_rb2_test"), ("Latent v3b", "hub_v3b_rb2_test"),
+                      ("VLM đơn 27B có ontology", "vlm_alone_onto_q27b_test")):
+        p = load(run)
+        if p is None:
+            continue
+        e = evaluate(p)
+        rid = {x["key"]: x["rid"] for x in e["_rows"] if x["rid"]}
+        rel_pred = {}
+        import glob as _g
+        for f in _g.glob(os.path.join(R, run, "asp_model_*.txt")):
+            for a in open(f).read().split():
+                if a.startswith("relation("):
+                    x, y, z = a[len("relation("):-1].split(",")
+                    rel_pred[(x, y)] = z
+        both = [g for g in gold_rel if g["first"] in rid and g["second"] in rid]
+        rel_ok = sum(rel_pred.get((rid[g["first"]], rid[g["second"]])) == g["relation"] for g in both)
+        pcode = {q.get("rid"): q.get("sign") for q in p}
+        both_ok = [g for g in both if pcode.get(rid[g["first"]]) == g["first_sign"] and pcode.get(rid[g["second"]]) == g["second_sign"]]
+        rel_ok_c = sum(rel_pred.get((rid[g["first"]], rid[g["second"]])) == g["relation"] for g in both_ok)
+        has_rel = bool(_g.glob(os.path.join(R, run, "asp_model_*.txt")))
+        forms = {}
+        if os.path.exists(os.path.join(R, run, "raw_sign.jsonl")):
+            from verdict.sv import vlm_window as W
+            for l in open(os.path.join(R, run, "raw_sign.jsonl")):
+                r_ = json.loads(l)
+                forms[r_["id"].lower()] = (W.parse_json(r_["answer"]) or {}).get("plate")
+        if forms and all(v is None for v in forms.values()):
+            forms = {}                                      # forms without a plate field: not asked, not "wrong"
+        pl = [(PL.get(plates[k]), forms.get(rid[k])) for k in rid if k in plates]
+        pl_ok = sum(a == b for a, b in pl)
+        st = {"relation_acc": round(rel_ok / len(both), 3) if both and has_rel else None, "relation_pairs": len(both),
+              "relation_gold": len(gold_rel), "relation_acc_codes_right": round(rel_ok_c / len(both_ok), 3) if both_ok and has_rel else None,
+              "relation_pairs_codes_right": len(both_ok), "plate_acc": round(pl_ok / len(pl), 3) if pl and forms else None,
+              "plate_n": len(pl), "aurc": e.get("aurc")}
+        out["stage_metrics"][run] = st
+        rel_s = f"{rel_ok}/{len(both)} = {st['relation_acc']}" if st["relation_acc"] is not None else "– (không có ASP quan hệ)"
+        pl_s = f"{pl_ok}/{len(pl)} = {st['plate_acc']}" if st["plate_acc"] is not None else "– (không hỏi biển phụ)"
+        relc_s = f"{rel_ok_c}/{len(both_ok)}" if st["relation_acc_codes_right"] is not None else "–"
+        md.append(f"| {name} | {rel_s} | {relc_s} | {len(both)}/{len(gold_rel)} | {pl_s} | {fmt(st['aurc'])} | {run} |")
+    md += ["", "Lỗi quan hệ đến từ đầu vào của ASP, không từ ASP: nhầm mã P.130 ↔ P.131a (chồng lấp thành bổ sung), "
+               "thứ tự điểm đi ngang bị đảo, hoặc hai biển có cùng điểm đi ngang. Cột \"khi cả hai mã đúng\" tách phần này ra.",
+           "", "Quan hệ vàng của test chỉ có chồng lấp và bổ sung (0 bác bỏ). Biển phụ: nhãn đã duyệt ánh xạ về từ vựng "
+               "của form (S.508 → time, S.505a → vehicle, S.509 / khác → text, S.501 / S.503 → other)."]
     # T7: post-hoc sensitivity to the 1 s end margin (AUDIT B8, decided AFTER seeing test; not used for any choice)
     md += ["", "## T7. Độ nhạy theo biên 1 s giữa điểm đi ngang và điểm kết thúc (test; **làm sau khi đã thấy test**, AUDIT B8)", "",
            "Biên 1 s là giá trị của mọi run đã báo; 0 s làm bộ chọn điểm kết thúc khớp với `zone.lp` (mọi sự kiện sau điểm "

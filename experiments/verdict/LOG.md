@@ -399,3 +399,15 @@ Mỗi dòng ghi một việc đã làm thật: ngày, id việc trong [PLAN.md](
   - → Kết luận không đổi. Chênh lệch "không ASP" ở T3 là do bản đó vô tình chọn nút giao kế tiếp; với biên 0 s, biển đó kết thúc ở nút giao sai.
 - **T3** giờ lấy hệ chính (kênh văn bản zero-shot, `vlm_perc_text_q4b_test_v3`) làm gốc, vì latent không được giữ (C4).
 - Bỏ: seed v3bd (không cần cho kết luận). Để sau: mục 5 (đối chiếu luật cho P.130, P.131a, P.127, P.102), chờ người dùng / Nhân.
+
+## 29/11 (tiếp): thứ bậc metric, T8, latent v4, xe vi phạm
+
+- **Người dùng:** (1) "xét cả xe vi phạm, nhận diện xe"; (2) "metric đã chốt thì làm theo; đo từng phần rồi metric cuối". → PLAN §13: thứ bậc ba tầng (từng perception → từng bước suy luận → metric cuối = Zone IoU đầu–cuối, kèm tỉ lệ vùng sai) + kế hoạch bài toán xe vi phạm (cần nhãn, P7 tốt hơn, bộ phát hiện xe đứng yên).
+- **[T8] Metric từng bước còn thiếu của METRICS.md** (`make_tables.py`, test):
+  - **Quan hệ** (17 cặp vàng, 10 cặp có cả hai biển được ghép): zero-shot 5 / 10, Perception + luật 1 / 10, MLP 2 / 10, các run LoRA khác 5 / 10.
+    - Lỗi không đến từ ASP: 3 cặp nhầm mã P.130 ↔ P.131a, 1 cặp đảo thứ tự điểm đi ngang, 1 cặp trùng điểm đi ngang.
+    - Khi cả hai mã đúng: 2 / 4 (2 cặp còn lại là đảo thứ tự / trùng thời điểm).
+  - **Loại biển phụ đầu–cuối** (trường `plate` của form biển, 27 biển phụ đã duyệt có biển chính được ghép): zero-shot 6 / 27 = 0,22; + P5 v3 5 / 27 = 0,19. Run LoRA không hỏi biển phụ.
+    - → VLM chưa dùng được gợi ý P5 (P5 v3 đúng 0,674 khi đứng riêng); ghi là phát hiện.
+  - **AURC:** 0,19–0,40 tuỳ run (zero-shot 0,277, Perception + luật 0,237).
+- **Latent v4** (`LATENT_V4_RESEARCH.md`, `latent_v4.py`): cổng R1 cho 4 câu hỏi (nút giao, áp cho đường mình, mã, cùng một biển hay không); đang chạy.
