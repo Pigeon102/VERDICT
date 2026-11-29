@@ -249,3 +249,4 @@ Mỗi dòng ghi một việc đã làm thật: ngày, id việc trong [PLAN.md](
   - Hai run trùng IoU test 0,4589 → **đã kiểm**: xác suất thô khác, ngưỡng khác (0,755 / 0,881), 40/145 vùng khác nhau → trùng do ngẫu nhiên trên 55 vùng được chấm, không phải lỗi đọc file.
 - **[C3 v3b, val]** Nút giao AUROC 0,733, NLL 0,582; Zone IoU 0,505. Kênh latent đã được dùng (cổng ≠ 0) nhưng chưa hơn kênh văn bản trên val (0,78–0,92; val không đáng tin để xếp hạng).
   - Đã xếp đầu GPU0: v3b infer test + token rỗng + xáo đặc trưng; v3b seed 1, 2 (train → val → test). `hub_v3bd_rb2` (có chưng cất) vẫn ở GPU1.
+- **[hàng đợi]** Khi cân lại hai hàng, run thầy `hub_serial2_rb2` bị chuyển xuống sau `hub_v3bd_rb2` (vốn chờ chính run thầy đó), tức tạo lại deadlock. Phát hiện ngay và đã sửa thứ tự. Quy tắc: sau mỗi lần sắp lại hàng, kiểm mọi lệnh `while [ ! -f ... ]` xem job tạo file đó có đứng trước không.
