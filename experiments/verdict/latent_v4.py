@@ -447,7 +447,9 @@ def r1_all(n_boot=2000, tasks=("junction", "applies", "code", "duplicate")):
             r["n_test"] = len(te)
         res[task] = r
         print(task, json.dumps(r), flush=True)
-    json.dump(res, open(os.path.join(ROOT, "experiments/verdict/latent_v4_r1_all.json"), "w"), indent=1)
+    fp = os.path.join(ROOT, "experiments/verdict/latent_v4_r1_all.json")
+    old = json.load(open(fp)) if os.path.exists(fp) else {}
+    json.dump({**old, **res}, open(fp, "w"), indent=1)          # merge: a run with --tasks keeps the other tasks
 
 
 if __name__ == "__main__":
