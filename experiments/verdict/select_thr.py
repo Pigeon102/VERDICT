@@ -58,7 +58,9 @@ def main():
                     reverse=True)
         k = max(1, int(round(rate * len(ps))))
         thr = ps[k - 1]
-        split = "test" if d.rstrip("/").endswith(("_test", "_test_v3")) else "val"
+        # split from the directory name: "<run>_test", "<run>_test_null", "<run>_test_v3", ... (a suffix check
+        # misread "_test_null" as val and re-assembled it with the val events: fixed 29/11)
+        split = "test" if "_test" in os.path.basename(d.rstrip("/")) else "val"
         own = os.path.join(d, "packets.json")
         pk = json.load(open(own))
         if "events" not in pk:
