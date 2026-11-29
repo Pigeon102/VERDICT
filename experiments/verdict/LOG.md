@@ -429,3 +429,9 @@ Mỗi dòng ghi một việc đã làm thật: ngày, id việc trong [PLAN.md](
   - áp cho đường mình: 0,959 → 0,953 / 0,988, +0,029 [−0,008; +0,077];
   - mã: 0,781 → 0,766 / 0,781.
   - **Chưa câu nào qua.** Câu "cùng một biển hay không" đang chạy lại (lần đầu lỗi trước khi ghi file).
+- **[R1 v4, câu 4 "cùng một biển hay không"]** 60 cặp (38 khác / 22 cùng), 18 clip:
+  - chỉ cặp mốc: AUROC 0,636;
+  - thêm bối cảnh viết tay: 0,690, hiệu +0,054 [−0,015; +0,131];
+  - **bước quan hệ v4: 0,903, hiệu +0,267 [+0,091; +0,408] → QUA R1** (câu duy nhất qua).
+  - Test chỉ tham khảo (43 cặp): 0,813 / 0,872 / 0,828, nên phần hơn trên test nhỏ hơn nhiều so với CV.
+  - Câu này hiện do luật nối của P7 xử lý (3 đúng / 4 nhầm), không phải câu hỏi cho VLM. Bước tiếp theo là quyết định đường đi (xem tin nhắn cho người dùng).
