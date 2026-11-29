@@ -525,3 +525,9 @@ Mỗi dòng ghi một việc đã làm thật: ngày, id việc trong [PLAN.md](
 - **Số chính mới** (test): VERDICT 0,496 [0,399; 0,604]; Perception + luật 0,560; Qwen 9B / 27B + perception 0,511 / 0,483; Gemma 0,544; LLaVA-OV 0,515; InternVL3.5 0,455; Idefics3 0,000 (dự đoán "không áp" trên mốc trùng nay được ghép); LoRA văn bản 0,511, văn bản cùng lượng thông tin 0,531; latent MLP 0,550, encoder 0,504, v3b 0,520, v3bd 0,554.
 - **Kết luận thay đổi duy nhất:** ablation "bỏ ảnh" không còn khác có ý nghĩa về IoU (0,454, −0,042 [−0,150; +0,041]); vẫn khác rõ về nút giao (AUROC 0,844 → 0,687, sớm 0,022 → 0,229).
 - **T10:** độ dài hằng số giờ là 16,8 s (trung vị 51 vùng train mới); nhãn bảng đọc W từ kết quả, không gõ cứng.
+- **[30/11, thí nghiệm nhóm B]**
+  - T11 trên Gemma-4-E4B: bỏ luật 0,482 (−0,062, không có ý nghĩa), bỏ ảnh 0,419 (−0,126 [−0,270; +0,005]); AUROC nút giao 0,811 → 0,685 / 0,682. → C2e chỉ đứng cho Qwen 4B; C3f đứng cho nút giao trên cả 2 model.
+  - T12: VLM đơn 4B ảnh 1280 × 720 (16 frame, 1 fps) 0,059 so với 0,058 → độ phân giải không phải nguyên nhân. Bản bật thinking (tối đa 6.144 token) đang chạy: 2 / 14 cửa sổ đầu ra được JSON (phần suy nghĩ dùng hết token).
+  - `make_error_analysis.py` → `ERROR_ANALYSIS.md`: VERDICT sai chủ yếu kết thúc muộn (19 / 55), Perception + luật sai chủ yếu kết thúc sớm (13 / 55).
+  - `make_figures.py` → `figures/` (3 hình, bảng màu dataviz đã kiểm định; đã sửa chú giải màu của hình 3).
+  - `latent_v4.py merge_eval` chấm lại: 0,482 / 0,466 / 0,454 (logistic / quan hệ / nhãn vàng) so với 0,496 → kết luận không đổi.

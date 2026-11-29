@@ -52,13 +52,14 @@ Quy ước:
 | C2b | Ontology + ASP đúng và kiểm chứng được | **Đứng** | Kiểm tĩnh 0 lỗi; 642 tình huống đúng; trùng bản cài độc lập trên 5.000 ca; mutation 27 / 27; bỏ 1 mệnh đề chết |
 | C2c | Suy luận phạm vi tất định cần thiết; để LLM tự suy luận thì không đáng tin | **Đứng** (T10) | Cùng perception, cùng câu trả lời VLM: VLM tự quyết điểm kết thúc theo luật truy xuất đạt 0,020 (chọn "chưa kết thúc" 81 / 94 lần); VERDICT 0,496, hiệu −0,476 [−0,576; −0,375]. Bỏ suy luận phạm vi (độ dài hằng số 16,8 s): IoU 0,439 (không khác có ý nghĩa) nhưng đúng ±3 s chỉ 0,109 so với 0,556, kết thúc sớm 0,478 so với 0,022 |
 | C2d | ASP (kiểm + abstain) hơn luật cứng "nút giao đầu tiên" | **Không đứng trên dữ liệu này** | Luật cứng 0,513 so với 0,496 (+0,017 [−0,001; +0,059]); chênh lệch là 1 biển (biên 1 s, AUDIT B8 / T7). ASP chặn 23–40 % kết luận vùng không hợp lệ của VLM đơn (1 % ở hệ chính) |
-| C2e | Luật ontology trong prompt cần cả khi có perception | **Đứng** (T11) | Bỏ luật khỏi prompt: IoU 0,496 → 0,234 (−0,262 [−0,364; −0,167]); "áp" BA 0,910 → 0,555 |
+| C2e | Luật ontology trong prompt cần cả khi có perception | **Đứng cho Qwen 4B, chưa tổng quát** (T11) | Qwen 4B bỏ luật: IoU 0,496 → 0,234 (−0,262 [−0,364; −0,167]), "áp" BA 0,910 → 0,555. Gemma-4-E4B bỏ luật: 0,544 → 0,482 (−0,062 [−0,195; +0,059], không có ý nghĩa); AUROC nút giao giảm ở cả hai (Qwen 0,844 → 0,811; Gemma 0,811 → 0,685) |
 | C3a | Perception giúp VLM (thí nghiệm 2, 4B) | **Đứng** | +0,438 [+0,344; +0,543]; kết thúc sớm −0,523; trả lời đúng "áp" +0,506 |
 | C3b | Model nhỏ chuyên biệt hơn VLM lớn | **Đứng về độ chính xác** | 4B + perception so với 27B đơn: +0,403 [+0,302; +0,511]; khoảng 4,3 B so với 27 B tham số. Có perception thì model lớn hơn không giúp (4B 0,496, 9B 0,511, 27B 0,483) |
 | C3c | … và rẻ hơn | **Đứng một phần** | Phía VLM: 534 nghìn so với 1,71 triệu token, 23 s so với 464 s, 9,3 so với 23,4 GB. **Tổng thời gian GPU cao hơn** (703 s so với 218 / 464 s), vì perception chạy tuần tự từng ảnh |
 | C3d | VLM cần cho phần nào | **Một phần** | So với Perception + luật: IoU −0,064 [−0,181; +0,079] (không khác); kết thúc sớm −0,267 [−0,405; −0,138]; trả lời đúng "áp" +0,177 [+0,036; +0,306] |
 | C3e | Perception giúp nhiều họ VLM (7 model, T9) | **Đứng cho 6 / 7** | Δ IoU (đều có ý nghĩa): Qwen 4B +0,438, 9B +0,453, 27B +0,390, Gemma +0,544, LLaVA-OV +0,486, InternVL3.5 +0,455. Idefics3 +0,000 (mục 5) |
-| C3f | VLM thật sự dùng ảnh | **Đứng cho nút giao, không cho IoU** (T11) | Bỏ ảnh: AUROC nút giao 0,844 → 0,687, kết thúc sớm 0,022 → 0,229, đúng ±3 s 0,556 → 0,271; nhưng Zone IoU 0,454 (−0,042 [−0,150; +0,041], không khác có ý nghĩa). "Áp" không cần ảnh (BA 0,940) |
+| C3f | VLM thật sự dùng ảnh | **Đứng cho nút giao, không cho IoU** (T11, 2 model) | Bỏ ảnh, AUROC nút giao: Qwen 0,844 → 0,687, Gemma 0,811 → 0,682. Qwen: kết thúc sớm 0,022 → 0,229, đúng ±3 s 0,556 → 0,271. Zone IoU không khác có ý nghĩa: Qwen −0,042 [−0,150; +0,041], Gemma −0,126 [−0,270; +0,005]. "Áp" không cần ảnh |
+| C3g | VLM đơn kém không phải vì ảnh nhỏ (phản biện AUDIT C3) | **Đứng** (T12) | Qwen 4B có ontology, ảnh 1280 × 720 (16 frame): 0,059 so với 0,058 ở 640 × 360 (+0,001 [−0,073; +0,061]). Bản bật thinking: đang chạy |
 | C4 | Latent hiệu quả hơn văn bản | **Không đứng** | Mục 3 |
 | C5 | Suy luận tất định giảm hallucination | **Đứng về cấu trúc, đo được một phần** | VLM đơn: trong 51 vị trí dự đoán thừa, 5 bịa hoàn toàn, 27 sai mã; LLaVA báo biển ở 210 / 210 cửa sổ (795 biển). Pipeline: 0 id bịa, 0 trả lời hỏng; VLM không tạo được mốc biển mới; vùng do ASP suy ra |
 | C6 | Phát hiện xe vi phạm | **Chưa có số** | Nhãn đề xuất (77 vùng), chờ Nhân duyệt |
@@ -71,6 +72,31 @@ Quy ước:
 - **DriveReg** (arXiv 2410.04759): repo chỉ có README rỗng.
 
 Ý tưởng của hai paper được dùng làm ablation của chính hệ (T10), không gắn tên paper.
+
+## 1c. Phân tích lỗi (`ERROR_ANALYSIS.md`, 55 vùng test)
+
+| Kết cục | VERDICT | Perception + luật |
+| --- | --- | --- |
+| Kết thúc đúng ±3 s | 25 | 27 |
+| **Kết thúc sớm** (báo nút giao nhầm) | **1** | **13** |
+| **Kết thúc muộn / mở** (bỏ sót nút giao) | **19** | 5 |
+| Không ra vùng: VLM nói "không áp" | 3 | 0 |
+| Không ra vùng: ASP abstain | 1 | 4 |
+| Bỏ sót: dự đoán đã ghép cho biển vàng bên cạnh | 4 | 4 |
+| Bỏ sót: sai họ mã / perception không thấy biển | 1 / 1 | 1 / 1 |
+
+Hai hệ có IoU gần nhau nhưng sai ngược hướng:
+
+- **VERDICT** thận trọng: bộ xác nhận nút giao bỏ sót nút giao, nên vùng kéo dài quá mức (phạt oan).
+- **Perception + luật** báo nút giao nhầm, nên cắt vùng sớm (bỏ sót vi phạm).
+
+Theo mã: P.130 (10 vùng) 0,519; P.131a (45 vùng) 0,491. Sau khi áp nhãn vòng 4, test không còn vùng P.127.
+
+**Hình** (`figures/`, `make_figures.py`):
+
+- `fig_models.png`: VLM đơn so với + perception, 7 model;
+- `fig_coverage_risk.png`: xếp vùng theo điểm detector; ở độ phủ cao VERDICT rủi ro hơi cao hơn Perception + luật;
+- `fig_end_decision.png`: phân bố điểm kết thúc của 4 cách quyết định (T10).
 
 ## 2. Từng bước suy luận (T6, T8)
 
@@ -141,8 +167,4 @@ Quy ước:
 - **Nhân:** README §5.
 - **Để sau:** nhận diện biển theo thành phần (PLAN §14); bộ phát hiện xe vi phạm (sau khi nhãn được duyệt).
 - **Đang chạy:**
-  - T11 trên Gemma;
-  - VLM đơn 4B ảnh 1280 × 720;
-  - VLM đơn 4B bật thinking;
-  - phân tích lỗi theo mã / loại kết thúc;
-  - hình cho paper.
+  - VLM đơn 4B bật thinking (T12).

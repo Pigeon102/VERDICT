@@ -90,12 +90,23 @@
 
 ## T11. Ablation đầu vào của VLM trong hệ chính (test, Qwen3.5-4B, cùng perception)
 
-| Biến thể | Zone IoU đầu–cuối [CI] | Trong ±3 s | Kết thúc sớm | Áp BA | AUROC nút giao | Δ IoU so với VERDICT | Run |
+| Biến thể | Zone IoU đầu–cuối [CI] | Trong ±3 s | Kết thúc sớm | Áp BA | AUROC nút giao | Δ IoU so với bản đầy đủ cùng model | Run |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Bỏ luật sinh từ ontology khỏi prompt (ASP vẫn dùng ontology) | 0.234 [0.149, 0.345] | 0.435 | 0.087 | 0.555 | 0.811 | -0.262 [-0.364, -0.167] p=0.0 | abl_norules_test |
-| Bỏ ảnh: VLM chỉ đọc gói perception dạng văn bản | 0.454 [0.348, 0.554] | 0.271 | 0.229 | 0.940 | 0.687 | -0.042 [-0.150, +0.041] p=0.342 | abl_noimages_test |
+| Qwen 4B: bỏ luật sinh từ ontology khỏi prompt (ASP vẫn dùng ontology) | 0.234 [0.149, 0.345] | 0.435 | 0.087 | 0.555 | 0.811 | -0.262 [-0.364, -0.167] p=0.0 | abl_norules_test |
+| Qwen 4B: bỏ ảnh, VLM chỉ đọc gói perception dạng văn bản | 0.454 [0.348, 0.554] | 0.271 | 0.229 | 0.940 | 0.687 | -0.042 [-0.150, +0.041] p=0.342 | abl_noimages_test |
+| VERDICT (Qwen 4B, đầy đủ) | 0.496 [0.399, 0.604] | 0.556 | 0.022 | 0.910 | 0.844 | – | vlm_perc_text_q4b_test_v3 |
+| Gemma-4-E4B: bỏ luật ontology khỏi prompt | 0.482 [0.361, 0.587] | 0.318 | 0.068 | 0.760 | 0.685 | -0.062 [-0.195, +0.059] p=0.335 | abl_norules_gemma4e4b_test |
+| Gemma-4-E4B: bỏ ảnh | 0.419 [0.291, 0.533] | 0.271 | 0.250 | 0.850 | 0.682 | -0.126 [-0.270, +0.005] p=0.06 | abl_noimages_gemma4e4b_test |
+| Gemma-4-E4B + perception (đầy đủ) | 0.544 [0.472, 0.632] | 0.542 | 0.083 | 0.740 | 0.811 | – | vlm_perc_text_gemma4e4b_test |
 | Idefics3-8B + perception, ảnh 728 px (kiểm cấu hình 364 px) | 0.000 [0.000, 0.000] | – | – | 0.500 | 0.758 | -0.496 [-0.604, -0.399] p=0.0 | vlm_perc_text_idefics3_hr_test |
-| VERDICT (đầy đủ) | 0.496 [0.399, 0.604] | 0.556 | 0.022 | 0.910 | 0.844 | – | vlm_perc_text_q4b_test_v3 |
+
+## T12. VLM đơn: độ phân giải và chế độ suy luận (test, Qwen3.5-4B, có ontology)
+
+| Biến thể | Khung hình | Zone IoU đầu–cuối [CI] | Recall | Trả lời đọc được | Δ IoU so với mặc định | Run |
+| --- | --- | --- | --- | --- | --- | --- |
+| Mặc định | 32 frame 640 × 360 (2 fps) | 0.058 [0.006, 0.125] | 0.273 | 209/210 | – | vlm_alone_onto_q4b_test |
+| Ảnh lớn | 16 frame 1280 × 720 (1 fps) | 0.059 [0.020, 0.105] | 0.327 | 214/214 | +0.001 [-0.073, +0.061] p=0.904 | vlm_alone_onto_q4b_hires_test |
+| Bật thinking (tối đa 6.144 token trả lời) | 32 frame 640 × 360 | missing | | | | vlm_alone_onto_q4b_think_test |
 
 ## T8. Metric từng bước còn lại của METRICS.md (test)
 

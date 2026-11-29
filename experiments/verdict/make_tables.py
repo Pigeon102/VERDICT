@@ -356,22 +356,48 @@ def main():
                   f"{e['false_zones']} | {fmt(e['applies_ba'])} | {fmt_pb(pb) if pb else '–'} | {run_s} |")
     # T11: what the VLM uses in the main system (same perception, one input removed)
     md += ["", "## T11. Ablation đầu vào của VLM trong hệ chính (test, Qwen3.5-4B, cùng perception)", "",
-           "| Biến thể | Zone IoU đầu–cuối [CI] | Trong ±3 s | Kết thúc sớm | Áp BA | AUROC nút giao | Δ IoU so với VERDICT | Run |",
+           "| Biến thể | Zone IoU đầu–cuối [CI] | Trong ±3 s | Kết thúc sớm | Áp BA | AUROC nút giao | Δ IoU so với bản đầy đủ cùng model | Run |",
            "| --- | --- | --- | --- | --- | --- | --- | --- |"]
     out["input_ablation"] = {}
-    for name, run in (("Bỏ luật sinh từ ontology khỏi prompt (ASP vẫn dùng ontology)", "abl_norules_test"),
-                      ("Bỏ ảnh: VLM chỉ đọc gói perception dạng văn bản", "abl_noimages_test"),
-                      ("Idefics3-8B + perception, ảnh 728 px (kiểm cấu hình 364 px)", "vlm_perc_text_idefics3_hr_test"),
-                      ("VERDICT (đầy đủ)", "vlm_perc_text_q4b_test_v3")):
+    for name, run in (("Qwen 4B: bỏ luật sinh từ ontology khỏi prompt (ASP vẫn dùng ontology)", "abl_norules_test"),
+                      ("Qwen 4B: bỏ ảnh, VLM chỉ đọc gói perception dạng văn bản", "abl_noimages_test"),
+                      ("VERDICT (Qwen 4B, đầy đủ)", "vlm_perc_text_q4b_test_v3"),
+                      ("Gemma-4-E4B: bỏ luật ontology khỏi prompt", "abl_norules_gemma4e4b_test"),
+                      ("Gemma-4-E4B: bỏ ảnh", "abl_noimages_gemma4e4b_test"),
+                      ("Gemma-4-E4B + perception (đầy đủ)", "vlm_perc_text_gemma4e4b_test"),
+                      ("Idefics3-8B + perception, ảnh 728 px (kiểm cấu hình 364 px)", "vlm_perc_text_idefics3_hr_test")):
         p = load(run)
         if p is None:
             md.append(f"| {name} | missing | | | | | | {run} |"); continue
         e = evaluate(p)
         j = junction_items(run)
-        pb = paired_runs([(e["_rows"], base_e["_rows"])], "iou") if run != "vlm_perc_text_q4b_test_v3" else {}
+        ref = "vlm_perc_text_gemma4e4b_test" if "gemma" in run and run != "vlm_perc_text_gemma4e4b_test" else "vlm_perc_text_q4b_test_v3"
+        ref_e = base_e if ref == "vlm_perc_text_q4b_test_v3" else evaluate(load(ref))
+        pb = paired_runs([(e["_rows"], ref_e["_rows"])], "iou") if run not in ("vlm_perc_text_q4b_test_v3", "vlm_perc_text_gemma4e4b_test") else {}
         out["input_ablation"][run] = {k: e[k] for k in ("zone_iou_e2e", "end_within_tol", "end_early", "applies_ba", "code_acc_matched")}
         md.append(f"| {name} | {fmt(e['zone_iou_e2e'])} {ci(e['_rows'])} | {fmt(e['end_within_tol'])} | {fmt(e['end_early'])} | "
                   f"{fmt(e['applies_ba'])} | {fmt(auroc(j)) if j else '–'} | {fmt_pb(pb) if pb else '–'} | {run} |")
+    # T12: VLM alone, is it the input resolution or the lack of reasoning?
+    md += ["", "## T12. VLM đơn: độ phân giải và chế độ suy luận (test, Qwen3.5-4B, có ontology)", "",
+           "| Biến thể | Khung hình | Zone IoU đầu–cuối [CI] | Recall | Trả lời đọc được | Δ IoU so với mặc định | Run |",
+           "| --- | --- | --- | --- | --- | --- | --- |"]
+    out["vlm_alone_variants"] = {}
+    ref_a = evaluate(load("vlm_alone_onto_q4b_test"))
+    for name, frames, run in (("Mặc định", "32 frame 640 × 360 (2 fps)", "vlm_alone_onto_q4b_test"),
+                              ("Ảnh lớn", "16 frame 1280 × 720 (1 fps)", "vlm_alone_onto_q4b_hires_test"),
+                              ("Bật thinking (tối đa 6.144 token trả lời)", "32 frame 640 × 360", "vlm_alone_onto_q4b_think_test")):
+        p = load(run)
+        if p is None:
+            md.append(f"| {name} | {frames} | missing | | | | {run} |"); continue
+        e = evaluate(p)
+        rawf = os.path.join(R, run, "raw.jsonl")
+        rows_ = [json.loads(l) for l in open(rawf)] if os.path.exists(rawf) else []
+        from verdict.sv import vlm_window as W
+        ok = sum(W.parse_json(x["answer"]) is not None for x in rows_)
+        pb = paired_runs([(e["_rows"], ref_a["_rows"])], "iou") if run != "vlm_alone_onto_q4b_test" else {}
+        out["vlm_alone_variants"][run] = {"zone_iou_e2e": e["zone_iou_e2e"], "recall": e["recall"], "parsed": f"{ok}/{len(rows_)}"}
+        md.append(f"| {name} | {frames} | {fmt(e['zone_iou_e2e'])} {ci(e['_rows'])} | {fmt(e['recall'])} | {ok}/{len(rows_)} | "
+                  f"{fmt_pb(pb) if pb else '–'} | {run} |")
     # T8: the stage metrics of METRICS.md not reported before: relations, plate type end to end, AURC
     md += ["", "## T8. Metric từng bước còn lại của METRICS.md (test)", "",
            "| Phương pháp | Quan hệ đúng (cặp vàng có cả hai biển được ghép) | Quan hệ đúng khi cả hai mã đúng | Phủ quan hệ | Loại biển phụ đúng, đầu–cuối (biển phụ đã duyệt, biển chính được ghép) | AURC (thấp hơn là tốt) | Run |",

@@ -7,7 +7,7 @@ Cập nhật 29/11/2026. Thư mục này chứa toàn bộ thực nghiệm của
 | Thứ tự | File | Để làm gì |
 | --- | --- | --- |
 | 1 | `RESULTS.md` | **Bản tổng hợp để viết paper**: bảng chính, claim nào đứng / không đứng, latent, ablation, chất lượng perception, hạn chế |
-| 2 | `RESULTS_TABLES.md` | Bảng đầy đủ T1–T11 (có CI, có tên run) |
+| 2 | `RESULTS_TABLES.md` | Bảng đầy đủ T1–T12 (có CI, có tên run) |
 | 3 | `METRICS.md` | Định nghĩa metric, vì sao dùng, kiểm định ra sao (viết phần Evaluation) |
 | 4 | `DESIGN.md` | Dữ liệu, các bộ perception, cách VLM nhận thông tin (viết phần Method) |
 | 5 | `REASONING.md` | ASP: phép toán, tính đúng, những gì được đảm bảo (viết phần Method / reasoning) |
@@ -15,6 +15,8 @@ Cập nhật 29/11/2026. Thư mục này chứa toàn bộ thực nghiệm của
 | 7 | `ONTOLOGY_CHECK.md` | Kiểm chứng ontology: nhất quán, mọi path có ca thử, so sánh với bản cài độc lập, mutation |
 | 8 | `ABLATION_PERCEPTION.md` | Thêm / bớt từng perception: lợi thật hay chỉ là đánh đổi |
 | 9 | `COST_HALLUCINATION.md` | Chi phí (token, thời gian GPU có cả perception, tham số) và hallucination |
+| 10 | `ERROR_ANALYSIS.md` | Phân tích lỗi của hệ chính so với Perception + luật; kết quả theo mã và loại điểm kết thúc; ví dụ lỗi để viết phần Discussion |
+| 11 | `figures/` | Hình cho paper (`make_figures.py`): 7 model, coverage–risk, phân bố điểm kết thúc |
 | — | `PLAN.md`, `LOG.md` | Kế hoạch, và nhật ký từng bước, từng lỗi, từng quyết định (tra cứu khi cần) |
 | — | `LATENT_HUB_RESEARCH.md`, `LATENT_V3_RESEARCH.md`, `LATENT_V4_RESEARCH.md`, `LATENT_V4_MERGE.md` | Thiết kế và kết quả kênh latent qua các phiên bản |
 
@@ -32,6 +34,8 @@ Cập nhật 29/11/2026. Thư mục này chứa toàn bộ thực nghiệm của
 | Từng bước suy luận | quan hệ, biển phụ đầu–cuối, AURC (T8) | `RESULTS_TABLES.md` |
 | Chi phí và hallucination | | `COST_HALLUCINATION.md` |
 | Ablation đầu vào của VLM | bỏ luật ontology khỏi prompt; bỏ ảnh (T11) | `RESULTS_TABLES.md` |
+| VLM đơn: độ phân giải, chế độ suy luận | T12 (ảnh 1280 × 720; thinking) | `RESULTS_TABLES.md` |
+| Phân tích lỗi, hình | | `ERROR_ANALYSIS.md`, `figures/` |
 | So sánh với paper khác | Không có (không chạy được baseline của họ); lý do ghi ở `RESULTS.md` §1b, viết trong Related work | `RESULTS.md` §1b |
 | Limitations | | `RESULTS.md` §5, `AUDIT.md` |
 
@@ -67,6 +71,8 @@ Chạy từ thư mục gốc repo, với `PYTHONPATH=src` (Windows: `PYTHONPATH=
 | Ablation VLM tự quyết điểm kết thúc | `python experiments/verdict/run_llm_end_ablation.py --run llm_end_q4b_test` | GPU |
 | Dựng lại dự đoán VLM đơn từ câu trả lời thô | `python experiments/verdict/replay_vlm_window.py --run <run> --check` | `raw.jsonl` |
 | Xuất kết quả các run vào git | `python experiments/verdict/export_runs.py` | `results/verdict/` |
+| `ERROR_ANALYSIS.md` | `python experiments/verdict/make_error_analysis.py` | |
+| Hình | `python experiments/verdict/make_figures.py` | matplotlib |
 | **Kiểm tra trước khi push** | `python experiments/verdict/verify_results.py` | bảng + `results/verdict/` |
 | Test ASP + ontology | `python -m pytest tests/test_asp_zone.py tests/test_ontology_check.py` | clingo |
 

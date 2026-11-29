@@ -1,0 +1,102 @@
+{
+ "run": "abl_norules_gemma4e4b_test",
+ "split": "test",
+ "n_preds_in_split": 138,
+ "zone": {
+  "n_gold": 55,
+  "n_pred": 112,
+  "matched": 49,
+  "missed": 6,
+  "abstained": 5,
+  "decided": 44,
+  "false_positives": 63,
+  "precision": 0.4375,
+  "recall": 0.8909,
+  "coverage": 0.8,
+  "zone_iou_decided": 0.6031,
+  "zone_iou_e2e": 0.4825,
+  "correct_at_iou": 0.5455,
+  "end_type_acc": 0.9545,
+  "end_type_evaluated": 44,
+  "aurc": 0.3259,
+  "iou_ok": 0.5,
+  "abstain_reasons": {
+   "no_zone": 4,
+   "earlier_valid_event_skipped": 1
+  },
+  "confidence_missing": 0,
+  "code_acc_matched": 0.7143,
+  "end_err_median_abs_s": 10.472,
+  "end_within_tol": 0.3182,
+  "end_early": 0.0682,
+  "end_late_or_open": 0.6136,
+  "open_correct": "0/0",
+  "tol_s": 3.0,
+  "gate_s": 5.0
+ },
+ "false_zones": {
+  "n": 24,
+  "false_zones": 2,
+  "rate": 0.0833,
+  "by_reason": {
+   "road_entry": {
+    "false_zones": 0,
+    "n": 22
+   },
+   "not_ego_road": {
+    "false_zones": 2,
+    "n": 2
+   }
+  },
+  "keys": [
+   "MOVI1587|m1",
+   "MOVI1595|r3"
+  ]
+ },
+ "applies": {
+  "n": 79,
+  "answered": 70,
+  "coverage": 0.8861,
+  "balanced_acc": 0.76,
+  "mcc": 0.5594,
+  "tpr": 0.92,
+  "tnr": 0.6,
+  "confusion": {
+   "tp": 46,
+   "tn": 12,
+   "fp": 8,
+   "fn": 4
+  }
+ },
+ "ci95": {
+  "zone_iou_e2e": {
+   "point": 0.48246668380679714,
+   "lo": 0.35,
+   "hi": 0.5846,
+   "n_boot": 500,
+   "clusters": 16
+  },
+  "correct_at_iou": {
+   "point": 0.5454545454545454,
+   "lo": 0.4,
+   "hi": 0.7091,
+   "n_boot": 500,
+   "clusters": 16
+  },
+  "recall": {
+   "point": 0.8909090909090909,
+   "lo": 0.8235,
+   "hi": 0.9608,
+   "n_boot": 500,
+   "clusters": 16
+  },
+  "applies_balanced_acc": {
+   "point": 0.76,
+   "lo": 0.5746,
+   "hi": 0.8961,
+   "n_boot": 500,
+   "clusters": 16
+  }
+ },
+ "gate_s": 5.0
+}
