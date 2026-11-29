@@ -1,0 +1,104 @@
+﻿item,sign,code_alt,decision,code_final,status,source,note
+MOVI1540|s4,P.124b,P.124a,,,unresolved,unresolved,P103c
+MOVI1543|s1,P.127,,keep,P.127,ok,claude-visual,"claude-visual (ảnh crop từ detector, chưa người xác nhận)"
+MOVI1544|s6,P.127,,keep,P.127,ok,claude-visual,"claude-visual (ảnh crop từ detector, chưa người xác nhận)"
+MOVI1547|s1,P.131a,P.130,keep,P.131a,ok,human,
+MOVI1548|s1,P.131a,P.130,keep,P.131a,ok,human,
+MOVI1548|s4,P.131a,P.130,keep,P.131a,ok,human,
+MOVI1548|s5,P.131a,P.130,alt,P.130,ok,human,
+MOVI1548|s6,P.130,P.131a,keep,P.130,ok,human,
+MOVI1548|s7,P.131a,P.130,,,unresolved,unresolved,"biển trên 130, dưới 131a"
+MOVI1548|s8,P.131a,P.130,,,unresolved,unresolved,"biển trên 130, dưới 131a"
+MOVI1555|s1,P.106a,,keep,P.106a,ok,claude-visual,"claude-visual (ảnh crop từ detector, chưa người xác nhận)"
+MOVI1555|s2,P.130,P.131a,alt,P.131a,ok,claude-visual,"claude-visual (ảnh crop từ detector, chưa người xác nhận)"
+MOVI1555|s3,P.106a,,,,unresolved,unresolved,P107a cấm xe khách
+MOVI1555|s4,P.106a,P.104,,,unresolved,unresolved,"k biết nữa cấm xe máy xe thô sơ hay sao á, k có mã biển, có cái P104 trong đó, nhưng nó k phản ánh đúng biển"
+MOVI1555|s5,P.106a,P.104,,,unresolved,unresolved,sai biển?
+MOVI1556|s3,P.130,P.131a,keep,P.130,ok,claude-visual,"claude-visual (ảnh crop từ detector, chưa người xác nhận)"
+MOVI1556|s4,P.106a,P.104,,,unresolved,unresolved,tương tự case xe máy xe thô sơ gì đó
+MOVI1556|s5,P.124a,P.124b,keep,P.124a,ok,claude-visual,"claude-visual (ảnh crop từ detector, chưa người xác nhận)"
+MOVI1556|s6,P.106a,P.104,,,unresolved,unresolved,tương tự trước
+MOVI1556|s7,P.123b,P.123a,keep,P.123b,ok,claude-visual,"claude-visual (ảnh crop từ detector, chưa người xác nhận)"
+MOVI1557|s1,P.123a,P.123b,,,unresolved,unresolved,P103b
+MOVI1557|s2,P.123a,P.123b,,,unresolved,unresolved,P103b
+MOVI1557|s3,P.123a,P.123b,keep,P.123a,ok,claude-visual,"claude-visual (ảnh crop từ detector, chưa người xác nhận)"
+MOVI1558|s1,P.131a,P.130,other,P.130,ok,human,
+MOVI1558|s2,P.124a,P.123b,other,P.124b,ok,human,
+MOVI1558|s3,P.130,P.131a,other,P.130,ok,human,
+MOVI1558|s8,P.131a,P.130,keep,P.131a,ok,claude-visual,"claude-visual (ảnh crop từ detector, chưa người xác nhận)"
+MOVI1566|s4,P.130,P.131a,,,unresolved,unresolved,cấm xe khách như đã nói
+MOVI1566|s5,P.123a,P.123b,alt,P.123b,ok,claude-visual,"claude-visual (ảnh crop từ detector, chưa người xác nhận)"
+MOVI1567|s1,P.131a,P.130,other,P.130,ok,human,
+MOVI1567|s2,P.124a,P.123a,other,P.123a,ok,human,
+MOVI1568|s4,P.123a,P.123b,keep,P.123a,ok,claude-visual,"claude-visual (ảnh crop từ detector, chưa người xác nhận)"
+MOVI1568|s5,P.131a,P.130,,,unresolved,unresolved,103b cấm ô tô rẽ phải?
+MOVI1568|s6,P.131a,P.130,,,unresolved,unresolved,P103b cấm ô tô rẽ phải?
+MOVI1568|s7,P.131a,P.130,keep,P.131a,ok,claude-visual,"claude-visual (ảnh crop từ detector, chưa người xác nhận)"
+MOVI1569|s3,P.131a,P.130,,,unresolved,unresolved,trên 130 dưới 131a
+MOVI1571|s1,P.123b,P.124a,other,P.123b,ok,human,
+MOVI1571|s2,P.106a,P.103a,other,P.106a,ok,human,
+MOVI1571|s3,R.415a,R.412,other,R.415a,ok,human,
+MOVI1571|s4,P.137,P.124a,other,P.137,ok,human,
+MOVI1571|s6,P.131a,P.130,not_sign,,ok,human,
+MOVI1571|s7,P.131a,P.130,not_sign,,ok,human,
+MOVI1572|s1,P.104,P.124c,not_sign,,ok,human,
+MOVI1572|s3,P.131a,P.130,other,P.131a,ok,human,
+MOVI1572|s5,P.131a,P.130,other,P.131a,ok,human,
+MOVI1572|s8,P.131a,P.130,,,unresolved,unresolved,trên 130 dưới 131a
+MOVI1572|s11,P.124c,P.124a,keep,P.124c,ok,claude-visual,"claude-visual (ảnh crop từ detector, chưa người xác nhận)"
+MOVI1572|s14,P.131a,P.130,keep,P.131a,ok,claude-visual,"claude-visual (ảnh crop từ detector, chưa người xác nhận)"
+MOVI1573|s9,R.415a,R.412,other,P.131a,ok,human,
+MOVI1573|s12,P.131a,P.130,,,unresolved,unresolved,dưới 130 trên 124c
+MOVI1573|s14,P.104,P.104,not_sign,,ok,human,
+MOVI1575|s2,P.130,P.131a,other,P.131a,ok,human,
+MOVI1576|s5,P.130,P.131a,other,P.130,ok,human,
+MOVI1576|s7,P.123a,P.124c,,,unresolved,unresolved,p112 cấm người đi bộ
+MOVI1576|s8,P.131a,P.130,,,unresolved,unresolved,P112 cấm người đi bộ
+MOVI1576|s10,P.130,,keep,P.130,ok,claude-visual,"claude-visual (ảnh crop từ detector, chưa người xác nhận)"
+MOVI1578|s2,P.124a,P.124b,other,P.124b,ok,human,
+MOVI1578|s3,P.124a,P.124b,,,unresolved,unresolved,
+MOVI1580|s1,P.124a,P.124b,other,P.124a,ok,human,
+MOVI1580|s2,P.131a,P.130,keep,P.131a,ok,claude-visual,"claude-visual (ảnh crop từ detector, chưa người xác nhận)"
+MOVI1580|s3,P.130,P.131a,,,unresolved,unresolved,trên 130 dưới 131a
+MOVI1580|s4,P.130,P.131a,,,unresolved,unresolved,
+MOVI1580|s5,P.130,P.131a,,,unresolved,unresolved,
+MOVI1581|s1,P.130,P.131a,,,unresolved,unresolved,
+MOVI1581|s3,R.415a,R.412a-h,keep,R.415a,ok,claude-visual,"claude-visual (ảnh crop từ detector, chưa người xác nhận)"
+MOVI1581|s4,R.415a,R.412a-h,other,P.131a,ok,human,
+MOVI1582|s3,R.415a,R.412a-h,keep,R.415a,ok,claude-visual,"claude-visual (ảnh crop từ detector, chưa người xác nhận)"
+MOVI1582|s5,R.415a,R.412a-h,not_sign,,ok,human,
+MOVI1582|s7,R.415a,R.412a-h,other,P.131a,ok,human,
+MOVI1582|s9,R.415a,R.412a-h,not_sign,,ok,human,
+MOVI1583|s1,P.127,,other,P.131a,ok,human,
+MOVI1583|s2,R.415a,R.412a-h,keep,R.415a,ok,claude-visual,"claude-visual (ảnh crop từ detector, chưa người xác nhận)"
+MOVI1583|s4,R.411,R.415a,other,R.411,ok,human,
+MOVI1584|s1,R.411,R.415a,other,P.131a,ok,human,
+MOVI1584|s2,R.411,R.415a,other,P.131a,ok,human,
+MOVI1584|s5,P.106a,P.125,keep,P.106a,ok,claude-visual,"claude-visual (ảnh crop từ detector, chưa người xác nhận)"
+MOVI1585|s2,P.131a,,keep,P.131a,ok,claude-visual,"claude-visual (ảnh crop từ detector, chưa người xác nhận)"
+MOVI1585|s3,R.411,R.415a,other,R.411,ok,human,
+MOVI1585|s5,DP.133,P.125,other,P.131a,ok,human,
+MOVI1585|s6,R.411,R.415a,keep,R.411,ok,claude-visual,"claude-visual (ảnh crop từ detector, chưa người xác nhận)"
+MOVI1585|s7,P.131a,,keep,P.131a,ok,claude-visual,"claude-visual (ảnh crop từ detector, chưa người xác nhận)"
+MOVI1585|s8,R.411,R.415a,keep,R.411,ok,claude-visual,"claude-visual (ảnh crop từ detector, chưa người xác nhận)"
+MOVI1585|s9,R.411,R.415a,keep,R.411,ok,claude-visual,"claude-visual (ảnh crop từ detector, chưa người xác nhận)"
+MOVI1585|s10,P.131a,P.130,alt,P.130,ok,claude-visual,"claude-visual (ảnh crop từ detector, chưa người xác nhận)"
+MOVI1585|s11,R.411,R.415a,other,R.411,ok,human,
+MOVI1585|s12,P.131a,P.130,keep,P.131a,ok,claude-visual,"claude-visual (ảnh crop từ detector, chưa người xác nhận)"
+MOVI1586|s2,P.106a,P.107,keep,P.106a,ok,claude-visual,"claude-visual (ảnh crop từ detector, chưa người xác nhận)"
+MOVI1587|s1,P.131a,P.130,,,unresolved,unresolved,trên 130 dưới 131a
+MOVI1588|s2,P.103a,P.106a,keep,P.103a,ok,claude-visual,"claude-visual (ảnh crop từ detector, chưa người xác nhận)"
+MOVI1588|s3,R.411,R.415a,other,R.411,ok,human,trên cấm xe tải? dưới 130 dưới nữa 411
+MOVI1588|s4,P.124c,P.123a,alt,P.123a,ok,claude-visual,"claude-visual (ảnh crop từ detector, chưa người xác nhận)"
+MOVI1588|s5,R.411,R.415a,keep,R.411,ok,claude-visual,"claude-visual (ảnh crop từ detector, chưa người xác nhận)"
+MOVI1591|s1,P.103a,P.104,,,unresolved,unresolved,cấm xe tải
+MOVI1592|s1,P.131a,P.130,,,unresolved,unresolved,
+MOVI1592|s2,P.130,P.131a,,,unresolved,unresolved,
+MOVI1592|s3,P.123a,P.123b,,,unresolved,unresolved,cấm xe tải
+MOVI1593|s4,P.131a,P.130,keep,P.131a,ok,claude-visual,"claude-visual (ảnh crop từ detector, chưa người xác nhận)"
+MOVI1594|s1,P.102,,not_sign,,ok,human,
+MOVI1595|s13,P.137,,keep,P.137,ok,claude-visual,"claude-visual (ảnh crop từ detector, chưa người xác nhận)"
+MOVI1596|s3,P.131a,,not_sign,,ok,human,
+MOVI1596|s4,P.106a,P.107,keep,P.106a,ok,claude-visual,"claude-visual (ảnh crop từ detector, chưa người xác nhận)"
+MOVI1596|s5,P.107,P.106a,duplicate,,ok,claude-visual,"claude-visual (ảnh crop từ detector, chưa người xác nhận); trùng 101 (cùng frame, cùng biển)"
+MOVI1596|s8,P.131a,,not_sign,,ok,human,
