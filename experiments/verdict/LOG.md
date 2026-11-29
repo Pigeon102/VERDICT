@@ -263,3 +263,5 @@ Mỗi dòng ghi một việc đã làm thật: ngày, id việc trong [PLAN.md](
   - **Lưu ý công bằng:** ngưỡng khớp tỉ lệ nền dùng tỉ lệ 0,22 của ứng viên segmentation; ứng viên đều có tỉ lệ nút giao thật thấp hơn nhiều, nên biến thể này bị gọi nút giao quá nhiều (kết thúc sớm giả tạo).
   - **Sửa ở bước tổng hợp:** tính tỉ lệ nền riêng cho từng loại ứng viên trên **train** (sinh ứng viên đều trên train, gán nhãn từ đáp án train, không cần VLM, không dùng nhãn val / test).
 - `abl_nocues_val` đang chạy.
+- **[§8] Tỉ lệ nền của ứng viên đều trên train = 0,1318** (1.142 ứng viên, 645 có nhãn: 85 dương / 560 âm), so với 0,22 của ứng viên segmentation. Chấm lại `abl_uniform_val` với `--rate 0,1318` (ngưỡng 0,0645): IoU 0,504 (bản đầy đủ zero-shot 0,497), **kết thúc sớm 0,421** (bản đầy đủ 0,056), 566 lần gọi VLM (bản đầy đủ khoảng 159).
+  - Kết luận tạm cho P4 (segmentation): **lợi thật**: chi phí giảm khoảng 3,5 lần và ít kết thúc sớm hơn hẳn, IoU không giảm. Chờ test để xác nhận.
