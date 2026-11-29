@@ -50,7 +50,7 @@ Số dưới đây là sau 2 thay đổi ngày 30/11: áp kết quả duyệt `n
 - **VLM 4B + perception nhỏ (khoảng 0,27 B) + ASP đạt 0,496** [0,399; 0,604], hơn VLM đơn 27B +0,403.
   - Kết thúc sớm 0,022; "áp cho đường mình" BA 0,910.
   - Ít token hơn 3,2 lần, nhưng tổng thời gian GPU cao hơn vì perception chưa tối ưu.
-- **Perception giúp 6 / 7 họ VLM** (T9): Gemma-4-E4B 0,544, LLaVA-OV 0,515, Qwen 9B 0,511, 27B 0,483, InternVL3.5 0,455. Model lớn hơn không giúp. Idefics3 thất bại (định dạng đầu ra, "không áp" gần như mọi biển).
+- **Perception giúp 6 / 7 họ VLM** (T9): Gemma-4-E4B 0,544, LLaVA-OV 0,515, Qwen 9B 0,511, 27B 0,483, InternVL3.5 0,455. Chưa thấy lợi thế nhất quán của model lớn (thứ tự đổi theo ngưỡng, `THRESHOLD_SENSITIVITY.md`). Idefics3 thất bại (định dạng đầu ra, "không áp" gần như mọi biển).
 - **Suy luận phạm vi** (T10): để VLM tự quyết điểm kết thúc theo luật truy xuất chỉ đạt 0,020; bỏ suy luận phạm vi (độ dài hằng số) đạt IoU 0,439 nhưng chỉ 11 % kết thúc đúng ±3 s (VERDICT 56 %).
 - **Đầu vào** (T11): bỏ luật ontology khỏi prompt làm IoU giảm còn 0,234; bỏ ảnh làm phán nút giao kém hẳn (AUROC 0,844 → 0,687) nhưng IoU không khác có ý nghĩa.
 - **So với Perception + luật** (không VLM, 0,560): VLM không làm tăng IoU, nhưng giảm kết thúc sớm (0,289 → 0,022) và trả lời đúng "áp" nhiều hơn.
