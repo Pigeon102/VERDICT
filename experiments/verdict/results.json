@@ -386,6 +386,29 @@
    }
   }
  },
+ "Latent v3b + ch\u01b0ng c\u1ea5t t\u1eeb text": {
+  "runs": [
+   "hub_v3bd_rb2_test"
+  ],
+  "auroc": [
+   0.792984693877551
+  ],
+  "per_run": {
+   "hub_v3bd_rb2_test": {
+    "recall": 0.8364,
+    "precision": 0.4466,
+    "zone_iou_e2e": 0.4925,
+    "correct_at_iou": 0.4909,
+    "end_within_tol": 0.5778,
+    "end_early": 0.0889,
+    "code_acc_matched": 0.6739,
+    "false_zones": "1/25",
+    "applies_ba": 0.963,
+    "applies_mcc": 0.9261,
+    "applies_cov": 0.825
+   }
+  }
+ },
  "paired": {
   "Latent v2, MLP - LoRA, perception vi\u1ebft th\u00e0nh ch\u1eef (kh\u1edbp th\u00f4ng tin)": {
    "iou": {
@@ -476,6 +499,36 @@
     "p": 0.6
    },
    "seeds": 3
+  },
+  "Latent v3b + ch\u01b0ng c\u1ea5t t\u1eeb text - LoRA, perception vi\u1ebft th\u00e0nh ch\u1eef (kh\u1edbp th\u00f4ng tin)": {
+   "iou": {
+    "diff": 0.0158,
+    "lo": -0.0258,
+    "hi": 0.0734,
+    "p": 0.586
+   },
+   "auroc": {
+    "diff": -0.0087,
+    "lo": -0.0355,
+    "hi": 0.0118,
+    "p": 0.426
+   },
+   "seeds": 1
+  },
+  "Latent v3b + ch\u01b0ng c\u1ea5t t\u1eeb text - LoRA, k\u00eanh v\u0103n b\u1ea3n": {
+   "iou": {
+    "diff": -0.0029,
+    "lo": -0.0288,
+    "hi": 0.0295,
+    "p": 0.84
+   },
+   "auroc": {
+    "diff": 0.0009,
+    "lo": -0.0175,
+    "hi": 0.0271,
+    "p": 0.844
+   },
+   "seeds": 1
   }
  },
  "control_hub_enc_rb2": {

@@ -22,7 +22,7 @@
 | Latent v2, MLP | 0.836 | 0.496 ± 0.033; [0.407, 0.634] | 0.497 | 0.533 | 0.170 | 1/25 | 0.963 | 0.775 ± 0.013 | 3 run |
 | Latent v2, encoder | 0.836 | 0.446 ± 0.015; [0.351, 0.555] | 0.418 | 0.467 | 0.119 | 1/25 | 0.963 | 0.783 ± 0.004 | 3 run |
 | Latent v3b, adapter nút giao + chèn giữa tầng | 0.836 | 0.469 ± 0.048; [0.296, 0.526] | 0.455 | 0.518 | 0.096 | 1/25 | 0.963 | 0.790 ± 0.009 | 3 run |
-| Latent v3b + chưng cất từ text | missing | | | | | | | | hub_v3bd_rb2_test |
+| Latent v3b + chưng cất từ text | 0.836 | 0.492 ± 0.000; [0.364, 0.609] | 0.491 | 0.578 | 0.089 | 1/25 | 0.963 | 0.793 ± 0.000 | 1 run |
 
 ### T2b. Latent so với văn bản (paired clip bootstrap, ghép theo seed; hiệu A − B [CI95] p)
 
@@ -34,6 +34,8 @@
 | Latent v2, encoder | LoRA, kênh văn bản | -0.010 [-0.042, +0.025] p=0.568 | -0.002 [-0.018, +0.015] p=0.881 |
 | Latent v3b, adapter nút giao + chèn giữa tầng | LoRA, perception viết thành chữ (khớp thông tin) | -0.004 [-0.035, +0.029] p=0.802 | +0.001 [-0.016, +0.013] p=0.892 |
 | Latent v3b, adapter nút giao + chèn giữa tầng | LoRA, kênh văn bản | +0.014 [-0.016, +0.045] p=0.363 | +0.005 [-0.016, +0.030] p=0.6 |
+| Latent v3b + chưng cất từ text | LoRA, perception viết thành chữ (khớp thông tin) | +0.016 [-0.026, +0.073] p=0.586 | -0.009 [-0.035, +0.012] p=0.426 |
+| Latent v3b + chưng cất từ text | LoRA, kênh văn bản | -0.003 [-0.029, +0.029] p=0.84 | +0.001 [-0.018, +0.027] p=0.844 |
 
 ## T5. Kiểm tra kênh latent có được dùng không (test; cùng model, thay token lúc suy luận)
 

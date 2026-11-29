@@ -324,3 +324,8 @@ Mỗi dòng ghi một việc đã làm thật: ngày, id việc trong [PLAN.md](
   - nút giao xác nhận J123 nằm 0,88 s sau điểm đi ngang;
   - bộ chọn điểm kết thúc bỏ qua nó (biên 1 s), nhưng `zone.lp` vẫn coi là hợp lệ → abstain `earlier_valid_event_skipped`;
   - không sửa sau khi thấy test (AUDIT B8). Trên dữ liệu này ASP không làm tăng IoU; vai trò của nó là kiểm tra nhất quán và xử lý P.102 / biển không áp cho đường mình.
+- **[C4, test] `hub_v3bd_rb2`** (v3b + chưng cất KL từ `hub_serial2_rb2`, 1 seed; chạy xong 04:34, val loss tốt nhất ở epoch 1):
+  - IoU 0,492, AUROC 0,793.
+  - Paired seed 0 so với serial2: ΔIoU +0,016 [−0,026; +0,073], ΔAUROC −0,009 [−0,035; +0,012]. So với text: −0,003 / +0,001.
+  - → Chưng cất cũng không làm latent hơn văn bản. **Kết luận C4 chốt: không đứng; kênh văn bản là đủ ở quy mô này.**
+  - Hàng đợi trống, không còn job nào trên server.
