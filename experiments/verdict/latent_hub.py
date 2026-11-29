@@ -385,6 +385,10 @@ def train(a):
                     tenc, tlab = encode(proc, messages(s, rules, "text_serial", item_feat(ftr, s)), s["target"])
                     tlog = teacher(**tenc.to("cuda:0")).logits[0][tlab[0].to("cuda:0") != -100]
                 slog = out.logits[0][labels[0] != -100]
+                # the student vocabulary is larger (added placeholder token, resized embeddings); those rows never occur
+                # in targets, so compare on the teacher's vocabulary (run of 29/11 02:22 failed on 248320 vs 248078)
+                V = min(tlog.shape[-1], slog.shape[-1])
+                tlog, slog = tlog[..., :V], slog[..., :V]
                 n = min(len(tlog), len(slog))
                 kl = torch.nn.functional.kl_div(torch.log_softmax(slog[:n].float(), -1),
                                                 torch.log_softmax(tlog[:n].float(), -1), log_target=True,
