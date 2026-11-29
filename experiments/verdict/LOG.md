@@ -250,3 +250,8 @@ Mỗi dòng ghi một việc đã làm thật: ngày, id việc trong [PLAN.md](
 - **[C3 v3b, val]** Nút giao AUROC 0,733, NLL 0,582; Zone IoU 0,505. Kênh latent đã được dùng (cổng ≠ 0) nhưng chưa hơn kênh văn bản trên val (0,78–0,92; val không đáng tin để xếp hạng).
   - Đã xếp đầu GPU0: v3b infer test + token rỗng + xáo đặc trưng; v3b seed 1, 2 (train → val → test). `hub_v3bd_rb2` (có chưng cất) vẫn ở GPU1.
 - **[hàng đợi]** Khi cân lại hai hàng, run thầy `hub_serial2_rb2` bị chuyển xuống sau `hub_v3bd_rb2` (vốn chờ chính run thầy đó), tức tạo lại deadlock. Phát hiện ngay và đã sửa thứ tự. Quy tắc: sau mỗi lần sắp lại hàng, kiểm mọi lệnh `while [ ! -f ... ]` xem job tạo file đó có đứng trước không.
+- **[lỗi chấm, đã sửa]** `select_thr --mode prior` đoán tập từ đuôi tên thư mục; `..._test_null` bị coi là val nên dự đoán bị lắp lại bằng danh sách biển của val (59 dòng, IoU 0). Sửa: nhận "_test" ở bất kỳ đâu trong tên. Đã kiểm: các thư mục chấm trước đó đều kết thúc đúng bằng `_val` / `_test` / `_test_v3`, không bị ảnh hưởng.
+- **[X3 đối chứng]** Encoder seed 1, test, **token rỗng**: AUROC 0,774, IoU 0,418, so với bản thường 0,779 / 0,424 → **thay token latent bằng token rỗng gần như không đổi gì: hub v2 hầu như không được dùng**. Khớp cảnh báo "LLM bỏ qua soft token" của research. Xáo đặc trưng: đang chạy.
+- **[X3]**
+  - Encoder seed 0, test: AUROC 0,783, IoU 0,460, sớm 0,111 (val 0,765 / 0,505).
+  - `hub_serial2_rb2_s2` (chữ đủ thông tin): test AUROC 0,785, IoU 0,483, sớm 0,089 (val 0,735 / 0,505).
