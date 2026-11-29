@@ -286,13 +286,27 @@ def step_loss(model, proc, hub, inj, s, rules, channel, feat, target, mode, opts
             if feat[0] == "junction" else None
     elif hub is not None:
         inj.pending = {feat[0]: hub.tokens(feat[0], feat[1], "cuda:0", torch.bfloat16, mode)}
-    out = model(**enc, labels=labels)
+    if return_out:                         # distillation: logits only on the answer span (full L x V logits OOM'd with
+        out = target_logits(model, enc, labels)                                        # the teacher on GPU, 29/11 02:26)
+    else:
+        out = model(**enc, labels=labels)
     # latent3: keep inj.tokens set until the next call. With gradient checkpointing the decoder layers are recomputed
     # during backward, and the layer hooks must inject the same tokens again (clearing them here made the recompute
     # differ: CheckpointError, run of 28/11 22:20). Every call sets inj.tokens explicitly (None for sign samples).
     if channel != "latent3" and inj is not None:
         inj.pending = None
-    return (out, labels) if return_out else out.loss
+    return out if return_out else out.loss
+
+
+def target_logits(model, enc, labels):
+    """(CE loss, logits [T, V]) where row t predicts answer token t (causal shift applied). Same mean CE as HF's
+    labels= loss, but only the last K positions are projected to the vocabulary (logits_to_keep)."""
+    import torch
+    n = int((labels[0] != -100).nonzero()[0])              # first answer token
+    tgt = labels[0, n:]
+    logits = model(**enc, logits_to_keep=labels.shape[1] - n + 1).logits[0, :-1]   # positions n-1 .. L-2
+    loss = torch.nn.functional.cross_entropy(logits.float(), tgt)
+    return loss, logits
 
 
 # ------------------------------------------------------------------------------------------------- train
@@ -379,12 +393,11 @@ def train(a):
                 loss = step_loss(model, proc, hub, inj, s, rules, a.channel, item_feat(ftr, s), s["target"], "train",
                                  opts)
             else:
-                out, labels = step_loss(model, proc, hub, inj, s, rules, a.channel, item_feat(ftr, s), s["target"],
-                                        "train", opts, return_out=True)
+                ce, slog = step_loss(model, proc, hub, inj, s, rules, a.channel, item_feat(ftr, s), s["target"],
+                                     "train", opts, return_out=True)
                 with torch.no_grad():
                     tenc, tlab = encode(proc, messages(s, rules, "text_serial", item_feat(ftr, s)), s["target"])
-                    tlog = teacher(**tenc.to("cuda:0")).logits[0][tlab[0].to("cuda:0") != -100]
-                slog = out.logits[0][labels[0] != -100]
+                    _, tlog = target_logits(teacher, tenc.to("cuda:0"), tlab.to("cuda:0"))
                 # the student vocabulary is larger (added placeholder token, resized embeddings); those rows never occur
                 # in targets, so compare on the teacher's vocabulary (run of 29/11 02:22 failed on 248320 vs 248078)
                 V = min(tlog.shape[-1], slog.shape[-1])
@@ -393,7 +406,7 @@ def train(a):
                 kl = torch.nn.functional.kl_div(torch.log_softmax(slog[:n].float(), -1),
                                                 torch.log_softmax(tlog[:n].float(), -1), log_target=True,
                                                 reduction="batchmean")
-                loss = out.loss + lam * kl
+                loss = ce + lam * kl
             (loss / a.accum).backward()
             tot += loss.item()
             if (i + 1) % a.accum == 0:
