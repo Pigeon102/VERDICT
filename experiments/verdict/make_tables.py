@@ -215,7 +215,7 @@ def main():
     md += ["## T1. VLM đơn (test)", "", "| Model | Ontology | Recall | Zone IoU đầu–cuối | Đúng @IoU0,5 | Áp cho đường mình BA (coverage) | Run |",
            "| --- | --- | --- | --- | --- | --- | --- |"]
     MODELS = (("Qwen3.5-4B", "q4b"), ("Qwen3.5-9B", "q9b"), ("Qwen3.8-27B (NVFP4)", "q27b"), ("Gemma-4-E4B", "gemma4e4b"),
-              ("Idefics3-8B", "idefics3"))
+              ("Idefics3-8B", "idefics3"), ("LLaVA-OneVision-7B", "llavaov7b"))
     for m, tag in MODELS:
         for onto in ("noonto", "onto"):
             run = f"vlm_alone_{onto}_{tag}_test"
@@ -350,6 +350,24 @@ def main():
         out["end_decision_ablation"][run_s] = {k: e[k] for k in ("zone_iou_e2e", "end_within_tol", "end_early", "false_zones", "applies_ba")}
         md.append(f"| {name} | {fmt(e['zone_iou_e2e'])} {ci(e['_rows'])} | {fmt(e['end_within_tol'])} | {fmt(e['end_early'])} | "
                   f"{e['false_zones']} | {fmt(e['applies_ba'])} | {fmt_pb(pb) if pb else '–'} | {run_s} |")
+    # T11: what the VLM uses in the main system (same perception, one input removed)
+    md += ["", "## T11. Ablation đầu vào của VLM trong hệ chính (test, Qwen3.5-4B, cùng perception)", "",
+           "| Biến thể | Zone IoU đầu–cuối [CI] | Trong ±3 s | Kết thúc sớm | Áp BA | AUROC nút giao | Δ IoU so với VERDICT | Run |",
+           "| --- | --- | --- | --- | --- | --- | --- | --- |"]
+    out["input_ablation"] = {}
+    for name, run in (("Bỏ luật sinh từ ontology khỏi prompt (ASP vẫn dùng ontology)", "abl_norules_test"),
+                      ("Bỏ ảnh: VLM chỉ đọc gói perception dạng văn bản", "abl_noimages_test"),
+                      ("Idefics3-8B + perception, ảnh 728 px (kiểm cấu hình 364 px)", "vlm_perc_text_idefics3_hr_test"),
+                      ("VERDICT (đầy đủ)", "vlm_perc_text_q4b_test_v3")):
+        p = load(run)
+        if p is None:
+            md.append(f"| {name} | missing | | | | | | {run} |"); continue
+        e = evaluate(p)
+        j = junction_items(run)
+        pb = paired_runs([(e["_rows"], base_e["_rows"])], "iou") if run != "vlm_perc_text_q4b_test_v3" else {}
+        out["input_ablation"][run] = {k: e[k] for k in ("zone_iou_e2e", "end_within_tol", "end_early", "applies_ba", "code_acc_matched")}
+        md.append(f"| {name} | {fmt(e['zone_iou_e2e'])} {ci(e['_rows'])} | {fmt(e['end_within_tol'])} | {fmt(e['end_early'])} | "
+                  f"{fmt(e['applies_ba'])} | {fmt(auroc(j)) if j else '–'} | {fmt_pb(pb) if pb else '–'} | {run} |")
     # T8: the stage metrics of METRICS.md not reported before: relations, plate type end to end, AURC
     md += ["", "## T8. Metric từng bước còn lại của METRICS.md (test)", "",
            "| Phương pháp | Quan hệ đúng (cặp vàng có cả hai biển được ghép) | Quan hệ đúng khi cả hai mã đúng | Phủ quan hệ | Loại biển phụ đúng, đầu–cuối (biển phụ đã duyệt, biển chính được ghép) | AURC (thấp hơn là tốt) | Run |",
