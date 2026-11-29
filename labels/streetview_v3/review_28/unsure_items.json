@@ -1,0 +1,407 @@
+[
+ {
+  "item": "MOVI1540|s4",
+  "sign": "P.124b",
+  "alt": "P.124a",
+  "sf": 2232,
+  "frame": 2238,
+  "box": [
+   494.9738464355469,
+   12.29421615600586,
+   557.787841796875,
+   72.90304565429688
+  ],
+  "agent": "Red ring disc with U-turn arrow + slash and tiny symbol (car?) at bottom -> P.124b (no U-turn for cars), could be P.124a/P.124e; strongly backlit. Plate below not readable. Traffic light red ahead (no",
+  "pre": "claude-visual (ảnh crop từ detector, chưa người xác nhận); P.124a hay P.124b: không đọc được ký hiệu nhỏ"
+ },
+ {
+  "item": "MOVI1548|s7",
+  "sign": "P.131a",
+  "alt": "P.130",
+  "sf": 4300,
+  "frame": 4300,
+  "box": [
+   695.440673828125,
+   104.82611083984375,
+   740.7767333984375,
+   152.74905395507812
+  ],
+  "agent": "NEW (t89,t90,t91,t92). Disc, bus plate, second disc as p6/p7. Side not certain.",
+  "pre": "claude-visual (ảnh crop từ detector, chưa người xác nhận); 2 đĩa chồng nhau, cùng frame với item kế"
+ },
+ {
+  "item": "MOVI1548|s8",
+  "sign": "P.131a",
+  "alt": "P.130",
+  "sf": 4300,
+  "frame": 4300,
+  "box": [
+   695.440673828125,
+   104.82611083984375,
+   740.7767333984375,
+   152.74905395507812
+  ],
+  "agent": "NEW second disc of p9.",
+  "pre": "claude-visual (ảnh crop từ detector, chưa người xác nhận); xem item 9"
+ },
+ {
+  "item": "MOVI1555|s3",
+  "sign": "P.106a",
+  "alt": "",
+  "sf": 1234,
+  "frame": 1234,
+  "box": null,
+  "agent": "NEW (t15; detector said P.127). Red ring with truck silhouette; no slash visible at this resolution.",
+  "pre": "claude-visual (ảnh crop từ detector, chưa người xác nhận)"
+ },
+ {
+  "item": "MOVI1555|s4",
+  "sign": "P.106a",
+  "alt": "P.104",
+  "sf": 1692,
+  "frame": 1698,
+  "box": [
+   952.2171630859375,
+   32.364166259765625,
+   1020.9952392578125,
+   96.8853759765625
+  ],
+  "agent": "NEW (t18,t13-like). Disc has a red slash over two vehicle silhouettes; plate below \"CAM ...\". Detector votes P.106a / No two-or-three-wheelers; P.104 or P.107 also possible. Same triplet repeats in MO",
+  "pre": "claude-visual (ảnh crop từ detector, chưa người xác nhận)"
+ },
+ {
+  "item": "MOVI1555|s5",
+  "sign": "P.106a",
+  "alt": "P.104",
+  "sf": 3540,
+  "frame": 3528,
+  "box": [
+   350.17022705078125,
+   31.414825439453125,
+   414.56488037109375,
+   93.5235595703125
+  ],
+  "agent": "NEW. Same slash + vehicles disc + red plate as p7 (t59 f3544 shows it at right edge).",
+  "pre": "claude-visual (ảnh crop từ detector, chưa người xác nhận)"
+ },
+ {
+  "item": "MOVI1556|s4",
+  "sign": "P.106a",
+  "alt": "P.104",
+  "sf": 1260,
+  "frame": 1290,
+  "box": [
+   891.599365234375,
+   139.2752685546875,
+   923.364990234375,
+   171.90716552734375
+  ],
+  "agent": "NEW (t13,t6,t29). Same slash + vehicles disc as MOVI1555 p7.",
+  "pre": "claude-visual (ảnh crop từ detector, chưa người xác nhận)"
+ },
+ {
+  "item": "MOVI1556|s6",
+  "sign": "P.106a",
+  "alt": "P.104",
+  "sf": 1860,
+  "frame": 1848,
+  "box": [
+   1035.5963134765625,
+   120.62005615234375,
+   1079.2169189453125,
+   169.72052001953125
+  ],
+  "agent": "NEW (t58,t62). Same triplet.",
+  "pre": "claude-visual (ảnh crop từ detector, chưa người xác nhận)"
+ },
+ {
+  "item": "MOVI1557|s1",
+  "sign": "P.123a",
+  "alt": "P.123b",
+  "sf": 1806,
+  "frame": 1806,
+  "box": [
+   1233.8868408203125,
+   166.39154052734375,
+   1280.0,
+   240.3984375
+  ],
+  "agent": "NEW (t6). Same physical pole as MOVI1556 q (probably). Arrow reads bent to left here (f1700, f1806). pass: pole leaves right edge by ~f1830.",
+  "pre": "claude-visual (ảnh crop từ detector, chưa người xác nhận)"
+ },
+ {
+  "item": "MOVI1557|s2",
+  "sign": "P.123a",
+  "alt": "P.123b",
+  "sf": 1790,
+  "frame": 1802,
+  "box": [
+   1209.354736328125,
+   174.18792724609375,
+   1261.511474609375,
+   240.655029296875
+  ],
+  "agent": "NEW. Small distant disc with the bent arrow at left, visible f1750-1830; may be on the cross street.",
+  "pre": "claude-visual (ảnh crop từ detector, chưa người xác nhận)"
+ },
+ {
+  "item": "MOVI1566|s4",
+  "sign": "P.130",
+  "alt": "P.131a",
+  "sf": 1440,
+  "frame": 1458,
+  "box": [
+   1238.56396484375,
+   160.898681640625,
+   1276.0625,
+   206.2728271484375
+  ],
+  "agent": "Disc too small/dark to read slash vs X; detector t66 says P.130 (weak).",
+  "pre": "claude-visual (ảnh crop từ detector, chưa người xác nhận)"
+ },
+ {
+  "item": "MOVI1568|s5",
+  "sign": "P.131a",
+  "alt": "P.130",
+  "sf": 3574,
+  "frame": 3580,
+  "box": [
+   1210.133056640625,
+   179.33926391601562,
+   1248.284423828125,
+   229.48236083984375
+  ],
+  "agent": "Top of the pole has a ring with hidden symbol (not readable). Seen only edge-of-frame f3566-3582.",
+  "pre": "claude-visual (ảnh crop từ detector, chưa người xác nhận); cùng frame với item kế, crop ra biển cấm rẽ trái"
+ },
+ {
+  "item": "MOVI1568|s6",
+  "sign": "P.131a",
+  "alt": "P.130",
+  "sf": 3574,
+  "frame": 3580,
+  "box": [
+   1210.133056640625,
+   179.33926391601562,
+   1248.284423828125,
+   229.48236083984375
+  ],
+  "agent": "",
+  "pre": "claude-visual (ảnh crop từ detector, chưa người xác nhận); xem item 33"
+ },
+ {
+  "item": "MOVI1569|s3",
+  "sign": "P.131a",
+  "alt": "P.130",
+  "sf": 2385,
+  "frame": 2415,
+  "box": [
+   1029.21533203125,
+   195.196533203125,
+   1060.03662109375,
+   229.21823120117188
+  ],
+  "agent": "Disc just visible at top of pole in f2365-2405; likely same type as the right pole but on the opposite side of the road (zone shared). Pass frame ~f2445 (pole leaves left edge). Also in f2330-2345 a l",
+  "pre": "claude-visual (ảnh crop từ detector, chưa người xác nhận); giống P.130 (dấu X) nhưng mờ"
+ },
+ {
+  "item": "MOVI1572|s8",
+  "sign": "P.131a",
+  "alt": "P.130",
+  "sf": 2000,
+  "frame": 2030,
+  "box": [
+   1147.463623046875,
+   74.47952270507812,
+   1192.385009765625,
+   124.88455200195312
+  ],
+  "agent": "Same layout as the discs at f3330.",
+  "pre": "claude-visual (ảnh crop từ detector, chưa người xác nhận); đĩa trên P.130 (X), đĩa dưới P.131a; chưa rõ item là đĩa nào"
+ },
+ {
+  "item": "MOVI1573|s12",
+  "sign": "P.131a",
+  "alt": "P.130",
+  "sf": 4250,
+  "frame": 4268,
+  "box": [
+   1223.151123046875,
+   153.89016723632812,
+   1269.627685546875,
+   209.26016235351562
+  ],
+  "agent": "t83 P.130 (0.88). Red mark blurred. Before the junction, so zone is short; may instead be the start of the zone that m3 continues.",
+  "pre": "claude-visual (ảnh crop từ detector, chưa người xác nhận)"
+ },
+ {
+  "item": "MOVI1576|s7",
+  "sign": "P.123a",
+  "alt": "P.124c",
+  "sf": 2826,
+  "frame": 2838,
+  "box": [
+   1139.083251953125,
+   14.99761962890625,
+   1196.665771484375,
+   74.84445190429688
+  ],
+  "agent": "Glyph partly overexposed.",
+  "pre": "claude-visual (ảnh crop từ detector, chưa người xác nhận); crop ra biển cấm người đi bộ, không thấy P.123a"
+ },
+ {
+  "item": "MOVI1576|s8",
+  "sign": "P.131a",
+  "alt": "P.130",
+  "sf": 2838,
+  "frame": 2838,
+  "box": [
+   1136.512939453125,
+   0.0,
+   1196.760498046875,
+   15.25469970703125
+  ],
+  "agent": "Seen f2826-2850 only, very small.",
+  "pre": "claude-visual (ảnh crop từ detector, chưa người xác nhận); như 54"
+ },
+ {
+  "item": "MOVI1578|s3",
+  "sign": "P.124a",
+  "alt": "P.124b",
+  "sf": 2480,
+  "frame": 2480,
+  "box": null,
+  "agent": "Symbol resembles U-turn; small extra mark on the right might make it P.124b (left turn + U-turn). Twin on other side/median not found.",
+  "pre": "claude-visual (ảnh crop từ detector, chưa người xác nhận)"
+ },
+ {
+  "item": "MOVI1580|s3",
+  "sign": "P.130",
+  "alt": "P.131a",
+  "sf": 3190,
+  "frame": 3190,
+  "box": [
+   1048.123291015625,
+   36.515838623046875,
+   1093.580322265625,
+   82.96487426757812
+  ],
+  "agent": "Not in existing labels.",
+  "pre": "claude-visual (ảnh crop từ detector, chưa người xác nhận); 2 đĩa chồng, cùng frame với item kế"
+ },
+ {
+  "item": "MOVI1580|s4",
+  "sign": "P.130",
+  "alt": "P.131a",
+  "sf": 3190,
+  "frame": 3190,
+  "box": [
+   1048.123291015625,
+   36.515838623046875,
+   1093.580322265625,
+   82.96487426757812
+  ],
+  "agent": "two disks each with own plate",
+  "pre": "claude-visual (ảnh crop từ detector, chưa người xác nhận); xem item 61"
+ },
+ {
+  "item": "MOVI1580|s5",
+  "sign": "P.130",
+  "alt": "P.131a",
+  "sf": 3830,
+  "frame": 3830,
+  "box": [
+   1208.011962890625,
+   31.842391967773438,
+   1259.144775390625,
+   92.94342041015625
+  ],
+  "agent": "second disk",
+  "pre": "claude-visual (ảnh crop từ detector, chưa người xác nhận)"
+ },
+ {
+  "item": "MOVI1581|s1",
+  "sign": "P.130",
+  "alt": "P.131a",
+  "sf": 876,
+  "frame": 882,
+  "box": [
+   1220.052490234375,
+   12.097671508789062,
+   1277.253662109375,
+   79.79899597167969
+  ],
+  "agent": "second disk, slash type not resolvable",
+  "pre": "claude-visual (ảnh crop từ detector, chưa người xác nhận)"
+ },
+ {
+  "item": "MOVI1587|s1",
+  "sign": "P.131a",
+  "alt": "P.130",
+  "sf": 650,
+  "frame": 656,
+  "box": [
+   1245.39892578125,
+   17.31753158569336,
+   1280.0,
+   74.71905517578125
+  ],
+  "agent": "second stacked disc; code unresolved (P.131a vs P.130)",
+  "pre": "claude-visual (ảnh crop từ detector, chưa người xác nhận)"
+ },
+ {
+  "item": "MOVI1591|s1",
+  "sign": "P.103a",
+  "alt": "P.104",
+  "sf": 0,
+  "frame": 0,
+  "box": null,
+  "agent": "First seen MOVI1590 f4470, last seen MOVI1591 ~f40. Pictogram is too blurry to tell car (P.103a) from motorcycle (P.104). Detector produced no track for it. pass_frame is an estimate: sign leaves the ",
+  "pre": "claude-visual (ảnh crop từ detector, chưa người xác nhận)"
+ },
+ {
+  "item": "MOVI1592|s1",
+  "sign": "P.131a",
+  "alt": "P.130",
+  "sf": 1582,
+  "frame": 1600,
+  "box": [
+   74.42079162597656,
+   142.99270629882812,
+   104.92414855957031,
+   184.30374145507812
+  ],
+  "agent": "Top disk of pole pB: blue face with red rim; the slash is not resolvable (single slash = P.131a, cross = P.130). Resolution too poor.",
+  "pre": "claude-visual (ảnh crop từ detector, chưa người xác nhận)"
+ },
+ {
+  "item": "MOVI1592|s2",
+  "sign": "P.130",
+  "alt": "P.131a",
+  "sf": 1582,
+  "frame": 1600,
+  "box": [
+   74.42079162597656,
+   142.99270629882812,
+   104.92414855957031,
+   184.30374145507812
+  ],
+  "agent": "Second disk below the blue one: red ring, pale face with dark diagonal strokes; detector t18 said P.130. Could be a different prohibition.",
+  "pre": "claude-visual (ảnh crop từ detector, chưa người xác nhận)"
+ },
+ {
+  "item": "MOVI1592|s3",
+  "sign": "P.123a",
+  "alt": "P.123b",
+  "sf": 1626,
+  "frame": 1626,
+  "box": [
+   56.50669860839844,
+   138.8307647705078,
+   87.00466918945312,
+   184.19273376464844
+  ],
+  "agent": "Detector said P.123b; arrow looks like a left-pointing arrow, so P.123a is the better guess. Ego goes straight so the sign is not triggered.",
+  "pre": "claude-visual (ảnh crop từ detector, chưa người xác nhận); crop ra biển cấm xe tải, không phải P.123"
+ }
+]

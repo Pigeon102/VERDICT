@@ -83,7 +83,13 @@ Chạy từ thư mục gốc repo, với `PYTHONPATH=src` (Windows: `PYTHONPATH=
 
 Chi tiết trong `../../labels/streetview_v3/inventory/questions_for_human.md`.
 
-1. **103 biển `needs_human`:** đã duyệt (commit 6ca10a2: 40 người duyệt, 35 claude-visual, 28 chưa giải quyết; `labels/streetview_v3/inventory_decisions.csv`). Còn 28 mục chưa giải quyết và 16 cặp quan hệ. Khi chốt xong, nhóm cần áp quyết định vào nhãn rồi chạy lại mục 4 để cập nhật bảng.
+1. **28 mục `needs_human` còn lại** (75 / 103 đã áp vào nhãn ngày 30/11: 40 người, 35 claude-visual). Danh sách riêng: `labels/streetview_v3/review_28/unsure_items.json`. Duyệt bằng công cụ (cần video `data/` và Python có OpenCV):
+   ```
+   py scripts/streetview_unsure_tool.py serve --items labels/streetview_v3/review_28/unsure_items.json --videos data --port 8773
+   ```
+   rồi mở http://localhost:8773. Phím: Enter / Y = mã của model đúng, 1 = mã thay thế, X = không phải biển, D = trùng, U = chưa chắc. Kết quả tự lưu vào `labels/streetview_v3/review_28/inventory_review_human.csv`; push file đó lên, Nhựt / agent sẽ gộp vào `inventory_decisions.csv`, áp vào nhãn và chấm lại.
+   - 18 mục là nghi vấn P.130 (chữ X) hay P.131a (một vạch chéo): cùng họ nên Zone IoU không đổi, chỉ ảnh hưởng độ chính xác mã và quan hệ.
+   - 10 mục ngoài phạm vi bài.
 2. **Danh sách có thể thiếu nhãn** (L5, L9, L14, L21; có thể thêm L15/16, L19, L20).
 3. **4 vùng kết thúc ở "biển cùng họ"**, trái ontology: val MOVI1572 m3, s14; test MOVI1586 m1, MOVI1592 m1.
 4. **Nhãn xe vi phạm** (`labels/violations/proposals.json`, agent đề xuất):

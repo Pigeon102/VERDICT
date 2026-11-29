@@ -44,3 +44,9 @@ Nhờ duyệt (sửa trực tiếp trong file, đổi `labeller` thành `claude-
 4. Các vùng nhìn kém (MOVI1572 m2, m3, s5, s8, s14; MOVI1574 m1; MOVI1576): số xe máy chỉ là ước lượng.
 
 Chỉ chấm test khi file đã duyệt.
+
+
+## 28 mục needs_human còn lại (30/11)
+
+Danh sách: `labels/streetview_v3/review_28/unsure_items.json`. Cách duyệt: xem `experiments/verdict/README.md` §5 mục 1.
+Kết quả lưu vào `labels/streetview_v3/review_28/inventory_review_human.csv`.
