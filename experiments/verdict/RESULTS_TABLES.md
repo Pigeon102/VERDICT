@@ -106,7 +106,7 @@
 | --- | --- | --- | --- | --- | --- | --- |
 | Mặc định | 32 frame 640 × 360 (2 fps) | 0.058 [0.006, 0.125] | 0.273 | 209/210 | – | vlm_alone_onto_q4b_test |
 | Ảnh lớn | 16 frame 1280 × 720 (1 fps) | 0.059 [0.020, 0.105] | 0.327 | 214/214 | +0.001 [-0.073, +0.061] p=0.904 | vlm_alone_onto_q4b_hires_test |
-| Bật thinking (tối đa 6.144 token trả lời) | 32 frame 640 × 360 | missing | | | | vlm_alone_onto_q4b_think_test |
+| Bật thinking (tối đa 6.144 token trả lời) | 32 frame 640 × 360 | 0.002 [0.000, 0.006] | 0.018 | 24/210 | -0.057 [-0.125, -0.004] p=0.023 | vlm_alone_onto_q4b_think_test |
 
 ## T8. Metric từng bước còn lại của METRICS.md (test)
 

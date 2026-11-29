@@ -1036,6 +1036,11 @@
    "zone_iou_e2e": 0.059,
    "recall": 0.3273,
    "parsed": "214/214"
+  },
+  "vlm_alone_onto_q4b_think_test": {
+   "zone_iou_e2e": 0.0016,
+   "recall": 0.0182,
+   "parsed": "24/210"
   }
  },
  "stage_metrics": {

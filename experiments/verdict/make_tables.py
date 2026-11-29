@@ -391,7 +391,7 @@ def main():
             md.append(f"| {name} | {frames} | missing | | | | {run} |"); continue
         e = evaluate(p)
         rawf = os.path.join(R, run, "raw.jsonl")
-        rows_ = [json.loads(l) for l in open(rawf)] if os.path.exists(rawf) else []
+        rows_ = [json.loads(l) for l in open(rawf, encoding="utf-8")] if os.path.exists(rawf) else []
         from verdict.sv import vlm_window as W
         ok = sum(W.parse_json(x["answer"]) is not None for x in rows_)
         pb = paired_runs([(e["_rows"], ref_a["_rows"])], "iou") if run != "vlm_alone_onto_q4b_test" else {}
