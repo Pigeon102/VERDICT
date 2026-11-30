@@ -1153,15 +1153,15 @@
    "p": 0.288
   },
   "gemma4e4b_ple mlp - G\u00f3i v\u0103n b\u1ea3n VERDICT": {
-   "diff": 0.0336,
-   "lo": 0.0128,
-   "hi": 0.06,
-   "p": 0.0
+   "diff": 0.0536,
+   "lo": 0.0218,
+   "hi": 0.0872,
+   "p": 0.001
   },
   "gemma4e4b_ple mlp - V\u0103n b\u1ea3n kh\u1edbp th\u00f4ng tin": {
-   "diff": 0.0394,
-   "lo": 0.0157,
-   "hi": 0.0732,
+   "diff": 0.0649,
+   "lo": 0.029,
+   "hi": 0.1065,
    "p": 0.0
   },
   "q9b mlp - G\u00f3i v\u0103n b\u1ea3n VERDICT": {
