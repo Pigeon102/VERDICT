@@ -7,7 +7,7 @@ MOVI1558|s6,MOVI1558|s8,P.131a,P.131a,overlap,6.2,train,y,
 MOVI1544|s6,MOVI1544|r1,P.127,P.127,overlap,4.0,train,y,
 MOVI1576|r3,MOVI1576|s1,P.130,P.130,overlap,15.3,val,y,
 MOVI1572|s5,MOVI1572|m1,P.131a,P.131a,overlap,9.0,val,y,
-MOVI1585|m3,MOVI1585|s10,P.131a,P.130,supplement,0.2,test,y,thật ra là cùng 1 biển mà
+MOVI1585|m3,MOVI1585|s10,P.131a,P.130,supplement,0.2,test,n,"cùng một biển (trùng nhãn), không phải quan hệ bổ sung"
 MOVI1544|r3,MOVI1544|r1,P.130,P.127,supplement,5.4,train,y,
 MOVI1544|r3,MOVI1544|s6,P.130,P.127,supplement,1.4,train,y,
 MOVI1543|r2,MOVI1544|r2,P.127,P.130,supplement,50.3,train,y,

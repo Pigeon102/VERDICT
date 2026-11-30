@@ -2,13 +2,13 @@
 MOVI1540|s4,P.124b,,other,P.124b,ok,
 MOVI1548|s7,P.131a,,,,skip,"đây là biển cấm dừng, cấm đậu cho xe bus và cấm dừng cho tất cả"
 MOVI1548|s8,P.131a,,duplicate,,ok,"cùng trường hợp trùng mục MOVI1548|s7 (cùng frame, cùng box)"
-MOVI1555|s3,P.106a,,not_sign,,ok,đây là biển cấm xe bus nhé P.107a
+MOVI1555|s3,P.106a,,other,P.107a,ok,biển cấm xe buýt P.107a
 MOVI1555|s4,P.106a,,,,skip,
 MOVI1555|s5,P.106a,,,,skip,"cái này biển khác mà, đâu có liên quan gì biển cấm xe"
 MOVI1556|s4,P.106a,,other,P.104,ok,
 MOVI1556|s6,P.106a,,other,P.104,ok,
 MOVI1557|s1,P.123a,,,,skip,P103b cấm ô tô rẽ phải
-MOVI1557|s2,P.123a,,,,skip,
+MOVI1557|s2,P.123a,,duplicate,,ok,"trùng mục MOVI1557|s1 (cùng cột, cách vài chục frame)"
 MOVI1566|s4,P.130,,,,skip,P107a cấm xe khách
 MOVI1568|s5,P.131a,,,,skip,khả năng cũng là cấm ô tô rẽ phải P103a
 MOVI1568|s6,P.131a,,duplicate,,ok,"trùng mục MOVI1568|s5 (cùng frame, cùng box)"
@@ -16,7 +16,7 @@ MOVI1569|s3,P.131a,,,,skip,trên 130 dưới 131a
 MOVI1572|s8,P.131a,,,,skip,
 MOVI1573|s12,P.131a,,,,skip,130
 MOVI1576|s7,P.123a,,,,skip,P112 cấm người đi bộ
-MOVI1576|s8,P.131a,,,,skip,
+MOVI1576|s8,P.131a,,duplicate,,ok,"trùng mục MOVI1576|s7 (cùng cột, cách vài chục frame)"
 MOVI1578|s3,P.124a,,,,unsure,
 MOVI1580|s3,P.130,,,,skip,trên 130 dưới 131a
 MOVI1580|s4,P.130,,duplicate,,ok,"trùng mục MOVI1580|s3 (cùng frame, cùng box)"
