@@ -1,0 +1,11 @@
+﻿task,kind,decision,pass_frame,side,applies,status,note
+L5 MOVI1582,missing,real,504,left,no,ok,đúng biển P102 nhưng k áp dụng cho đường mình
+L9 MOVI1584,missing,unsure,,,,unsure,? frame bậy
+L14 MOVI1586,missing,real,1542,right,yes,ok,
+L21 MOVI1587,missing,real,,,no,ok,"P102 đúng nhưng áp dụng cho đường vuông góc với đường mình, k phải đường mình"
+L15/16 MOVI1586,missing,real,3165,left,no,ok,
+L19 MOVI1587,missing,real,,right,yes,ok,
+L20 MOVI1587,missing,real,,right,yes,ok,mã P123a cấm rẽ trái
+MOVI1544 r1,pass,change,569,,,ok,đi ngang qua là qua những landmark gióng với chân giàn ấy
+MOVI1555 n3,pass,change,3553,,,ok,
+MOVI1595 r3,pass,change,,,yes,ok,biển P131a bên phải kia áp dụng cho làn mình nhé
