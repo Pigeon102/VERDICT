@@ -136,7 +136,7 @@ Answer set programming offers declarative rules with a unique and checkable mean
 
 \textbf{Collection.} We recorded 61 three-minute clips with a dashcam in Ho Chi Minh City at 1280$\times$720 pixels and about 25 frames per second. The clips form three continuous drives through mixed traffic dominated by motorbikes, totalling 181 minutes. We split the drives into contiguous route segments, so that no physical sign appears in two splits, and Table~\ref{tab:data} summarises the result. Thresholds, prompts and checkpoints are selected on the validation split, and every locked method is run once on the test split.
 
-\textbf{Data source and ethics.} All clips were recorded by the authors on 9 September 2026 between 11:45 and 14:45 with a dashcam mounted in a car driven on public roads; no person was recorded inside a private space and no interaction with road users took place. The clips show pedestrians, riders and licence plates incidentally. \todo{Confirm: faces and licence plates are blurred in the released frames and videos.} The labels were made by the two authors, with model proposals that a person reviewed, as described below. The sign detector is trained on a public dataset released under CC-BY-4.0~\cite{star092304}, and every VLM is used under its published licence. No data from other video sources is used in this paper.
+\textbf{Data source and ethics.} All clips were recorded by the authors on 9 September 2026 between 11:45 and 14:45 with a dashcam mounted in a car driven on public roads; no person was recorded inside a private space and no interaction with road users took place. Pedestrians, riders, vehicles and licence plates appear incidentally. The clips are not anonymised, because vehicles and their position at the kerb are part of what the task observes; at 1280$\times$720 with motion blur, faces and plate numbers are not legible in the frames we inspected, and we remove any clip on request. The labels were made by the two authors, with model proposals that a person reviewed, as described below. The sign detector is trained on a public dataset released under CC-BY-4.0~\cite{star092304}, and every VLM is used under its published licence. No data from other video sources is used in this paper.
 
 \textbf{Annotation.} Labels were produced in four rounds. A detector first proposed sign tracks, and annotators then removed false and duplicate signs, re-examined blurry signs at full resolution and inventoried every sign code along the drives. For each in-scope regulation we annotate the frame in which the sign is read, the frame in which the vehicle passes it, its applicability to the ego road, the end frame with its reason and any supplementary plates. In the final round, a model proposed values for low-confidence items and a reviewer checked them against the frames, adding signs the earlier rounds had missed, correcting pass frames and zone ends, and removing duplicate labels. Gold relations are derived from the gold facts by the verified relation rules, and a sample of them was checked by hand. A second, blind pass on 30 regulations agrees on applicability for 19 of 20 zone signs but on only 8 of 15 zone ends within three seconds (Appendix~\ref{app:iaa}).
 
@@ -187,7 +187,7 @@ Relations, overlap / supplement & 16 / 11 & 14 / 1 & 19 / 1 & 49 / 13 \\
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig_main.pdf}
-\caption{Overview of \sys{}. Five perception modules (Fig.~\ref{fig:perception}) produce identified evidence. In the latent hub, a small MLP expert per module encodes that evidence and a shared projection turns it into soft tokens, which replace placeholder tokens in the prompt of the VLM next to the crops and frames. The ontology supplies the rules in the prompt and the facts of the ASP program. The VLM fills a sign form and a junction form; ASP derives every zone, its end and its relations. Codes and pass frames go straight to ASP, so the VLM cannot change them. The text channel is an ablation (Section~\ref{sec:method}).}
+\caption{Overview of \sys{}. Five perception modules (Fig.~\ref{fig:perception}) produce identified evidence. In the latent hub, a small MLP expert per module encodes that evidence and a shared projection turns it into soft tokens, which replace placeholder tokens in the prompt of the VLM next to the crops and frames. The ontology supplies the rules in the prompt and the facts of the ASP program. The VLM fills a sign form and a junction form; ASP derives every zone, its end and its relations. Codes and pass frames go straight to ASP, so the VLM cannot change them. The same evidence can instead reach the VLM as a text packet; Section~\ref{sec:method} compares the two channels.}
 \label{fig:pipeline}
 \end{figure*}
 
@@ -316,7 +316,7 @@ Table~\ref{tab:end} keeps perception and the VLM answers fixed and changes only 
 \subsection{RQ4: Text or latent tokens for perception?}
 
 \begin{table}[t]
-\caption{Perception channel on the test split, after LoRA training of Qwen3.5-4B and Gemma-4-E4B; mean and standard deviation over three seeds. The change in Zone IoU is measured against the text channel with the \sys{} packet and against the information-matched text channel.}
+\caption{Perception channel on the test split, after LoRA training of Qwen3.5-4B, Qwen3.5-9B and Gemma-4-E4B; mean and standard deviation over three seeds. The change in Zone IoU is measured against the text channel with the \sys{} packet and against the information-matched text channel.}
 \label{tab:latent}
 \centering
 \begin{adjustbox}{max width=\linewidth}
@@ -332,6 +332,11 @@ Text, information-matched & 0.560 $\pm$ 0.010 & 0.806 & -- & -- \\
 \rowcolor{zoneblue!8} \textbf{Latent, MLP projector} & \textbf{0.580} $\pm$ 0.029 & 0.791 & +0.035\sig & +0.020 \\
 Latent, encoder with queries & 0.532 $\pm$ 0.016 & 0.802 & $-$0.013 & $-$0.028 \\
 Latent, middle-layer injection & 0.550 $\pm$ 0.048 & \textbf{0.816} & +0.005 & $-$0.010 \\
+\midrule
+\multicolumn{5}{l}{\textit{Qwen3.5-9B}} \\
+Text, \sys{} packet & \pend & \pend & -- & -- \\
+Text, information-matched & \pend & \pend & -- & -- \\
+Latent, MLP projector & \pend & \pend & \pend & \pend \\
 \midrule
 \multicolumn{5}{l}{\textit{Gemma-4-E4B}} \\
 Text, \sys{} packet & \textbf{0.503} $\pm$ 0.023 & \textbf{0.787} & -- & -- \\
