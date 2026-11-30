@@ -31,7 +31,7 @@ TARGETS = {
     "roadbuddy_train": ("OpenHay/zalo-ai-2025-training-data-v2", "roadbuddy_train", "CC-BY-NC-4.0"),
     "roadbuddy_test": ("OpenHay/zalo-ai-2025-public-test-data-v2", "roadbuddy_test", "CC-BY-NC-4.0"),
 }
-E1_NAMES = ROOT / "traffic-sign-dath-backup" / "configs" / "vn_bbox_data.yaml"
+E1_NAMES = ROOT / "configs" / "detector" / "vn_bbox_data.yaml"
 
 
 def extract_zips(folder: Path) -> None:

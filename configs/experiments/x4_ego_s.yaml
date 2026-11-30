@@ -1,7 +1,0 @@
-# X4 - longitudinal coordinate s from RGB only (no GPS)
-experiment: x4_ego_s
-methods:
-  vo_depth: {vo: dpvo, depth: depth_anything_3}
-  ground_plane: {camera_height_m: 1.3}
-eval:
-  map_segments: data/04_geometry/map_segments.json   # distances measured on a map by A

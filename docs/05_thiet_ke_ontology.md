@@ -1,6 +1,6 @@
 # Thiết kế ontology QCVN 41:2024
 
-Ontology là **"hợp đồng" chung** giữa mọi thành phần của VERDICT: nó định nghĩa hệ thống được phép nói gì về một biển báo, biển đó có nghĩa pháp lý gì, hiệu lực bắt đầu và kết thúc ở đâu, và khi các quy định chồng lên nhau thì cái nào thắng. Người A phụ trách; lịch từng bước nằm trong [kế hoạch M1](VERDICT_ke_hoach_M1.md) (mục A2).
+Ontology là **"hợp đồng" chung** giữa mọi thành phần của VERDICT: nó định nghĩa hệ thống được phép nói gì về một biển báo, biển đó có nghĩa pháp lý gì, hiệu lực bắt đầu và kết thúc ở đâu, và khi các quy định chồng lên nhau thì cái nào thắng. Người A phụ trách; lịch từng bước nằm trong kế hoạch M1 (mục A2).
 
 ## 1. Vì sao cần ontology trước mọi thứ khác
 

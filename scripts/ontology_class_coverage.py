@@ -20,7 +20,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from verdict.ontology.loader import load_ontology  # noqa: E402
 from verdict.utils.config import load_yaml, project_paths  # noqa: E402
 
-E1_NAMES = ROOT / "traffic-sign-dath-backup" / "configs" / "vn_bbox_data.yaml"
+E1_NAMES = ROOT / "configs" / "detector" / "vn_bbox_data.yaml"
 
 
 def main() -> None:

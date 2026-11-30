@@ -1,7 +1,0 @@
-# X2 - OCR of supplementary signs: bbox -> best crop -> line split -> VietOCR -> grammar
-experiment: x2_ocr
-engine: vietocr
-vietocr_config: vgg_transformer
-vote_over_top_k: 3
-eval_set: data/06_gold_zone/d3_ocr/          # ~300 crops with transcriptions
-finetune_if_cer_above: 0.10

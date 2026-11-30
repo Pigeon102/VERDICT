@@ -1,6 +1,6 @@
 # Dữ liệu
 
-Danh mục mọi nguồn dữ liệu VERDICT dùng hoặc định dùng, cách tổ chức dữ liệu, và hướng dẫn quay video own dashcam. Kế hoạch gán nhãn theo tuần nằm trong [VERDICT_ke_hoach_M1.md](VERDICT_ke_hoach_M1.md) (mục A1).
+Danh mục mọi nguồn dữ liệu VERDICT dùng hoặc định dùng, cách tổ chức dữ liệu, và hướng dẫn quay video own dashcam. Kế hoạch gán nhãn theo tuần nằm trong kế hoạch M1 (lịch sử, đã xoá khỏi repo) (mục A1).
 
 Không có dữ liệu nào nằm trong repo git. Dữ liệu tải về trên server GPU; bản gốc cần lưu ở nơi bền (Google Drive hoặc HF dataset private), vì server cũ hết hạn đã làm mất toàn bộ dữ liệu trên đó.
 
@@ -71,5 +71,5 @@ Tải từ Kaggle cần file `kaggle.json`. File này **không được commit**
 | HF 82 lớp, BDD100K, RoadBuddy | Đã từng tải trên server cũ, đã mất theo server; cần tải lại |
 | RoadBuddy lọc theo scope ontology | **377/731 clip** có biển trong 9 mã đã thống nhất (Nhóm A+B); đã dựng vào `data/01_videos/` (285 train, 92 test) — xem [02_nhat_ky_thi_nghiem.md](02_nhat_ky_thi_nghiem.md#tổng-hợp-dataset-để-bắt-đầu-gán-nhãn-25102026). Sẵn sàng mở trong annotator, chưa có nhãn |
 | CULane | Chưa tải xong lần nào |
-| Contact sheet RoadBuddy | 150 ảnh, trong `traffic-sign-dath-backup/temporal/annotation_contactsheets/` |
+| Contact sheet RoadBuddy | 150 ảnh, không còn trong repo (bản sao lưu cũ đã xoá) |
 | Own dashcam, D2, D3, D6, D8, D9 | Chưa có |

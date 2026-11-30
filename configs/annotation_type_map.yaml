@@ -1,5 +1,5 @@
 # Verdict Zone Annotator `regulation.type` -> QCVN 41:2024 code (ontology/entries/<code>.yaml).
-# Used by scripts/import_annotations.py. Owner: Person A.
+# Annotation type -> QCVN code map (from the earlier annotation tool). Owner: Person A.
 #
 # Only codes that exist in the ontology are filled in; null = not mapped yet, the importer
 # reports the record as `unmapped_type`. If the annotator typed a QCVN code in the

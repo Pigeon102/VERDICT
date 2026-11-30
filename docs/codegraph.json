@@ -28,9 +28,6 @@
     "aurc"
    ],
    "imported_by": [
-    "experiments.x2_ocr",
-    "experiments.x3_mllm",
-    "experiments.x5_events",
     "verdict.eval.zone_match"
    ]
   },
@@ -90,7 +87,6 @@
     "per_gold_rows"
    ],
    "imported_by": [
-    "experiments.x6_zone",
     "verdict.eval.verdict_metrics"
    ]
   },
@@ -135,7 +131,6 @@
     "from_scores"
    ],
    "imported_by": [
-    "experiments.x5_events",
     "verdict.pipeline.execute"
    ]
   },
@@ -152,7 +147,6 @@
     "s_at"
    ],
    "imported_by": [
-    "experiments.x4_ego_s",
     "verdict.events.collect",
     "verdict.events.intersection",
     "verdict.geometry.sign_position",
@@ -211,7 +205,6 @@
     "chat"
    ],
    "imported_by": [
-    "experiments.x3_mllm",
     "verdict.pipeline.execute"
    ]
   },
@@ -243,7 +236,6 @@
     "parse_ir"
    ],
    "imported_by": [
-    "experiments.x3_mllm",
     "verdict.pipeline.execute"
    ]
   },
@@ -260,7 +252,6 @@
     "messages"
    ],
    "imported_by": [
-    "experiments.x3_mllm",
     "verdict.pipeline.execute"
    ]
   },
@@ -293,7 +284,6 @@
     "load_ontology"
    ],
    "imported_by": [
-    "experiments.x3_mllm",
     "verdict.ontology.compiler",
     "verdict.ontology.query",
     "verdict.packet.builder",
@@ -317,6 +307,24 @@
     "verdict.packet.builder"
    ]
   },
+  "verdict.ontology.reference": {
+   "path": "src/verdict/ontology/reference.py",
+   "kind": "module",
+   "summary": "Independent Python reference of the zone / relation semantics (PLAN §9, O3b differential test).",
+   "imports": [],
+   "defines": [
+    "Onto",
+    "evaluate",
+    "to_facts",
+    "normalise",
+    "random_scenario",
+    "diff",
+    "path_scenarios",
+    "relation_rule",
+    "pair_scenarios"
+   ],
+   "imported_by": []
+  },
   "verdict.packet.builder": {
    "path": "src/verdict/packet/builder.py",
    "kind": "module",
@@ -330,7 +338,6 @@
     "build"
    ],
    "imported_by": [
-    "experiments.x3_mllm",
     "verdict.pipeline.execute"
    ]
   },
@@ -421,7 +428,6 @@
     "read_supplement"
    ],
    "imported_by": [
-    "experiments.x2_ocr",
     "verdict.pipeline.execute"
    ]
   },
@@ -452,7 +458,6 @@
     "parse"
    ],
    "imported_by": [
-    "experiments.x2_ocr",
     "verdict.perception.ocr"
    ]
   },
@@ -669,7 +674,6 @@
     "RegulatoryIR"
    ],
    "imported_by": [
-    "experiments.x3_mllm",
     "verdict.mllm.confidence",
     "verdict.mllm.parse",
     "verdict.pipeline.execute",
@@ -687,7 +691,6 @@
     "EvidencePacket"
    ],
    "imported_by": [
-    "experiments.x3_mllm",
     "verdict.mllm.prompts",
     "verdict.packet.builder",
     "verdict.pipeline.execute",
@@ -793,12 +796,6 @@
     "pipeline_config"
    ],
    "imported_by": [
-    "experiments.x1_detector",
-    "experiments.x2_ocr",
-    "experiments.x3_mllm",
-    "experiments.x4_ego_s",
-    "experiments.x5_events",
-    "experiments.x6_zone",
     "verdict.eval.detection",
     "verdict.pipeline.execute",
     "verdict.pipeline.run",
@@ -820,9 +817,6 @@
     "read_ego_csv"
    ],
    "imported_by": [
-    "experiments.x2_ocr",
-    "experiments.x3_mllm",
-    "experiments.x6_zone",
     "verdict.pipeline.execute"
    ]
   },
@@ -837,14 +831,7 @@
     "git_commit",
     "start_run"
    ],
-   "imported_by": [
-    "experiments.x1_detector",
-    "experiments.x2_ocr",
-    "experiments.x3_mllm",
-    "experiments.x4_ego_s",
-    "experiments.x5_events",
-    "experiments.x6_zone"
-   ]
+   "imported_by": []
   },
   "verdict.validator.validate": {
    "path": "src/verdict/validator/validate.py",
@@ -861,108 +848,8 @@
     "validate"
    ],
    "imported_by": [
-    "experiments.x3_mllm",
     "verdict.pipeline.execute"
    ]
-  },
-  "experiments.x1_detector": {
-   "path": "experiments/x1_detector/run.py",
-   "kind": "experiment",
-   "summary": "X1: fine-tune the E1 YOLO26-M detector (needs the `train` extra and a GPU).",
-   "imports": [
-    "verdict.utils.config",
-    "verdict.utils.rundir"
-   ],
-   "defines": [
-    "main"
-   ],
-   "imported_by": []
-  },
-  "experiments.x2_ocr": {
-   "path": "experiments/x2_ocr/run.py",
-   "kind": "experiment",
-   "summary": "X2: VietOCR + grammar on the D3 crops -> CER and value accuracy.",
-   "imports": [
-    "verdict.eval.metrics",
-    "verdict.perception.ocr",
-    "verdict.perception.ocr_grammar",
-    "verdict.utils.config",
-    "verdict.utils.jsonl",
-    "verdict.utils.rundir"
-   ],
-   "defines": [
-    "main"
-   ],
-   "imported_by": []
-  },
-  "experiments.x3_mllm": {
-   "path": "experiments/x3_mllm/run.py",
-   "kind": "experiment",
-   "summary": "X3: run one packet variant on D8 episodes through the MLLM, validator and ASP.",
-   "imports": [
-    "verdict.eval.metrics",
-    "verdict.mllm.client",
-    "verdict.mllm.parse",
-    "verdict.mllm.prompts",
-    "verdict.ontology.loader",
-    "verdict.packet.builder",
-    "verdict.schemas.ir",
-    "verdict.schemas.packet",
-    "verdict.utils.config",
-    "verdict.utils.jsonl",
-    "verdict.utils.rundir",
-    "verdict.validator.validate"
-   ],
-   "defines": [
-    "load_graph",
-    "main"
-   ],
-   "imported_by": []
-  },
-  "experiments.x4_ego_s": {
-   "path": "experiments/x4_ego_s/run.py",
-   "kind": "experiment",
-   "summary": "X4: estimate s(t) on map-measured segments and score ordering + relative error.",
-   "imports": [
-    "verdict.geometry.ego_s",
-    "verdict.utils.config",
-    "verdict.utils.rundir"
-   ],
-   "defines": [
-    "main"
-   ],
-   "imported_by": []
-  },
-  "experiments.x5_events": {
-   "path": "experiments/x5_events/run.py",
-   "kind": "experiment",
-   "summary": "X5: turn per-frame intersection scores into events and score recall against D6.",
-   "imports": [
-    "verdict.eval.metrics",
-    "verdict.events.intersection",
-    "verdict.utils.config",
-    "verdict.utils.rundir"
-   ],
-   "defines": [
-    "main"
-   ],
-   "imported_by": []
-  },
-  "experiments.x6_zone": {
-   "path": "experiments/x6_zone/run.py",
-   "kind": "experiment",
-   "summary": "X6: score predicted zones against the frozen gold set D9 (or any gold file).",
-   "imports": [
-    "verdict.eval.zone_match",
-    "verdict.utils.config",
-    "verdict.utils.jsonl",
-    "verdict.utils.rundir"
-   ],
-   "defines": [
-    "load_predictions",
-    "main"
-   ],
-   "imported_by": []
   }
  },
  "import_edges": [
@@ -1233,130 +1120,6 @@
   [
    "verdict.validator.validate",
    "verdict.schemas.packet"
-  ],
-  [
-   "experiments.x1_detector",
-   "verdict.utils.config"
-  ],
-  [
-   "experiments.x1_detector",
-   "verdict.utils.rundir"
-  ],
-  [
-   "experiments.x2_ocr",
-   "verdict.eval.metrics"
-  ],
-  [
-   "experiments.x2_ocr",
-   "verdict.perception.ocr"
-  ],
-  [
-   "experiments.x2_ocr",
-   "verdict.perception.ocr_grammar"
-  ],
-  [
-   "experiments.x2_ocr",
-   "verdict.utils.config"
-  ],
-  [
-   "experiments.x2_ocr",
-   "verdict.utils.jsonl"
-  ],
-  [
-   "experiments.x2_ocr",
-   "verdict.utils.rundir"
-  ],
-  [
-   "experiments.x3_mllm",
-   "verdict.eval.metrics"
-  ],
-  [
-   "experiments.x3_mllm",
-   "verdict.mllm.client"
-  ],
-  [
-   "experiments.x3_mllm",
-   "verdict.mllm.parse"
-  ],
-  [
-   "experiments.x3_mllm",
-   "verdict.mllm.prompts"
-  ],
-  [
-   "experiments.x3_mllm",
-   "verdict.ontology.loader"
-  ],
-  [
-   "experiments.x3_mllm",
-   "verdict.packet.builder"
-  ],
-  [
-   "experiments.x3_mllm",
-   "verdict.schemas.ir"
-  ],
-  [
-   "experiments.x3_mllm",
-   "verdict.schemas.packet"
-  ],
-  [
-   "experiments.x3_mllm",
-   "verdict.utils.config"
-  ],
-  [
-   "experiments.x3_mllm",
-   "verdict.utils.jsonl"
-  ],
-  [
-   "experiments.x3_mllm",
-   "verdict.utils.rundir"
-  ],
-  [
-   "experiments.x3_mllm",
-   "verdict.validator.validate"
-  ],
-  [
-   "experiments.x4_ego_s",
-   "verdict.geometry.ego_s"
-  ],
-  [
-   "experiments.x4_ego_s",
-   "verdict.utils.config"
-  ],
-  [
-   "experiments.x4_ego_s",
-   "verdict.utils.rundir"
-  ],
-  [
-   "experiments.x5_events",
-   "verdict.eval.metrics"
-  ],
-  [
-   "experiments.x5_events",
-   "verdict.events.intersection"
-  ],
-  [
-   "experiments.x5_events",
-   "verdict.utils.config"
-  ],
-  [
-   "experiments.x5_events",
-   "verdict.utils.rundir"
-  ],
-  [
-   "experiments.x6_zone",
-   "verdict.eval.zone_match"
-  ],
-  [
-   "experiments.x6_zone",
-   "verdict.utils.config"
-  ],
-  [
-   "experiments.x6_zone",
-   "verdict.utils.jsonl"
-  ],
-  [
-   "experiments.x6_zone",
-   "verdict.utils.rundir"
   ]
  ],
  "stages": [

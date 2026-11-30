@@ -7,7 +7,7 @@ Tài liệu này có hai phần bổ sung nhau:
 
 ## 1. Từ kiến trúc tới code
 
-Kiến trúc M1 đã chốt ([VERDICT_architecture_M1.md](VERDICT_architecture_M1.md)) ánh xạ 1–1 sang các subpackage:
+Kiến trúc M1 đã chốt ánh xạ 1–1 sang các subpackage:
 
 ```mermaid
 flowchart LR
@@ -91,14 +91,14 @@ Import chỉ đi xuống hoặc sang cùng tầng, không tạo vòng (`tests/te
 
 ## 4. Chỗ A và B chạm nhau
 
-Bốn giao diện trong [kế hoạch M1](VERDICT_ke_hoach_M1.md) nằm ở các file cụ thể sau:
+Bốn giao diện của kế hoạch M1 (lịch sử) nằm ở các file cụ thể sau:
 
 | Giao diện | Chiều | File | Quy tắc |
 | --- | --- | --- | --- |
 | I1 — Ontology build | A → B | `ontology/build/{class_map.csv, output_schema.json, evidence_packet.schema.json, facts.lp}` (sinh bởi `src/verdict/ontology/compiler.py`) | B không sửa tay file build; gắn tag `onto-v0.x` |
 | I2 — Dataset manifest | A → B | `data/**/manifest.json` theo `data/manifest.template.json` | B không sửa nhãn |
 | I3 — Pre-label | B → A | Output của `perception` / `events` / `packet` cho clip train/dev | Chỉ train/dev, người sửa trước khi thành nhãn |
-| I4 — Gold test | A → B | `data/07_test/d9_gold_zone/`, chỉ đọc trong `experiments/x6_zone/run.py` qua `verdict.eval` | Không tune trên D9 |
+| I4 — Gold test | A → B | `data/07_test/d9_gold_zone/`, chỉ đọc qua `verdict.eval` | Không tune trên D9 |
 
 Ngoài ra `asp/zone.lp` do A viết rule, B gọi qua `reasoning/asp_runner.py`; `validator/validate.py` do B viết code nhưng luật kiểm lấy từ ontology của A.
 
@@ -110,4 +110,4 @@ Cột `status` trong `pipeline/stages.py` (hiển thị trong đồ thị luồn
 - **ready-gpu**: chạy được nhưng cần GPU, model hoặc server; kiểm bằng chạy thật (`detect_track` đã chạy với checkpoint E1 trên 4 clip RoadBuddy; `ocr` cần VietOCR; `mllm` cần vLLM).
 - **partial**: chỉ có baseline (`ego_s` hằng tốc; `events` có biển kết thúc + `video_end`, chưa có model giao lộ).
 
-Cập nhật `status` khi một stage chạy thật được trên clip, rồi `make codegraph`. Việc có thể làm ngay với các stage này: [06_viec_lam_ngay.md](06_viec_lam_ngay.md).
+Cập nhật `status` khi một stage chạy thật được trên clip, rồi `make codegraph`.

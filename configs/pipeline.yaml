@@ -56,7 +56,7 @@ packet:
 
 mllm:
   endpoint: http://localhost:8000/v1
-  model: TBD                # picked in week 2 (see docs/VERDICT_roadmap_nguoi_B.md)
+  model: TBD                # picked in week 2
   temperature: 0.0
   confidence_samples: 5
   confidence_temperature: 0.7

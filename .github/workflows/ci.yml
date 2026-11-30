@@ -47,9 +47,6 @@ jobs:
       - name: Ontology report is up to date
         run: python scripts/ontology_report.py --check
 
-      - name: Labeling tool is up to date
-        run: python scripts/build_annotator.py --check
-
       - name: Ontology graphs are up to date
         run: python scripts/ontology_graph.py --check
 
