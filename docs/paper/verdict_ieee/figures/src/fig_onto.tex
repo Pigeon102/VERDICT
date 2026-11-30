@@ -1,49 +1,101 @@
 \documentclass[tikz,border=2pt]{standalone}
 \usepackage{mathptmx}
 \usepackage[T1]{fontenc}
-\usepackage{graphicx,xcolor}
-\usetikzlibrary{arrows.meta,calc,positioning,fit}
+\usepackage{xcolor}
+\usetikzlibrary{arrows.meta,calc,positioning,shapes.geometric}
 \hyphenpenalty=10000\exhyphenpenalty=10000
-\definecolor{bandblue}{HTML}{E4EBF7}
-\definecolor{bandgreen}{HTML}{E3F1E6}
-\definecolor{bandgrey}{HTML}{ECECEC}
-\definecolor{hl}{HTML}{D6322B}
+% same look as Fig. 3, 5 and 7: pale bands, white cards with dark outlines, thin dark arrows
+\definecolor{rgreen}{HTML}{4D4D4D}\definecolor{rmint}{HTML}{DCE6F5}\definecolor{ramber}{HTML}{B8541F}\definecolor{rambg}{HTML}{FCE9DF}
+\definecolor{rdark}{HTML}{262626}\definecolor{rgrey}{HTML}{4D4D4D}\definecolor{rlgrey}{HTML}{A6A6A6}\definecolor{rclus}{HTML}{E4EBF7}\definecolor{rred}{HTML}{D6322B}
 \tikzset{
-  cls/.style={draw=black!70,fill=white,rounded corners=4pt,line width=0.5pt,font=\scriptsize,inner sep=4pt,align=left,text width=#1,anchor=center},
-  rel/.style={font=\scriptsize\itshape,inner sep=2pt},
-  thinarr/.style={-{Latex[length=1.8mm,width=1.5mm]},black!70,line width=0.8pt},
-  plainline/.style={black!70,line width=0.8pt}}
+  n/.style={draw=rgreen,fill=white,rounded corners=4pt,line width=0.5pt,font=\scriptsize,align=center,inner sep=2.5pt},
+  mint/.style={n,fill=rmint},
+  amb/.style={n,draw=ramber,fill=rambg},
+  dark/.style={n,draw=rdark,fill=rdark,text=white},
+  gry/.style={n,draw=rlgrey,text=rgrey},
+  ell/.style={n,ellipse,fill=rmint,inner sep=1pt},
+  e/.style={-{Latex[length=1.8mm,width=1.5mm]},rgrey,line width=0.8pt},
+  ge/.style={e},
+  re/.style={e,rred},
+  lbl/.style={font=\scriptsize,text=rgrey,inner sep=1pt},
+  note/.style={font=\scriptsize,text=rgrey,align=left,anchor=north west,inner sep=0pt},
+  panel/.style={fill=rclus,rounded corners=6pt},
+  ptitle/.style={font=\scriptsize\itshape,anchor=north west}}
+\newcommand{\panel}[3]{\fill[panel] (#1,#2) rectangle ++(5.75,-4.2); \node[ptitle] at ($(#1,#2)+(0.1,-0.07)$) {#3};}
 \begin{document}
 \begin{tikzpicture}[x=1cm,y=1cm]
-% ---------- background bands: the regulation, the schema, the program
-\fill[bandgrey,rounded corners=6pt] (-0.1,0.55) rectangle (3.35,-6.15);
-\node[font=\scriptsize\itshape,anchor=north west] at (0.0,0.5) {The regulation};
-\fill[bandblue,rounded corners=6pt] (3.6,0.55) rectangle (12.75,-6.15);
-\node[font=\scriptsize\itshape,anchor=north west] at (3.7,0.5) {The ontology: one entry per sign, six kinds of knowledge};
-\fill[bandgreen,rounded corners=6pt] (13.0,0.55) rectangle (16.1,-6.15);
-\node[font=\scriptsize\itshape,anchor=north west] at (13.1,0.5) {The program};
-% ---------- the regulation
-\node[cls=2.7cm,minimum height=2.7cm] (src) at (1.6,-2.95) {\textbf{QCVN 41:2024/BGTVT}\\[2pt]Art.~26.3 entry bans have no zone\\Art.~26.8 a zone ends at the next intersection or an end sign\\Art.~26.9 repeat the sign after an intersection\\Art.~4.1 priority between signals};
-% ---------- the schema
-\node[cls=3.0cm,minimum height=1.9cm] (sign) at (6.15,-2.95) {\textbf{Sign}\\P prohibition (28), R mandatory (21), DP end of prohibition (4), S plate (7); 39 detector classes mapped to a code, e.g.\ P.131a};
-\node[cls=3.7cm] (plate) at (6.15,-0.75) {\textbf{Supplementary plate}\\S.501 length, S.502 distance ahead, S.503 direction, S.505a vehicle, S.508 time, S.509 text};
-\node[cls=3.7cm] (prio) at (6.15,-5.2) {\textbf{Priority}\\officer, light, sign, marking, device; P.127 beats P.127a and R.420 on speed};
-\node[cls=3.0cm] (norm) at (10.8,-0.8) {\textbf{Norm}\\value: forbidden, obligatory, informative\\action: stop or park, park, enter; an action can include another};
-\node[cls=3.0cm] (ext) at (10.8,-2.95) {\textbf{Kind of zone}\\segment, at junction, road entry, distance, area, marker};
-\node[cls=3.0cm] (end) at (10.8,-5.0) {\textbf{Events that end a segment}\\next junction, DP.135, designated stopping area, own end sign, same-family sign; an alley or driveway does not};
-% ---------- the program
-\node[cls=2.5cm,minimum height=4.9cm] (asp) at (14.55,-2.95) {\textbf{ASP facts}\\[2pt]zone program: chooses the end, detects open zones, abstains\\[4pt]relation program: override, overlap, supplement, applicability};
-% ---------- edges
-\draw[thinarr] (sign.west) -- node[rel,above,pos=0.5]{cites} (src.east);
-\draw[thinarr] (sign.north) -- node[rel,right,pos=0.5]{accepts} (plate.south);
-\draw[thinarr] (sign.south) -- node[rel,right,pos=0.5]{ranked by} (prio.north);
-\draw[plainline] (sign.east) -- (8.2,-2.95);
-\draw[plainline] (8.2,-0.8) -- (8.2,-2.95);
-\draw[thinarr] (8.2,-0.8) -- node[rel,above,pos=0.5]{has} (norm.west);
-\draw[thinarr] (8.2,-2.95) -- node[rel,above,pos=0.5]{creates} (ext.west);
-\draw[thinarr] (ext.south) -- node[rel,right,pos=0.5]{ends at} (end.north);
-\draw[thinarr] (norm.east) -- (norm.east -| asp.west);
-\draw[thinarr] (ext.east) -- (ext.east -| asp.west);
-\draw[thinarr] (end.east) -- (end.east -| asp.west);
+% ===================== (a) Layer 1, sign catalogue
+\panel{0}{0}{(a) Layer 1: sign catalogue}
+\begin{scope}
+\node[mint,text width=1.15cm] (a0) at (0.8,-2.35) {82 classes of the public detector};
+\node[mint,text width=1.15cm] (a1) at (2.45,-1.55) {39 mapped to a QCVN code};
+\node[gry,text width=1.15cm] (a2) at (2.45,-3.25) {43 not modelled, each with a reason};
+\node[n,text width=1.75cm] (g1) at (4.6,-0.8) {\textbf{P} prohibition, 28};
+\node[n,text width=1.75cm] (g2) at (4.6,-1.45) {\textbf{R} mandatory, 21};
+\node[dark,text width=1.75cm] (g3) at (4.6,-2.15) {\textbf{DP} end of prohibition, 4};
+\node[amb,text width=1.75cm] (g4) at (4.6,-2.95) {\textbf{S} supplementary plates, 7};
+\draw[e] (a0.north) to[out=90,in=180] (a1.west);
+\draw[e,rlgrey] (a0.south) to[out=-90,in=180] (a2.west);
+\foreach \g in {g1,g2,g3,g4}{\draw[e] (a1.east) to[out=0,in=180] (\g.west);}
+\end{scope}
+% ===================== (b) Layer 2, meaning
+\panel{6}{0}{(b) Layer 2: what each sign means}
+\begin{scope}[shift={(6,0)}]
+\node[mint,text width=4.3cm] (b0) at (2.875,-0.85) {each main sign has a norm: what it forbids or requires, and the action it is about};
+\node[n,text width=1.6cm,align=left] (b1) at (0.95,-2.55) {\textbf{forbidden}, 36\\P.130 stop or park\\P.131a park\\P.102 enter};
+\node[n,text width=1.5cm,align=left] (b2) at (2.8,-2.55) {\textbf{obligatory}, 3\\R.411 follow the lane arrow};
+\node[dark,text width=1.75cm,align=left] (b3) at (4.72,-2.55) {\textbf{informative}, 14\\DP.135 end of all prohibitions};
+\draw[e] (b0.south) to[out=-90,in=90] (b1.north);
+\draw[e] (b0.south) -- (b2.north);
+\draw[e] (b0.south) to[out=-90,in=90] (b3.north);
+\node[note,text width=5.4cm] at (0.15,-3.6) {stop or park includes park, so a P.131a inside a P.130 zone is an overlap};
+\end{scope}
+% ===================== (c) Layer 3, supplementary plates
+\panel{12}{0}{(c) Layer 3: supplementary plates}
+\begin{scope}[shift={(12,0)}]
+\node[mint,text width=1.3cm] (c0) at (0.9,-2.25) {\textbf{P.130}\\no stopping or parking};
+\foreach \c/\t/\y/\i in {S.501/zone length/-0.75/1,S.502/distance ahead/-1.27/2,S.503/direction/-1.79/3,S.505a/vehicle type/-2.31/4,S.508/time/-2.83/5,S.509/explanation/-3.35/6}{
+  \node[amb,text width=2.35cm,anchor=west] (c\i) at (2.95,\y) {\textbf{\c}\enspace\t};
+  \draw[e,ramber] (c0.east) to[out=0,in=180] (c\i.west);}
+\node[lbl] at (2.2,-0.62) {accepts};
+\node[note,text width=5.4cm] at (0.15,-3.75) {each plate sets one field; any other plate is rejected};
+\end{scope}
+% ===================== (d) Layer 4, kind of zone
+\panel{0}{-4.45}{(d) Layer 4: how far a sign applies}
+\begin{scope}[shift={(0,-4.45)}]
+\node[mint,text width=1.15cm] (d0) at (0.8,-2.3) {kind of zone (Art.~26)};
+\foreach \k/\t/\y/\i/\s in {segment/{P.127, P.130, P.131a}/-0.75/1/mint,at junction/{turn bans}/-1.32/2/n,road entry/{P.102, no zone}/-1.89/3/n,distance/{P.128 (S.501)}/-2.46/4/n,area/{R.420}/-3.03/5/n,marker/{end signs}/-3.6/6/n}{
+  \node[\s,text width=3.1cm,anchor=west,align=left] (d\i) at (2.25,\y) {\textbf{\k}\enspace\t};
+  \draw[e] (d0.east) to[out=0,in=180] (d\i.west);}
+\end{scope}
+% ===================== (e) Layer 5, events that end a zone
+\panel{6}{-4.45}{(e) Layer 5: events that end a zone}
+\begin{scope}[shift={(6,-4.45)}]
+\node[mint,text width=1.2cm] (e0) at (0.85,-2.2) {\textbf{P.131a}\\no parking\\segment};
+\node[ell,text width=1.5cm] (e1) at (3.95,-0.75) {junction};
+\node[dark,text width=2.0cm] (e2) at (3.95,-1.45) {\textbf{DP.135} end of all prohibitions};
+\node[ell,text width=1.7cm] (e3) at (3.95,-2.25) {designated stopping area};
+\node[ell,draw=rred,fill=white,dashed,text=rred,text width=1.6cm] (e4) at (3.95,-3.05) {alley or driveway};
+\draw[ge] (e0.east) to[out=0,in=180] (e1.west);
+\draw[ge] (e0.east) to[out=0,in=180] (e2.west);
+\draw[ge] (e0.east) to[out=0,in=180] (e3.west);
+\draw[re,dashed] (e0.east) to[out=0,in=180] (e4.west);
+\node[note,text width=5.4cm] at (0.15,-3.66) {solid: the first one reached ends it (26.8)};
+\node[note,text=rred,text width=5.4cm] at (0.15,-3.94) {red: does not end it (Art.~26.9)};
+\end{scope}
+% ===================== (f) Layer 6, priority
+\panel{12}{-4.45}{(f) Layer 6: priority (Art.~4.1)}
+\begin{scope}[shift={(12,-4.45)}]
+\foreach \t/\y/\i in {traffic officer/-0.9/1,traffic light/-1.55/2,road sign/-2.2/3,road marking/-2.85/4,roadside device/-3.5/5}{
+  \node[n,text width=1.75cm] (f\i) at (1.15,\y) {\t};}
+\foreach \a/\b in {f1/f2,f2/f3,f3/f4,f4/f5}{\draw[re] (\a.south) -- (\b.north);}
+\node[lbl] at (1.65,-1.22) {beats};
+\node[n,text width=0.9cm] (p0) at (2.95,-1.85) {\textbf{P.127}\\speed limit};
+\node[n,text width=1.35cm] (p1) at (4.85,-1.05) {\textbf{P.127a}\\night limit};
+\node[n,text width=1.35cm] (p2) at (4.85,-2.65) {\textbf{R.420}\\urban area};
+\draw[re] (p0.east) to[out=0,in=180] (p1.west); \node[lbl] at (3.55,-0.95) {beats};
+\draw[re,dashed] (p0.east) to[out=0,in=180] (p2.west); \node[lbl] at (3.6,-2.8) {on speed};
+\node[note,text width=3.4cm] at (2.3,-3.35) {zone relations derived in ASP: override, overlap, supplement};
+\end{scope}
 \end{tikzpicture}
 \end{document}

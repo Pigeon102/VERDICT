@@ -90,26 +90,68 @@ H = "entryX=0;entryY=0.5;exitX=1;exitY=0.5;"  # straight left-to-right
 
 
 def fig2() -> Page:
-    p = Page("Fig 2 ontology")
-    p.band(-0.1, 0.55, 3.35, -6.15, "grey", "The regulation")
-    p.band(3.6, 0.55, 12.75, -6.15, "blue", "The ontology: one entry per sign, six kinds of knowledge")
-    p.band(13.0, 0.55, 16.1, -6.15, "green", "The program")
-    src = p.card(0.11, -1.5, 3.09, -4.4, "<b>QCVN 41:2024/BGTVT</b><br>Art. 26.3 entry bans have no zone<br>Art. 26.8 a zone ends at the next intersection or an end sign<br>Art. 26.9 repeat the sign after an intersection<br>Art. 4.1 priority between signals", "left")
-    sign = p.card(4.51, -1.95, 7.79, -3.95, "<b>Sign</b><br>P prohibition (28), R mandatory (21), DP end of prohibition (4), S plate (7); 39 detector classes mapped to a code, e.g. P.131a", "left")
-    plate = p.card(4.16, -0.07, 8.14, -1.43, "<b>Supplementary plate</b><br>S.501 length, S.502 distance ahead, S.503 direction, S.505a vehicle, S.508 time, S.509 text", "left")
-    prio = p.card(4.16, -4.55, 8.14, -5.85, "<b>Priority</b><br>officer, light, sign, marking, device; P.127 beats P.127a and R.420 on speed", "left")
-    norm = p.card(9.16, 0.17, 12.44, -1.78, "<b>Norm</b><br>value: forbidden, obligatory, informative<br>action: stop or park, park, enter; an action can include another", "left")
-    ext = p.card(9.16, -2.45, 12.44, -3.45, "<b>Kind of zone</b><br>segment, at junction, road entry, distance, area, marker", "left")
-    end = p.card(9.16, -3.95, 12.44, -6.05, "<b>Events that end a segment</b><br>next junction, DP.135, designated stopping area, own end sign, same-family sign; an alley or driveway does not", "left")
-    asp = p.card(13.16, -0.5, 15.94, -5.4, "<b>ASP facts</b><br><br>zone program: chooses the end, detects open zones, abstains<br><br>relation program: override, overlap, supplement, applicability", "left")
-    p.edge(sign, src, "cites", style="exitX=0;exitY=0.5;entryX=1;entryY=0.5;")
-    p.edge(sign, plate, "accepts", style="exitX=0.5;exitY=0;entryX=0.5;entryY=1;")
-    p.edge(sign, prio, "ranked by", style="exitX=0.5;exitY=1;entryX=0.5;entryY=0;")
-    p.edge(sign, norm, "has", points=[(8.2, -2.95), (8.2, -0.8)], style="exitX=1;exitY=0.5;entryX=0;entryY=0.5;edgeStyle=orthogonalEdgeStyle;")
-    p.edge(sign, ext, "creates", style=H)
-    p.edge(ext, end, "ends at", style="exitX=0.5;exitY=1;entryX=0.5;entryY=0;")
-    for c, y in ((norm, -0.8), (ext, -2.95), (end, -5.0)):
-        p.edge(c, asp, style=f"exitX=1;exitY=0.5;entryX=0;entryY={(-0.5 - y) / 4.9:.3f};")
+    p = Page("Fig 2 ontology layers")
+    CUR = "curved=1;"
+    def panel(x, y, title):
+        p.band(x, y, x + 5.75, y - 4.2, "blue", title)
+    def box(xc, yc, w, h, txt, kind="n", align="center"):
+        st = {"n": ("#4D4D4D", "#FFFFFF", "#000000"), "mint": ("#4D4D4D", "#DCE6F5", "#000000"), "amb": ("#B8541F", "#FCE9DF", "#000000"),
+              "dark": ("#262626", "#262626", "#FFFFFF"), "gry": ("#A6A6A6", "#FFFFFF", "#4D4D4D")}[kind]
+        return p.vertex(xc - w / 2, yc + h / 2, xc + w / 2, yc - h / 2, txt,
+                        f"rounded=1;arcSize=12;whiteSpace=wrap;html=1;strokeColor={st[0]};fillColor={st[1]};fontColor={st[2]};align={align};spacing=3;{FONT}")
+    def ell(xc, yc, w, h, txt, red=False):
+        col = "strokeColor=#D6322B;fontColor=#D6322B;dashed=1;fillColor=#FFFFFF;" if red else "strokeColor=#4D4D4D;fillColor=#DCE6F5;"
+        return p.vertex(xc - w / 2, yc + h / 2, xc + w / 2, yc - h / 2, txt, f"ellipse;whiteSpace=wrap;html=1;{col}{FONT}")
+    def link(a, b, style="", label="", red=False, dashed=False):
+        p.edge(a, b, label, style=CUR + style, red=red, dashed=dashed)
+    R = "exitX=1;exitY=0.5;entryX=0;entryY=0.5;"
+    # (a) catalogue
+    panel(0, 0, "(a) Layer 1: sign catalogue")
+    a0 = box(0.8, -2.35, 1.35, 1.2, "82 classes of the public detector", "mint")
+    a1 = box(2.45, -1.55, 1.35, 0.85, "39 mapped to a QCVN code", "mint")
+    a2 = box(2.45, -3.25, 1.35, 0.95, "43 not modelled, each with a reason", "gry")
+    link(a0, a1, "exitX=0.5;exitY=0;entryX=0;entryY=0.5;"); link(a0, a2, "exitX=0.5;exitY=1;entryX=0;entryY=0.5;")
+    for y, t, k in ((-0.8, "<b>P</b> prohibition, 28", "n"), (-1.45, "<b>R</b> mandatory, 21", "n"), (-2.15, "<b>DP</b> end of prohibition, 4", "dark"), (-2.95, "<b>S</b> supplementary plates, 7", "amb")):
+        link(a1, box(4.6, y, 1.95, 0.55, t, k), R)
+    # (b) meaning
+    panel(6, 0, "(b) Layer 2: what each sign means")
+    b0 = box(8.875, -0.85, 4.5, 0.75, "each main sign has a norm: what it forbids or requires, and the action it is about", "mint")
+    for x, w, t, k in ((6.95, 1.8, "<b>forbidden</b>, 36<br>P.130 stop or park<br>P.131a park<br>P.102 enter", "n"),
+                       (8.8, 1.7, "<b>obligatory</b>, 3<br>R.411 follow the lane arrow", "n"),
+                       (10.72, 1.95, "<b>informative</b>, 14<br>DP.135 end of all prohibitions", "dark")):
+        link(b0, box(x, -2.55, w, 1.15, t, k, "left"), "exitX=0.5;exitY=1;entryX=0.5;entryY=0;")
+    p.text(6.15, -3.55, 11.6, -4.1, "stop or park includes park, so a P.131a inside a P.130 zone is an overlap", "left", color="#4D4D4D")
+    # (c) plates
+    panel(12, 0, "(c) Layer 3: supplementary plates")
+    c0 = box(12.9, -2.25, 1.5, 0.95, "<b>P.130</b><br>no stopping or parking", "mint")
+    for k, (c, t) in enumerate((("S.501", "zone length"), ("S.502", "distance ahead"), ("S.503", "direction"), ("S.505a", "vehicle type"), ("S.508", "time"), ("S.509", "explanation"))):
+        link(c0, box(16.25, -0.75 - 0.52 * k, 2.55, 0.42, f"<b>{c}</b>  {t}", "amb"), R, label="accepts" if k == 0 else "")
+    p.text(12.15, -3.7, 17.6, -4.1, "each plate sets one field; any other plate is rejected", "left", color="#4D4D4D")
+    # (d) kind of zone
+    panel(0, -4.45, "(d) Layer 4: how far a sign applies")
+    d0 = box(0.8, -6.75, 1.35, 0.95, "kind of zone (Art. 26)", "mint")
+    for k, (t, d) in enumerate((("segment", "P.127, P.130, P.131a"), ("at junction", "turn bans"), ("road entry", "P.102, no zone"), ("distance", "P.128 (S.501)"), ("area", "R.420"), ("marker", "end signs"))):
+        link(d0, box(3.9, -5.2 - 0.57 * k, 3.3, 0.42, f"<b>{t}</b>  {d}", "mint" if k == 0 else "n", "left"), R)
+    # (e) events
+    panel(6, -4.45, "(e) Layer 5: events that end a zone")
+    e0 = box(6.85, -6.65, 1.4, 0.95, "<b>P.131a</b><br>no parking<br>segment", "mint")
+    link(e0, ell(9.95, -5.2, 1.7, 0.4, "junction"), R)
+    link(e0, box(9.95, -5.9, 2.2, 0.55, "<b>DP.135</b> end of all prohibitions", "dark"), R)
+    link(e0, ell(9.95, -6.7, 1.9, 0.6, "designated stopping area"), R)
+    link(e0, ell(9.95, -7.5, 1.8, 0.6, "alley or driveway", red=True), R, red=True, dashed=True)
+    p.text(6.15, -8.05, 11.6, -8.6, "solid: the first one reached ends it (26.8)<br><font color=\"#D6322B\">red: does not end it (Art. 26.9)</font>", "left", color="#4D4D4D")
+    # (f) priority
+    panel(12, -4.45, "(f) Layer 6: priority (Art. 4.1)")
+    prev = None
+    for k, t in enumerate(("traffic officer", "traffic light", "road sign", "road marking", "roadside device")):
+        cur = box(13.15, -5.35 - 0.65 * k, 1.95, 0.42, t)
+        if prev:
+            p.edge(prev, cur, "beats" if k == 1 else "", style="exitX=0.5;exitY=1;entryX=0.5;entryY=0;", red=True)
+        prev = cur
+    p0 = box(14.95, -6.3, 1.1, 0.75, "<b>P.127</b><br>speed limit")
+    link(p0, box(16.85, -5.5, 1.55, 0.6, "<b>P.127a</b><br>night limit"), R, label="beats", red=True)
+    link(p0, box(16.85, -7.1, 1.55, 0.6, "<b>R.420</b><br>urban area"), R, label="on speed", red=True, dashed=True)
+    p.text(14.3, -7.75, 17.7, -8.6, "zone relations derived in ASP: override, overlap, supplement", "left", color="#4D4D4D")
     return p
 
 
