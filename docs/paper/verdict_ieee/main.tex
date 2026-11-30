@@ -9,12 +9,12 @@
 \usepackage{amsmath,amssymb,amsfonts}
 \usepackage{graphicx}
 \usepackage{textcomp}
-\usepackage{xcolor}
+\usepackage[table]{xcolor}
 \usepackage{booktabs}
 \usepackage{multirow}
 \usepackage{adjustbox}
 \usepackage{tikz}
-\usetikzlibrary{positioning,arrows.meta,calc,fit,backgrounds}
+\usetikzlibrary{positioning,arrows.meta,calc,fit,backgrounds,shapes.geometric}
 \usepackage[hidelinks]{hyperref}
 
 \newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
@@ -47,7 +47,7 @@ Ho Chi Minh City, Viet Nam \\
 \thispagestyle{plain}\pagestyle{plain}
 
 \section*{Abstract}
-\noindent A traffic sign regulates a stretch of road rather than the frame in which a camera sees it. Its effect begins where the vehicle passes the sign, persists after the sign has left the view, and ends at places fixed by law, while other signs along the way may overlap or supplement it. In this paper, we study regulatory zone scope: given dashcam video, decide for every regulation where it starts, where and why it ends, whether it concerns the road being driven, and how it relates to the other regulations in force. To support this task, we collect \data{}, three hours of continuous dashcam video recorded in Ho Chi Minh City and annotated with regulation zones and the relations between them, and we encode the Vietnamese sign regulation QCVN 41:2024 as an ontology that compiles into a verified answer set program. We further propose \sys{}, a baseline in which small perception models gather identified evidence, a small vision-language model answers only the visual questions that perception cannot settle, and the answer set program derives every zone and abstains when its premises are missing. Our experiments show that seven vision-language models used on their own rarely localise a zone, whereas \sys{} built on a 4B model recovers most zones and lifts six of the seven model families by a wide margin. We also find that zone ends must be reasoned deterministically, and that a learned latent channel for perception offers no advantage over text at this data scale, for reasons we analyse.
+\noindent A traffic sign regulates a stretch of road rather than the frame in which a camera sees it. Its effect begins where the vehicle passes the sign, persists after the sign has left the view, and ends at places fixed by law, while other signs along the way may overlap or supplement it. In this paper, we study regulatory zone scope: given dashcam video, decide for every regulation where it starts, where and why it ends, whether it concerns the road being driven, and how it relates to the other regulations in force. To support this task, we collect \data{}, three hours of continuous dashcam video recorded in Ho Chi Minh City and annotated with regulation zones and the relations between them, and we encode the Vietnamese sign regulation QCVN 41:2024 as an ontology that compiles into a verified answer set program. We further propose \sys{}, a baseline in which small perception models gather identified evidence, a small vision-language model answers only the visual questions that perception cannot settle, and the answer set program derives every zone and abstains when its premises are missing. Our experiments show that seven vision-language models used on their own rarely localise a zone, whereas \sys{} built on a 4B model recovers most zones and lifts six of the seven model families by a wide margin. We also find that zone ends must be reasoned deterministically, and that a latent perception channel with MLP projectors improves over the text packet, although most of its gain comes from the extra information it receives, for reasons we analyse.
 
 
 \noindent\textbf{Keywords:} traffic sign regulation, vision-language models, answer set programming, dashcam video, benchmark.
@@ -144,16 +144,87 @@ Relations, overlap / supplement & 18 / 10 & 11 / 1 & 17 / 1 & 46 / 12 \\
 \begin{figure*}[t]
 \centering
 \begin{tikzpicture}[x=1cm,y=1cm,
-  ostep/.style={draw=inkc!70,rounded corners=2pt,fill=paper,font=\scriptsize,align=center,text width=2.75cm,minimum height=1.05cm,inner sep=2pt}]
-  \node[ostep] (s1) at (0,0) {\textbf{Legal text}\\QCVN 41:2024, Art.~26, App.~B and D};
-  \node[ostep,right=0.45cm of s1] (s2) {\textbf{One entry per sign}\\60 YAML entries, each with its source quote};
-  \node[ostep,right=0.45cm of s2] (s3) {\textbf{Six layers}\\catalogue, meaning, plates, extent, events, priority};
-  \node[ostep,right=0.45cm of s3] (s4) {\textbf{Compiled facts}\\\texttt{extent\_kind}, \texttt{ends\_at}, \texttt{terminates}, \dots};
-  \node[ostep,right=0.45cm of s4] (s5) {\textbf{Verification}\\path scenarios, random, mutation, legal review};
-  \foreach \a/\b in {s1/s2,s2/s3,s3/s4,s4/s5}{\draw[arr] (\a) -- (\b);}
-  \node[inner sep=0,anchor=north] at ($(s3.south)+(0,-0.25)$) {\includegraphics[width=\textwidth]{figures/onto_overview.pdf}};
+  ph/.style={draw=inkc!70,rounded corners=3pt,fill=white,minimum width=5.85cm,minimum height=4.05cm,anchor=north west},
+  phhead/.style={fill=endgreen!85!black,text=white,font=\scriptsize\bfseries,rounded corners=2pt,anchor=north west,
+                 minimum width=5.85cm,minimum height=0.42cm,inner sep=2pt,text width=5.65cm},
+  sg/.style={draw=endgreen!80!black,fill=endgreen!10,rounded corners=2pt,font=\tiny,align=center,inner sep=2pt},
+  sd/.style={draw=black,fill=black!85,text=white,rounded corners=2pt,font=\tiny,align=center,inner sep=2pt},
+  sp/.style={draw=xorange!80!black,fill=xorange!10,rounded corners=2pt,font=\tiny,align=center,inner sep=2pt},
+  sgr/.style={draw=inkc!50,fill=inkc!6,text=inkc,rounded corners=2pt,font=\tiny,align=center,inner sep=2pt},
+  ev/.style={draw=endgreen!80!black,fill=endgreen!10,ellipse,font=\tiny,align=center,inner sep=1pt},
+  a/.style={-{Latex[length=1.3mm]},inkc},
+  ag/.style={-{Latex[length=1.3mm]},endgreen!70!black},
+  ar/.style={-{Latex[length=1.3mm]},red!70!black,dashed},
+  lab/.style={font=\tiny,text=inkc,inner sep=1pt}]
+  % ================= (a) catalogue
+  \begin{scope}[shift={(0,0)}]
+  \node[ph] {}; \node[phhead] at (0,0) {(a) Layer 1, sign catalogue};
+  \node[sg,text width=1.25cm] (a0) at (0.85,-2.2) {82 classes of the public detector};
+  \node[sg,text width=1.2cm] (a1) at (2.55,-1.45) {39 mapped to a QCVN code};
+  \node[sgr,text width=1.2cm] (a2) at (2.55,-3.05) {43 not modelled, each with a reason};
+  \node[sg,text width=1.6cm] (a3) at (4.8,-0.9) {\textbf{P} prohibition, 28};
+  \node[sg,text width=1.6cm] (a4) at (4.8,-1.6) {\textbf{R} mandatory, 21};
+  \node[sd,text width=1.6cm] (a5) at (4.8,-2.3) {\textbf{DP} end of prohibition, 4};
+  \node[sp,text width=1.6cm] (a6) at (4.8,-3.1) {\textbf{S} supplementary plates, 7};
+  \draw[a] (a0) -- (a1); \draw[a] (a0) -- (a2);
+  \foreach \t in {a3,a4,a5} {\draw[a] (a1.east) -- (\t.west);}
+  \draw[a] (a1.south east) -- (a6.west);
+  \end{scope}
+  % ================= (b) meaning
+  \begin{scope}[shift={(6.1,0)}]
+  \node[ph] {}; \node[phhead] at (0,0) {(b) Layer 2, what each sign means};
+  \node[sgr,text width=3.2cm] (b0) at (2.92,-0.85) {norm = deontic value + action};
+  \node[sg,text width=1.55cm] (b1) at (0.95,-2.35) {\textbf{forbidden}, 36\\P.130: stop\_or\_park\\P.131a: park\\P.102: enter};
+  \node[sg,text width=1.4cm] (b2) at (2.92,-2.35) {\textbf{obligatory}, 3\\R.411: follow lane direction};
+  \node[sd,text width=1.5cm] (b3) at (4.85,-2.35) {\textbf{informative}, 14\\DP.135: end of all prohibitions};
+  \draw[a] (b0) -- (b1); \draw[a] (b0) -- (b2); \draw[a] (b0) -- (b3);
+  \node[lab,text width=5.3cm,align=center] at (2.92,-3.6) {\texttt{action\_includes(stop\_or\_park, park)}: a later P.131a inside a P.130 zone is an overlap};
+  \end{scope}
+  % ================= (c) plates
+  \begin{scope}[shift={(12.2,0)}]
+  \node[ph] {}; \node[phhead] at (0,0) {(c) Layer 3, supplementary plates};
+  \node[sg,text width=1.2cm] (c0) at (0.85,-2.2) {\textbf{P.130}\\no stopping or parking};
+  \foreach \c/\t/\y/\i in {S.501/zone length/-0.75/1,S.502/distance ahead/-1.27/2,S.503/direction/-1.79/3,S.505a/vehicle type/-2.31/4,S.508/time/-2.83/5,S.509/explanation/-3.35/6}{
+    \node[sp,text width=1.05cm] (cp\i) at (2.85,\y) {\textbf{\c}};
+    \node[lab,anchor=west] at (3.45,\y) {sets the \t};
+    \draw[a,xorange!80!black] (c0.east) -- (cp\i.west);}
+  \node[lab,text width=5.5cm,align=center] at (2.92,-3.8) {any other plate under P.130 is rejected by the form check};
+  \end{scope}
+  % ================= (d) extent
+  \begin{scope}[shift={(0,-4.3)}]
+  \node[ph] {}; \node[phhead] at (0,0) {(d) Layer 4, kind of zone};
+  \foreach \k/\n/\e/\y in {segment/19/{P.125, P.127, P.130, P.131a, lane signs}/-0.8,at junction/10/{turn and U-turn bans}/-1.38,road entry/8/{P.101, P.102, P.103a, P.104, ...}/-1.96,distance/1/{P.128, length on plate S.501}/-2.54,area/1/{R.420 urban area}/-3.12,marker/14/{end signs: DP.135, R.421, ...}/-3.7}{
+    \node[sg,text width=1.35cm,anchor=west] at (0.2,\y) {\textbf{\k}, \n};
+    \node[lab,anchor=west,text width=3.9cm] at (1.85,\y) {\e};}
+  \draw[endgreen!70!black,thick] (0.12,-0.55) -- (0.12,-1.05);
+  \end{scope}
+  % ================= (e) events that end a zone
+  \begin{scope}[shift={(6.1,-4.3)}]
+  \node[ph] {}; \node[phhead] at (0,0) {(e) Layer 5, events that end a zone};
+  \node[sg,text width=1.15cm] (e0) at (0.85,-2.1) {\textbf{P.131a}\\no parking\\segment};
+  \node[ev] (e1) at (3.6,-0.95) {junction};
+  \node[sd,text width=1.7cm] (e2) at (3.6,-1.6) {\textbf{DP.135} end of all prohibitions};
+  \node[ev,text width=1.9cm] (e3) at (3.6,-2.3) {designated stopping area};
+  \node[ev,draw=red!70!black,fill=white,dashed,text width=1.9cm] (e4) at (3.6,-3.2) {alley or driveway};
+  \draw[ag] (e0.east) -- (e1.west); \draw[ag] (e0.east) -- (e2.west); \draw[ag] (e0.east) -- (e3.west);
+  \draw[ar] (e0.east) -- (e4.west);
+  \node[lab,text width=1.2cm,align=left,text=endgreen!60!black] at (5.25,-1.6) {ends at the first one reached (Art.~26.8)};
+  \node[lab,text width=1.2cm,align=left,text=red!70!black] at (5.25,-3.2) {does not end it (Art.~26.9)};
+  \end{scope}
+  % ================= (f) priority and relations
+  \begin{scope}[shift={(12.2,-4.3)}]
+  \node[ph] {}; \node[phhead] at (0,0) {(f) Layer 6, priority and relations};
+  \node[lab,anchor=west] at (0.15,-0.72) {Art.~4.1: when signals disagree, the higher one wins};
+  \foreach \t/\x in {officer/0.55,light/1.6,sign/2.55,marking/3.55,device/4.6}{\node[sgr,minimum width=0.8cm] (f\t) at (\x,-1.15) {\t};}
+  \draw[a] (fofficer) -- (flight); \draw[a] (flight) -- (fsign); \draw[a] (fsign) -- (fmarking); \draw[a] (fmarking) -- (fdevice);
+  \node[sg] (f1) at (0.75,-2.0) {\textbf{P.127}};
+  \node[sg] (f2) at (3.0,-1.75) {\textbf{P.127a} night limit};
+  \node[sg] (f3) at (3.0,-2.3) {\textbf{R.420} urban area};
+  \draw[ar,solid] (f1) -- node[lab,above,pos=0.45]{beats} (f2); \draw[ar] (f1) -- node[lab,below,pos=0.45]{on speed} (f3);
+  \node[lab,anchor=north west,text width=5.5cm,align=left] at (0.15,-2.75) {relations between two zones, derived in ASP:\\ \textbf{override}: same family, other parameter, or a terminating sign\\ \textbf{overlap}: same rule, or an action already included\\ \textbf{supplement}: any other pair of zone signs};
+  \end{scope}
 \end{tikzpicture}
-\caption{Construction of the ontology (top) and the resulting graph (bottom), drawn automatically from the entries. Boxes in the top and bottom panels group signs by the kind of zone they create; the middle row lists every place where a zone can end, end signs in dark and road events in green. A green arrow means that the zone of that sign can end there, and a red dashed arrow means that one sign takes priority over another. Lane-specific signs are collapsed into one box.}
+\caption{The six layers of the ontology, built from QCVN 41:2024 one entry per sign and compiled into ASP facts. (a) The catalogue maps detector classes to legal codes. (b) Each sign carries a norm, and inclusion between actions decides overlaps. (c) Every sign lists the supplementary plates it accepts and what each plate sets. (d) The kind of zone fixes how far a rule extends. (e) The events that end a zone, here for P.131a; an alley does not end it. (f) Priority between signals and the relations that ASP derives between zones. Appendix~\ref{app:onto} shows the full graph of all entries.}
 \label{fig:onto}
 \end{figure*}
 
@@ -292,7 +363,7 @@ Method & Zone IoU & Change over VLM alone & End within 3 s & Early end $\downarr
 Best VLM alone, Qwen3.8-27B with ontology & 0.093 & -- & 0.500 & 0.500 & 0.893 & -- & 0 / 24 \\
 Perception and rules, no VLM & \textbf{0.560} & -- & \textbf{0.600} & 0.289 & 0.500 & -- & 2 / 24 \\
 \midrule
-\sys{} with Qwen3.5-4B & 0.496 & +0.438\sig & 0.556 & \textbf{0.022} & 0.910 & \textbf{0.844} & 2 / 24 \\
+\rowcolor{zoneblue!8} \textbf{\sys{} with Qwen3.5-4B} & 0.496 & +0.438\sig & 0.556 & \textbf{0.022} & 0.910 & \textbf{0.844} & 2 / 24 \\
 \sys{} with Qwen3.5-9B & 0.511 & +0.453\sig & 0.500 & 0.062 & 0.940 & 0.808 & 2 / 24 \\
 \sys{} with Qwen3.8-27B & 0.483 & +0.390\sig & 0.449 & 0.061 & \textbf{0.965} & 0.786 & 2 / 24 \\
 \sys{} with Gemma-4-E4B & 0.544 & +0.544\sig & 0.542 & 0.083 & 0.740 & 0.811 & 2 / 24 \\
@@ -337,7 +408,7 @@ VLM decides the end from retrieved rules & 0.020 & $-$0.476\sig & 0.000 & 0.022 
 Constant extent, median training length & 0.439 & $-$0.057 & 0.109 & 0.478 \\
 Zone starts when the sign is first seen & 0.298 & $-$0.198\sig & 0.600 & 0.033 \\
 First accepted junction, without ASP & 0.513 & +0.017 & 0.565 & 0.022 \\
-\sys{}, ASP with checks and abstention & 0.496 & -- & 0.556 & 0.022 \\
+\rowcolor{zoneblue!8} \textbf{\sys{}, ASP with checks and abstention} & 0.496 & -- & 0.556 & 0.022 \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
@@ -348,61 +419,92 @@ Table~\ref{tab:end} keeps perception and the VLM answers fixed and changes only 
 \subsection{RQ4: Text or latent tokens for perception?}
 
 \begin{table}[t]
-\caption{Perception channel on the test split, after LoRA training of Qwen3.5-4B, mean and standard deviation over three seeds. The change is measured against the information-matched text channel.}
+\caption{Perception channel on the test split, after LoRA training of Qwen3.5-4B; mean and standard deviation over three seeds. The change in Zone IoU is measured against the text channel with the \sys{} packet and against the information-matched text channel.}
 \label{tab:latent}
 \centering
 \begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{lccc}
+\begin{tabular}{lcccc}
 \toprule
-Channel & Zone IoU & Junction AUROC & Change in IoU \\
+ & & & \multicolumn{2}{c}{Change in Zone IoU} \\
+\cmidrule(lr){4-5}
+Channel & Zone IoU & AUROC & vs.\ packet & vs.\ matched \\
 \midrule
-Text, \sys{} packet & 0.511 $\pm$ 0.038 & 0.793 & -- \\
-Text, information-matched & 0.531 $\pm$ 0.010 & 0.797 & -- \\
-Latent, MLP projector & 0.550 $\pm$ 0.028 & 0.782 & +0.019 \\
-Latent, encoder with queries & 0.504 $\pm$ 0.016 & 0.791 & $-$0.027 \\
-Latent, middle-layer injection & 0.520 $\pm$ 0.046 & 0.798 & $-$0.011 \\
+Text, \sys{} packet & 0.511 $\pm$ 0.038 & 0.793 & -- & -- \\
+Text, information-matched & 0.531 $\pm$ 0.010 & 0.797 & -- & -- \\
+\rowcolor{zoneblue!8} \textbf{Latent, MLP projector} & \textbf{0.550} $\pm$ 0.028 & 0.782 & +0.039\sig & +0.019 \\
+Latent, encoder with queries & 0.504 $\pm$ 0.016 & 0.791 & $-$0.008 & $-$0.027 \\
+Latent, middle-layer injection & 0.520 $\pm$ 0.046 & \textbf{0.798} & +0.008 & $-$0.011 \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
 \end{table}
 
-\begin{figure}[t]
+\begin{figure*}[t]
 \centering
+\begin{adjustbox}{max width=\textwidth}
 \begin{tikzpicture}[x=1cm,y=1cm,
-  blk/.style={draw=#1!80!black,fill=#1!12,rounded corners=2pt,font=\scriptsize,align=center,inner sep=2pt,minimum height=0.55cm},
-  note/.style={font=\tiny,text=inkc,align=left}]
-  % inputs
-  \node[blk=zoneblue,text width=2.35cm] (in1) at (0,0) {\textbf{Sign items}\\P2 probabilities and embedding, box geometry};
-  \node[blk=xorange,text width=2.35cm] (in2) at (2.75,0) {\textbf{Junction items}\\segmentation statistics at 9 frames, cues};
-  \node[blk=inkc,text width=1.9cm,dashed] (in3) at (5.25,0) {\textbf{Traffic}\\vehicle tracks, not used};
-  % adapters
-  \node[blk=zoneblue,text width=2.35cm] (ad1) at (0,-1.15) {sign adapter\\MLP or encoder};
-  \node[blk=xorange,text width=2.35cm] (ad2) at (2.75,-1.15) {junction adapter\\MLP or encoder};
-  \draw[arr] (in1) -- (ad1); \draw[arr] (in2) -- (ad2);
-  % encodings
-  \node[blk=paper,text width=7.4cm] (enc) at (2.6,-2.2) {+ item type \quad + time offset to the question \quad + box position and side \quad + role};
-  \draw[arr] (ad1) -- (ad1 |- enc.north); \draw[arr] (ad2) -- (ad2 |- enc.north);
-  % relational step
-  \node[blk=endgreen,text width=7.4cm] (rel) at (2.6,-3.1) {\textbf{Relational step} (v4): two-layer Transformer over all items within 40 s before and 20 s after the question};
-  \node[blk=endgreen,text width=7.4cm] (res) at (2.6,-4.0) {\textbf{Resampler}: 8 learned queries attend to the item set};
-  \node[blk=endgreen,text width=7.4cm] (prj) at (2.6,-4.8) {projection to the VLM hidden size, LayerNorm, zero-initialised gate};
-  \draw[arr] (enc) -- (rel); \draw[arr] (rel) -- (res); \draw[arr] (res) -- (prj);
-  % VLM
-  \node[blk=zoneblue,text width=4.6cm,minimum height=0.8cm] (vlm) at (1.2,-6.0) {\textbf{Qwen3.5-4B + LoRA}\\prompt: \texttt{... S12: <perc> <perc> ...}\\soft tokens at the input, or at a middle layer (v3b)};
-  \node[blk=inkc,text width=2.3cm,minimum height=0.8cm] (txt) at (5.35,-6.0) {\textbf{Text control}\\the same facts written as text};
-  \draw[arr] (prj.south -| vlm.north) -- (vlm.north);
-  \draw[arr,dashed] (txt.west) -- (vlm.east);
-  \node[blk=paper,text width=4.6cm] (out) at (1.2,-7.1) {sign and junction forms $\rightarrow$ ASP};
-  \draw[arr] (vlm) -- (out);
-  \node[note,text width=2.4cm,anchor=north west] at (4.15,-6.6) {training: auxiliary heads first, then LoRA with an auxiliary loss};
+  region/.style={draw=inkc!60,dashed,rounded corners=4pt,inner sep=5pt},
+  cont/.style={draw=#1!70!black,fill=#1!7,rounded corners=4pt,inner sep=5pt},
+  blk/.style={draw=#1!75!black,fill=#1!22,rounded corners=2pt,font=\scriptsize,align=center,inner sep=2pt,minimum height=0.5cm},
+  tok/.style={draw=#1!75!black,fill=#1!30,rounded corners=1pt,font=\tiny\ttfamily,minimum width=0.5cm,minimum height=0.36cm,inner sep=0pt},
+  txt/.style={draw=inkc!50,fill=white,rounded corners=1pt,font=\tiny\ttfamily,minimum height=0.36cm,inner sep=1.5pt},
+  lcap/.style={font=\scriptsize,text=inkc,align=center,inner sep=1pt}]
+  % ---------------- inputs
+  \node[inner sep=0] (crop) at (0.55,-1.0) {\includegraphics[height=0.75cm]{figures/p_crop_right.jpg}};
+  \node[lcap,text width=2.0cm,anchor=north] at (0.9,-1.4) {sign track S25: up to 4 crops, P2 probabilities, 15 box numbers};
+  \node[inner sep=0] (jimg) at (0.9,-3.8) {\includegraphics[width=1.8cm]{figures/p_junction_1280.jpg}};
+  \node[lcap,text width=2.0cm,anchor=north] at (0.9,-4.25) {junction J81: 18 segmentation statistics at 9 frames, 2 cues};
+  % ---------------- sign expert
+  \node[blk=zoneblue,text width=2.4cm] (se) at (3.75,-0.75) {element MLP\\LN, Linear, GELU, Linear};
+  \node[blk=zoneblue,text width=2.4cm] (sp) at (3.75,-1.75) {+ type and position\\mean over elements};
+  \node[blk=zoneblue,text width=2.4cm] (sh) at (6.65,-0.75) {MLP head\\256 $\rightarrow$ 1024 $\rightarrow$ $2{\times}256$};
+  \node[blk=zoneblue,text width=2.4cm] (ss) at (6.65,-1.75) {summary MLP\\probabilities + crop mean};
+  \draw[arr] (se) -- (sp); \draw[arr] (sp.east) -- (sh.west); \draw[arr] (sp.east) -- (ss.west);
+  \begin{scope}[on background layer]\node[cont=zoneblue,fit=(se)(sp)(sh)(ss),label={[font=\scriptsize\bfseries,text=zoneblue!70!black,anchor=south west]north west:Sign expert}] (cs) {};\end{scope}
+  % ---------------- junction expert
+  \node[blk=xorange,text width=2.4cm] (je) at (3.75,-3.55) {element MLP\\one element per frame};
+  \node[blk=xorange,text width=2.4cm] (jp) at (3.75,-4.55) {+ type and position\\mean over frames};
+  \node[blk=xorange,text width=2.4cm] (jh) at (6.65,-4.05) {MLP head\\256 $\rightarrow$ 1024 $\rightarrow$ $2{\times}256$};
+  \draw[arr] (je) -- (jp); \draw[arr] (jp.east) -- (jh.west);
+  \begin{scope}[on background layer]\node[cont=xorange,fit=(je)(jp)(jh),label={[font=\scriptsize\bfseries,text=xorange!70!black,anchor=south west]north west:Junction expert}] (cj) {};\end{scope}
+  \draw[arr] (crop.east) -- (cs.west |- crop.east);
+  \draw[arr] (jimg.east) -- (cj.west |- jimg.east);
+  % ---------------- projection to the LLM space
+  \node[blk=endgreen,text width=2.2cm,minimum height=2.9cm] (pr) at (9.6,-2.5) {Linear to 2560\\[2pt]LayerNorm, scaled to the norm of word embeddings\\[2pt]gate, initialised at 0.1\\[2pt]expert dropout 0.25 with learned null tokens};
+  \draw[arr] (cs.east) -- (pr.west |- cs.east); \draw[arr] (cj.east) -- (pr.west |- cj.east);
+  % ---------------- prompt with soft tokens
+  \node[txt] (t0) at (11.8,-1.2) {... S25:};
+  \node[tok=zoneblue,right=0.05cm of t0] (t1) {s1};
+  \node[tok=zoneblue,right=0.03cm of t1] (t2) {s2};
+  \node[tok=zoneblue,right=0.03cm of t2] (t3) {$\Sigma$};
+  \node[txt,right=0.05cm of t3] (t4) {crops ...};
+  \node[txt] (u0) at (11.8,-4.05) {... J81:};
+  \node[tok=xorange,right=0.05cm of u0] (u1) {j1};
+  \node[tok=xorange,right=0.03cm of u1] (u2) {j2};
+  \node[txt,right=0.05cm of u2] (u3) {3 frames ...};
+  \node[lcap,text width=4.0cm] at (12.95,-2.5) {soft tokens replace the placeholders \texttt{<|perc\_sign|>} and \texttt{<|perc\_junc|>} in the input embeddings};
+  \draw[arr] (pr.east |- t1) -- (t0.west); \draw[arr] (pr.east |- u1) -- (u0.west);
+  % ---------------- VLM
+  \node[blk=inkc,text width=2.6cm] (l1) at (16.7,-1.05) {Qwen3.5-4B decoder};
+  \node[blk=inkc,text width=2.6cm] (l2) at (16.7,-1.75) {LoRA $r{=}16$ on attention and MLP};
+  \node[blk=inkc,text width=2.6cm] (l3) at (16.7,-2.45) {vision encoder, frozen};
+  \begin{scope}[on background layer]\node[cont=inkc,fit=(l1)(l2)(l3),label={[font=\scriptsize\bfseries,anchor=south west]north west:VLM}] (cv) {};\end{scope}
+  \node[blk=paper,text width=2.6cm] (out) at (16.7,-4.1) {sign and junction forms $\rightarrow$ ASP};
+  \draw[arr] (t4.east) -- (cv.west |- t4.east); \draw[arr] (u3.east) -- ++(0.35,0) |- ($(cv.south west)+(0.35,0)$) -- ++(0,0.01); \draw[arr] (u3.east) -- ++(0.35,0) -- ($(cv.south west)+(0.35,0)$); \draw[arr] (cv) -- (out);
+  % ---------------- training
+  \node[region,fit=(cs)(cj)(pr),label={[font=\scriptsize,text=inkc,anchor=north west]south west:Stage 1: VLM frozen, the experts and projection learn to answer questions that describe their own features}] (r1) {};
+  \node[region,fit=(t0)(t4)(u0)(cv)(out),label={[font=\scriptsize,text=inkc,anchor=north west]south west:Stage 2: LoRA and experts trained on the forms}] (r2) {};
 \end{tikzpicture}
-\caption{Latent perception channel. Each perception module has its own adapter; items receive type, time, space and role encodings, a relational step links all items around the question, and a resampler compresses them into soft tokens for the VLM. v2 uses per-module adapters only, v3b injects at a middle layer, and v4 adds the relational step. Every variant is compared with a text control that receives the same information.}
+\end{adjustbox}
+\caption{Latent perception channel with MLP projectors. Each perception module is an expert that embeds its elements, pools them and maps them to two soft tokens, plus a summary token for signs. A shared projection brings the tokens to the scale of the word embeddings, and they replace placeholder tokens in the prompt next to the item they describe. Stage 1 aligns the experts with the frozen VLM; Stage 2 fine-tunes the VLM with LoRA. The encoder variant replaces mean pooling with a transformer and query attention, v3b injects at a middle layer, and v4 adds a relational step over all items.}
 \label{fig:latent}
-\end{figure}
+\end{figure*}
 
-Fig.~\ref{fig:latent} shows the latent channel. We train LoRA adapters~\cite{hu2022lora} on the 4B model with perception either written as text or injected as soft tokens produced by per-module projectors, either a small MLP or an encoder with query cross-attention~\cite{li2023blip2}, at the input embedding or at a middle layer. The key control writes into text exactly the information that the latent tokens receive. Table~\ref{tab:latent} shows that no latent variant beats this control, on either Zone IoU or junction AUROC, and that none of the differences is significant. Replacing the latent tokens with blank tokens at inference leaves the junction AUROC unchanged, which indicates that the model barely uses them. A relational module that links all perception modules in time and space improves only the question of whether two tracks show the same sign, and using it to merge tracks does not improve Zone IoU. At this data scale, text is a sufficient channel. Appendix~\ref{app:latent} describes the variants and controls.
+Fig.~\ref{fig:latent} shows the latent channel. Instead of writing perception results as text, each perception module becomes an expert that encodes its raw outputs, which text can only summarise. The sign expert receives up to four crop embeddings from the code classifier, its five class probabilities and fifteen box measurements, and the junction expert receives eighteen segmentation statistics at each of nine frames around the candidate and the two perception cues. Each element passes through a small MLP, receives a type and position embedding, and the elements are averaged and mapped by an MLP head to two tokens, with an extra summary token for signs. A projection brings the tokens to the hidden size of the VLM and rescales them to the norm of its word embeddings, and a learned gate controls their strength. The tokens replace placeholder tokens in the prompt, next to the identifier of the item they describe, so the VLM sees the latent evidence exactly where the text packet would be. Training proceeds in two stages. In the first, the VLM is frozen and the experts learn to answer automatically generated questions about their own features. In the second, LoRA adapters~\cite{hu2022lora} on the 4B model and the experts are trained together on the sign and junction forms. Whole experts are dropped at random during training and replaced by learned null tokens, which makes the test with blank tokens a fair control. We compare this design with two variants, an encoder with query cross-attention~\cite{li2023blip2} instead of mean pooling and an injection at a middle layer, and with two text channels: the \sys{} packet, and a control that writes into text exactly the information that the latent tokens receive.
 
-\textbf{Why the latent channel does not beat text.} Three observations explain the result. First, the facts that the VLM needs are few and low-dimensional, namely a code, a confidence, a pass time and a handful of segmentation cues, and a language model reads such short numbers from text without loss. A linear probe on the raw perception features predicts applicability and codes no better than a probe on the same facts written as text, so the latent channel has no extra information to carry. Second, the training set contains only about two hundred forms, while connectors of this kind are usually aligned on millions of examples before fine-tuning~\cite{li2023blip2,alayrac2022flamingo}; without that stage the adapter learns to answer from the text and images it already understands, which the blank-token test confirms. Third, the relations that matter, such as which candidate follows which sign, are already explicit in the packet as identifiers and times. We therefore see the latent channel as promising only where text is lossy: dense spatial evidence such as segmentation maps and trajectories, long temporal context, or many objects at once. Pre-aligning the projectors on large amounts of automatically generated perception descriptions, distilling from the text channel, and dropping text facts during training so that the model must use the tokens are the steps we expect to make it competitive.
+Table~\ref{tab:latent} shows that the MLP projector is the best channel, with the highest Zone IoU, and that it improves significantly over the text channel used by \sys{}. Its gain over the information-matched text control is smaller and not significant, which indicates that most of the improvement comes from the additional information the experts receive rather than from the channel itself. Neither latent variant improves the junction AUROC, and for the encoder and middle-layer variants, replacing the tokens with blank ones at inference leaves the AUROC unchanged. A relational module that links all perception items in time and space improves only the question of whether two tracks show the same sign, and using it to merge tracks does not improve Zone IoU. Appendix~\ref{app:latent} describes the variants and controls.
+
+\textbf{Why the latent channel does not yet surpass text.} Three observations explain the result. First, the facts that the VLM needs are few and low-dimensional, namely a code, a confidence, a pass time and a handful of segmentation cues, and a language model reads such short numbers from text without loss. A linear probe on the raw perception features predicts applicability and codes no better than a probe on the same facts written as text, so the latent channel has no extra information to carry. Second, the training set contains only about two hundred forms, while connectors of this kind are usually aligned on millions of examples before fine-tuning~\cite{li2023blip2,alayrac2022flamingo}; our first stage uses only a few thousand automatically generated questions, so the adapter partly learns to answer from the text and images it already understands, as the blank-token test of the encoder variants shows. Third, the relations that matter, such as which candidate follows which sign, are already explicit in the packet as identifiers and times. The MLP projector already gains where it receives information that the \sys{} packet omits, and we therefore expect the latent channel to pay off where text is lossy: dense spatial evidence such as segmentation maps and trajectories, long temporal context, or many objects at once. Pre-aligning the projectors on large amounts of automatically generated perception descriptions, distilling from the text channel, and dropping text facts during training so that the model must use the tokens are the steps we expect to make it competitive.
 
 \subsection{Does more reasoning help a VLM used alone?}
 \label{sec:think}
@@ -451,7 +553,7 @@ Removing the ontology rules from the prompt of \sys{}, while ASP still uses them
 % =================================================================================================================
 \section{Conclusion}
 
-We introduced regulatory zone scope, the problem of deciding where a traffic regulation applies in dashcam video, together with the \data{} benchmark, a verified ontology of QCVN 41:2024 and \sys{}, a baseline that keeps every legal conclusion inside a verified program. Across seven VLMs, a VLM used alone does not solve the task. Small perception models and a 4B VLM that answers only local visual questions outperform a 27B VLM by a wide margin and across families. The end of a zone must be reasoned deterministically rather than by the VLM, and text is a sufficient channel for perception at this scale. The benchmark also exposes what remains open: the VLM does not yet add zone accuracy over perception and rules, its junction verifier is too conservative, and larger VLMs give no consistent gain. The latent channel is the direction we will push next, with large-scale alignment of the projectors and perception signals that text cannot express. We hope that \data{} encourages the community to study the legal extent of what a camera sees, beyond recognising it.
+We introduced regulatory zone scope, the problem of deciding where a traffic regulation applies in dashcam video, together with the \data{} benchmark, a verified ontology of QCVN 41:2024 and \sys{}, a baseline that keeps every legal conclusion inside a verified program. Across seven VLMs, a VLM used alone does not solve the task. Small perception models and a 4B VLM that answers only local visual questions outperform a 27B VLM by a wide margin and across families. The end of a zone must be reasoned deterministically rather than by the VLM, and a latent channel with MLP projectors improves over the text packet mainly through the extra information it carries. The benchmark also exposes what remains open: the VLM does not yet add zone accuracy over perception and rules, its junction verifier is too conservative, and larger VLMs give no consistent gain. We will push the latent channel further, with large-scale alignment of the experts and perception signals that text cannot express. We hope that \data{} encourages the community to study the legal extent of what a camera sees, beyond recognising it.
 
 \textbf{Limitations.} The benchmark covers four sign codes, a single camera and city, and daytime only. Alleys are not detected automatically, and vehicle-level violation detection is not evaluated yet because its labels are still under review.
 
@@ -496,11 +598,59 @@ VLMs used alone receive 32 frames of 640$\times$360 pixels per sixteen-second wi
 
 \section{Ontology Verification}
 \label{app:onto}
-The static check reports no error and four notes about signs outside the modelled catalogue. The path scenarios cover ending at an allowed event, abstaining on a disallowed event, open zones, signs without zones and the supplementary-plate rules. The pairwise scan covers 3{,}315 code pairs and reaches all four relation clauses. The random comparison draws scenarios with up to several signs and events and finds no disagreement in 5{,}000 trials. The mutation test applies 27 single-token mutations to the relation rules and every mutant is detected by at least one scenario. The five in-scope entries were compared with the text of QCVN 41:2024 and marked as verified.
+The static check reports no error and four notes about signs outside the modelled catalogue. The path scenarios cover ending at an allowed event, abstaining on a disallowed event, open zones, signs without zones and the supplementary-plate rules. The pairwise scan covers 3{,}315 code pairs and reaches all four relation clauses. The random comparison draws scenarios with up to several signs and events and finds no disagreement in 5{,}000 trials. The mutation test applies 27 single-token mutations to the relation rules and every mutant is detected by at least one scenario. The five in-scope entries were compared with the text of QCVN 41:2024 and marked as verified. Fig.~\ref{fig:ontograph} shows the complete graph.
+
+\begin{figure*}[h]
+\centering
+\includegraphics[width=\textwidth]{figures/onto_overview.pdf}
+\caption{All main entries of the ontology as one graph, drawn automatically from the YAML files. Boxes in the top and bottom panels group signs by kind of zone; the middle row lists every place where a zone can end, end signs in dark and road events in green. A green arrow means the zone can end there; a red dashed arrow is a priority between signs. Lane-specific signs are collapsed into one box.}
+\label{fig:ontograph}
+\end{figure*}
+
 
 \section{Latent Channel}
 \label{app:latent}
-Each perception module is encoded separately. The sign module combines the classifier probabilities, its penultimate embedding and box geometry, and the junction module combines segmentation statistics at nine neighbouring frames. Projectors map each module to four or two soft tokens that replace placeholder tokens in the prompt, or are added at a middle layer. All variants and text controls share data, prompts, images and hyper-parameters. Blank and shuffled tokens at inference test whether the tokens are used. A later version adds per-module gates and a shared relational step over time, space and role before the VLM, and it is evaluated with clip-wise cross-validation on four questions.
+The main text describes the MLP experts of Fig.~\ref{fig:latent}. The sign expert receives up to four 1{,}280-dimensional crop embeddings from the penultimate layer of the code classifier, the five class probabilities and fifteen box measurements; the junction expert receives eighteen segmentation statistics at nine frames and two cues. Features are standardised with training statistics. Stage 1 trains the experts for three epochs with the VLM frozen, and Stage 2 trains LoRA with rank 16 and alpha 32 on all attention and MLP projections together with the experts for up to six epochs, with early stopping on the validation loss and gradient accumulation over eight examples. Fig.~\ref{fig:latentvariants} shows the two other variants. All variants and text controls share data, prompts, images and hyper-parameters, and blank or shuffled tokens at inference test whether the tokens are used. The relational module of the last version adds per-module gates and a shared transformer over all items in a window around the question, with time, space and role encodings, and is evaluated with clip-wise cross-validation on four questions.
+
+\begin{figure*}[h]
+\centering
+\begin{adjustbox}{max width=\textwidth}
+\begin{tikzpicture}[x=1cm,y=1cm,
+  cont/.style={draw=#1!70!black,fill=#1!7,rounded corners=4pt,inner sep=5pt},
+  blk/.style={draw=#1!75!black,fill=#1!22,rounded corners=2pt,font=\scriptsize,align=center,inner sep=2pt,minimum height=0.5cm},
+  tok/.style={draw=#1!75!black,fill=#1!30,rounded corners=1pt,font=\tiny\ttfamily,minimum width=0.5cm,minimum height=0.36cm,inner sep=0pt},
+  vcap/.style={font=\scriptsize,text=inkc,align=center,inner sep=1pt}]
+  % ---------------- (a) encoder with queries
+  \node[font=\footnotesize\bfseries,anchor=west] at (0,0.75) {(a) Encoder with query attention};
+  \node[blk=zoneblue,text width=2.3cm] (e1) at (1.3,-0.35) {element tokens\\MLP + type + position};
+  \node[blk=zoneblue,text width=2.3cm] (e2) at (1.3,-1.55) {Transformer encoder\\2 layers, 4 heads, $d{=}256$};
+  \node[tok=zoneblue] (q1) at (3.75,-0.35) {$q_1$}; \node[tok=zoneblue] (q2) at (4.35,-0.35) {$q_2$};
+  \node[vcap,anchor=west] at (4.65,-0.35) {learned queries};
+  \node[blk=zoneblue,text width=2.0cm] (e3) at (4.05,-1.55) {cross-attention\\queries attend to elements};
+  \node[blk=endgreen,text width=2.0cm] (e4) at (4.05,-2.65) {Linear to 2560, LayerNorm, gate};
+  \draw[arr] (e1) -- (e2); \draw[arr] (e2) -- (e3); \draw[arr] (q1) -- (e3); \draw[arr] (q2) -- (e3); \draw[arr] (e3) -- (e4);
+  \node[vcap,text width=5.6cm,anchor=north west] at (0,-3.25) {Replaces the mean pooling of the MLP expert, so the elements of an item can attend to each other before they are compressed into the same number of soft tokens. The tokens enter the prompt as in Fig.~\ref{fig:latent}.};
+  % ---------------- (b) middle-layer injection
+  \node[font=\footnotesize\bfseries,anchor=west] at (7.4,0.75) {(b) Middle-layer injection, junctions only};
+  \node[blk=xorange,text width=2.2cm] (m1) at (8.6,-0.45) {junction table\\$9{\times}18$ statistics + 2 cues};
+  \node[blk=xorange,text width=2.2cm] (m2) at (8.6,-1.75) {MLP, 164 $\rightarrow$ 512 $\rightarrow$ $2{\times}2560$, LayerNorm};
+  \draw[arr] (m1) -- (m2);
+  \node[blk=inkc,text width=2.4cm] (L0) at (12.6,-0.3) {input embeddings};
+  \node[blk=inkc,text width=2.4cm] (L1) at (12.6,-1.0) {decoder layer 11};
+  \node[blk=inkc,text width=2.4cm] (L2) at (12.6,-1.7) {decoder layer 15};
+  \node[blk=inkc,text width=2.4cm] (L3) at (12.6,-2.4) {decoder layer 19};
+  \node[blk=inkc,text width=2.4cm] (L4) at (12.6,-3.1) {remaining layers};
+  \begin{scope}[on background layer]\node[cont=inkc,fit=(L0)(L4),label={[font=\scriptsize\bfseries,anchor=south west]north west:Qwen3.5-4B + LoRA}] {};\end{scope}
+  \draw[arr] (m2.east) -- node[vcap,above,pos=0.8]{0.1} (L0.west);
+  \draw[arr] (m2.east) -- node[vcap,above,pos=0.8]{$g_{11}$} (L1.west);
+  \draw[arr] (m2.east) -- node[vcap,above,pos=0.8]{$g_{15}$} (L2.west);
+  \draw[arr] (m2.east) -- node[vcap,below,pos=0.8]{$g_{19}$} (L3.west);
+  \node[vcap,text width=6.6cm,anchor=north west] at (7.4,-3.65) {The junction tokens replace their placeholders at the input and are added again to the hidden states at those positions in three middle layers, each through a scalar gate initialised at zero, so the latent signal can reach the layers where the decision forms. Signs use the information-matched text. The gates receive a higher learning rate so that the path is not left unused.};
+\end{tikzpicture}
+\end{adjustbox}
+\caption{The two other latent variants of Table~\ref{tab:latent}. (a) The encoder variant changes how an expert pools its elements. (b) The middle-layer variant changes where the tokens enter the VLM.}
+\label{fig:latentvariants}
+\end{figure*}
 
 \section{Perception Ablation}
 \label{app:ablation}
