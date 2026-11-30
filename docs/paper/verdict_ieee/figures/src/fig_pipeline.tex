@@ -1,0 +1,75 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx,xcolor}
+\usetikzlibrary{positioning,arrows.meta,calc,fit,backgrounds}
+\graphicspath{{../../}}
+\definecolor{zoneblue}{HTML}{2A78D6}
+\definecolor{endgreen}{HTML}{1BAF7A}
+\definecolor{xorange}{HTML}{EB6834}
+\definecolor{inkc}{HTML}{52514E}
+\definecolor{vlmgold}{HTML}{C99A1A}
+\tikzset{
+  stage/.style={draw=#1!70!black,fill=#1!5,rounded corners=5pt,line width=0.8pt},
+  hdr/.style={fill=#1!85!black,text=white,font=\footnotesize\bfseries,rounded corners=2pt,inner sep=2.5pt,anchor=north west,align=left},
+  cap/.style={font=\scriptsize,align=center,text width=#1,inner sep=1pt,text=black},
+  chip/.style={draw=#1!80!black,fill=#1!15,rounded corners=2pt,font=\scriptsize\ttfamily,minimum width=2.6cm,minimum height=0.5cm,inner sep=2pt},
+  form/.style={draw=inkc!60,fill=white,rounded corners=2pt,font=\scriptsize,align=left,inner sep=4pt,text width=#1},
+  arr/.style={-{Latex[length=2.2mm]},inkc,line width=1pt},
+  darr/.style={-{Latex[length=2.2mm]},red!70!black,line width=1pt,dashed}}
+\hyphenpenalty=10000\exhyphenpenalty=10000
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+% ---------------- row A: video and stage 1
+\node[inner sep=0,anchor=north west] at (0.0,-0.9) {\includegraphics[width=2.1cm]{figures/v_600.jpg}};
+\node[inner sep=0,anchor=north west] at (0.18,-1.2) {\includegraphics[width=2.1cm]{figures/v_672.jpg}};
+\node[inner sep=0,anchor=north west] (vid) at (0.36,-1.5) {\includegraphics[width=2.1cm]{figures/v_747.jpg}};
+\node[cap=2.4cm,anchor=north] at ($(vid.south)+(-0.2,-0.05)$) {\textbf{dashcam video}, RGB only};
+\node[stage=zoneblue,minimum width=15.3cm,minimum height=4.85cm,anchor=north west] (st1) at (2.95,0) {};
+\node[hdr=zoneblue] at (3.05,-0.08) {Stage 1: perception (0.27B parameters in total)};
+\foreach \x/\n in {3.15/P1 detection and tracking,6.75/P2 code classifier,10.35/P3 pass time,13.95/P0 segmentation + P4 junctions}{
+  \node[draw=zoneblue!80!black,fill=white,rounded corners=3pt,minimum width=3.4cm,minimum height=3.85cm,anchor=north west] at (\x,-0.78) {};
+  \node[fill=zoneblue!20,text=zoneblue!50!black,font=\scriptsize\bfseries,minimum width=3.4cm,minimum height=0.45cm,anchor=north west,rounded corners=2pt,text width=3.3cm,align=center,inner sep=1pt] at (\x,-0.78) {\n};}
+\node[inner sep=0,anchor=north west] at (3.2,-1.35) {\includegraphics[width=3.3cm]{figures/m_p1.jpg}};
+\node[cap=3.3cm,anchor=north west] at (3.2,-2.6) {two signs found; the raw detector classes differ};
+\node[inner sep=0,anchor=north west] at (6.9,-1.35) {\includegraphics[height=0.95cm]{figures/p_crop_left.jpg}};
+\node[inner sep=0,anchor=north west] at (6.9,-2.95) {\includegraphics[height=0.95cm]{figures/p_crop_right.jpg}};
+\node[cap=1.9cm,anchor=west,align=left] at (7.65,-1.85) {left sign:\\ \textbf{P.131a}, 0.99};
+\node[cap=1.9cm,anchor=west,align=left] at (7.65,-3.45) {right sign:\\ \textbf{P.131a}, 0.99\\ (detector: P.130)};
+\node[inner sep=0,anchor=north west] at (10.5,-1.35) {\includegraphics[width=3.1cm]{figures/m_p3.jpg}};
+\node[cap=3.1cm,anchor=north west] at (10.5,-2.5) {right sign tracked until frame 702; pass = 702 + 36 = \textbf{frame 738}};
+\node[inner sep=0,anchor=north west] at (14.1,-1.35) {\includegraphics[width=1.55cm]{figures/p_junction_1150.jpg}};
+\node[inner sep=0,anchor=north west] at (15.7,-1.35) {\includegraphics[width=1.55cm]{figures/p_junction_1280.jpg}};
+\node[cap=1.55cm,anchor=north west] at (14.1,-2.35) {\textbf{J80}: crosswalk};
+\node[cap=1.55cm,anchor=north west] at (15.7,-2.35) {\textbf{J81}: crosswalk, side opening};
+\node[cap=3.2cm,anchor=north west] at (14.15,-3.3) {every tenth frame segmented; a crosswalk or an open road edge makes a candidate};
+\draw[arr] (2.55,-2.7) -- (2.95,-2.7);
+% ---------------- row B
+\begin{scope}[shift={(0,0.5)}]
+\node[stage=endgreen,minimum width=3.3cm,minimum height=4.5cm,anchor=north west] (ev) at (0,-6.2) {};
+\node[hdr=endgreen] at (0.1,-6.28) {Evidence packet};
+\node[chip=zoneblue] at (1.65,-7.25) {S24 P.131a 0.91};
+\node[chip=zoneblue] at (1.65,-7.9) {S25 P.131a 0.85};
+\node[chip=xorange] at (1.65,-8.55) {J80 at 46.1 s};
+\node[chip=xorange] at (1.65,-9.2) {J81 at 52.1 s};
+\node[cap=3.0cm,anchor=north] at (1.65,-9.6) {every item has an identifier, crops and frames};
+\node[stage=vlmgold,minimum width=7.2cm,minimum height=4.5cm,anchor=north west] (st2) at (4.1,-6.2) {};
+\node[hdr=vlmgold] at (4.2,-6.28) {Stage 2: small VLM};
+\node[form=3.1cm,anchor=north west] (f1) at (4.25,-7.0) {\textbf{Sign form}, S24 and S25\\governs the ego road: \textbf{yes}\\plate: text\\cited evidence: S24, S25};
+\node[form=3.1cm,anchor=north west] (f2) at (7.7,-7.0) {\textbf{Junction form}\\J80: P(int.) 0.12, \textcolor{red!70!black}{\textbf{rejected}}\\J81: P(int.) 0.41, \textcolor{endgreen!60!black}{\textbf{accepted}}\\threshold 0.27 (train prior)};
+\node[cap=6.7cm,anchor=north west,align=left] at (4.25,-9.2) {input: crops, frames and the ontology rules in the prompt; the VLM cannot change codes or create signs};
+\node[stage=endgreen,minimum width=6.2cm,minimum height=4.5cm,anchor=north west] (st3) at (11.6,-6.2) {};
+\node[hdr=endgreen] at (11.7,-6.28) {Stage 3: ontology + ASP};
+\node[form=2.7cm,anchor=north west,font=\scriptsize\ttfamily] (a1) at (11.75,-7.0) {event(j81,int.)\\zone(s24,28.4,52.1)\\zone(s25,29.7,52.1)\\zone\_end\_event(\\ s24,j81)\\relation(s24,s25,\\ overlap)};
+\node[inner sep=0,anchor=north west] (o1) at (14.6,-7.0) {\includegraphics[width=3.0cm]{figures/q_verdict_1000.jpg}};
+\node[cap=3.0cm,anchor=north west] at (o1.south west) {zone in force, painted on the road};
+\end{scope}
+% flow
+\draw[arr] ([xshift=0.6cm]st1.south west) -- ++(0,-0.4) -| (ev.north);
+\draw[arr] (ev.east) -- (st2.west);
+\draw[arr] (st2.east) -- (st3.west);
+\coordinate (d1) at ($(st1.south east)+(-2.2,0)$);
+\coordinate (d2) at (d1 |- st3.north);
+\draw[darr] (d1) -- (d2);
+\node[font=\scriptsize,anchor=east,inner sep=1.5pt,text=red!60!black] at ($(d1)+(-0.15,-0.42)$) {codes and pass times go straight to ASP; the VLM cannot change them};
+\end{tikzpicture}
+\end{document}
