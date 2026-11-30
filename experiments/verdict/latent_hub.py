@@ -46,6 +46,10 @@ from verdict.sv import vlm_window as W  # noqa: E402
 
 MODEL = os.environ.get("VERDICT_HUB_MODEL", "Qwen/Qwen3.5-4B")   # 30/11: other VLMs (Gemma-4-E4B); Qwen path unchanged
 PLACEHOLDERS_SET = False
+# Gemma-4 E-series adds a per-layer embedding (PLE) looked up by token id. For its own image / audio soft tokens Gemma uses
+# the PLE of the pad token at those positions; with VERDICT_PLE_PAD=1 the latent placeholders are treated the same way
+# (otherwise they carry the PLE row of a never-trained <unusedN> token into every layer). 30/11.
+PLE_PAD = os.environ.get("VERDICT_PLE_PAD", "0") == "1"
 
 
 def is_qwen():
@@ -278,6 +282,19 @@ def load(channel, hub_kind, emb_dtype=None):
             emb_norm = float(model.get_input_embeddings()(ids)[0].float().norm(dim=1).mean())
         hub = H.Hub(model.config.text_config.hidden_size, emb_norm, ["sign", "junction"], kind=hub_kind).to("cuda:0")
         inj = H.Injector(model, proc.tokenizer)
+        if PLE_PAD:
+            ple = next(m for n, m in model.named_modules() if n.endswith("language_model.embed_tokens_per_layer"))
+            pad = model.config.text_config.pad_token_id
+            ph = torch.tensor([proc.tokenizer.convert_tokens_to_ids(t) for t in H.PLACEHOLDER.values()], device="cuda:0")
+
+            def ple_hook(module, inputs, output):
+                mask = torch.isin(inputs[0], ph)
+                if not mask.any():
+                    return output
+                out = output.clone()
+                out[mask] = module(torch.tensor([[pad]], device=out.device))[0, 0].to(out.dtype)
+                return out
+            ple.register_forward_hook(ple_hook)
         return model, proc, hub, inj
     if channel == "latent":
         proc.tokenizer.add_special_tokens({"additional_special_tokens": list(H.PLACEHOLDER.values())})
@@ -350,7 +367,7 @@ def train(a):
     out = os.path.join("results/verdict", a.run)
     os.makedirs(out, exist_ok=True)
     commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()
-    json.dump({**vars(a), "commit": commit, "model": MODEL}, open(os.path.join(out, "config.json"), "w"), indent=1)
+    json.dump({**vars(a), "commit": commit, "model": MODEL, "ple_pad": PLE_PAD}, open(os.path.join(out, "config.json"), "w"), indent=1)
     rules = W.TASK + "\n\n" + W.ontology_rules(load_ontology("ontology"))
     tr = [json.loads(l) for l in open(os.path.join(HUBDIR, "train", "samples.jsonl"))]
     va = [json.loads(l) for l in open(os.path.join(HUBDIR, "val", "samples.jsonl"))]
@@ -471,8 +488,9 @@ def infer(a):
     from peft import PeftModel
     import run_vlm_perception as RV
     cfg = json.load(open(os.path.join("results/verdict", a.run, "config.json")))
-    global MODEL
+    global MODEL, PLE_PAD
     MODEL = cfg.get("model", MODEL)                 # infer with the model the run was trained with
+    PLE_PAD = cfg.get("ple_pad", False)
     model, proc, hub, inj = load(cfg["channel"], cfg["hub"])
     model = PeftModel.from_pretrained(model, os.path.join("results/verdict", a.run, "lora")).eval()
     if hub is not None:
