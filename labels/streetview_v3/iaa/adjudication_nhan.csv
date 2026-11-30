@@ -1,0 +1,24 @@
+﻿item,final_code,final_applies,final_end_kind,final_end_clip,final_end_frame,gold_changed,status,note
+MOVI1580|m1,P.130,yes,intersection,MOVI1581,615,no,ok,
+MOVI1595|m1,P.131a,yes,intersection,MOVI1595,3338,yes,ok,2455 k phải intersection mà là vạch qua đường thôi
+MOVI1573|s2,P.130,yes,intersection,MOVI1573,2775,yes,ok,
+MOVI1571|r4,P.131a,no,intersection,MOVI1571,2780,yes,ok,
+MOVI1555|m1,P.131a,yes,same_family,MOVI1555,996,yes,ok,
+MOVI1596|m2,P.131a,yes,open,MOVI1597,20,yes,ok,
+MOVI1555|n4,P.130,yes,open,MOVI1555,3920,yes,ok,
+MOVI1597|r3,P.131a,yes,same_family,MOVI1597,900,yes,ok,
+MOVI1582|c1,P.102,no,no zone,,,no,ok,"ann2 đánh sai r, nhìn nhầm biển"
+MOVI1542|r1,P.102,yes,no zone,,,yes,ok,
+MOVI1572|s9,P.106a,yes,no zone,,,no,ok,
+MOVI1539|s3,P.102,yes,no zone,,,yes,ok,
+MOVI1574|s2,P.131a,yes,open,,,yes,ok,
+MOVI1543|r2,P.127,yes,open,MOVI1544,262,yes,ok,
+MOVI1586|m1,P.131a,yes,same_family,MOVI1586,3334,yes,ok,
+MOVI1556|s2,P.127,yes,same_family,MOVI1556,1722,yes,ok,
+MOVI1579|r1,P.102,yes,no zone,,,yes,ok,
+MOVI1584|s4,P.131a,yes,open,MOVI1585,700,yes,ok,
+MOVI1555|r2,P.130,yes,intersection,MOVI1555,2290,yes,ok,có cả 2
+MOVI1537|s1,P.102,yes,no zone,,,yes,ok,
+MOVI1576|s2,P.130,yes,intersection,MOVI1576,2585,no,ok,
+MOVI1556|r1,P.102,yes,no zone,,,yes,ok,
+MOVI1573|s6,P.131a,yes,same_family,,,yes,ok,
