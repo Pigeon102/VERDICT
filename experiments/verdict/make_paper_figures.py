@@ -166,6 +166,40 @@ def main():
     json.dump(info, open(os.path.join(OUT, "p_crops.json"), "w"), indent=1)
     print("crops:", info)
 
+    # ---- one panel per perception module, each highlighting only its own task ---------------------------------
+    # P0: only the classes the pipeline uses (road, crosswalk, sidewalk and curb), on the intersection frame
+    f = 1280
+    img = frame(f)
+    img = paint(img, mask(s, f, {"Road", "Lane Marking - General", "Service Lane", "Bike Lane"}), (200, 170, 120), 0.35)
+    img = paint(img, mask(s, f, {"Sidewalk", "Curb", "Curb Cut"}), (170, 80, 170), 0.55)
+    img = paint(img, mask(s, f, XWALK), ORANGE, 0.75)
+    save(crop_view(img, 140, 620), "m_p0.jpg", 560)
+    # P1: detector boxes with their raw class and score, on the frame where both signs are visible
+    f = 672
+    img = frame(f)
+    for b in s["frames"][str(f)]["boxes"]:
+        if b["cls"] in ("No Parking", "No Stopping & No Parking") and b["score"] > 0.39:
+            box(img, b["xyxy"], YELLOW, 5)
+    save(crop_view(img, 60, 420), "m_p1.jpg", 560)
+    # P3: the right sign's track grows until it leaves the view; pass time = last frame + learned offset
+    right = [d for d in det if d["xyxy"][0] >= 640 and d["p2_code"] == "P.131a"]
+    by_frame = {}
+    for d in right:  # one crop per frame: the most confident P2 read
+        if d["frame"] not in by_frame or d["p2_conf"] > by_frame[d["frame"]]["p2_conf"]:
+            by_frame[d["frame"]] = d
+    picks = [by_frame[f] for f in (654, 666, 680, 692, 702) if f in by_frame]
+    tiles = []
+    for d in picks:
+        c = cv2.imread(os.path.join(SC, d["crop"]))
+        c = cv2.resize(c, (96, 96), interpolation=cv2.INTER_CUBIC)
+        tiles.append(cv2.copyMakeBorder(c, 4, 4, 4, 4, cv2.BORDER_CONSTANT, value=(255, 255, 255)))
+    save(np.hstack(tiles), "m_p3.jpg")
+    json.dump({"p3_frames": [d["frame"] for d in picks], "last_seen": max(d["frame"] for d in right)},
+              open(os.path.join(OUT, "m_p3.json"), "w"))
+    # stacked input frames (video)
+    for f in (600, 672, 747):
+        save(crop_view(frame(f), 40, 620), f"v_{f}.jpg", 320)
+
 
 if __name__ == "__main__":
     main()

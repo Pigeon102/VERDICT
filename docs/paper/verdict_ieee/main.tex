@@ -44,14 +44,13 @@ Ho Chi Minh City, Viet Nam \\
 \todo{emails}}}
 
 \maketitle
+\thispagestyle{plain}\pagestyle{plain}
 
-\begin{abstract}
-A traffic sign regulates a stretch of road rather than the frame in which a camera sees it. Its effect begins where the vehicle passes the sign, persists after the sign has left the view, and ends at places fixed by law, while other signs along the way may overlap or supplement it. In this paper, we study regulatory zone scope: given dashcam video, decide for every regulation where it starts, where and why it ends, whether it concerns the road being driven, and how it relates to the other regulations in force. To support this task, we collect \data{}, three hours of continuous dashcam video recorded in Ho Chi Minh City and annotated with regulation zones and the relations between them, and we encode the Vietnamese sign regulation QCVN 41:2024 as an ontology that compiles into a verified answer set program. We further propose \sys{}, a baseline in which small perception models gather identified evidence, a small vision-language model answers only the visual questions that perception cannot settle, and the answer set program derives every zone and abstains when its premises are missing. Our experiments show that seven vision-language models used on their own rarely localise a zone, whereas \sys{} built on a 4B model recovers most zones and lifts six of the seven model families by a wide margin. We also find that zone ends must be reasoned deterministically, and that a learned latent channel for perception offers no advantage over text.
-\end{abstract}
+\section*{Abstract}
+\noindent A traffic sign regulates a stretch of road rather than the frame in which a camera sees it. Its effect begins where the vehicle passes the sign, persists after the sign has left the view, and ends at places fixed by law, while other signs along the way may overlap or supplement it. In this paper, we study regulatory zone scope: given dashcam video, decide for every regulation where it starts, where and why it ends, whether it concerns the road being driven, and how it relates to the other regulations in force. To support this task, we collect \data{}, three hours of continuous dashcam video recorded in Ho Chi Minh City and annotated with regulation zones and the relations between them, and we encode the Vietnamese sign regulation QCVN 41:2024 as an ontology that compiles into a verified answer set program. We further propose \sys{}, a baseline in which small perception models gather identified evidence, a small vision-language model answers only the visual questions that perception cannot settle, and the answer set program derives every zone and abstains when its premises are missing. Our experiments show that seven vision-language models used on their own rarely localise a zone, whereas \sys{} built on a 4B model recovers most zones and lifts six of the seven model families by a wide margin. We also find that zone ends must be reasoned deterministically, and that a learned latent channel for perception offers no advantage over text at this data scale, for reasons we analyse.
 
-\begin{IEEEkeywords}
-traffic sign regulation, vision-language models, answer set programming, dashcam video, benchmark
-\end{IEEEkeywords}
+
+\noindent\textbf{Keywords:} traffic sign regulation, vision-language models, answer set programming, dashcam video, benchmark.
 
 % =================================================================================================================
 \section{Introduction}
@@ -67,7 +66,8 @@ We organise the study around four research questions. \textbf{RQ1} asks whether 
 \item We define regulatory zone scope and present \data{}, a benchmark of continuous Vietnamese dashcam video with zone, end, applicability and relation labels, split by route so that no physical sign appears in two splits.
 \item We encode QCVN 41:2024 as an ontology compiled into an answer set program and verify it automatically, so that the legal reasoning used by every method is itself checked.
 \item We propose \sys{}, a verifiable baseline in which every conclusion is traceable to identified evidence and the system abstains instead of guessing.
-\item We benchmark seven VLMs from five families and ablate the end decision, the VLM inputs, each perception module and the perception channel, reporting the claims that hold and those that do not.
+\item We design a latent perception channel, from per-module projectors to a relational module over all perception modules, compare it with text under matched information, and analyse why it does not yet surpass text.
+\item We benchmark seven VLMs from five families and ablate the end decision, the VLM inputs, the reasoning mode and each perception module, reporting the claims that hold and those that do not.
 \end{enumerate}
 
 \begin{figure*}[t]
@@ -141,29 +141,23 @@ Relations, overlap / supplement & 18 / 10 & 11 / 1 & 17 / 1 & 46 / 12 \\
 \end{adjustbox}
 \end{table}
 
-\textbf{Ontology.} Fig.~\ref{fig:onto} shows how a clause of the regulation becomes executable knowledge. Each sign is written as an entry that records its family, extent kind, the events that end it, the signs that terminate it, the supplementary plates it accepts, its normative action and the source clause. The 60 entries, 53 signs and 7 supplementary plates, compile into ASP facts that two programs use. The zone program chooses ends, detects open zones and abstains, and the relation program derives relations, signs without zones and applicability. Because the relation layer only reads input events, the program is stratified and always has exactly one answer set.
-
-\begin{figure}[t]
+\begin{figure*}[t]
 \centering
-\begin{tikzpicture}[node distance=0.22cm]
-  \node[panel,text width=8.0cm,align=left] (law) {\scriptsize\textbf{1. Legal text}, QCVN 41:2024, B.30 b and B.31\\[1pt]
-    \includegraphics[height=0.62cm]{figures/p_crop_left.jpg}\hspace{4pt}\parbox[b]{6.9cm}{\scriptsize\itshape The prohibition of P.131a applies to motor vehicles on the side of the road where the sign stands, from the sign to the intersection, a designated stopping place or a DP.135 end-of-restrictions sign.}};
-  \node[panel,text width=8.0cm,below=of law] (ent) {\scriptsize\textbf{2. Ontology entry} \texttt{P.131a.yaml}\\[1pt]
-    \begin{minipage}{3.9cm}\ttfamily\tiny code: P.131a\\ norm: forbidden, park\\ extent.kind: segment\\ extent.start: sign\_position\end{minipage}%
-    \begin{minipage}{4.0cm}\ttfamily\tiny ends\_at: intersection, DP.135,\\ \ \ designated\_stop\_area\\ source: 26.8, B.31; verified\end{minipage}};
-  \node[panel,text width=8.0cm,below=of ent] (fact) {\scriptsize\textbf{3. Compiled facts}\\[1pt]
-    \begin{minipage}{3.9cm}\ttfamily\tiny extent\_kind("P.131a",segment).\\ ends\_at("P.131a","intersection").\\ norm\_action("P.131a","park").\end{minipage}%
-    \begin{minipage}{4.0cm}\ttfamily\tiny terminates("DP.135","P.131a").\\ action\_includes("stop\_or\_park",\\ \ \ "park").\end{minipage}};
-  \node[panel,text width=8.0cm,below=of fact] (rule) {\scriptsize\textbf{4. Rules} \texttt{zone.lp} and \texttt{relations.lp}, shared by every code\\[1pt]
-    {\ttfamily\tiny valid\_end(R,E,S) :- reg\_sign(R,C), ends\_at(C,T), event(E,T,S), ...\\
-    skipped(R) :- chosen\_valid(R,E,S), valid\_end(R,E2,S2), high\_conf(E2), S2<S.\\
-    zone(R,S0,S) :- chosen\_valid(R,E,S), start\_s(R,S0), not skipped(R), ...\\
-    abstain(R,earlier\_valid\_event\_skipped) :- skipped(R), ...}};
-  \draw[arr] (law) -- (ent); \draw[arr] (ent) -- (fact); \draw[arr] (fact) -- (rule);
+\begin{tikzpicture}[x=1cm,y=1cm,
+  ostep/.style={draw=inkc!70,rounded corners=2pt,fill=paper,font=\scriptsize,align=center,text width=2.75cm,minimum height=1.05cm,inner sep=2pt}]
+  \node[ostep] (s1) at (0,0) {\textbf{Legal text}\\QCVN 41:2024, Art.~26, App.~B and D};
+  \node[ostep,right=0.45cm of s1] (s2) {\textbf{One entry per sign}\\60 YAML entries, each with its source quote};
+  \node[ostep,right=0.45cm of s2] (s3) {\textbf{Six layers}\\catalogue, meaning, plates, extent, events, priority};
+  \node[ostep,right=0.45cm of s3] (s4) {\textbf{Compiled facts}\\\texttt{extent\_kind}, \texttt{ends\_at}, \texttt{terminates}, \dots};
+  \node[ostep,right=0.45cm of s4] (s5) {\textbf{Verification}\\path scenarios, random, mutation, legal review};
+  \foreach \a/\b in {s1/s2,s2/s3,s3/s4,s4/s5}{\draw[arr] (\a) -- (\b);}
+  \node[inner sep=0,anchor=north] at ($(s3.south)+(0,-0.25)$) {\includegraphics[width=\textwidth]{figures/onto_overview.pdf}};
 \end{tikzpicture}
-\caption{From the regulation to executable rules. A clause of QCVN 41:2024 is written once as an ontology entry, compiled into facts and interpreted by rules shared by all sign codes. The verification of Section~\ref{sec:data} tests the facts and rules together.}
+\caption{Construction of the ontology (top) and the resulting graph (bottom), drawn automatically from the entries. Boxes in the top and bottom panels group signs by the kind of zone they create; the middle row lists every place where a zone can end, end signs in dark and road events in green. A green arrow means that the zone of that sign can end there, and a red dashed arrow means that one sign takes priority over another. Lane-specific signs are collapsed into one box.}
 \label{fig:onto}
-\end{figure}
+\end{figure*}
+
+\textbf{Ontology.} Fig.~\ref{fig:onto} shows how the regulation becomes executable knowledge. We read the articles that define where each prohibition applies and where it ends, together with the appendices that describe every sign, and write one entry per sign. Each sign is written as an entry that records its family, extent kind, the events that end it, the signs that terminate it, the supplementary plates it accepts, its normative action and the source clause. The entries are organised in six layers: the sign catalogue, the meaning of each sign, the supplementary plates it accepts, the kind of zone it creates, the events that end it and the priority between signs. The 60 entries, 53 signs and 7 supplementary plates, compile into ASP facts that two programs use. The zone program chooses ends, detects open zones and abstains, and the relation program derives relations, signs without zones and applicability. Because the relation layer only reads input events, the program is stratified and always has exactly one answer set.
 
 \textbf{Verification.} The ontology is code, so we test it as code. A static check finds no inconsistency among the entries. A generated scenario for every reasoning path of every code, 642 in total, behaves as expected, and every relation clause is reachable over all pairs of codes. An independent Python implementation of the same semantics agrees with the ASP program on 5{,}000 random scenarios, and mutation testing kills all 27 mutants of the relation rules, which also revealed and removed one clause that could never fire. Finally, a team member compared the five in-scope entries with the legal text. Appendix~\ref{app:onto} lists the checks.
 
@@ -171,45 +165,72 @@ Relations, overlap / supplement & 18 / 10 & 11 / 1 & 17 / 1 & 46 / 12 \\
 \section{\sys{}: a Verifiable Baseline}
 \label{sec:method}
 
-Fig.~\ref{fig:pipeline} follows the scene of Fig.~\ref{fig:teaser} through \sys{}. The design gives each fact to the component best placed to decide it, and keeps every legal conclusion inside the verified program.
-
 \begin{figure*}[t]
 \centering
-\begin{tikzpicture}[x=1cm,y=1cm]
-  % ---- perception
-  \node[inner sep=0,anchor=north west] (pimg) at (0,0) {\includegraphics[width=4.6cm]{figures/p_perception.jpg}};
-  \node[lbl=4.6cm,anchor=north] (pcap) at (pimg.south) {P0 segmentation and P1 sign detection};
-  \node[inner sep=0,anchor=north west] (cl) at (0,-2.55) {\includegraphics[height=0.75cm]{figures/p_crop_left.jpg}};
-  \node[inner sep=0,anchor=north west] (cr) at (0,-3.4) {\includegraphics[height=0.75cm]{figures/p_crop_right.jpg}};
-  \node[lbl=3.6cm,anchor=west,align=left] at (0.75,-2.92) {P2 crop classifier: P.131a, 0.99};
-  \node[lbl=3.6cm,anchor=west,align=left] at (0.75,-3.77) {P2: P.131a, 0.99; the detector said P.130};
-  \node[inner sep=0,anchor=north west] (j80) at (0,-4.35) {\includegraphics[width=2.25cm]{figures/p_junction_1150.jpg}};
-  \node[inner sep=0,anchor=north west] (j81) at (2.35,-4.35) {\includegraphics[width=2.25cm]{figures/p_junction_1280.jpg}};
-  \node[lbl=2.25cm,anchor=north] at (j80.south) {P4 candidate J80, crosswalk};
-  \node[lbl=2.25cm,anchor=north] at (j81.south) {P4 candidate J81, crosswalk};
-  \node[font=\footnotesize\bfseries,anchor=south west] at (0,0.02) {Perception, 0.27B parameters};
-  % ---- evidence packet
-  \node[panel,anchor=north west,text width=3.3cm,minimum height=5.6cm] (pk) at (5.0,0) {};
-  \node[font=\footnotesize\bfseries,anchor=south west] at (5.0,0.02) {Evidence packet};
-  \node[mono,anchor=north west,text width=3.3cm] at (5.05,-0.1) {sign S24: code P.131a\\ \ \ confidence 0.91\\ \ \ pass 28.4 s, 2 crops\\[2pt] sign S25: code P.131a\\ \ \ confidence 0.85\\ \ \ pass 29.7 s, 2 crops\\[2pt] junction J80: 46.1 s\\ \ \ 3 frames, cue crosswalk\\[2pt] junction J81: 52.1 s\\ \ \ 3 frames, cues crosswalk,\\ \ \ side opening\\[2pt] rules generated from\\ \ \ the ontology};
-  % ---- VLM
-  \node[panel,anchor=north west,text width=3.5cm,minimum height=5.6cm] (vlm) at (8.85,0) {};
-  \node[font=\footnotesize\bfseries,anchor=south west] at (8.85,0.02) {Small VLM, Qwen3.5-4B};
-  \node[mono,anchor=north west,text width=3.5cm] at (8.9,-0.1) {sign form S24\\ \ \ governs\_my\_road: yes\\ \ \ plate: text, evidence: S24\\[2pt] sign form S25\\ \ \ governs\_my\_road: yes\\ \ \ plate: text, evidence: S25\\[2pt] junction form J80\\ \ \ P(intersection) = 0.12\\[2pt] junction form J81\\ \ \ P(intersection) = 0.41\\[2pt] accepted when above 0.27,\\ \ \ the train prior quantile};
-  % ---- ASP
-  \node[panel,anchor=north west,text width=5.2cm,minimum height=5.6cm] (asp) at (12.85,0) {};
-  \node[font=\footnotesize\bfseries,anchor=south west] at (12.85,0.02) {Ontology and ASP};
-  \node[mono,anchor=north west,text width=5.2cm] at (12.9,-0.1) {event(j81,intersection,52.1)\\ J80 rejected, not an event\\[2pt] zone(s24,28.4,52.1)\\ zone(s25,29.7,52.1)\\ zone\_end\_event(s24,j81)\\ relation(s24,s25,overlap)};
-  \node[inner sep=0,anchor=north west] (zimg) at (12.95,-2.55) {\includegraphics[width=2.5cm]{figures/q_verdict_1000.jpg}};
-  \node[inner sep=0,anchor=north west] at (15.55,-2.55) {\includegraphics[width=2.5cm]{figures/q_verdict_1200.jpg}};
-  \node[lbl=5.1cm,anchor=north west] at (12.9,-3.75) {Zone painted on the frames; the gold zone ends at 50.3 s, and the prediction ends 1.8 s later at J81};
-  \draw[arr] (4.65,-2.9) -- (pk.west |- 0,-2.9);
-  \draw[arr] (pk.east |- 0,-2.9) -- (vlm.west |- 0,-2.9);
-  \draw[arr] (vlm.east |- 0,-2.9) -- (asp.west |- 0,-2.9);
+\begin{adjustbox}{max width=\textwidth}
+\begin{tikzpicture}[x=1cm,y=1cm,
+  stage/.style={draw=inkc!70,dashed,rounded corners=4pt,inner sep=6pt},
+  mod/.style={draw=zoneblue!80!black,fill=zoneblue!10,rounded corners=2pt,font=\scriptsize\bfseries,inner sep=2pt,
+              minimum height=0.38cm,text width=3.5cm,align=left},
+  chip/.style={draw=#1!80!black,fill=#1!15,rounded corners=1.5pt,font=\scriptsize\ttfamily,minimum width=1.75cm,
+               minimum height=0.42cm,inner sep=1pt},
+  form/.style={draw=inkc!60,fill=white,rounded corners=2pt,font=\scriptsize,align=left,inner sep=3pt,text width=3.1cm},
+  cap/.style={font=\scriptsize,align=left,inner sep=1pt,text width=#1}]
+  % ---- input video
+  \node[inner sep=0,anchor=north west] at (0.0,-0.55) {\includegraphics[width=2.0cm]{figures/v_600.jpg}};
+  \node[inner sep=0,anchor=north west] at (0.15,-0.8) {\includegraphics[width=2.0cm]{figures/v_672.jpg}};
+  \node[inner sep=0,anchor=north west] (vid) at (0.3,-1.05) {\includegraphics[width=2.0cm]{figures/v_747.jpg}};
+  \node[cap=2.3cm,anchor=north,align=center] at ($(vid.south)+(-0.15,-0.08)$) {dashcam video,\\RGB only};
+  % ---- stage 1, column A
+  \node[mod,anchor=north west] (mA1) at (2.9,0) {P1 detection and tracking};
+  \node[inner sep=0,anchor=north west] (iA1) at (2.9,-0.5) {\includegraphics[width=3.6cm]{figures/m_p1.jpg}};
+  \node[cap=3.6cm,anchor=north west] at (2.9,-1.55) {two signs found; raw detector classes differ};
+  \node[mod,anchor=north west] (mA2) at (2.9,-2.35) {P2 code classifier on crops};
+  \node[inner sep=0,anchor=north west] (cA1) at (2.9,-2.85) {\includegraphics[height=0.7cm]{figures/p_crop_left.jpg}};
+  \node[inner sep=0,anchor=north west] (cA2) at (2.9,-3.65) {\includegraphics[height=0.7cm]{figures/p_crop_right.jpg}};
+  \node[cap=2.75cm,anchor=west] at (3.7,-3.2) {left sign: P.131a, 0.99};
+  \node[cap=2.75cm,anchor=west] at (3.7,-4.0) {right sign: P.131a, 0.99; the detector read P.130};
+  % ---- stage 1, column B
+  \node[mod,anchor=north west] (mB1) at (6.85,0) {P3 pass time};
+  \node[inner sep=0,anchor=north west] (iB1) at (6.85,-0.5) {\includegraphics[width=3.6cm]{figures/m_p3.jpg}};
+  \node[cap=3.6cm,anchor=north west] at (6.85,-1.28) {right sign tracked until frame 702; pass = last frame + 36 = frame 738};
+  \node[mod,anchor=north west] (mB2) at (6.85,-2.35) {P0 segmentation, P4 junctions};
+  \node[inner sep=0,anchor=north west] (iB2) at (6.85,-2.85) {\includegraphics[width=1.75cm]{figures/p_junction_1150.jpg}};
+  \node[inner sep=0,anchor=north west] (iB3) at (8.7,-2.85) {\includegraphics[width=1.75cm]{figures/p_junction_1280.jpg}};
+  \node[cap=1.75cm,anchor=north west,align=center] at (iB2.south west) {J80: crosswalk};
+  \node[cap=1.75cm,anchor=north west,align=center] at (iB3.south west) {J81: crosswalk, side opening};
+  \node[stage,fit=(mA1)(iA1)(cA2)(mB1)(iB1)(iB2)(iB3),label={[font=\footnotesize\bfseries,anchor=south west]north west:Stage 1: perception, 0.27B parameters}] (st1) {};
+  % ---- evidence
+  \node[font=\footnotesize\bfseries,anchor=south] at (12.0,0.05) {Evidence packet};
+  \node[chip=zoneblue] at (12.0,-0.45) {S24 P.131a 0.91};
+  \node[chip=zoneblue] at (12.0,-1.0) {S25 P.131a 0.85};
+  \node[chip=xorange] at (12.0,-1.55) {J80 at 46.1 s};
+  \node[chip=xorange] at (12.0,-2.1) {J81 at 52.1 s};
+  \node[chip=endgreen] at (12.0,-2.65) {ontology rules};
+  \node[cap=2.0cm,anchor=north,align=center] at (12.0,-3.0) {every item has an identifier, crops and frames};
+  % ---- stage 2
+  \node[form,anchor=north west] (f1) at (13.65,-0.1) {\textbf{Sign form}, S24 and S25\\governs the ego road: \textbf{yes}\\plate: text\\cited evidence: S24, S25};
+  \node[form,anchor=north west] (f2) at (13.65,-2.0) {\textbf{Junction form}\\J80: P(intersection) 0.12, \textcolor{red!70!black}{rejected}\\J81: P(intersection) 0.41, \textcolor{endgreen!60!black}{accepted}\\threshold 0.27, train prior};
+  \node[stage,fit=(f1)(f2),label={[font=\footnotesize\bfseries,anchor=south west]north west:Stage 2: small VLM}] (st2) {};
+  % ---- stage 3
+  \node[form,anchor=north west,font=\scriptsize\ttfamily,text width=3.0cm] (a1) at (17.65,-0.1) {event(j81,intersection)\\zone(s24,28.4,52.1)\\zone(s25,29.7,52.1)\\zone\_end\_event(s24,j81)\\relation(s24,s25,overlap)};
+  \node[inner sep=0,anchor=north west] (o1) at (17.65,-2.15) {\includegraphics[width=3.1cm]{figures/q_verdict_1000.jpg}};
+  \node[cap=3.1cm,anchor=north west,align=center] at (o1.south west) {zone in force, painted on the road};
+  \node[stage,fit=(a1)(o1),label={[font=\footnotesize\bfseries,anchor=south west]north west:Stage 3: ontology + ASP}] (st3) {};
+  % ---- flow
+  \draw[arr] (2.4,-1.8) -- (st1.west |- 0,-1.8);
+  \draw[arr] (st1.east |- 0,-1.8) -- (11.05,-1.8);
+  \draw[arr] (12.95,-1.8) -- (st2.west |- 0,-1.8);
+  \draw[arr] (st2.east |- 0,-1.8) -- (st3.west |- 0,-1.8);
+  \draw[arr,dashed] (st1.south) -- ++(0,-0.4) -| node[pos=0.25,below,font=\scriptsize]{codes and pass times go directly to ASP; the VLM cannot change them} (st3.south);
 \end{tikzpicture}
-\caption{\sys{} on the scene of Fig.~\ref{fig:teaser}, with the actual outputs of each stage. Perception finds both signs and corrects the code the detector proposed for the right one. The VLM confirms that both signs govern the ego road and rejects the mid-block crossing J80. The ASP program ends both zones at J81 and records that the second sign overlaps the first. Codes and pass times reach ASP directly, so the VLM cannot change them. Times are in seconds from the start of the clip.}
+\end{adjustbox}
+\caption{Overview of \sys{} on the scene of Fig.~\ref{fig:teaser}, with the actual output of every component. Stage 1 runs small perception models, each with one job: P1 finds and tracks the signs, P2 re-reads their codes and corrects the detector, P3 estimates when the vehicle passes each sign, and P4 proposes junction candidates from the P0 segmentation. Stage 2 asks a small VLM only what perception cannot settle. Stage 3 derives the zones and relations with the verified ASP program. Times are in seconds from the start of the clip.}
 \label{fig:pipeline}
 \end{figure*}
+
+Fig.~\ref{fig:pipeline} follows the scene of Fig.~\ref{fig:teaser} through \sys{}. The design gives each fact to the component best placed to decide it, and keeps every legal conclusion inside the verified program.
+
 
 \textbf{Perception.} A pretrained Mask2Former~\cite{cheng2022mask2former} trained on Mapillary Vistas~\cite{neuhold2017vistas} segments every tenth frame. A YOLO26-M detector~\cite{ultralytics}, trained on Vietnamese sign data~\cite{star092304}, finds signs, and its detections are linked into tracks. Because the detector often confuses visually similar prohibitions, a small classifier re-reads the crops of each track, which raises per-sign code accuracy on the test split from 0.64 to 0.80. The pass time is estimated as the last frame of the track plus an offset learned on the training split, with a median error below half a second. Finally, the segmentation proposes candidate junctions wherever a crosswalk appears or the road surface reaches the image border, about nine per minute, and these candidates contain every gold zone end of the test split within three seconds.
 
@@ -230,32 +251,32 @@ Fig.~\ref{fig:pipeline} follows the scene of Fig.~\ref{fig:teaser} through \sys{
 \subsection{RQ1: Can a VLM determine zone scope alone?}
 
 \begin{table}[t]
-\caption{End-to-end Zone IoU of VLMs used alone on the test split, without and with the ontology rules in the prompt, answering directly or after thinking. A dash marks a model without a thinking mode.}
+\caption{VLMs used alone on the test split, without and with the ontology rules in the prompt.}
 \label{tab:alone}
 \centering
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{lcccc}
 \toprule
- & \multicolumn{2}{c}{Direct answer} & \multicolumn{2}{c}{Thinking} \\
+ & \multicolumn{2}{c}{No ontology} & \multicolumn{2}{c}{With ontology} \\
 \cmidrule(lr){2-3}\cmidrule(lr){4-5}
-Model & No ontology & Ontology & No ontology & Ontology \\
+Model & Zone IoU & Recall & Zone IoU & Recall \\
 \midrule
-Qwen3.5-4B & 0.012 & 0.058 & \pend & 0.002\sig \\
-Qwen3.5-9B & 0.032 & 0.058 & \pend & \pend \\
-Qwen3.8-27B & 0.036 & \textbf{0.093}\sig & \pend & \pend \\
-Gemma-4-E4B & 0.000 & 0.000 & \pend & \pend \\
-Idefics3-8B & 0.000 & 0.000 & -- & -- \\
-LLaVA-OV-7B & 0.036 & 0.029 & -- & -- \\
-InternVL3.5-8B & 0.000 & 0.000 & -- & -- \\
+Qwen3.5-4B & 0.012 & 0.364 & 0.058 & 0.273 \\
+Qwen3.5-9B & 0.032 & 0.182 & 0.058 & 0.309 \\
+Qwen3.8-27B & 0.036 & 0.309 & \textbf{0.093}\sig & 0.236 \\
+Gemma-4-E4B & 0.000 & 0.073 & 0.000 & 0.054 \\
+Idefics3-8B & 0.000 & 0.291 & 0.000 & 0.018 \\
+LLaVA-OV-7B & 0.036 & 0.127 & 0.029 & 0.527 \\
+InternVL3.5-8B & 0.000 & 0.018 & 0.000 & 0.000 \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
 \vspace{2pt}
 
-\parbox{\linewidth}{\footnotesize \sig{} Ontology column: significant change from the no-ontology column. Thinking column: significant change from the direct answer with the same prompt.}
+\parbox{\linewidth}{\footnotesize \sig{} significant change from the same model without the ontology.}
 \end{table}
 
-Table~\ref{tab:alone} shows that no VLM localises zones on its own. The best result, 0.093, comes from the 27B model with the ontology rules, and it is the only model for which the rules bring a significant improvement. The rules also make the models end zones early more often, because they now know that zones end but cannot find where. The failures take opposite forms. InternVL3.5 reports a sign in only five of the 210 windows, while LLaVA-OneVision reports signs in every window. Idefics3 rarely produces a valid answer and, when it does, almost always states that the sign does not apply. Manual inspection of the positions where VLMs reported a sign that matches no gold sign found that most were real signs of another type, and some were signs that do not exist. Neither more pixels nor more reasoning changes the picture. Doubling the resolution leaves the 4B model unchanged, as Appendix~\ref{app:setup} shows, and enabling thinking makes it significantly worse, since most windows exhaust the token budget while the model is still reasoning. \todo{Complete the thinking discussion when the runs for 4B without ontology, 9B, 27B and Gemma finish.}
+Table~\ref{tab:alone} shows that no VLM localises zones on its own. The best result, 0.093, comes from the 27B model with the ontology rules, and it is the only model for which the rules bring a significant improvement. The rules also make the models end zones early more often, because they now know that zones end but cannot find where. The failures take opposite forms. InternVL3.5 reports a sign in only five of the 210 windows, while LLaVA-OneVision reports signs in every window. Idefics3 rarely produces a valid answer and, when it does, almost always states that the sign does not apply. Manual inspection of the positions where VLMs reported a sign that matches no gold sign found that most were real signs of another type, and some were signs that do not exist. Doubling the input resolution leaves the 4B model unchanged, as Appendix~\ref{app:setup} shows, so the failure is not caused by small images. Section~\ref{sec:think} examines whether more reasoning helps.
 
 \subsection{RQ2: Does the decomposition outperform large VLMs?}
 
@@ -290,12 +311,12 @@ Two claims we expected did not hold. First, a larger VLM inside \sys{} brings no
 \begin{figure*}[t]
 \centering
 \begin{tikzpicture}[x=1cm,y=1cm]
-  \foreach \r/\y/\n in {gold/0/Gold zone,verdict/-1.92/\sys{},perception/-3.84/Perception and rules,vlm/-5.76/VLM alone 27B}{
-    \node[lbl=1.6cm,anchor=east] at (1.75,\y-0.85) {\n};
+  \foreach \r/\y/\n in {gold/0/Gold zone,verdict/-1.45/\sys{},perception/-2.9/Perception and rules,vlm/-4.35/VLM alone 27B}{
+    \node[lbl=1.6cm,anchor=east] at (1.75,\y-0.69) {\n};
     \foreach \f/\x in {747/1.85,1000/5.05,1150/8.25,1200/11.45,1280/14.65}{
       \node[inner sep=0,anchor=north west] at (\x,\y) {\includegraphics[width=3.15cm]{figures/q_\r_\f.jpg}};}}
   \foreach \t/\x in {{29.9 s, signs passed}/1.85,{40.1 s, in force}/5.05,{46.1 s, mid-block crossing}/8.25,{48.1 s, after the crossing}/11.45,{51.3 s, after the intersection}/14.65}{
-    \node[lbl=3.15cm,anchor=north west] at (\x,-7.55) {\t};}
+    \node[lbl=3.15cm,anchor=north west] at (\x,-5.8) {\t};}
 \end{tikzpicture}
 \caption{Qualitative comparison on the drive of Fig.~\ref{fig:teaser}. Each row paints the road wherever that method considers the no-parking regulation in force; the gold zone is green. Perception and rules end the zone at the mid-block crossing, \sys{} rejects it and ends the zone at the intersection, slightly after the gold end, and the 27B VLM used alone reports no zone.}
 \label{fig:qual}
@@ -345,7 +366,71 @@ Latent, middle-layer injection & 0.520 $\pm$ 0.046 & 0.798 & $-$0.011 \\
 \end{adjustbox}
 \end{table}
 
-We train LoRA adapters~\cite{hu2022lora} on the 4B model with perception either written as text or injected as soft tokens produced by per-module projectors, either a small MLP or an encoder with query cross-attention~\cite{li2023blip2}, at the input embedding or at a middle layer. The key control writes into text exactly the information that the latent tokens receive. Table~\ref{tab:latent} shows that no latent variant beats this control, on either Zone IoU or junction AUROC, and that none of the differences is significant. Replacing the latent tokens with blank tokens at inference leaves the junction AUROC unchanged, which indicates that the model barely uses them. A relational module that links all perception modules in time and space improves only the question of whether two tracks show the same sign, and using it to merge tracks does not improve Zone IoU. At this data scale, text is a sufficient channel. Appendix~\ref{app:latent} describes the variants and controls.
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,
+  blk/.style={draw=#1!80!black,fill=#1!12,rounded corners=2pt,font=\scriptsize,align=center,inner sep=2pt,minimum height=0.55cm},
+  note/.style={font=\tiny,text=inkc,align=left}]
+  % inputs
+  \node[blk=zoneblue,text width=2.35cm] (in1) at (0,0) {\textbf{Sign items}\\P2 probabilities and embedding, box geometry};
+  \node[blk=xorange,text width=2.35cm] (in2) at (2.75,0) {\textbf{Junction items}\\segmentation statistics at 9 frames, cues};
+  \node[blk=inkc,text width=1.9cm,dashed] (in3) at (5.25,0) {\textbf{Traffic}\\vehicle tracks, not used};
+  % adapters
+  \node[blk=zoneblue,text width=2.35cm] (ad1) at (0,-1.15) {sign adapter\\MLP or encoder};
+  \node[blk=xorange,text width=2.35cm] (ad2) at (2.75,-1.15) {junction adapter\\MLP or encoder};
+  \draw[arr] (in1) -- (ad1); \draw[arr] (in2) -- (ad2);
+  % encodings
+  \node[blk=paper,text width=7.4cm] (enc) at (2.6,-2.2) {+ item type \quad + time offset to the question \quad + box position and side \quad + role};
+  \draw[arr] (ad1) -- (ad1 |- enc.north); \draw[arr] (ad2) -- (ad2 |- enc.north);
+  % relational step
+  \node[blk=endgreen,text width=7.4cm] (rel) at (2.6,-3.1) {\textbf{Relational step} (v4): two-layer Transformer over all items within 40 s before and 20 s after the question};
+  \node[blk=endgreen,text width=7.4cm] (res) at (2.6,-4.0) {\textbf{Resampler}: 8 learned queries attend to the item set};
+  \node[blk=endgreen,text width=7.4cm] (prj) at (2.6,-4.8) {projection to the VLM hidden size, LayerNorm, zero-initialised gate};
+  \draw[arr] (enc) -- (rel); \draw[arr] (rel) -- (res); \draw[arr] (res) -- (prj);
+  % VLM
+  \node[blk=zoneblue,text width=4.6cm,minimum height=0.8cm] (vlm) at (1.2,-6.0) {\textbf{Qwen3.5-4B + LoRA}\\prompt: \texttt{... S12: <perc> <perc> ...}\\soft tokens at the input, or at a middle layer (v3b)};
+  \node[blk=inkc,text width=2.3cm,minimum height=0.8cm] (txt) at (5.35,-6.0) {\textbf{Text control}\\the same facts written as text};
+  \draw[arr] (prj.south -| vlm.north) -- (vlm.north);
+  \draw[arr,dashed] (txt.west) -- (vlm.east);
+  \node[blk=paper,text width=4.6cm] (out) at (1.2,-7.1) {sign and junction forms $\rightarrow$ ASP};
+  \draw[arr] (vlm) -- (out);
+  \node[note,text width=2.4cm,anchor=north west] at (4.15,-6.6) {training: auxiliary heads first, then LoRA with an auxiliary loss};
+\end{tikzpicture}
+\caption{Latent perception channel. Each perception module has its own adapter; items receive type, time, space and role encodings, a relational step links all items around the question, and a resampler compresses them into soft tokens for the VLM. v2 uses per-module adapters only, v3b injects at a middle layer, and v4 adds the relational step. Every variant is compared with a text control that receives the same information.}
+\label{fig:latent}
+\end{figure}
+
+Fig.~\ref{fig:latent} shows the latent channel. We train LoRA adapters~\cite{hu2022lora} on the 4B model with perception either written as text or injected as soft tokens produced by per-module projectors, either a small MLP or an encoder with query cross-attention~\cite{li2023blip2}, at the input embedding or at a middle layer. The key control writes into text exactly the information that the latent tokens receive. Table~\ref{tab:latent} shows that no latent variant beats this control, on either Zone IoU or junction AUROC, and that none of the differences is significant. Replacing the latent tokens with blank tokens at inference leaves the junction AUROC unchanged, which indicates that the model barely uses them. A relational module that links all perception modules in time and space improves only the question of whether two tracks show the same sign, and using it to merge tracks does not improve Zone IoU. At this data scale, text is a sufficient channel. Appendix~\ref{app:latent} describes the variants and controls.
+
+\textbf{Why the latent channel does not beat text.} Three observations explain the result. First, the facts that the VLM needs are few and low-dimensional, namely a code, a confidence, a pass time and a handful of segmentation cues, and a language model reads such short numbers from text without loss. A linear probe on the raw perception features predicts applicability and codes no better than a probe on the same facts written as text, so the latent channel has no extra information to carry. Second, the training set contains only about two hundred forms, while connectors of this kind are usually aligned on millions of examples before fine-tuning~\cite{li2023blip2,alayrac2022flamingo}; without that stage the adapter learns to answer from the text and images it already understands, which the blank-token test confirms. Third, the relations that matter, such as which candidate follows which sign, are already explicit in the packet as identifiers and times. We therefore see the latent channel as promising only where text is lossy: dense spatial evidence such as segmentation maps and trajectories, long temporal context, or many objects at once. Pre-aligning the projectors on large amounts of automatically generated perception descriptions, distilling from the text channel, and dropping text facts during training so that the model must use the tokens are the steps we expect to make it competitive.
+
+\subsection{Does more reasoning help a VLM used alone?}
+\label{sec:think}
+
+\begin{table}[t]
+\caption{Zone IoU of VLMs used alone on the test split when they answer directly or think first, for every model with a thinking mode. InternVL3.5, LLaVA-OneVision and Idefics3 have none.}
+\label{tab:think}
+\centering
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{2}{c}{No ontology} & \multicolumn{2}{c}{With ontology} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Model & Direct & Thinking & Direct & Thinking \\
+\midrule
+Qwen3.5-4B & 0.012 & \pend & 0.058 & 0.002\sig \\
+Qwen3.5-9B & 0.032 & \pend & 0.058 & \pend \\
+Qwen3.8-27B & 0.036 & \pend & 0.093 & \pend \\
+Gemma-4-E4B & 0.000 & \pend & 0.000 & \pend \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\vspace{2pt}
+
+\parbox{\linewidth}{\footnotesize \sig{} significant change from the direct answer with the same prompt.}
+\end{table}
+
+A natural objection is that the VLMs answer too quickly. Table~\ref{tab:think} enables the thinking mode of every model that has one, with a budget of 6{,}144 output tokens. For the 4B model with the ontology, thinking makes the result significantly worse, because most windows exhaust the budget while the model is still reasoning and the final answer is never written. \todo{Complete when the remaining thinking runs finish.}
 
 \subsection{What does the VLM use?}
 
@@ -366,7 +451,7 @@ Removing the ontology rules from the prompt of \sys{}, while ASP still uses them
 % =================================================================================================================
 \section{Conclusion}
 
-We introduced regulatory zone scope, the problem of deciding where a traffic regulation applies in dashcam video, together with the \data{} benchmark, a verified ontology of QCVN 41:2024 and \sys{}, a baseline that keeps every legal conclusion inside a verified program. Across seven VLMs, a VLM used alone does not solve the task. Small perception models and a 4B VLM that answers only local visual questions outperform a 27B VLM by a wide margin and across families. The end of a zone must be reasoned deterministically rather than by the VLM, and text is a sufficient channel for perception at this scale. The benchmark also exposes what remains open: the VLM does not yet add zone accuracy over perception and rules, its junction verifier is too conservative, and larger VLMs give no consistent gain. We hope that \data{} encourages the community to study the legal extent of what a camera sees, beyond recognising it.
+We introduced regulatory zone scope, the problem of deciding where a traffic regulation applies in dashcam video, together with the \data{} benchmark, a verified ontology of QCVN 41:2024 and \sys{}, a baseline that keeps every legal conclusion inside a verified program. Across seven VLMs, a VLM used alone does not solve the task. Small perception models and a 4B VLM that answers only local visual questions outperform a 27B VLM by a wide margin and across families. The end of a zone must be reasoned deterministically rather than by the VLM, and text is a sufficient channel for perception at this scale. The benchmark also exposes what remains open: the VLM does not yet add zone accuracy over perception and rules, its junction verifier is too conservative, and larger VLMs give no consistent gain. The latent channel is the direction we will push next, with large-scale alignment of the projectors and perception signals that text cannot express. We hope that \data{} encourages the community to study the legal extent of what a camera sees, beyond recognising it.
 
 \textbf{Limitations.} The benchmark covers four sign codes, a single camera and city, and daytime only. Alleys are not detected automatically, and vehicle-level violation detection is not evaluated yet because its labels are still under review.
 

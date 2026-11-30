@@ -248,6 +248,71 @@ def overview(o, prio) -> str:
     return "\n".join(L) + "\n"
 
 
+LANE = ("R.41", "P.127b", "P.127c", "DP.127")
+
+
+def is_lane(c: str) -> bool:
+    return c.startswith(LANE)
+
+
+def overview_paper(o, prio) -> str:
+    """The overview for the paper: same data, but the lane-specific signs (R.411-R.415, P.127b/c) and their end
+    signs are collapsed into one node each, so the figure fits one page width."""
+    L = header("overview_paper", rankdir="TB", extra=", ranksep=0.9, nodesep=0.3")
+    groups = [(g, k, codes) for g, k, codes in profiles(o) if not any(is_lane(c) for c in codes)]
+    lane = [c for c in sorted(o.main_codes(), key=natural) if is_lane(c) and o.extent_kind(c) == "segment"]
+    lane_ends = sorted({e for c in lane for e in o.ends_at(c) if is_lane(e)}, key=natural)
+    lane = [c for c in lane if c not in lane_ends]
+    ends = []
+    for kind, members in zone_kinds_with_groups(o, groups):
+        if kind == "marker":
+            continue
+        L.append(cluster(kind, KIND_TEXT[kind], GREEN))
+        for g, k, codes in members:
+            L.append(f"    {g} [label={group_label(codes, k[2])}];")
+            ends += [e for e in k[1] if e not in ends]
+        if kind == "segment" and lane:
+            L.append(f'    glane [label=<<b>Lane signs</b> ({len(lane)})<br/><font color="{GREY}">'
+                     f'{esc(compress(lane))}</font>>];')
+        L.append("  }")
+    markers = [c for c in sorted(o.main_codes(), key=natural) if o.extent_kind(c) == "marker" and not is_lane(c)]
+    L.append(cluster("end", "Where a zone can end: end signs (dark) and road events (green)"))
+    for e in [e for e in ends if e not in o.entries] + markers:
+        L.append("  " + endpoint_node(o, e))
+    if lane_ends:
+        L.append(f'  elane [label=<<b>End-of-lane signs</b> ({len(lane_ends)})<br/>{esc(compress(lane_ends))}>, '
+                 f'fillcolor="{DARK}", fontcolor="white", color="{DARK}"];')
+    L.append("  }")
+    first_end = nid(([e for e in ends if e not in o.entries] + markers)[0])
+    for g, k, codes in groups:
+        if k[0] == "marker":
+            continue
+        for e in k[1]:
+            if k[0] == "segment":
+                L.append(f'  {g} -> {nid(e)} [color="{GREEN}"];')
+            else:
+                L.append(f'  {nid(e)} -> {g} [color="{GREEN}", dir=back];')
+        if not k[1]:
+            L.append(f"  {first_end} -> {g} [style=invis];")
+    if lane:
+        L.append(f'  glane -> elane [color="{GREEN}"];')
+        if "intersection" in {e for c in lane for e in o.ends_at(c)}:
+            L.append(f'  glane -> {nid("intersection")} [color="{GREEN}"];')
+    code_group = {c: g for g, _, codes in groups for c in codes}
+    _, whole, scoped, _ = prio
+    notes = []
+    for a, b in whole:
+        if a in code_group and b in code_group:
+            L.append(f'  {code_group[a]} -> {code_group[b]} [color="{RED}", penwidth=2, style=dashed, constraint=false];')
+            notes.append(f"{a} overrides {b}")
+    for a, b, aspect in scoped:
+        if a in code_group and b in code_group:
+            L.append(f'  {code_group[a]} -> {code_group[b]} [color="{RED}", penwidth=2, style=dashed, constraint=false];')
+            notes.append(f"{a} overrides {b} on {aspect} only")
+    L.append("}")
+    return "\n".join(L) + "\n"
+
+
 # ---------------------------------------------------------------- layer 1: catalogue
 def layer1(o) -> str:
     L = header("layer1_catalogue", extra=", ranksep=0.8")
@@ -462,7 +527,7 @@ def build():
     if missing:
         print(f"note: no English gloss for {missing}; the code is shown instead", file=sys.stderr)
     return OrderedDict([
-        ("overview", overview(o, prio)), ("layer1_catalogue", layer1(o)), ("layer2_meaning", layer2(o)),
+        ("overview", overview(o, prio)), ("overview_paper", overview_paper(o, prio)), ("layer1_catalogue", layer1(o)), ("layer2_meaning", layer2(o)),
         ("layer3_plates", layer3(o)), ("layer4_extent", layer4(o)), ("layer5_events", layer5(o)),
         ("layer6_priority", layer6(o, prio)),
     ])
