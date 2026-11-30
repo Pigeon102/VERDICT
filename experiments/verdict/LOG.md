@@ -542,3 +542,9 @@ Mỗi dòng ghi một việc đã làm thật: ngày, id việc trong [PLAN.md](
   - 57 / 210 cửa sổ đóng `</think>`, 153 cửa sổ hết token khi đang suy nghĩ; đọc được 24 / 210; trung bình 33 s và khoảng 15.500 ký tự mỗi cửa sổ; chỉ 2 cửa sổ báo có biển.
   - → suy luận dài hơn không cứu được VLM đơn (RESULTS C3h). Hạn chế: giới hạn 6.144 token (nâng lên thì chi phí còn cao hơn, vốn đã khoảng 16 lần bản thường).
   - Hàng đợi trống, không còn run nào.
+- **[30/11] Bản nháp paper IEEE** (`docs/paper/verdict_ieee/`, theo bố cục bài 2311.17948: dataset + baseline; 4 RQ):
+  - `main.tex` + `refs.bib`; hình tiếng Anh sinh bằng `make_figures.py --lang en` → `figures/en/*.pdf` (bản tiếng Việt không đổi).
+  - Trích dẫn: 19 mục arXiv được kiểm trên trang gốc (tác giả, tiêu đề); mục chưa kiểm lại nơi đăng ghi `% CHECK` trong `refs.bib`.
+  - Chạy lại `verdict_data_stats.py`: `data_stats.json` còn số trước vòng 4 → nay train / val / test 51 / 23 / 55 vùng, 233 quy định trong phạm vi, 181,2 phút. Sửa số cũ trong README, DESIGN, PLAN (quan hệ 46 / 12, không phải 45 / 14).
+  - `make_cost_table.py`: câu "Zone IoU 0,449" gõ cứng → đọc từ run (0,496); bảng thời gian job chỉ lấy đúng cấu hình mặc định (không lẫn thinking / ảnh lớn / model khác).
+  - Chưa biên dịch PDF trên máy (không có TeX); số trang ước lượng khoảng 7 trang (4.100 từ + 9 hình / bảng).

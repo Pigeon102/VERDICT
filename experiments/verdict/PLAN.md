@@ -51,7 +51,7 @@ Quan hệ suy ra được hoàn toàn từ ontology (bảng `interactions` theo 
 
 | Nguồn | Nội dung | Dùng cho | Chia |
 | --- | --- | --- | --- |
-| **Streetview** (tự quay, 09/09/2026) | 61 clip × 3 phút, 3 chuỗi liên tục, khoảng 183 phút; 315 quy định đang giữ, 130 vùng | Bài toán chính | Theo đoạn liên tiếp của chuyến đi (bảng dưới) |
+| **Streetview** (tự quay, 09/09/2026) | 61 clip × 3 phút, 3 chuỗi liên tục, 181,2 phút; 334 quy định đang giữ (mọi mã), 233 trong phạm vi, 129 vùng (sau vòng 4, `data_stats.json`) | Bài toán chính | Theo đoạn liên tiếp của chuyến đi (bảng dưới) |
 | RoadBuddy (CC-BY-NC) | 24 clip ngắn, nhãn v2 chưa duyệt đủ | Chỉ để train (adapter và few-shot); không dùng làm test | toàn bộ vào train |
 | HF 82 lớp + VNTS (công khai) | Ảnh biển có box | Train / val / test detector và bộ phân loại biển | Theo split gốc của dataset |
 | star092304 | 2772 crop biển phụ có nhãn chữ | Perception biển phụ: loại và chữ | Theo biển (gộp crop trùng: `dup_map.json`), 70/15/15 |

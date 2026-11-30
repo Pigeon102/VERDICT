@@ -2,40 +2,40 @@
  "train": {
   "clips": 34,
   "minutes": 99.9,
-  "regulations_all_codes": 161,
-  "excluded_or_merged": 10,
-  "in_scope": 109,
-  "zones": 52,
+  "regulations_all_codes": 159,
+  "excluded_or_merged": 12,
+  "in_scope": 107,
+  "zones": 51,
   "zones_by_code": {
-   "P.130": 21,
+   "P.130": 24,
    "P.127": 7,
-   "P.131a": 24
+   "P.131a": 20
   },
   "zones_open": 0,
   "zone_signs_not_ego": 4,
-  "zone_signs_unsure": 9,
+  "zone_signs_unsure": 8,
   "p102": 44,
   "applies_question": {
    "no": 47,
-   "yes": 52,
-   "unsure": 10
+   "yes": 51,
+   "unsure": 9
   },
   "out_of_scope_codes": {
-   "P.124b": 1,
+   "P.124b": 2,
    "P.123a": 15,
    "P.104": 3,
-   "P.123b": 7,
+   "P.123b": 8,
    "P.106a": 18,
    "P.117": 3,
-   "P.124a": 4,
+   "P.124a": 2,
    "P.137": 1
   }
  },
  "val": {
   "clips": 8,
   "minutes": 24.1,
-  "regulations_all_codes": 65,
-  "excluded_or_merged": 4,
+  "regulations_all_codes": 63,
+  "excluded_or_merged": 6,
   "in_scope": 41,
   "zones": 23,
   "zones_by_code": {
@@ -52,44 +52,42 @@
    "unsure": 3
   },
   "out_of_scope_codes": {
-   "P.104": 9,
    "P.106a": 7,
-   "P.124a": 3,
+   "P.124a": 2,
+   "P.104": 7,
    "P.124c": 3,
-   "P.123a": 2
+   "P.123a": 2,
+   "P.124b": 1
   }
  },
  "test": {
   "clips": 19,
   "minutes": 57.2,
-  "regulations_all_codes": 116,
-  "excluded_or_merged": 21,
-  "in_scope": 87,
+  "regulations_all_codes": 112,
+  "excluded_or_merged": 25,
+  "in_scope": 85,
   "zones": 55,
   "zones_by_code": {
-   "P.130": 9,
-   "P.131a": 45,
-   "P.127": 1
+   "P.130": 10,
+   "P.131a": 45
   },
-  "zones_open": 0,
+  "zones_open": 1,
   "zone_signs_not_ego": 2,
-  "zone_signs_unsure": 7,
-  "p102": 23,
+  "zone_signs_unsure": 6,
+  "p102": 22,
   "applies_question": {
    "yes": 56,
-   "no": 24,
-   "unsure": 7
+   "no": 23,
+   "unsure": 6
   },
   "out_of_scope_codes": {
    "P.124a": 2,
    "P.123b": 8,
    "P.106a": 9,
-   "DP.133": 1,
-   "P.124c": 2,
-   "P.123a": 2,
+   "P.124c": 1,
+   "P.123a": 3,
    "P.103a": 2,
-   "P.137": 2,
-   "P.107": 1
+   "P.137": 2
   }
  }
 }

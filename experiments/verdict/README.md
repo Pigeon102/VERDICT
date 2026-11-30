@@ -25,7 +25,7 @@ Cập nhật 29/11/2026. Thư mục này chứa toàn bộ thực nghiệm của
 
 | Phần paper | Nội dung | Nguồn |
 | --- | --- | --- |
-| Dataset | 61 clip streetview (3 chuỗi, khoảng 183 phút), chia liền mạch train / val / test (52 / 23 / 55 vùng); 24 clip RoadBuddy chỉ để train; quan hệ vàng 45 chồng lấp / 14 bổ sung / 0 bác bỏ | `DESIGN.md` §1, `PLAN.md` §2, `../../configs/datasets/streetview_splits.yaml` |
+| Dataset | 61 clip streetview (3 chuỗi, 181,2 phút), chia liền mạch train / val / test (51 / 23 / 55 vùng; sau vòng 4, `data_stats.json`); 24 clip RoadBuddy chỉ để train; quan hệ vàng 46 chồng lấp / 12 bổ sung / 0 bác bỏ (test 17 / 1) | `DESIGN.md` §1, `PLAN.md` §2, `../../configs/datasets/streetview_splits.yaml` |
 | Ontology | 60 mục (53 mã chính, 7 biển phụ), loại phạm vi, sự kiện kết thúc, quan hệ; kiểm chứng | `../../ontology/`, `ONTOLOGY_CHECK.md` |
 | Method | perception P0–P7 → kênh văn bản (form biển, form nút giao) → ASP (`../../asp/zone.lp`, `relations.lp`) | `DESIGN.md` §2–3, `REASONING.md` |
 | Thí nghiệm 1: VLM đơn, có / không ontology (Qwen3.5-4B, 9B, Qwen3.8-27B NVFP4, Gemma-4-E4B, Idefics3-8B, LLaVA-OneVision-7B, InternVL3.5-8B) | T1, T6 | `RESULTS_TABLES.md` |

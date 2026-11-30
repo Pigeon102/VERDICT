@@ -43,7 +43,7 @@
 | Qwen3.5-9B (bf16) | khoảng 9 B (tên model) | trọng số 19.31 GB |
 | Qwen3.8-27B (NVFP4) | khoảng 27 B (tên model) | trọng số 23.42 GB |
 
-VERDICT = perception (khoảng 0,27 B tham số) + Qwen3.5-4B, so với VLM đơn 27B: ít hơn khoảng 6 lần tham số và đạt Zone IoU 0,449 so với 0,093.
+VERDICT = perception (khoảng 0,27 B tham số) + Qwen3.5-4B, so với VLM đơn 27B: ít hơn khoảng 6 lần tham số và đạt Zone IoU 0.496 so với 0.093.
 
 ## C3. Thời gian các job đã chạy (log hàng đợi, phút, gồm cả suy luận)
 
@@ -55,7 +55,7 @@ VERDICT = perception (khoảng 0,27 B tham số) + Qwen3.5-4B, so với VLM đơ
 | LoRA train + val/test inference (text) | 5 | 32.5 | 22.4 – 43.6 |
 | LoRA train + val/test inference (text_serial) | 4 | 37.2 | 26.1 – 37.4 |
 | P5 v3 build + train (60 epochs) + eval | 1 | 2.9 | 2.9 – 2.9 |
-| VLM + perception zero-shot, one test run (4B) | 10 | 2.6 | 2.5 – 3.8 |
+| VLM + perception zero-shot, one test run (4B) | 12 | 2.6 | 2.4 – 3.8 |
 | VLM alone, one test run (27B) | 2 | 9.8 | 9.2 – 9.8 |
 | VLM alone, one test run (4B) | 2 | 5.3 | 4.8 – 5.3 |
 | VLM alone, one test run (9B) | 2 | 7.9 | 7.6 – 7.9 |

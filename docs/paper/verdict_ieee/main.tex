@@ -1,0 +1,351 @@
+% VERDICT paper, IEEE conference format (URA-Conf26: 8 pages up to the end of the Conclusion; references,
+% statements and appendix are not counted).
+% Build: tectonic main.tex   (or pdflatex + bibtex + pdflatex x2; Overleaf works as is)
+% Every number comes from experiments/verdict/RESULTS_TABLES.md, RESULTS.md and the generated *.md files
+% next to them (state of 30/11/2026). \todo{} marks a decision or a missing item for the authors.
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc,fit,backgrounds}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\ci}[2]{\,[#1,\,#2]}
+\newcommand{\sys}{\textsc{Verdict}}
+\newcommand{\data}{\textsc{Verdict-SV}}
+\definecolor{zoneA}{HTML}{2A78D6}
+\definecolor{zoneB}{HTML}{EB6834}
+\definecolor{okc}{HTML}{1BAF7A}
+\definecolor{inkc}{HTML}{52514E}
+
+\begin{document}
+
+\title{Where Does a Traffic Sign Apply? A Dashcam Benchmark and a Verifiable Baseline for Regulatory Zone Scope}
+
+\author{\IEEEauthorblockN{\todo{Author 1}, \todo{Author 2}, \todo{Author 3}}
+\IEEEauthorblockA{\textit{Faculty of Computer Science and Engineering} \\
+\textit{Ho Chi Minh City University of Technology (HCMUT), VNU-HCM}\\
+Ho Chi Minh City, Viet Nam \\
+\todo{emails}}}
+
+\maketitle
+
+\begin{abstract}
+A traffic sign regulates a stretch of road, not the frame in which a camera sees it: its effect starts where the vehicle passes it, continues after it leaves the view, ends at points fixed by law, and interacts with other signs. We study \emph{regulatory zone scope}: given dashcam video, decide for each regulation where it starts, where and why it ends, whether it concerns the ego road, and how it relates to other regulations. To support this task, we introduce \data{}, 181 minutes of continuous Vietnamese dashcam video with 233 in-scope regulations, 129 gold zones and 58 gold relations, together with a machine-readable ontology of the Vietnamese sign regulation QCVN 41:2024 compiled into an answer set program (ASP) whose behaviour we verify automatically. We further propose \sys{}, a baseline in which small perception models produce identified evidence, a 4B vision-language model (VLM) answers only local visual questions about that evidence, and the ASP program derives zones, relations and abstentions. On the held-out test split, seven VLMs used alone reach an end-to-end Zone IoU of at most 0.093, with or without the ontology in the prompt; neither higher image resolution nor extended reasoning helps. \sys{} reaches 0.496 (+0.403 over the best VLM alone, 27B), and the same decomposition lifts six of seven VLM families. Letting the VLM decide where zones end collapses performance to 0.020. Feeding perception through a latent channel instead of text brings no measurable gain.
+\end{abstract}
+
+\begin{IEEEkeywords}
+traffic sign regulation, vision-language models, answer set programming, dashcam video, benchmark
+\end{IEEEkeywords}
+
+% ------------------------------------------------------------------------------------------------
+\section{Introduction}
+
+Traffic sign recognition is a mature problem: detectors reach high accuracy on large benchmarks~\cite{stallkamp2012gtsrb,zhu2016tt100k,ertler2020mtsd}. Recognising a sign, however, does not tell a driver or an automated system what it must do. A no-parking sign (P.131a in the Vietnamese regulation QCVN 41:2024~\cite{qcvn41}) remains in force long after it has left the camera view and ends only at the next intersection, not at an alley. A no-entry sign (P.102) creates no zone at all; it only constrains the entry point. A second no-parking sign further down the road does not start a new zone but overlaps the first. Answering \emph{where} a regulation applies therefore requires the text of the law as much as the image, and requires reasoning over time rather than per frame (Fig.~\ref{fig:teaser}).
+
+Existing work leaves this question open. Sign datasets label boxes in images~\cite{stallkamp2012gtsrb,zhu2016tt100k,ertler2020mtsd}. MapDR~\cite{chang2025mapdr} and its successors~\cite{liang2026pamr,luo2026r2r} associate sign regulations with lanes of a vectorised HD map; PAMR keeps rules alive across segments through a cache but does not model where a rule \emph{stops}~\cite{liang2026pamr}. Driving VLM benchmarks pose questions on images or short clips~\cite{sima2024drivelm}, and VLMs have been shown to answer from priors rather than visual evidence~\cite{xie2025drivebench}. Retrieval-augmented reasoning over regulations~\cite{cai2024drivereg} targets decisions, not the spatial--temporal extent of a rule. As a result there is no benchmark that scores the extent of a regulation, and no evidence on whether current VLMs can determine it. The question we ask in this paper is: \emph{can a vision-language model determine, from dashcam video alone, where a traffic regulation starts, how far it extends and how it interacts with other regulations, and if not, what does it need?}
+
+We answer it with a benchmark and a baseline, and organise the study around four research questions:
+\begin{itemize}
+\item \textbf{RQ1.} Can VLMs used alone determine regulatory zone scope, and does giving them the relevant law (the ontology rules) help?
+\item \textbf{RQ2.} Does a decomposition into small perception models, a small VLM that answers only local visual questions, and a symbolic reasoner outperform large VLMs used alone, and does this hold across VLM families?
+\item \textbf{RQ3.} Is deterministic reasoning about the extent of a zone necessary, or can the VLM decide where a zone ends when given the retrieved rules?
+\item \textbf{RQ4.} How should perception reach the VLM: as text, or as learned latent tokens?
+\end{itemize}
+
+Our contributions are:
+\begin{enumerate}
+\item \textbf{Task and dataset.} We define regulatory zone scope (start, end and reason, ego-road applicability, relations overlap / supplement / override, abstention) and release \data{}: 61 continuous dashcam clips (181.2 min) from Ho Chi Minh City with 233 in-scope regulations, 129 zones and 58 relations, split by contiguous route segments.
+\item \textbf{Verified legal knowledge.} A machine-readable ontology of QCVN 41:2024 (53 signs, 7 supplementary plates) compiled into an ASP program, checked by static consistency, 642 path scenarios, agreement with an independent implementation on 5{,}000 random scenarios, and mutation testing (27/27 mutants killed).
+\item \textbf{Baseline.} \sys{}, which confines the VLM to questions that perception cannot answer and lets the ASP program decide zones, so that every conclusion is traceable to identified evidence and abstains when premises are missing.
+\item \textbf{Benchmark findings.} A comparison of seven VLMs (4B--27B, five families) with paired clip-bootstrap confidence intervals, and ablations of the end decision, the VLM inputs, each perception module and the perception channel, including the claims that did not hold.
+\end{enumerate}
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[x=1.62cm,y=0.62cm,font=\footnotesize]
+  % road / time axis
+  \draw[-{Latex[length=2mm]},inkc,thick] (0,0) -- (10.6,0) node[right]{$t$};
+  % sign 1
+  \fill[zoneA!15] (1.2,0.25) rectangle (7.0,1.05);
+  \draw[zoneA,thick] (1.2,0.25) rectangle (7.0,1.05);
+  \node[zoneA,anchor=west] at (1.25,0.65) {zone of $r_1$ (P.131a, no parking)};
+  \fill[zoneB!15] (4.2,1.35) rectangle (7.0,2.15);
+  \draw[zoneB,thick] (4.2,1.35) rectangle (7.0,2.15);
+  \node[zoneB,anchor=west] at (4.25,1.75) {zone of $r_2$ (P.131a)};
+  % sign markers
+  \foreach \x/\l in {1.2/$r_1$,4.2/$r_2$}{
+    \draw[thick] (\x,-0.15) -- (\x,-0.9);
+    \fill[white,draw=red!70!black,line width=1.2pt] (\x,-1.25) circle (0.33);
+    \node at (\x,-1.25) {\scriptsize\l};
+  }
+  \draw[densely dotted,inkc] (0.35,0) -- (0.35,-0.9) node[below,align=center,text width=2cm]{first seen\\(not the start)};
+  \node[align=center,text width=2.4cm] at (1.2,-2.25) {passed: zone starts};
+  \node[align=center,text width=2.6cm] at (4.2,-2.25) {same code: \emph{overlap}};
+  % alley
+  \draw[inkc,dashed] (2.8,-0.1) -- (2.8,2.4);
+  \node[align=center,text width=2.3cm] at (2.8,-1.45) {alley: does not\\end the zone (Art.~26.9)};
+  % intersection
+  \draw[okc,very thick] (7.0,-0.1) -- (7.0,2.4);
+  \node[okc,align=center,text width=2.6cm] at (7.0,-1.45) {intersection:\\both zones end};
+  % P.102
+  \draw[thick] (8.9,-0.15) -- (8.9,-0.9);
+  \fill[white,draw=red!70!black,line width=1.2pt] (8.9,-1.25) circle (0.33);
+  \node at (8.9,-1.25) {\scriptsize$r_3$};
+  \node[align=center,text width=2.6cm] at (8.9,-2.25) {P.102 no entry:\\no zone (Art.~26.3)};
+  \node[inkc,align=left,anchor=west,text width=3.4cm] at (7.4,1.3) {output per regulation:\\ start, end + reason, applies to ego road, relations, or \emph{abstain}};
+\end{tikzpicture}
+\caption{Regulatory zone scope. A zone starts where the vehicle passes the sign, not where the camera first sees it, persists after the sign leaves the view, and ends at an event allowed by law for that sign (here the next intersection; an alley does not end it). A second sign of the same code overlaps the first; P.102 creates no zone. All of this is fixed by QCVN 41:2024, not by appearance.}
+\label{fig:teaser}
+\end{figure*}
+
+% ------------------------------------------------------------------------------------------------
+\section{Related Work}
+
+\textbf{Traffic sign datasets and recognition.} GTSRB~\cite{stallkamp2012gtsrb}, Tsinghua-Tencent 100K~\cite{zhu2016tt100k} and the Mapillary Traffic Sign Dataset~\cite{ertler2020mtsd} benchmark detection and classification in images; Vietnamese signs are covered by public detection data~\cite{star092304}, which we use to train our detector. These datasets annotate the sign, not the road over which it is in force.
+
+\textbf{Traffic rules for driving.} MapDR~\cite{chang2025mapdr} extracts rules from signs and associates them with lanes of a vectorised HD map. PAMR~\cite{liang2026pamr} generates lanes and rules autoregressively and carries rules across segments with a map-rule cache, and Reasoning to Regulate~\cite{luo2026r2r} adds chain-of-thought supervision on the same benchmark. These works decide \emph{which lane} a rule concerns but not \emph{where it ends}, rely on map or trajectory inputs, and do not reason about relations between rules. Driving with Regulation~\cite{cai2024drivereg} retrieves regulation text to support decisions. We could not run any of these as baselines on our task (MapDR requires HD-map lane centrelines and map tokens; the Driving with Regulation repository contains no code), so we compare only against systems we ran ourselves and use their ideas (retrieved rules given to the model; a fixed extent) as ablations.
+
+\textbf{VLMs for driving and their reliability.} DriveLM~\cite{sima2024drivelm} poses graph-structured questions over driving scenes; TOKEN~\cite{tian2024token} and Set-of-Mark prompting~\cite{yang2023som} supply object-level evidence to a language model. DriveBench~\cite{xie2025drivebench} shows that VLMs often produce plausible answers that are not grounded in the visual input. Our results extend this observation to long video and legal extent: without perception, VLMs rarely localise a zone at all.
+
+\textbf{Perception into language models.} Visual features are commonly injected as learned tokens through resamplers or query transformers~\cite{alayrac2022flamingo,li2023blip2}, or perception outputs are written as text~\cite{sima2024drivelm,tian2024token}. We compare the two channels under matched information and training (RQ4).
+
+\textbf{Language models and answer set programming.} ASP~\cite{gelfond1988stable,gebser2019clingo} gives declarative rules with a unique, checkable semantics for stratified programs. Ishay et al.~\cite{ishay2023llmasp} let an LLM translate problems into ASP and leave reasoning to the solver. \sys{} follows the same division of labour but the language model only reports visual facts; the legal rules are written once in the ontology and verified independently.
+
+% ------------------------------------------------------------------------------------------------
+\section{Regulatory Zone Scope}
+\label{sec:task}
+
+\textbf{Input and output.} The input is RGB video from a single dashcam, with no map, GPS or speed. For every regulation $r=(c,\theta)$ with sign code $c$ and parameter $\theta$, the system outputs (i) the pass time $s_r$, the moment the vehicle passes the sign; (ii) whether $r$ applies to the ego road; (iii) the end $e_r$ with its reason (an event type $\tau$, or \code{open} when the video ends first); (iv) the relations of $r$ to other regulations; or an abstention with a reason. Time is measured on a continuous axis over consecutive clips; distances in metres are not observable without GPS.
+
+\textbf{Zones.} The ontology assigns each code an extent kind and a set of terminating events $\mathrm{Term}(c)$. For segment signs (P.130 no stopping or parking, P.131a no parking, P.127 speed limit) the zone is $Z(r)=[s_r,e_r]$, where $e_r$ is the earliest event after $s_r$ whose type is in $\mathrm{Term}(c)$ (QCVN 41:2024, Art.~26.8), or the pass time of a sign that overrides $r$. Alleys and driveways do not end zones (Art.~26.9). Road-entry signs (P.101, P.102) create no zone (Art.~26.3), and neither does a sign that does not apply to the ego road.
+
+\textbf{Relations.} When $r_2$ is passed while $r_1$ is in force, the pair is in one relation: \emph{override} (same family with another parameter, or $c_2$ terminates $c_1$), \emph{overlap} (same code and parameter, or the action of $c_1$ includes that of $c_2$), or \emph{supplement} otherwise.
+
+\textbf{Metrics.} We follow a fixed hierarchy. The \emph{final metric} is the end-to-end Zone IoU: each gold zone is matched one-to-one to a prediction of the same sign family whose start lies within 5\,s, and the temporal IoU is averaged over all gold zones, counting a missed or abstained zone as 0. It is always reported with the \emph{false-zone rate}, the share of no-zone signs (P.102, not-ego) for which a zone is predicted. \emph{Per-step} metrics are the junction AUROC, the balanced accuracy (BA) of ego-road applicability, code accuracy, the share of ends within $\pm 3$\,s, the \emph{early-end} rate ($<-3$\,s; early and late ends have different legal consequences), relation accuracy and supplementary-plate accuracy. We also report the area under the coverage--risk curve (AURC)~\cite{geifman2017selective}. Matching by family rather than code avoids counting a P.130/P.131a confusion twice when the zone itself is right; code accuracy is reported separately. Confidence intervals are 95\% clip-level bootstrap intervals~\cite{efron1993bootstrap}; differences use a paired bootstrap over the same clips.
+
+% ------------------------------------------------------------------------------------------------
+\section{The \data{} Benchmark}
+\label{sec:data}
+
+\textbf{Collection.} We recorded 61 clips of three minutes with a dashcam in Ho Chi Minh City (1280$\times$720, about 24.9\,fps, daytime), forming three continuous drives in mixed, motorbike-dominated traffic. Clips are split by contiguous route segments so that no physical sign appears in two splits (Table~\ref{tab:data}). Thresholds, prompts and checkpoints are chosen on validation; each locked method is run once on test.
+
+\textbf{Annotation.} Labels were produced in four rounds. A detector proposed sign tracks; annotators removed false and duplicate signs, re-checked blurry crops at full resolution and inventoried every sign code. For each in-scope regulation we label the sign frame, the pass frame, ego-road applicability, the end frame and its reason, and supplementary plates. In the last round, a model proposed values for low-confidence items and 103 items were flagged for a person; 75 have been resolved (40 by a human, 35 by a model inspecting the frames) and 28 keep their earlier label. Gold relations are derived from the gold facts by the verified relation rules of Sec.~\ref{sec:onto}, and a sample is checked by hand. \todo{Inter-annotator agreement (planned second pass on 20\% of items) and the outcome of the remaining human reviews.}
+
+\begin{table}[t]
+\caption{\data{} statistics. In-scope codes: P.130, P.131a, P.127 (zones) and P.102 (no zone).}
+\label{tab:data}
+\centering
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrr}
+\toprule
+ & Train & Val & Test & Total \\
+\midrule
+Clips / minutes & 34 / 99.9 & 8 / 24.1 & 19 / 57.2 & 61 / 181.2 \\
+Regulations (all codes) & 159 & 63 & 112 & 334 \\
+In-scope regulations & 107 & 41 & 85 & 233 \\
+Zones (P.130 / P.131a / P.127) & 24/20/7 & 11/12/0 & 10/45/0 & 129 \\
+P.102 (no zone) & 44 & 15 & 22 & 81 \\
+Applies to ego road (yes/no/unsure) & 51/47/9 & 23/15/3 & 56/23/6 & -- \\
+Gold relations (overlap / suppl.) & 18/10 & 11/1 & 17/1 & 46/12 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Ontology.}
+\label{sec:onto}
+Each sign of QCVN 41:2024 is a YAML entry with its code, family, extent kind (segment, road entry, marker, \dots), allowed terminating events, signs that terminate it, allowed supplementary plates, the normative action (e.g., no parking $\subset$ no stopping or parking) and the source clause. The 60 entries (53 signs, 7 plates) compile to ASP facts used by two programs: \code{zone.lp} (ends, \code{open}, abstention) and \code{relations.lp} (relations, no-zone signs, applicability). The relation layer reads only input events, so the program is stratified and has exactly one answer set. We verify the ontology and programs in four steps: (O1) static consistency, 0 errors; (O2) one scenario per path for every code, 642 scenarios with 0 failures, and all four relation clauses reachable over 3{,}315 code pairs; (O3b) agreement with an independent Python implementation of the semantics on 5{,}000 random scenarios, 0 mismatches; (O3a) mutation testing of the relation rules, 27/27 mutants killed. This also exposed one dead clause, which we removed. \todo{O3c: manual comparison of five entries (P.130, P.131a, P.127, P.102, DP.135) with the legal text.}
+
+% ------------------------------------------------------------------------------------------------
+\section{\sys{}: a Verifiable Baseline}
+\label{sec:method}
+
+\sys{} follows one principle: \emph{each fact is decided by the cheapest component that can decide it reliably, and legal conclusions are never decided by a neural model} (Fig.~\ref{fig:pipeline}).
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\scriptsize,node distance=0.32cm,
+  box/.style={draw=inkc,rounded corners=2pt,align=center,inner sep=3pt,text width=#1},
+  arr/.style={-{Latex[length=1.6mm]},inkc}]
+  \node[box=1.1cm] (v) {dashcam video};
+  \node[box=2.55cm,right=0.35cm of v,fill=zoneA!8] (p) {\textbf{Perception} (0.27B)\\P0 segmentation\\P1 sign detection + tracks\\P2 code classifier\\P3 pass time\\P4 junction candidates};
+  \node[box=2.35cm,right=0.35cm of p,fill=black!4] (e) {\textbf{Evidence packet}\\sign \code{S12}: P.131a, 0.93,\\$t_\text{pass}$, crops\\junction \code{J7}: 3 frames,\\cue ``crosswalk''};
+  \node[box=3.0cm,below=0.45cm of e,fill=zoneB!8] (l) {\textbf{Small VLM} (4B, zero-shot)\\sign form: applies to ego road?\\plate type, cited ids\\junction form: $P(\text{intersection})$};
+  \node[box=2.55cm,left=0.35cm of l,fill=okc!10] (a) {\textbf{Ontology + ASP}\\\code{zone.lp}, \code{relations.lp}\\earliest valid end, relations,\\no-zone, \emph{abstain}};
+  \node[box=1.1cm,left=0.35cm of a] (o) {zones,\\relations,\\reasons};
+  \draw[arr] (v) -- (p); \draw[arr] (p) -- (e); \draw[arr] (e) -- (l); \draw[arr] (l) -- (a); \draw[arr] (a) -- (o);
+  \draw[arr] (p.south) |- ($(a.north)+(0,0.18)$) -- (a.north);
+  \node[inkc,font=\tiny,align=center] at ($(p.south)!0.5!(a.north)+(0.55,0.05)$) {codes, $t_\text{pass}$};
+\end{tikzpicture}
+\caption{\sys{}. Perception decides codes and pass times; the VLM answers only visual questions perception cannot answer, citing evidence ids; the ASP program derives every zone and relation and abstains when premises conflict or are missing.}
+\label{fig:pipeline}
+\end{figure}
+
+\textbf{Perception.} P0 is a pretrained Mask2Former~\cite{cheng2022mask2former} (Mapillary Vistas~\cite{neuhold2017vistas}) run every 10 frames. P1 is a YOLO26-M detector~\cite{ultralytics} trained on Vietnamese sign data~\cite{star092304}, linked offline into sign tracks. P2 is a 5.4M-parameter classifier on track crops (P.102 / P.130 / P.131a / P.127 / other), which raises per-sign code accuracy from 0.73 / 0.64 (detector) to 0.80 / 0.80 on val / test. P3 estimates the pass time as the last frame of the track plus an offset learned on train (median error 0.2 / 0.4\,s). P4 proposes junction candidates from P0 (crosswalk ratio, or road reaching the image border), about 9.3 per minute, covering 0.85 / 1.00 of gold ends within $\pm3$\,s. In total perception has 268M parameters, of which 32.8M are trained.
+
+\textbf{Evidence packet and VLM forms.} Every perception item carries an id. For each sign the VLM receives the packet entry (id, proposed code, confidence, pass time), two close crops and one context frame, and fills a \emph{sign form}: whether the sign applies to the ego road, the supplementary-plate type, and the ids it used. For each junction candidate it receives three frames ($-1$\,s, $0$, $+1$\,s) with the perception cue and answers \emph{intersection / alley / none}; we take $P(\text{intersection})$ from the first-token log-probability. The rules in the system prompt are generated from the ontology. The VLM cannot change codes and cannot create signs; citing an id absent from the packet is counted as fabricated evidence. Decoding uses temperature 0 without thinking.
+
+\textbf{Junction threshold.} A candidate is accepted as an intersection when $P(\text{intersection})$ is above the quantile that makes the accepted share equal to the share of intersections among labelled train candidates (0.22 = 24/109). The protocol uses no validation or test labels and was fixed before the test runs. We chose it because a fixed threshold does not transfer across models (at 0.5, \sys{} accepts almost no candidate and scores 0.018) and validation has only 35 labelled candidates.
+
+\textbf{Reasoning.} Per drive, the facts (codes, pass times, applicability, accepted junction events) and the compiled ontology form one ASP program solved with clingo~\cite{gebser2019clingo}. The chosen end of $r$ is the first accepted intersection after $s_r$; ASP outputs $Z(r)$ only if no valid, confident end lies earlier, and otherwise abstains (\code{earlier\_valid\_event\_skipped}); it abstains on \code{applies\_unknown} as well. If all input facts are correct and every real intersection between $s_r$ and the true end is among the events, every emitted zone equals the legal zone up to the pass-time error, and by the union bound the error probability of a conclusion is at most the sum of the error probabilities of the facts it uses. Errors are therefore traceable to identified inputs.
+
+% ------------------------------------------------------------------------------------------------
+\section{Experiments}
+\label{sec:exp}
+
+\textbf{Models and setup.} We evaluate Qwen3.5-4B and 9B~\cite{qwen35}, Qwen3.8-27B (NVFP4)~\cite{qwen38}, Gemma-4-E4B~\cite{gemma4}, Idefics3-8B~\cite{laurencon2024idefics3}, LLaVA-OneVision-7B~\cite{li2024llavaov} and InternVL3.5-8B~\cite{wang2025internvl35}, all served with vLLM~\cite{kwon2023vllm} on one RTX 5090 GPU, temperature 0. \emph{VLM alone} receives consecutive 16\,s windows (32 frames at 640$\times$360; 12 frames for LLaVA-OV because of context length) and returns, in JSON, every regulation sign it sees with its code, pass time, applicability and end; the \emph{with ontology} variant adds the rules generated from the ontology. The output budget is 1{,}024 tokens for all models. Predictions are merged across windows and scored exactly as \sys{}. \emph{Perception + rules} uses the same perception and ASP without a VLM: junctions are the candidates that pass a stricter segmentation heuristic, and every sign is assumed to apply to the ego road. All numbers are on the test split (19 clips, 55 zones, 24 no-zone signs).
+
+\subsection{RQ1: VLMs alone}
+
+Table~\ref{tab:alone} shows that no VLM localises zones when used alone: the best end-to-end Zone IoU is 0.093 (27B with ontology). The ontology rules raise IoU significantly only for 27B ($+0.057\ci{+0.001}{+0.115}$); for 4B ($+0.047\ci{-0.011}{+0.116}$) and 9B ($+0.026\ci{-0.030}{+0.068}$) the interval contains zero, and with the rules the early-end rate rises for 4B ($+0.545$) and 27B ($+0.500$). Failures take two opposite forms: InternVL3.5 reports a sign in only 5 of 210 windows, while LLaVA-OV reports signs in all 210 windows (795 signs). Idefics3 rarely produces valid output (1 of 145 answers is valid JSON) and answers ``does not apply'' for 82 of 86 parsable signs. Two objections do not hold. Doubling the resolution to 1280$\times$720 leaves IoU unchanged (0.059, $+0.001\ci{-0.073}{+0.061}$), and enabling thinking with a 6{,}144-token budget makes it significantly worse (0.002, $-0.057\ci{-0.125}{-0.004}$): 153 of 210 windows exhaust the budget while still reasoning. Among 51 positions where VLMs alone reported a sign that matches no gold sign, manual review found 5 with no sign at all and 27 with a sign of another type.
+
+\begin{table}[t]
+\caption{RQ1: VLMs alone on test. End-to-end Zone IoU [95\% CI] and recall, without / with the ontology rules in the prompt. The best Zone IoU is 0.093.}
+\label{tab:alone}
+\centering
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{2}{c}{No ontology} & \multicolumn{2}{c}{With ontology} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Model & IoU & Rec. & IoU & Rec. \\
+\midrule
+Qwen3.5-4B & 0.012 & 0.364 & 0.058\ci{0.006}{0.125} & 0.273 \\
+Qwen3.5-9B & 0.032 & 0.182 & 0.058\ci{0.021}{0.092} & 0.309 \\
+Qwen3.8-27B & 0.036 & 0.309 & \textbf{0.093}\ci{0.036}{0.157} & 0.236 \\
+Gemma-4-E4B & 0.000 & 0.073 & 0.000\ci{0.000}{0.001} & 0.054 \\
+Idefics3-8B & 0.000 & 0.291 & 0.000\ci{0.000}{0.000} & 0.018 \\
+LLaVA-OV-7B & 0.036 & 0.127 & 0.029\ci{0.006}{0.058} & 0.527 \\
+InternVL3.5-8B & 0.000 & 0.018 & 0.000\ci{0.000}{0.000} & 0.000 \\
+\midrule
+4B, 1280$\times$720 & -- & -- & 0.059\ci{0.020}{0.105} & 0.327 \\
+4B, thinking & -- & -- & 0.002\ci{0.000}{0.006} & 0.018 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{RQ2: decomposition versus large VLMs}
+
+\begin{table*}[t]
+\caption{RQ2: main results on test. $\Delta$ is the paired difference to the same VLM used alone with the ontology. Perception + rules uses no VLM. False zones are counted over 24 no-zone signs.}
+\label{tab:main}
+\centering
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lccccccc}
+\toprule
+Method & Zone IoU [95\% CI] & $\Delta$ vs.\ VLM alone [95\% CI] & $\pm3$\,s & Early end $\downarrow$ & Applies BA & Junction AUROC & False zones \\
+\midrule
+Best VLM alone (Qwen3.8-27B, ontology) & 0.093\ci{0.036}{0.157} & -- & -- & -- & 0.893 & -- & 0/24 \\
+Perception + rules (no VLM) & \textbf{0.560}\ci{0.449}{0.672} & -- & \textbf{0.600} & 0.289 & 0.500 & -- & 2/24 \\
+\midrule
+\sys{} (Qwen3.5-4B) & 0.496\ci{0.399}{0.604} & $+0.438$\ci{+0.344}{+0.543} & 0.556 & \textbf{0.022} & 0.910 & \textbf{0.844} & 2/24 \\
+\quad with Qwen3.5-9B & 0.511\ci{0.406}{0.618} & $+0.453$\ci{+0.356}{+0.562} & -- & 0.062 & 0.940 & 0.808 & -- \\
+\quad with Qwen3.8-27B & 0.483\ci{0.371}{0.598} & $+0.390$\ci{+0.280}{+0.493} & -- & 0.061 & \textbf{0.965} & 0.786 & -- \\
+\quad with Gemma-4-E4B & 0.544\ci{0.472}{0.632} & $+0.544$\ci{+0.472}{+0.632} & 0.542 & 0.083 & 0.740 & 0.811 & -- \\
+\quad with LLaVA-OV-7B & 0.515\ci{0.427}{0.596} & $+0.486$\ci{+0.391}{+0.571} & -- & 0.062 & 0.865 & 0.791 & -- \\
+\quad with InternVL3.5-8B & 0.455\ci{0.370}{0.563} & $+0.455$\ci{+0.370}{+0.563} & -- & 0.125 & 0.930 & 0.748 & -- \\
+\quad with Idefics3-8B & 0.000\ci{0.000}{0.000} & $+0.000$ & -- & -- & 0.500 & 0.714 & -- \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_models.pdf}
+\caption{End-to-end Zone IoU on test for each VLM used alone with the ontology (blue) and inside \sys{} (orange).}
+\label{fig:models}
+\end{figure}
+
+With the same 4B model, adding perception and ASP raises Zone IoU from 0.058 to 0.496 ($+0.438\ci{+0.344}{+0.543}$), lowers the early-end rate by 0.523 and raises the share of correctly answered applicability questions by 0.506 (Table~\ref{tab:main}). \sys{} with 4B exceeds the 27B VLM alone by $+0.403\ci{+0.302}{+0.511}$ with about six times fewer parameters (0.27B perception + 4B against 27B). The gain holds for six of seven families (Fig.~\ref{fig:models}); Idefics3 fails inside \sys{} as well, for the output-format reason above, although its junction AUROC (0.714) shows that it ranks candidates.
+
+Two claims we expected did not hold. First, a larger VLM inside \sys{} brings no consistent gain: at the protocol threshold 4B, 9B and 27B score 0.496, 0.511 and 0.483, but the order changes with the threshold (at an accepted share of 0.30: 0.515, 0.579, 0.568). Second, the VLM does not raise Zone IoU over perception + rules ($-0.064\ci{-0.181}{+0.079}$). What it changes is the kind of error: the early-end rate drops from 0.289 to 0.022 ($-0.267\ci{-0.405}{-0.138}$) and the share of correctly answered applicability questions rises by $+0.177\ci{+0.036}{+0.306}$. Section~\ref{sec:analysis} shows why the two systems reach similar IoU from opposite directions. The conclusion ``perception + small VLM $\gg$ VLM alone'' is robust to the threshold: across accepted shares 0.15--0.30, every method with perception stays at or above 0.349, while no VLM alone exceeds 0.093.
+
+\subsection{RQ3: who decides where a zone ends}
+
+\begin{table}[t]
+\caption{RQ3: how the zone end is decided (test). Same perception and the same VLM answers in every row.}
+\label{tab:end}
+\centering
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lccc}
+\toprule
+End decision & Zone IoU [95\% CI] & $\pm3$\,s & Early \\
+\midrule
+VLM decides end from retrieved rules & 0.020\ci{0.011}{0.033} & 0.000 & 0.022 \\
+No extent reasoning (constant 16.8\,s) & 0.439\ci{0.350}{0.515} & 0.109 & 0.478 \\
+Hard rule, first junction (no ASP) & 0.513\ci{0.418}{0.618} & 0.565 & 0.022 \\
+Zone starts when sign is first seen & 0.312 & -- & -- \\
+\sys{} (ASP, checks + abstention) & 0.496\ci{0.399}{0.604} & 0.556 & 0.022 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_end_decision.pdf}
+\caption{Where the predicted end falls relative to the gold end for the four end-decision rules of Table~\ref{tab:end}.}
+\label{fig:end}
+\end{figure}
+
+Table~\ref{tab:end} keeps perception and the VLM answers fixed and changes only how the end is chosen. When the VLM itself decides the end from the rules retrieved from the ontology, which is the idea behind retrieval-augmented regulation reasoning, Zone IoU collapses to 0.020 ($-0.476\ci{-0.576}{-0.375}$): it answers ``not ended'' in 81 of 94 cases. Dropping extent reasoning and giving every zone the median train length keeps IoU at 0.439 (not significantly different) but only 10.9\% of ends fall within $\pm3$\,s and 47.8\% end early (Fig.~\ref{fig:end}); IoU alone hides this. Starting zones when the sign is first seen instead of when it is passed lowers IoU to 0.312. Deterministic extent reasoning is therefore necessary. However, ASP does not outperform the simpler hard rule ``end at the first accepted junction'' on this data (0.513 vs.\ 0.496, $+0.017\ci{-0.001}{+0.059}$); the difference is a single sign that ASP abstains on because a valid earlier event lies within 1\,s of the pass time. The value of ASP here lies in checking and abstaining: it rejects 17 of 43 (40\%) zone conclusions of the 4B VLM alone and 8 of 35 (23\%) of the 27B VLM alone as invalid under the ontology, against 1 of 96 in \sys{}.
+
+\subsection{RQ4: text versus latent perception}
+
+\begin{table}[t]
+\caption{RQ4: perception channel (test; LoRA on Qwen3.5-4B, mean $\pm$ sd over 3 seeds; $\Delta$ is the paired difference to the information-matched text channel).}
+\label{tab:latent}
+\centering
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{lccc}
+\toprule
+Channel & Zone IoU & AUROC & $\Delta$ IoU [95\% CI] \\
+\midrule
+Text (\sys{} packet) & 0.511$\pm$0.038 & 0.793 & -- \\
+Text, information-matched & 0.531$\pm$0.010 & 0.797 & -- \\
+Latent v2, MLP projector & 0.550$\pm$0.028 & 0.782 & $+0.019$\ci{-0.021}{+0.072} \\
+Latent v2, encoder & 0.504$\pm$0.016 & 0.791 & $-0.027$\ci{-0.068}{+0.009} \\
+Latent v3b, mid-layer & 0.520$\pm$0.046 & 0.798 & $-0.011$\ci{-0.047}{+0.024} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We train LoRA~\cite{hu2022lora} adapters on Qwen3.5-4B with perception either written as text or injected as soft tokens from per-module projectors (an MLP, or an encoder with query cross-attention~\cite{li2023blip2}), at the input embedding or at a middle layer. The key control writes into text exactly the information the latent tokens receive. No latent variant beats this control on Zone IoU (Table~\ref{tab:latent}; every interval contains zero), and none improves junction AUROC. Replacing the latent tokens by blank tokens at inference does not lower AUROC (e.g., $+0.002\ci{-0.009}{+0.012}$), so the model barely uses them. Per-module gates and a relational module over all modules (temporal, spatial and role relations, v4) improve only the question ``are these two tracks the same sign'' ($+0.267\ci{+0.091}{+0.408}$), and using it to merge tracks does not improve Zone IoU. At this data scale, text is a sufficient channel.
+
+\subsection{Ablations of the VLM inputs and perception modules}
+
+Removing the ontology rules from the \sys{} prompt (ASP still uses them) lowers Zone IoU from 0.496 to 0.234 ($-0.262\ci{-0.364}{-0.167}$) and applicability BA from 0.910 to 0.555 for Qwen 4B, but not significantly for Gemma ($-0.062\ci{-0.195}{+0.059}$). Removing the images, so that the VLM reads only the text packet, lowers junction AUROC (Qwen 0.844 $\to$ 0.687; Gemma 0.811 $\to$ 0.682) and raises early ends (Qwen 0.022 $\to$ 0.229), while the IoU drop is not significant (Qwen $-0.042\ci{-0.150}{+0.041}$, Gemma $-0.126\ci{-0.270}{+0.005}$): the VLM uses the image for junctions, not for applicability. Per module, P2 raises code accuracy ($+0.274\ci{+0.083}{+0.455}$), the P3 pass time raises IoU ($+0.198$ against starting at the first sighting), the segmentation cue in the junction prompt raises IoU ($+0.045\ci{+0.003}{+0.107}$), and P4 candidates cut VLM calls by 3.9$\times$ and input tokens by 74.8\% at equal IoU. Supplementary-plate (P5) and vehicle (P7) modules have no measurable effect.
+
+% ------------------------------------------------------------------------------------------------
+\section{Analysis and Discussion}
+\label{sec:analysis}
+
+\textbf{Opposite error profiles.} On the 55 test zones, \sys{} ends 25 zones within $\pm3$\,s, 1 early and 19 late or open; perception + rules ends 27 within $\pm3$\,s, 13 early and 5 late. The VLM's junction verifier is conservative: it misses junctions and lets zones run on (penalising a driver who is not in violation), whereas perception alone accepts false junctions and cuts zones short (missing violations). The remaining losses are shared: 4 zones whose prediction is matched to a neighbouring gold sign, and abstentions (1 vs.\ 4) or ``does not apply'' answers (3 vs.\ 0).
+
+\textbf{Relations.} Of the 18 test gold relations, 11 have both signs matched; \sys{} gets 5/11 right against 1/11 for perception + rules. All errors come from ASP inputs (a P.130/P.131a confusion turns an overlap into a supplement, or two pass times are swapped), not from the rules.
+
+\textbf{Cost.} On the VLM side \sys{} uses 3.2$\times$ fewer input tokens than the 4B VLM alone (534{,}516 vs.\ 1{,}711{,}556) and 23\,s instead of 218\,s (464\,s for 27B). Including perception, which we run frame by frame without batching, the total GPU time is higher (703\,s), dominated by the detector. Efficiency is therefore not a claim of this paper.
+
+\textbf{Threats to validity.} The test split has 55 zones from one city, one camera and daylight, so many intervals are wide, and we have not checked whether the drives revisit a street across splits; P.127 has no test zone and override does not occur in the gold relations, so override and end-of-restriction signs are verified only through scenario tests. Part of the labels were proposed by a model and reviewed by people; 35 decisions of the last round were taken by a model inspecting frames and 28 items remain unresolved; up to seven test signs may be missing labels. The LoRA models were trained before the last label round. The 1\,s margin between pass time and end was examined after seeing test (changing it leaves every conclusion unchanged). The VLM-alone prompts and budgets are the same for all models and were fixed in advance; other prompts might do better.
+
+% ------------------------------------------------------------------------------------------------
+\section{Conclusion}
+
+We introduced regulatory zone scope, the problem of deciding where a traffic regulation applies in dashcam video, together with \data{}, a verified ontology of QCVN 41:2024, and \sys{}, a baseline that keeps legal conclusions in a verified ASP program. Across seven VLMs, a VLM used alone does not solve the task (RQ1); small perception models plus a 4B VLM that answers only local visual questions outperform a 27B VLM by a wide margin, across families (RQ2); the extent of a zone must be decided deterministically, not by the VLM (RQ3); and text is a sufficient channel for perception at this scale (RQ4). The benchmark also exposes what remains open: VLMs do not yet add zone accuracy over perception and rules, the junction verifier is too conservative, and larger VLMs give no consistent gain. We hope \data{} encourages work on the legal extent of what a camera sees, beyond recognising it.
+
+\textbf{Limitations.} Besides the threats above, the benchmark covers four sign codes, a single camera and city, and daytime only; alleys are not detected automatically; vehicle-level violation detection is not yet evaluated because its labels are still under review.
+
+\section*{Data and Code Availability}
+\todo{Release plan: annotations, ontology, ASP programs, scoring code and stored predictions of every run (the RoadBuddy clips are CC-BY-NC-4.0 and are not redistributed).}
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}

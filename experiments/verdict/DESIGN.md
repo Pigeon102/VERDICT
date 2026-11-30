@@ -34,7 +34,7 @@ Tài liệu trả lời các mục trong [goal.md](../../goal.md). Ở đây ghi
 
 **Giới hạn đã biết:**
 - P.127 có 7 vùng ở train, 0 ở val, 1 ở test, nên không chấm riêng P.127 được.
-- Quan hệ giữa biển có 59 cặp (45 chồng lấp, 14 bổ sung, 0 bác bỏ); test chỉ có 2 cặp bổ sung.
+- Quan hệ giữa biển có 58 cặp (46 chồng lấp, 12 bổ sung, 0 bác bỏ; sau vòng 4, 30/11); test có 17 chồng lấp, 1 bổ sung.
 - Chưa kiểm xem chuyến đi có quay lại cùng con phố ở hai tập khác nhau không.
 
 ## 2. Perception: từng bộ, nhiệm vụ, cách cung cấp cho VLM

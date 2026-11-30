@@ -5,6 +5,8 @@
 fig_models.png       Zone IoU per model: VLM alone (with ontology) vs + perception (T9), dumbbell, one axis
 fig_coverage_risk.png risk (share of decided zones with IoU < 0.5) vs coverage, zones sorted by confidence
 fig_end_decision.png  where the zone end falls (correct ±3 s / early / late or open) for the four end-decision rules (T10)
+
+    python experiments/verdict/make_figures.py --lang en   # English labels, PDF + PNG -> figures/en/ (paper)
 Palette: dataviz reference categorical slots 1-4 (validated colour-blind safe), text in neutral ink, thin marks.
 """
 from __future__ import annotations
@@ -24,6 +26,17 @@ from verdict.eval import verdict_metrics as vm  # noqa: E402
 from verdict.eval.metrics import zone_iou  # noqa: E402
 
 OUT = os.path.join(ROOT, "experiments/verdict/figures")
+LANG = "en" if "--lang" in sys.argv and sys.argv[sys.argv.index("--lang") + 1] == "en" else "vi"
+if LANG == "en":
+    OUT = os.path.join(OUT, "en")
+TXT = {"vi": {"iou": "Zone IoU đầu–cuối (test)", "alone": "VLM đơn (có ontology)", "rules": "Perception + luật",
+              "cov": "Độ phủ (tỉ lệ vùng vàng có vùng dự đoán)", "risk": "Rủi ro (IoU < 0,5)",
+              "llm": "VLM tự quyết\n(không ASP)", "const": "Độ dài\nhằng số", "hard": "Luật cứng\n(không ASP)",
+              "decided": "Tỉ lệ vùng đã quyết (test)", "ok": "đúng ±3 s", "early": "kết thúc sớm", "late": "muộn / mở"},
+       "en": {"iou": "End-to-end Zone IoU (test)", "alone": "VLM alone (with ontology)", "rules": "Perception + rules",
+              "cov": "Coverage (share of gold zones with a predicted zone)", "risk": "Risk (IoU < 0.5)",
+              "llm": "VLM decides end\n(no ASP)", "const": "Constant\nextent", "hard": "Hard rule\n(no ASP)",
+              "decided": "Share of decided zones (test)", "ok": "within ±3 s", "early": "early end", "late": "late / open"}}[LANG]
 BLUE, ORANGE, AQUA, YELLOW = "#2a78d6", "#eb6834", "#1baf7a", "#eda100"
 INK, INK2, GRID, SURF = "#0b0b0b", "#52514e", "#e4e3df", "#fcfcfb"
 MODELS = [("Qwen3.5-4B", "q4b"), ("Qwen3.5-9B", "q9b"), ("Qwen3.8-27B", "q27b"), ("Gemma-4-E4B", "gemma4e4b"),
@@ -39,6 +52,12 @@ def style(ax):
     ax.tick_params(colors=INK2, labelsize=9)
     ax.grid(axis="x", color=GRID, linewidth=0.8)
     ax.set_axisbelow(True)
+
+
+def save(fig, name):
+    fig.savefig(os.path.join(OUT, name + ".png"), dpi=200, facecolor=SURF)
+    if LANG == "en":
+        fig.savefig(os.path.join(OUT, name + ".pdf"), facecolor=SURF)
 
 
 def fig_models(plt, nums):
@@ -61,12 +80,12 @@ def fig_models(plt, nums):
     ax.set_yticks(range(len(rows)))
     ax.set_yticklabels([r[0] for r in rows], color=INK, fontsize=9)
     ax.set_xlim(-0.02, 0.65)
-    ax.set_xlabel("Zone IoU đầu–cuối (test)", color=INK2, fontsize=9)
-    ax.scatter([], [], s=60, color=BLUE, label="VLM đơn (có ontology)")
+    ax.set_xlabel(TXT["iou"], color=INK2, fontsize=9)
+    ax.scatter([], [], s=60, color=BLUE, label=TXT["alone"])
     ax.scatter([], [], s=60, color=ORANGE, label="VLM + perception + ASP")
     ax.legend(frameon=False, fontsize=8, loc="lower right", labelcolor=INK)
     fig.tight_layout()
-    fig.savefig(os.path.join(OUT, "fig_models.png"), dpi=200, facecolor=SURF)
+    save(fig, "fig_models")
     plt.close(fig)
 
 
@@ -94,23 +113,23 @@ def fig_coverage_risk(plt, nums):
     fig, ax = plt.subplots(figsize=(4.8, 3.4), facecolor=SURF)
     style(ax)
     ax.grid(axis="y", color=GRID, linewidth=0.8)
-    for name, run, col in (("VERDICT", "vlm_perc_text_q4b_test_v3", ORANGE), ("Perception + luật", "perc_rules_cls_test", BLUE)):
+    for name, run, col in (("VERDICT", "vlm_perc_text_q4b_test_v3", ORANGE), (TXT["rules"], "perc_rules_cls_test", BLUE)):
         c, r = coverage_risk(run)
         nums[f"coverage_risk_{run}"] = {"coverage": c, "risk": r}
         ax.plot(c, r, color=col, linewidth=2, label=name)
-    ax.set_xlabel("Độ phủ (tỉ lệ vùng vàng có vùng dự đoán)", color=INK2, fontsize=9)
-    ax.set_ylabel("Rủi ro (IoU < 0,5)", color=INK2, fontsize=9)
+    ax.set_xlabel(TXT["cov"], color=INK2, fontsize=9)
+    ax.set_ylabel(TXT["risk"], color=INK2, fontsize=9)
     ax.set_xlim(0, 1); ax.set_ylim(0, 1)
     ax.legend(frameon=False, fontsize=8, labelcolor=INK)
     fig.tight_layout()
-    fig.savefig(os.path.join(OUT, "fig_coverage_risk.png"), dpi=200, facecolor=SURF)
+    save(fig, "fig_coverage_risk")
     plt.close(fig)
 
 
 def fig_end_decision(plt, nums):
     rows = []
-    for name, run in (("VLM tự quyết\n(không ASP)", "llm_end_q4b_test"), ("Độ dài\nhằng số", "const_extent_test"),
-                      ("Luật cứng\n(không ASP)", None), ("VERDICT\n(ASP)", "vlm_perc_text_q4b_test_v3")):
+    for name, run in ((TXT["llm"], "llm_end_q4b_test"), (TXT["const"], "const_extent_test"),
+                      (TXT["hard"], None), ("VERDICT\n(ASP)", "vlm_perc_text_q4b_test_v3")):
         e = T.evaluate(T.ablate(os.path.join(T.R, "vlm_perc_text_q4b_test_v3"), "no_asp")) if run is None else T.evaluate(T.load(run))
         ok, early = e["end_within_tol"] or 0.0, e["end_early"] or 0.0
         rows.append((name, ok, early, max(0.0, 1 - ok - early)))
@@ -127,14 +146,14 @@ def fig_end_decision(plt, nums):
     ax.set_yticks(range(len(rows)))
     ax.set_yticklabels([r[0] for r in rows], color=INK, fontsize=8)
     ax.set_xlim(0, 1)
-    ax.set_xlabel("Tỉ lệ vùng đã quyết (test)", color=INK2, fontsize=9)
+    ax.set_xlabel(TXT["decided"], color=INK2, fontsize=9)
     from matplotlib.patches import Patch
-    handles = [Patch(facecolor=col, label=lab) for lab, col in (("đúng ±3 s", AQUA), ("kết thúc sớm", ORANGE),
-                                                                 ("muộn / mở", YELLOW))]
+    handles = [Patch(facecolor=col, label=lab) for lab, col in ((TXT["ok"], AQUA), (TXT["early"], ORANGE),
+                                                                 (TXT["late"], YELLOW))]
     ax.legend(handles=handles, frameon=False, fontsize=8, ncol=3, loc="upper center", bbox_to_anchor=(0.5, 1.18),
               labelcolor=INK)
     fig.tight_layout()
-    fig.savefig(os.path.join(OUT, "fig_end_decision.png"), dpi=200, facecolor=SURF)
+    save(fig, "fig_end_decision")
     plt.close(fig)
 
 

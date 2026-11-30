@@ -69,9 +69,10 @@ def job_durations():
                     kind = f"LoRA train + val/test inference ({ch}{', distill' if 'distill' in cmd else ''})"
                 elif "perception_plates.py build_v3" in cmd:
                     kind = "P5 v3 build + train (60 epochs) + eval"
-                elif "run_vlm_perception.py" in cmd and "--split test" in cmd:
+                elif "run_vlm_perception.py" in cmd and "--split test" in cmd and "--vlm Qwen/Qwen3.5-4B" in cmd:
                     kind = "VLM + perception zero-shot, one test run (4B)"
-                elif "run_vlm_window.py" in cmd and "--split test" in cmd:
+                elif ("run_vlm_window.py" in cmd and "--split test" in cmd and "Qwen" in cmd
+                      and "--thinking" not in cmd and "--frames" not in cmd):   # default setting only (not T12 variants)
                     kind = "VLM alone, one test run" + (" (27B)" if "27B" in cmd else " (9B)" if "9B" in cmd else " (4B)")
                 else:
                     start = None
@@ -144,7 +145,7 @@ def main():
     for k, v in VLM_WEIGHTS_GB.items():
         md.append(f"| {k} | khoảng {VLM_PARAMS_B[k]} B (tên model) | trọng số {v} GB |")
     md += ["", "VERDICT = perception (khoảng 0,27 B tham số) + Qwen3.5-4B, so với VLM đơn 27B: ít hơn khoảng 6 lần tham số "
-               "và đạt Zone IoU 0,449 so với 0,093.", "",
+               f"và đạt Zone IoU {mp['zone_iou_e2e']:.3f} so với {res['vlm_alone'].get('vlm_alone_onto_q27b_test', {}).get('zone_iou_e2e', float('nan')):.3f}.", "",
            "## C3. Thời gian các job đã chạy (log hàng đợi, phút, gồm cả suy luận)", "",
            "| Loại job | Số job | Trung vị | Nhỏ nhất – lớn nhất |", "| --- | --- | --- | --- |"]
     jd = job_durations()
