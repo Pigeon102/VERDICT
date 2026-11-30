@@ -63,28 +63,28 @@
    "point": 0.0009693194935951173,
    "lo": 0.0,
    "hi": 0.0025,
-   "n_boot": 1000,
+   "n_boot": 2000,
    "clusters": 4
   },
   "correct_at_iou": {
    "point": 0.0,
    "lo": 0.0,
    "hi": 0.0,
-   "n_boot": 1000,
+   "n_boot": 2000,
    "clusters": 4
   },
   "recall": {
    "point": 0.043478260869565216,
    "lo": 0.0,
    "hi": 0.1111,
-   "n_boot": 1000,
+   "n_boot": 2000,
    "clusters": 4
   },
   "applies_balanced_acc": {
    "point": 1.0,
    "lo": 1.0,
    "hi": 1.0,
-   "n_boot": 675,
+   "n_boot": 1337,
    "clusters": 6
   }
  },

@@ -276,7 +276,7 @@
    "id": "n3",
    "sign": "P.127",
    "sign_frame": 3490,
-   "frame_start": 3565,
+   "frame_start": 3553,
    "start_before_clip": false,
    "frame_end": null,
    "end_open": true,
@@ -331,7 +331,16 @@
    },
    "pole": "g1",
    "position": "board (70), over road",
-   "side": "overhead"
+   "side": "overhead",
+   "review_checks": [
+    {
+     "change": "frame_start",
+     "before": 3565,
+     "after": 3553,
+     "source": "human-nhan (checks 30/11)",
+     "note": ""
+    }
+   ]
   },
   {
    "id": "n4",
@@ -494,7 +503,7 @@
   },
   {
    "id": "s3",
-   "sign": "P.106a",
+   "sign": "P.107a",
    "sign_frame": 1234,
    "frame_start": 1270,
    "pass_source": "model",
@@ -519,7 +528,16 @@
    "review_round4": {
     "status": "unresolved",
     "source": "inventory_decisions.csv"
-   }
+   },
+   "review_checks": [
+    {
+     "change": "sign",
+     "before": "P.106a",
+     "after": "P.107a",
+     "source": "human-nhan (checks 30/11)",
+     "note": "biển cấm xe buýt P.107a"
+    }
+   ]
   },
   {
    "id": "s4",

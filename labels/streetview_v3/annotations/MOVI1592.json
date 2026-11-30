@@ -60,10 +60,10 @@
    "end_reason": null,
    "end": {
     "clip": "MOVI1593",
-    "frame": 1772,
-    "reason": "same_family_sign",
-    "confidence": "low",
-    "evidence": "Long congested stretch behind a truck and a HOA MAI minibus (MOVI1592 f2540 to MOVI1593 f1200): no cross street could be identified (side openings at f3800-3900 and f4300-4490 look like alleys / unclear; the bus stands in a jam, not at a stop line). The zone is closed by the next family sign, labelled 1593|r3 (sign f1746, passes f1772)."
+    "frame": 3040,
+    "reason": "intersection",
+    "source": "human-nhan (checks 30/11)",
+    "evidence": "Nhân: no intersection before the next sign of the same family (có vẻ vẫn open?). The later sign MOVI1593 r3 (P.131a, pass f1800) overlaps this zone, so both end at its first intersection (QCVN 26.8)."
    },
    "supplements": [],
    "lane_scope": [
@@ -86,7 +86,28 @@
     "reason": "added from q4_review (ego_road_missed) after viewing frames"
    },
    "pass_frame_leave_image": 2355,
-   "pass_source": "leave_image+28"
+   "pass_source": "leave_image+28",
+   "review_checks": [
+    {
+     "change": "end",
+     "before": {
+      "clip": "MOVI1593",
+      "frame": 1772,
+      "reason": "same_family_sign",
+      "confidence": "low",
+      "evidence": "Long congested stretch behind a truck and a HOA MAI minibus (MOVI1592 f2540 to MOVI1593 f1200): no cross street could be identified (side openings at f3800-3900 and f4300-4490 look like alleys / unclear; the bus stands in a jam, not at a stop line). The zone is closed by the next family sign, labelled 1593|r3 (sign f1746, passes f1772)."
+     },
+     "after": {
+      "clip": "MOVI1593",
+      "frame": 3040,
+      "reason": "intersection",
+      "source": "human-nhan (checks 30/11)",
+      "evidence": "Nhân: no intersection before the next sign of the same family (có vẻ vẫn open?). The later sign MOVI1593 r3 (P.131a, pass f1800) overlaps this zone, so both end at its first intersection (QCVN 26.8)."
+     },
+     "source": "human-nhan (checks 30/11)",
+     "note": "có vẻ vẫn open?"
+    }
+   ]
   },
   {
    "id": "s1",
@@ -150,6 +171,20 @@
    "review_round4": {
     "status": "unresolved",
     "source": "inventory_decisions.csv"
+   },
+   "review_checks": [
+    {
+     "change": "review.decision",
+     "before": "keep",
+     "after": "duplicate",
+     "source": "human-nhan (checks 30/11)",
+     "note": "trùng mục MOVI1592|s1 (cùng frame, cùng box)"
+    }
+   ],
+   "review": {
+    "decision": "duplicate",
+    "reason": "review_28 (human)",
+    "by": "human-nhan (checks 30/11)"
    }
   },
   {

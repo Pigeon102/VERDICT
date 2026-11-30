@@ -96,9 +96,15 @@ def main():
                   f"| {name} | " + " | ".join(cells) + " | –")
         md[-1] += f" | {row['fixed_0.5']['iou']:.3f} |"
     alone27 = T.evaluate(T.load("vlm_alone_onto_q27b_test"))["zone_iou_e2e"]
-    worst = min(min(v["iou"] for k, v in row.items()) for row in res.values())
+    # the rate-matched thresholds and the val-chosen one; a fixed 0.5 is reported separately (it is known not to transfer
+    # across models: zero-shot probabilities rarely exceed 0.5)
+    worst = min(min(v["iou"] for k, v in row.items() if k != "fixed_0.5") for row in res.values())
+    worst_fixed = min(row["fixed_0.5"]["iou"] for row in res.values())
     md += ["", f"** = giao thức chính. VLM đơn tốt nhất (27B có ontology): {alone27:.3f}. Giá trị thấp nhất của mọi phương pháp "
-               f"có perception ở mọi ngưỡng trên: {worst:.3f}, nên kết luận \"perception + VLM nhỏ hơn hẳn VLM đơn\" không phụ thuộc ngưỡng."]
+               f"có perception ở các tỉ lệ 0,15–0,30 và ngưỡng chọn trên val: {worst:.3f}"
+               + (f" > {alone27:.3f}, nên kết luận \"perception + VLM nhỏ hơn hẳn VLM đơn\" không phụ thuộc ngưỡng theo tỉ lệ."
+                  if worst > alone27 else f" ≤ {alone27:.3f}: kết luận phụ thuộc ngưỡng.")
+               + f" Ngưỡng cố định 0,5 không dùng chung được giữa các model (thấp nhất {worst_fixed:.3f})."]
     json.dump({"runs": res, "vlm_alone_27b": alone27}, open(os.path.join(ROOT, "experiments/verdict/threshold_sensitivity.json"), "w"), indent=1)
     open(os.path.join(ROOT, "experiments/verdict/THRESHOLD_SENSITIVITY.md"), "w", encoding="utf-8").write("\n".join(md) + "\n")
     print("\n".join(md))

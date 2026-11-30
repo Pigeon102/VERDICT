@@ -600,6 +600,20 @@
     "source": "claude-visual",
     "note": "claude-visual (ảnh crop từ detector, chưa người xác nhận)",
     "code_before": "P.131a"
+   },
+   "review_checks": [
+    {
+     "change": "review.decision",
+     "before": "keep",
+     "after": "duplicate",
+     "source": "human-nhan (checks 30/11)",
+     "note": "same sign as MOVI1585|m3: cùng một biển (trùng nhãn), không phải quan hệ bổ sung"
+    }
+   ],
+   "review": {
+    "decision": "duplicate",
+    "reason": "same physical sign as MOVI1585|m3 (relations check)",
+    "by": "human-nhan (checks 30/11)"
    }
   },
   {

@@ -3,19 +3,19 @@
  "split": "test",
  "n_preds_in_split": 67,
  "zone": {
-  "n_gold": 55,
+  "n_gold": 53,
   "n_pred": 44,
   "matched": 15,
-  "missed": 40,
+  "missed": 38,
   "abstained": 4,
   "decided": 11,
   "false_positives": 29,
   "precision": 0.3409,
-  "recall": 0.2727,
-  "coverage": 0.2,
+  "recall": 0.283,
+  "coverage": 0.2075,
   "zone_iou_decided": 0.2918,
-  "zone_iou_e2e": 0.0584,
-  "correct_at_iou": 0.0727,
+  "zone_iou_e2e": 0.0606,
+  "correct_at_iou": 0.0755,
   "end_type_acc": 1.0,
   "end_type_evaluated": 11,
   "aurc": 0.661,
@@ -34,63 +34,63 @@
   "gate_s": 5.0
  },
  "false_zones": {
-  "n": 24,
+  "n": 26,
   "false_zones": 0,
   "rate": 0.0,
   "by_reason": {
    "road_entry": {
     "false_zones": 0,
-    "n": 22
+    "n": 25
    },
    "not_ego_road": {
     "false_zones": 0,
-    "n": 2
+    "n": 1
    }
   },
   "keys": []
  },
  "applies": {
   "n": 79,
-  "answered": 26,
-  "coverage": 0.3291,
-  "balanced_acc": 0.9187,
-  "mcc": 0.8375,
+  "answered": 27,
+  "coverage": 0.3418,
+  "balanced_acc": 0.9233,
+  "mcc": 0.8466,
   "tpr": 0.9375,
-  "tnr": 0.9,
+  "tnr": 0.9091,
   "confusion": {
    "tp": 15,
-   "tn": 9,
+   "tn": 10,
    "fp": 1,
    "fn": 1
   }
  },
  "ci95": {
   "zone_iou_e2e": {
-   "point": 0.05835217556489067,
-   "lo": 0.005,
-   "hi": 0.1305,
-   "n_boot": 1000,
+   "point": 0.06055414445413183,
+   "lo": 0.006,
+   "hi": 0.126,
+   "n_boot": 2000,
    "clusters": 16
   },
   "correct_at_iou": {
-   "point": 0.07272727272727272,
+   "point": 0.07547169811320754,
    "lo": 0.0,
-   "hi": 0.16,
-   "n_boot": 1000,
+   "hi": 0.1579,
+   "n_boot": 2000,
    "clusters": 16
   },
   "recall": {
-   "point": 0.2727272727272727,
-   "lo": 0.1429,
-   "hi": 0.4286,
-   "n_boot": 1000,
+   "point": 0.2830188679245283,
+   "lo": 0.1552,
+   "hi": 0.4222,
+   "n_boot": 2000,
    "clusters": 16
   },
   "applies_balanced_acc": {
-   "point": 0.9187,
-   "lo": 0.75,
+   "point": 0.9233,
+   "lo": 0.7778,
    "hi": 1.0,
-   "n_boot": 1000,
+   "n_boot": 2000,
    "clusters": 16
   }
  },

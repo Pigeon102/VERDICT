@@ -327,6 +327,31 @@
     "source": "human",
     "note": ""
    }
+  },
+  {
+   "id": "c1",
+   "sign": "P.102",
+   "sign_frame": 400,
+   "frame_start": 504,
+   "pass_source": "human-nhan",
+   "side": "left",
+   "applies_to_ego_road": {
+    "value": "no",
+    "evidence": "đúng biển P102 nhưng k áp dụng cho đường mình",
+    "source": "human-nhan (checks 30/11)"
+   },
+   "end": null,
+   "label_source": "human-nhan-checks",
+   "checks_task": "L5 MOVI1582",
+   "review_checks": [
+    {
+     "change": "confirmed",
+     "before": null,
+     "after": "L5 MOVI1582 = this label",
+     "source": "human-nhan (checks 30/11)",
+     "note": "đúng biển P102 nhưng k áp dụng cho đường mình"
+    }
+   ]
   }
  ],
  "events": [],

@@ -14,7 +14,7 @@
    "id": "r1",
    "sign": "P.127",
    "sign_frame": 504,
-   "frame_start": 629,
+   "frame_start": 569,
    "start_before_clip": false,
    "frame_end": null,
    "end_open": true,
@@ -81,7 +81,16 @@
    },
    "pole": "g2",
    "position": "board A (2nd from left)",
-   "side": "overhead"
+   "side": "overhead",
+   "review_checks": [
+    {
+     "change": "frame_start",
+     "before": 629,
+     "after": 569,
+     "source": "human-nhan (checks 30/11)",
+     "note": "đi ngang qua là qua những landmark gióng với chân giàn ấy"
+    }
+   ]
   },
   {
    "id": "r2",

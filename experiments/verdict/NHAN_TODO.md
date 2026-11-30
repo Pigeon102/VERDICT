@@ -1,5 +1,7 @@
 # Việc cần Nhân xử lý (cập nhật 30/11)
 
+> **Trạng thái 30/11 (tối): Nhân đã làm xong cả 7 mục.** Agent đã áp mọi quyết định bằng `scripts/streetview_apply_checks.py` (idempotent; mọi thay đổi ghi trong trường `review_checks` của từng nhãn), chấm lại toàn bộ run và cập nhật `RESULTS.md` (mục "Thay đổi 30/11", điểm 3). Còn lại cho lần sau: 18 mục review_28 đang `skip` / `unsure` (nhiều mục có ghi chú gợi ý mã, ví dụ MOVI1573 s12 "130", MOVI1557 s1 "P103b"), và quan hệ MOVI1569 s3 / r1 (chưa chắc).
+
 Nguyên tắc:
 
 - Làm theo thứ tự dưới đây; mỗi việc ghi rõ **file nào, làm gì, xong thì push gì**.

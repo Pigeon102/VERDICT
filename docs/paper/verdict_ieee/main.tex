@@ -117,7 +117,7 @@ We organise the study around four research questions. \textbf{RQ1} asks whether 
 
 \textbf{Collection.} We recorded 61 three-minute clips with a dashcam in Ho Chi Minh City at 1280$\times$720 pixels and about 25 frames per second. The clips form three continuous drives through mixed traffic dominated by motorbikes, totalling 181 minutes. We split the drives into contiguous route segments, so that no physical sign appears in two splits, and Table~\ref{tab:data} summarises the result. Thresholds, prompts and checkpoints are selected on the validation split, and every locked method is run once on the test split.
 
-\textbf{Annotation.} Labels were produced in four rounds. A detector first proposed sign tracks, and annotators then removed false and duplicate signs, re-examined blurry signs at full resolution and inventoried every sign code along the drives. For each in-scope regulation we annotate the frame in which the sign is read, the frame in which the vehicle passes it, its applicability to the ego road, the end frame with its reason and any supplementary plates. In the final round, a model proposed values for low-confidence items and a reviewer checked them against the frames. Gold relations are derived from the gold facts by the verified relation rules and spot-checked by hand.
+\textbf{Annotation.} Labels were produced in four rounds. A detector first proposed sign tracks, and annotators then removed false and duplicate signs, re-examined blurry signs at full resolution and inventoried every sign code along the drives. For each in-scope regulation we annotate the frame in which the sign is read, the frame in which the vehicle passes it, its applicability to the ego road, the end frame with its reason and any supplementary plates. In the final round, a model proposed values for low-confidence items and a reviewer checked them against the frames, adding signs the earlier rounds had missed, correcting pass frames and zone ends, and removing duplicate labels. Gold relations are derived from the gold facts by the verified relation rules, and a sample of them was checked by hand.
 
 \begin{table}[t]
 \caption{Statistics of \data{}. Zones belong to P.130, P.131a and P.127; P.102 signs create no zone.}
@@ -130,12 +130,12 @@ We organise the study around four research questions. \textbf{RQ1} asks whether 
 \midrule
 Clips & 34 & 8 & 19 & 61 \\
 Minutes & 99.9 & 24.1 & 57.2 & 181.2 \\
-Regulations, all codes & 159 & 63 & 112 & 334 \\
-Regulations in scope & 107 & 41 & 85 & 233 \\
-Zones & 51 & 23 & 55 & 129 \\
-\quad P.130 / P.131a / P.127 & 24 / 20 / 7 & 11 / 12 / 0 & 10 / 45 / 0 & 45 / 77 / 7 \\
-P.102 signs without zone & 44 & 15 & 22 & 81 \\
-Relations, overlap / supplement & 18 / 10 & 11 / 1 & 17 / 1 & 46 / 12 \\
+Regulations, all codes & 156 & 62 & 112 & 330 \\
+Regulations in scope & 105 & 40 & 85 & 230 \\
+Zones & 50 & 23 & 53 & 126 \\
+\quad P.130 / P.131a / P.127 & 24 / 19 / 7 & 11 / 12 / 0 & 7 / 46 / 0 & 42 / 77 / 7 \\
+P.102 signs without zone & 44 & 15 & 25 & 84 \\
+Relations, overlap / supplement & 16 / 11 & 14 / 1 & 19 / 1 & 49 / 13 \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
@@ -303,7 +303,7 @@ Relations, overlap / supplement & 18 / 10 & 11 / 1 & 17 / 1 & 46 / 12 \\
 Fig.~\ref{fig:pipeline} follows the scene of Fig.~\ref{fig:teaser} through \sys{}. The design gives each fact to the component best placed to decide it, and keeps every legal conclusion inside the verified program.
 
 
-\textbf{Perception.} A pretrained Mask2Former~\cite{cheng2022mask2former} trained on Mapillary Vistas~\cite{neuhold2017vistas} segments every tenth frame. A YOLO26-M detector~\cite{ultralytics}, trained on Vietnamese sign data~\cite{star092304}, finds signs, and its detections are linked into tracks. Because the detector often confuses visually similar prohibitions, a small classifier re-reads the crops of each track, which raises per-sign code accuracy on the test split from 0.64 to 0.80. The pass time is estimated as the last frame of the track plus an offset learned on the training split, with a median error below half a second. Finally, the segmentation proposes candidate junctions wherever a crosswalk appears or the road surface reaches the image border, about nine per minute, and these candidates contain every gold zone end of the test split within three seconds.
+\textbf{Perception.} A pretrained Mask2Former~\cite{cheng2022mask2former} trained on Mapillary Vistas~\cite{neuhold2017vistas} segments every tenth frame. A YOLO26-M detector~\cite{ultralytics}, trained on Vietnamese sign data~\cite{star092304}, finds signs, and its detections are linked into tracks. Because the detector often confuses visually similar prohibitions, a small classifier re-reads the crops of each track, which raises per-sign code accuracy on the test split from 0.64 to 0.80. The pass time is estimated as the last frame of the track plus an offset learned on the training split, with a median error below half a second. Finally, the segmentation proposes candidate junctions wherever a crosswalk appears or the road surface reaches the image border, about nine per minute, and these candidates contain nearly every gold zone end of the test split within three seconds.
 
 \textbf{Evidence and questions for the VLM.} Every perception item receives an identifier. For each sign, the VLM sees the packet entry with the proposed code, its confidence and the pass time, two close crops and a context frame, and fills a sign form stating whether the sign governs the ego road, which supplementary plate it carries and which identifiers it relied on. For each junction candidate, it sees three frames one second apart with the perception cue and answers whether the place is an intersection, an alley or neither, and we read the probability of an intersection from the first output token. The rules in the prompt are generated from the ontology. The VLM cannot alter codes or create signs, and any identifier it cites that is absent from the packet would count as fabricated evidence.
 
@@ -317,7 +317,7 @@ Fig.~\ref{fig:pipeline} follows the scene of Fig.~\ref{fig:teaser} through \sys{
 
 \textbf{Models.} We evaluate Qwen3.5 with 4B and 9B parameters~\cite{qwen35}, Qwen3.8-27B in NVFP4 precision~\cite{qwen38}, Gemma-4-E4B~\cite{gemma4}, Idefics3-8B~\cite{laurencon2024idefics3}, LLaVA-OneVision-7B~\cite{li2024llavaov} and InternVL3.5-8B~\cite{wang2025internvl35}, all served with vLLM~\cite{kwon2023vllm} on one RTX~5090 GPU with greedy decoding.
 
-\textbf{Baselines.} A \emph{VLM alone} watches consecutive sixteen-second windows at two frames per second and lists, for every regulation sign it sees, the code, pass time, applicability and end. Its \emph{with ontology} variant receives the same rules that \sys{} receives, and its predictions are merged across windows and scored exactly like ours. \emph{Perception and rules} uses the perception of \sys{} and the same ASP program without any VLM, taking the candidates that pass a stricter segmentation test as intersections and assuming that every sign governs the ego road. All results are reported on the test split, which holds 55 zones and 24 signs without zones. Appendix~\ref{app:setup} gives the remaining settings.
+\textbf{Baselines.} A \emph{VLM alone} watches consecutive sixteen-second windows at two frames per second and lists, for every regulation sign it sees, the code, pass time, applicability and end. Its \emph{with ontology} variant receives the same rules that \sys{} receives, and its predictions are merged across windows and scored exactly like ours. \emph{Perception and rules} uses the perception of \sys{} and the same ASP program without any VLM, taking the candidates that pass a stricter segmentation test as intersections and assuming that every sign governs the ego road. All results are reported on the test split, which holds 53 zones and 26 signs without zones. Appendix~\ref{app:setup} gives the remaining settings.
 
 \subsection{RQ1: Can a VLM determine zone scope alone?}
 
@@ -332,13 +332,13 @@ Fig.~\ref{fig:pipeline} follows the scene of Fig.~\ref{fig:teaser} through \sys{
 \cmidrule(lr){2-3}\cmidrule(lr){4-5}
 Model & Zone IoU & Recall & Zone IoU & Recall \\
 \midrule
-Qwen3.5-4B & 0.012 & 0.364 & 0.058 & 0.273 \\
-Qwen3.5-9B & 0.032 & 0.182 & 0.058 & 0.309 \\
-Qwen3.8-27B & 0.036 & 0.309 & \textbf{0.093}\sig & 0.236 \\
-Gemma-4-E4B & 0.000 & 0.073 & 0.000 & 0.054 \\
-Idefics3-8B & 0.000 & 0.291 & 0.000 & 0.018 \\
-LLaVA-OV-7B & 0.036 & 0.127 & 0.029 & 0.527 \\
-InternVL3.5-8B & 0.000 & 0.018 & 0.000 & 0.000 \\
+Qwen3.5-4B & 0.012 & 0.377 & 0.061 & 0.283 \\
+Qwen3.5-9B & 0.034 & 0.189 & 0.060 & 0.321 \\
+Qwen3.8-27B & 0.038 & 0.321 & \textbf{0.097}\sig & 0.245 \\
+Gemma-4-E4B & 0.000 & 0.094 & 0.000 & 0.057 \\
+Idefics3-8B & 0.000 & 0.321 & 0.000 & 0.019 \\
+LLaVA-OV-7B & 0.037 & 0.132 & 0.030 & 0.528 \\
+InternVL3.5-8B & 0.000 & 0.019 & 0.000 & 0.000 \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
@@ -347,12 +347,12 @@ InternVL3.5-8B & 0.000 & 0.018 & 0.000 & 0.000 \\
 \parbox{\linewidth}{\footnotesize \sig{} significant change from the same model without the ontology.}
 \end{table}
 
-Table~\ref{tab:alone} shows that no VLM localises zones on its own. The best result, 0.093, comes from the 27B model with the ontology rules, and it is the only model for which the rules bring a significant improvement. The rules also make the models end zones early more often, because they now know that zones end but cannot find where. The failures take opposite forms. InternVL3.5 reports a sign in only five of the 210 windows, while LLaVA-OneVision reports signs in every window. Idefics3 rarely produces a valid answer and, when it does, almost always states that the sign does not apply. Manual inspection of the positions where VLMs reported a sign that matches no gold sign found that most were real signs of another type, and some were signs that do not exist. Doubling the input resolution leaves the 4B model unchanged, as Appendix~\ref{app:setup} shows, so the failure is not caused by small images. Section~\ref{sec:think} examines whether more reasoning helps.
+Table~\ref{tab:alone} shows that no VLM localises zones on its own. The best result, 0.097, comes from the 27B model with the ontology rules, and it is the only model for which the rules bring a significant improvement. The rules also make the models end zones early more often, because they now know that zones end but cannot find where. The failures take opposite forms. InternVL3.5 reports a sign in only five of the 210 windows, while LLaVA-OneVision reports signs in every window. Idefics3 rarely produces a valid answer and, when it does, almost always states that the sign does not apply. Manual inspection of the positions where VLMs reported a sign that matches no gold sign found that most were real signs of another type, and some were signs that do not exist. Doubling the input resolution leaves the 4B model unchanged, as Appendix~\ref{app:setup} shows, so the failure is not caused by small images. Section~\ref{sec:think} examines whether more reasoning helps.
 
 \subsection{RQ2: Does the decomposition outperform large VLMs?}
 
 \begin{table*}[t]
-\caption{Main results on the test split. The change is measured against the same VLM used alone with the ontology. Perception and rules uses no VLM. False zones are counted over the 24 signs that have no zone.}
+\caption{Main results on the test split. The change is measured against the same VLM used alone with the ontology. Perception and rules uses no VLM. False zones are counted over the 26 signs that have no zone.}
 \label{tab:main}
 \centering
 \begin{adjustbox}{max width=\textwidth}
@@ -360,24 +360,24 @@ Table~\ref{tab:alone} shows that no VLM localises zones on its own. The best res
 \toprule
 Method & Zone IoU & Change over VLM alone & End within 3 s & Early end $\downarrow$ & Applicability BA & Junction AUROC & False zones \\
 \midrule
-Best VLM alone, Qwen3.8-27B with ontology & 0.093 & -- & 0.500 & 0.500 & 0.893 & -- & 0 / 24 \\
-Perception and rules, no VLM & \textbf{0.560} & -- & \textbf{0.600} & 0.289 & 0.500 & -- & 2 / 24 \\
+Best VLM alone, Qwen3.8-27B with ontology & 0.097 & -- & 0.500 & 0.500 & 0.893 & -- & 0 / 26 \\
+Perception and rules, no VLM & \textbf{0.590} & -- & \textbf{0.609} & 0.304 & 0.500 & -- & 1 / 26 \\
 \midrule
-\rowcolor{zoneblue!8} \textbf{\sys{} with Qwen3.5-4B} & 0.496 & +0.438\sig & 0.556 & \textbf{0.022} & 0.910 & \textbf{0.844} & 2 / 24 \\
-\sys{} with Qwen3.5-9B & 0.511 & +0.453\sig & 0.500 & 0.062 & 0.940 & 0.808 & 2 / 24 \\
-\sys{} with Qwen3.8-27B & 0.483 & +0.390\sig & 0.449 & 0.061 & \textbf{0.965} & 0.786 & 2 / 24 \\
-\sys{} with Gemma-4-E4B & 0.544 & +0.544\sig & 0.542 & 0.083 & 0.740 & 0.811 & 2 / 24 \\
-\sys{} with LLaVA-OV-7B & 0.515 & +0.486\sig & 0.458 & 0.062 & 0.865 & 0.791 & 2 / 24 \\
-\sys{} with InternVL3.5-8B & 0.455 & +0.455\sig & 0.417 & 0.125 & 0.930 & 0.748 & 2 / 24 \\
-\sys{} with Idefics3-8B & 0.000 & +0.000 & -- & -- & 0.500 & 0.714 & 0 / 24 \\
+\rowcolor{zoneblue!8} \textbf{\sys{} with Qwen3.5-4B} & 0.524 & +0.463\sig & 0.543 & \textbf{0.065} & 0.934 & \textbf{0.846} & 1 / 26 \\
+\sys{} with Qwen3.5-9B & 0.539 & +0.479\sig & 0.510 & 0.082 & \textbf{0.964} & 0.817 & 1 / 26 \\
+\sys{} with Qwen3.8-27B & 0.509 & +0.413\sig & 0.449 & 0.082 & 0.954 & 0.788 & 1 / 26 \\
+\sys{} with Gemma-4-E4B & 0.575 & +0.575\sig & 0.551 & 0.122 & 0.753 & 0.822 & 1 / 26 \\
+\sys{} with LLaVA-OV-7B & 0.543 & +0.513\sig & 0.449 & 0.102 & 0.885 & 0.793 & 1 / 26 \\
+\sys{} with InternVL3.5-8B & 0.481 & +0.481\sig & 0.429 & 0.143 & 0.954 & 0.760 & 1 / 26 \\
+\sys{} with Idefics3-8B & 0.000 & +0.000 & -- & -- & 0.500 & 0.739 & 0 / 26 \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
 \end{table*}
 
-Table~\ref{tab:main} answers the second question. With the same 4B model, adding perception and the ASP program raises Zone IoU from 0.058 to 0.496, removes almost all early ends and makes the applicability answers far more accurate. \sys{} with the 4B model also exceeds the 27B model used alone by a large and significant margin while using about six times fewer parameters. The gain holds for six of the seven families, and only Idefics3 fails inside \sys{} as well, for the output-format problem described above, even though its junction scores still rank candidates well.
+Table~\ref{tab:main} answers the second question. With the same 4B model, adding perception and the ASP program raises Zone IoU from 0.061 to 0.524, cuts early ends sharply and makes the applicability answers far more accurate. \sys{} with the 4B model also exceeds the 27B model used alone by a large and significant margin while using about six times fewer parameters. The gain holds for six of the seven families, and only Idefics3 fails inside \sys{} as well, for the output-format problem described above, even though its junction scores still rank candidates well.
 
-Two claims we expected did not hold. First, a larger VLM inside \sys{} brings no consistent gain. The 4B, 9B and 27B models obtain similar scores, and their order changes when the junction threshold changes, so the differences between them lie within the variation caused by the threshold. Second, the VLM does not raise Zone IoU over perception and rules, which obtain a slightly higher but not significantly different score. What the VLM changes is the kind of error. Perception and rules accept false junctions and cut zones short, ending 29\% of zones early, while \sys{} ends almost none early and answers applicability correctly far more often. Fig.~\ref{fig:qual} shows this difference on a real drive, and Section~\ref{sec:analysis} explains why the two systems arrive at similar IoU from opposite directions. The conclusion that perception and a small VLM outperform VLMs used alone holds at every threshold we tried, as shown in Appendix~\ref{app:threshold}.
+Two claims we expected did not hold. First, a larger VLM inside \sys{} brings no consistent gain. The 4B, 9B and 27B models obtain similar scores, and their order changes when the junction threshold changes, so the differences between them lie within the variation caused by the threshold. Second, the VLM does not raise Zone IoU over perception and rules, which obtain a slightly higher but not significantly different score. What the VLM changes is the kind of error. Perception and rules accept false junctions and cut zones short, ending 30\% of zones early, while \sys{} ends 7\% early and answers applicability correctly far more often. Fig.~\ref{fig:qual} shows this difference on a real drive, and Section~\ref{sec:analysis} explains why the two systems arrive at similar IoU from opposite directions. The conclusion that perception and a small VLM outperform VLMs used alone holds at every threshold we tried, as shown in Appendix~\ref{app:threshold}.
 
 \begin{figure*}[t]
 \centering
@@ -404,17 +404,17 @@ Two claims we expected did not hold. First, a larger VLM inside \sys{} brings no
 \toprule
 End decision & Zone IoU & Change & Within 3 s & Early \\
 \midrule
-VLM decides the end from retrieved rules & 0.020 & $-$0.476\sig & 0.000 & 0.022 \\
-Constant extent, median training length & 0.439 & $-$0.057 & 0.109 & 0.478 \\
-Zone starts when the sign is first seen & 0.298 & $-$0.198\sig & 0.600 & 0.033 \\
-First accepted junction, without ASP & 0.513 & +0.017 & 0.565 & 0.022 \\
-\rowcolor{zoneblue!8} \textbf{\sys{}, ASP with checks and abstention} & 0.496 & -- & 0.556 & 0.022 \\
+VLM decides the end from retrieved rules & 0.021 & $-$0.502\sig & 0.000 & 0.021 \\
+Constant extent, median training length & 0.451 & $-$0.073 & 0.085 & 0.511 \\
+Zone starts when the sign is first seen & 0.318 & $-$0.206\sig & 0.581 & 0.097 \\
+First accepted junction, without ASP & 0.541 & +0.017 & 0.553 & 0.064 \\
+\rowcolor{zoneblue!8} \textbf{\sys{}, ASP with checks and abstention} & 0.524 & -- & 0.543 & 0.065 \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
 \end{table}
 
-Table~\ref{tab:end} keeps perception and the VLM answers fixed and changes only how the end is chosen. When the VLM decides the end itself, given the rules retrieved from the ontology, Zone IoU collapses to 0.020, because it declares the zone still open in most cases. Giving every zone the median training length keeps IoU at a similar level, but only one end in nine falls near the gold end and almost half end early, which IoU alone hides. Starting zones when the sign is first seen rather than when it is passed costs even more, because many predicted zones then begin too early to be matched. Deterministic reasoning about the extent is therefore necessary. However, the full ASP program does not outperform the simpler rule of ending at the first accepted junction on this data. The difference is a single sign on which ASP abstains because a valid earlier event lies within one second of the pass time. The value of ASP lies in checking rather than in accuracy here: it rejects 40\% of the zone conclusions of the 4B VLM used alone and 23\% of those of the 27B model as invalid under the ontology, against one conclusion in 96 for \sys{}.
+Table~\ref{tab:end} keeps perception and the VLM answers fixed and changes only how the end is chosen. When the VLM decides the end itself, given the rules retrieved from the ontology, Zone IoU collapses to 0.021, because it declares the zone still open in most cases. Giving every zone the median training length keeps IoU at a similar level, but fewer than one end in ten falls near the gold end and half end early, which IoU alone hides. Starting zones when the sign is first seen rather than when it is passed costs even more, because many predicted zones then begin too early to be matched. Deterministic reasoning about the extent is therefore necessary. However, the full ASP program does not outperform the simpler rule of ending at the first accepted junction on this data. The difference is a single sign on which ASP abstains because a valid earlier event lies within one second of the pass time. The value of ASP lies in checking rather than in accuracy here: it rejects 40\% of the zone conclusions of the 4B VLM used alone and 23\% of those of the 27B model as invalid under the ontology, against one conclusion in 96 for \sys{}.
 
 \subsection{RQ4: Text or latent tokens for perception?}
 
@@ -429,11 +429,11 @@ Table~\ref{tab:end} keeps perception and the VLM answers fixed and changes only 
 \cmidrule(lr){4-5}
 Channel & Zone IoU & AUROC & vs.\ packet & vs.\ matched \\
 \midrule
-Text, \sys{} packet & 0.511 $\pm$ 0.038 & 0.793 & -- & -- \\
-Text, information-matched & 0.531 $\pm$ 0.010 & 0.797 & -- & -- \\
-\rowcolor{zoneblue!8} \textbf{Latent, MLP projector} & \textbf{0.550} $\pm$ 0.028 & 0.782 & +0.039\sig & +0.019 \\
-Latent, encoder with queries & 0.504 $\pm$ 0.016 & 0.791 & $-$0.008 & $-$0.027 \\
-Latent, middle-layer injection & 0.520 $\pm$ 0.046 & \textbf{0.798} & +0.008 & $-$0.011 \\
+Text, \sys{} packet & 0.545 $\pm$ 0.047 & 0.804 & -- & -- \\
+Text, information-matched & 0.560 $\pm$ 0.010 & 0.806 & -- & -- \\
+\rowcolor{zoneblue!8} \textbf{Latent, MLP projector} & \textbf{0.580} $\pm$ 0.029 & 0.791 & +0.035\sig & +0.020 \\
+Latent, encoder with queries & 0.532 $\pm$ 0.016 & 0.802 & $-$0.013 & $-$0.028 \\
+Latent, middle-layer injection & 0.550 $\pm$ 0.048 & \textbf{0.816} & +0.005 & $-$0.010 \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
@@ -502,7 +502,7 @@ Latent, middle-layer injection & 0.520 $\pm$ 0.046 & \textbf{0.798} & +0.008 & $
 
 Fig.~\ref{fig:latent} shows the latent channel. Instead of writing perception results as text, each perception module becomes an expert that encodes its raw outputs, which text can only summarise. The sign expert receives up to four crop embeddings from the code classifier, its five class probabilities and fifteen box measurements, and the junction expert receives eighteen segmentation statistics at each of nine frames around the candidate and the two perception cues. Each element passes through a small MLP, receives a type and position embedding, and the elements are averaged and mapped by an MLP head to two tokens, with an extra summary token for signs. A projection brings the tokens to the hidden size of the VLM and rescales them to the norm of its word embeddings, and a learned gate controls their strength. The tokens replace placeholder tokens in the prompt, next to the identifier of the item they describe, so the VLM sees the latent evidence exactly where the text packet would be. Training proceeds in two stages. In the first, the VLM is frozen and the experts learn to answer automatically generated questions about their own features. In the second, LoRA adapters~\cite{hu2022lora} on the 4B model and the experts are trained together on the sign and junction forms. Whole experts are dropped at random during training and replaced by learned null tokens, which makes the test with blank tokens a fair control. We compare this design with two variants, an encoder with query cross-attention~\cite{li2023blip2} instead of mean pooling and an injection at a middle layer, and with two text channels: the \sys{} packet, and a control that writes into text exactly the information that the latent tokens receive.
 
-Table~\ref{tab:latent} shows that the MLP projector is the best channel, with the highest Zone IoU, and that it improves significantly over the text channel used by \sys{}. Its gain over the information-matched text control is smaller and not significant, which indicates that most of the improvement comes from the additional information the experts receive rather than from the channel itself. Neither latent variant improves the junction AUROC, and for the encoder and middle-layer variants, replacing the tokens with blank ones at inference leaves the AUROC unchanged. A relational module that links all perception items in time and space improves only the question of whether two tracks show the same sign, and using it to merge tracks does not improve Zone IoU. Appendix~\ref{app:latent} describes the variants and controls.
+Table~\ref{tab:latent} shows that the MLP projector is the best channel, with the highest Zone IoU, and that it improves significantly over the text channel used by \sys{}. Its gain over the information-matched text control is smaller and not significant, which indicates that most of the improvement comes from the additional information the experts receive rather than from the channel itself. No latent variant improves the junction AUROC significantly, and for the encoder and middle-layer variants, replacing the tokens with blank ones at inference leaves the AUROC unchanged. A relational module that links all perception items in time and space improves only the question of whether two tracks show the same sign, and using it to merge tracks does not improve Zone IoU. Appendix~\ref{app:latent} describes the variants and controls.
 
 \textbf{Why the latent channel does not yet surpass text.} Three observations explain the result. First, the facts that the VLM needs are few and low-dimensional, namely a code, a confidence, a pass time and a handful of segmentation cues, and a language model reads such short numbers from text without loss. A linear probe on the raw perception features predicts applicability and codes no better than a probe on the same facts written as text, so the latent channel has no extra information to carry. Second, the training set contains only about two hundred forms, while connectors of this kind are usually aligned on millions of examples before fine-tuning~\cite{li2023blip2,alayrac2022flamingo}; our first stage uses only a few thousand automatically generated questions, so the adapter partly learns to answer from the text and images it already understands, as the blank-token test of the encoder variants shows. Third, the relations that matter, such as which candidate follows which sign, are already explicit in the packet as identifiers and times. The MLP projector already gains where it receives information that the \sys{} packet omits, and we therefore expect the latent channel to pay off where text is lossy: dense spatial evidence such as segmentation maps and trajectories, long temporal context, or many objects at once. Pre-aligning the projectors on large amounts of automatically generated perception descriptions, distilling from the text channel, and dropping text facts during training so that the model must use the tokens are the steps we expect to make it competitive.
 
@@ -520,9 +520,9 @@ Table~\ref{tab:latent} shows that the MLP projector is the best channel, with th
 \cmidrule(lr){2-3}\cmidrule(lr){4-5}
 Model & Direct & Thinking & Direct & Thinking \\
 \midrule
-Qwen3.5-4B & 0.012 & \pend & 0.058 & 0.002\sig \\
-Qwen3.5-9B & 0.032 & \pend & 0.058 & \pend \\
-Qwen3.8-27B & 0.036 & \pend & 0.093 & \pend \\
+Qwen3.5-4B & 0.012 & \pend & 0.061 & 0.002\sig \\
+Qwen3.5-9B & 0.034 & \pend & 0.060 & \pend \\
+Qwen3.8-27B & 0.038 & \pend & 0.097 & \pend \\
 Gemma-4-E4B & 0.000 & \pend & 0.000 & \pend \\
 \bottomrule
 \end{tabular}
@@ -536,26 +536,26 @@ A natural objection is that the VLMs answer too quickly. Table~\ref{tab:think} e
 
 \subsection{What does the VLM use?}
 
-Removing the ontology rules from the prompt of \sys{}, while ASP still uses them, lowers Zone IoU of the 4B model from 0.496 to 0.234 and brings its applicability answers close to chance, whereas Gemma-4-E4B is not significantly affected. Removing the images, so that the VLM reads only the text packet, weakens the junction decision for both models and makes zones end early more often, while the change in Zone IoU is not significant. The VLM thus relies on the image to recognise intersections but not to judge applicability. Among the perception modules, the code classifier, the pass-time estimate and the segmentation cue each bring a significant gain, and the junction candidates reduce the VLM input by three quarters at equal accuracy. Appendix~\ref{app:ablation} gives the full ablation.
+Removing the ontology rules from the prompt of \sys{}, while ASP still uses them, lowers Zone IoU of the 4B model from 0.524 to 0.253 and brings its applicability answers close to chance, whereas Gemma-4-E4B is not significantly affected. Removing the images, so that the VLM reads only the text packet, weakens the junction decision for both models and makes zones end early more often, while the change in Zone IoU is not significant. The VLM thus relies on the image to recognise intersections but not to judge applicability. Among the perception modules, the code classifier, the pass-time estimate and the segmentation cue each bring a significant gain, and the junction candidates reduce the VLM input by three quarters at equal accuracy. Appendix~\ref{app:ablation} gives the full ablation.
 
 % =================================================================================================================
 \section{Analysis and Discussion}
 \label{sec:analysis}
 
-\textbf{Opposite error profiles.} Of the 55 test zones, \sys{} ends 25 within three seconds, one early and 19 late or open, while perception and rules end 27 within three seconds, 13 early and five late. The VLM verifier is conservative: it misses some intersections and lets zones run on, which would penalise a driver who is no longer in a restricted zone. Perception alone accepts false intersections and cuts zones short, which would miss real violations. The remaining losses are shared, mainly signs whose prediction is matched to a neighbouring gold sign and a few abstentions.
+\textbf{Opposite error profiles.} Of the 53 test zones, \sys{} ends 25 within three seconds, three early and 18 late or open, while perception and rules end 28 within three seconds, 14 early and four late. The VLM verifier is conservative: it misses some intersections and lets zones run on, which would penalise a driver who is no longer in a restricted zone. Perception alone accepts false intersections and cuts zones short, which would miss real violations. The remaining losses are few and shared, such as abstentions and signs that perception misses.
 
-\textbf{Relations.} Among the 18 gold relations of the test split, both signs are found for 11. \sys{} recovers five of them and perception and rules only one. Every error comes from an ASP input rather than from the rules, typically a confusion between no parking and no stopping that turns an overlap into a supplement.
+\textbf{Relations.} Among the 20 gold relations of the test split, both signs are found for 14. \sys{} recovers six of them and perception and rules only two. Every error comes from an ASP input rather than from the rules, typically a confusion between no parking and no stopping that turns an overlap into a supplement.
 
 \textbf{Cost.} On the language side, \sys{} reads about three times fewer input tokens than the 4B VLM used alone and spends about a tenth of its language-model time. Including perception, which we run frame by frame without batching, its total GPU time is higher, so efficiency is not a claim of this paper.
 
-\textbf{Threats to validity.} The test split contains 55 zones from one city, one camera and daylight only, so many confidence intervals are wide. No test zone belongs to P.127 and no gold relation is an override, so these cases are verified only through scenario tests. Part of the labels were proposed by a model and reviewed by people, and some items are still under review. Appendix~\ref{app:limits} lists these issues in detail.
+\textbf{Threats to validity.} The test split contains 53 zones from one city, one camera and daylight only, so many confidence intervals are wide. No test zone belongs to P.127 and no gold relation is an override, so these cases are verified only through scenario tests. Part of the labels were proposed by a model and reviewed by people, and 18 low-confidence items keep their earlier label. Appendix~\ref{app:limits} lists these issues in detail.
 
 % =================================================================================================================
 \section{Conclusion}
 
 We introduced regulatory zone scope, the problem of deciding where a traffic regulation applies in dashcam video, together with the \data{} benchmark, a verified ontology of QCVN 41:2024 and \sys{}, a baseline that keeps every legal conclusion inside a verified program. Across seven VLMs, a VLM used alone does not solve the task. Small perception models and a 4B VLM that answers only local visual questions outperform a 27B VLM by a wide margin and across families. The end of a zone must be reasoned deterministically rather than by the VLM, and a latent channel with MLP projectors improves over the text packet mainly through the extra information it carries. The benchmark also exposes what remains open: the VLM does not yet add zone accuracy over perception and rules, its junction verifier is too conservative, and larger VLMs give no consistent gain. We will push the latent channel further, with large-scale alignment of the experts and perception signals that text cannot express. We hope that \data{} encourages the community to study the legal extent of what a camera sees, beyond recognising it.
 
-\textbf{Limitations.} The benchmark covers four sign codes, a single camera and city, and daytime only. Alleys are not detected automatically, and vehicle-level violation detection is not evaluated yet because its labels are still under review.
+\textbf{Limitations.} The benchmark covers four sign codes, a single camera and city, and daytime only. Alleys are not detected automatically, and vehicle-level violations are not evaluated: after human review, only three of the 77 no-stopping and no-parking zones contain a violation on the sign's side, too few to evaluate a detector.
 
 \section*{Data and Code Availability}
 \todo{Release plan: annotations, ontology, ASP programs, scoring code and stored predictions of every run; the RoadBuddy clips are CC-BY-NC-4.0 and are not redistributed.}
@@ -573,7 +573,7 @@ A regulation is one physical sign with its code. Times are placed on a continuou
 
 \section{Junction Threshold}
 \label{app:threshold}
-The protocol sets the threshold at the quantile of each run's own intersection probabilities that matches the training prior of 24 intersections among 109 labelled candidates. Table~\ref{tab:thr} re-assembles the stored answers at other rates and at the threshold that maximises validation balanced accuracy. Every method with perception stays at or above 0.349, while no VLM used alone exceeds 0.093, so the main conclusion does not depend on the threshold. The order among methods with perception does change, which is why we draw no conclusion about model size inside \sys{}. A fixed threshold of 0.5 would accept almost no candidate for the zero-shot 4B model and reduce its Zone IoU to 0.018.
+The protocol sets the threshold at the quantile of each run's own intersection probabilities that matches the training prior of 24 intersections among 109 labelled candidates. Table~\ref{tab:thr} re-assembles the stored answers at other rates and at the threshold that maximises validation balanced accuracy. Every method with perception stays at or above 0.370, while no VLM used alone exceeds 0.097, so the main conclusion does not depend on the threshold. The order among methods with perception does change, which is why we draw no conclusion about model size inside \sys{}. A fixed threshold of 0.5 would accept almost no candidate for the zero-shot 4B model and reduce its Zone IoU to 0.021.
 
 \begin{table}[h]
 \caption{Zone IoU on the test split at different junction thresholds; 0.22 is the protocol.}
@@ -584,9 +584,9 @@ The protocol sets the threshold at the quantile of each run's own intersection p
 \toprule
 Method & Rate 0.15 & Rate 0.22 & Rate 0.30 & Validation choice \\
 \midrule
-\sys{} with Qwen3.5-4B & 0.434 & 0.496 & 0.515 & 0.546 \\
-LoRA text channel & 0.507 & 0.553 & 0.570 & 0.534 \\
-Latent, MLP projector & 0.489 & 0.577 & 0.577 & 0.545 \\
+\sys{} with Qwen3.5-4B & 0.460 & 0.524 & 0.543 & 0.573 \\
+LoRA text channel & 0.553 & 0.601 & 0.600 & 0.561 \\
+Latent, MLP projector & 0.530 & 0.607 & 0.607 & 0.572 \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
@@ -594,7 +594,7 @@ Latent, MLP projector & 0.489 & 0.577 & 0.577 & 0.545 \\
 
 \section{Settings of the VLM Baselines}
 \label{app:setup}
-VLMs used alone receive 32 frames of 640$\times$360 pixels per sixteen-second window, except LLaVA-OneVision, which receives twelve frames to fit its context, and InternVL3.5, which receives one 448-pixel tile per frame. The output budget is 1{,}024 tokens for every model, and 6{,}144 tokens with thinking. Qwen3.8-27B runs in NVFP4 precision. The answer parser accepts both JSON and Python-style dictionaries, which only Idefics3 produces, and replaying all stored answers reproduces the scored predictions exactly. With 16 frames at 1280$\times$720 pixels, the 4B model with the ontology obtains a Zone IoU of 0.059, against 0.058 at the default resolution.
+VLMs used alone receive 32 frames of 640$\times$360 pixels per sixteen-second window, except LLaVA-OneVision, which receives twelve frames to fit its context, and InternVL3.5, which receives one 448-pixel tile per frame. The output budget is 1{,}024 tokens for every model, and 6{,}144 tokens with thinking. Qwen3.8-27B runs in NVFP4 precision. The answer parser accepts both JSON and Python-style dictionaries, which only Idefics3 produces, and replaying all stored answers reproduces the scored predictions exactly. With 16 frames at 1280$\times$720 pixels, the 4B model with the ontology obtains a Zone IoU of 0.061, the same as at the default resolution.
 
 \section{Ontology Verification}
 \label{app:onto}
@@ -663,10 +663,10 @@ The main text describes the MLP experts of Fig.~\ref{fig:latent}. The sign exper
 \toprule
 Module & Variant without it & Effect \\
 \midrule
-Code classifier & codes from the detector & code accuracy +0.274\sig \\
-Pass-time offset & last visible frame & Zone IoU +0.035\sig \\
-Pass time & zone starts at first sighting & Zone IoU +0.198\sig \\
-Segmentation cue in prompt & no cue line & Zone IoU +0.045\sig \\
+Code classifier & codes from the detector & code accuracy +0.289\sig \\
+Pass-time offset & last visible frame & Zone IoU +0.036\sig \\
+Pass time & zone starts at first sighting & Zone IoU +0.206\sig \\
+Segmentation cue in prompt & no cue line & Zone IoU +0.049\sig \\
 Junction candidates & uniform candidates every 2 s & input tokens $-$74.8\% \\
 Supplementary plates & not used & no measurable effect \\
 Vehicle tracks & not used & no measurable effect \\
@@ -677,6 +677,6 @@ Vehicle tracks & not used & no measurable effect \\
 
 \section{Further Limitations}
 \label{app:limits}
-In the final labelling round, 103 low-confidence items were flagged; 75 have been resolved, 40 by a person and 35 by a model inspecting the frames, and 28 keep their earlier label. Up to seven test signs may be missing labels. The LoRA models were trained before the last labelling round. The one-second margin between pass time and end was examined after seeing the test split, and changing it leaves every conclusion unchanged. The prompts and budgets of the VLM baselines are the same for all models and were fixed in advance, and other prompts might perform better. \todo{Inter-annotator agreement on a second pass.}
+In the final labelling round, 103 low-confidence items were flagged. A person resolved 50 of them and a model inspecting the frames resolved 35, and the remaining 18, mostly out-of-scope codes or a choice between P.130 and P.131a on distant signs, keep their earlier label. Signs that only the VLM baselines reported were checked by a person; three were added and four were already labelled. The LoRA models were trained before the last labelling round. The one-second margin between pass time and end was examined after seeing the test split, and changing it leaves every conclusion unchanged. The prompts and budgets of the VLM baselines are the same for all models and were fixed in advance, and other prompts might perform better. \todo{Inter-annotator agreement on a second pass.}
 
 \end{document}

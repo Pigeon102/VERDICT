@@ -3,97 +3,96 @@
  "split": "test",
  "n_preds_in_split": 138,
  "zone": {
-  "n_gold": 55,
+  "n_gold": 53,
   "n_pred": 112,
-  "matched": 48,
-  "missed": 7,
+  "matched": 49,
+  "missed": 4,
   "abstained": 4,
-  "decided": 44,
-  "false_positives": 64,
-  "precision": 0.4286,
-  "recall": 0.8727,
-  "coverage": 0.8,
-  "zone_iou_decided": 0.5769,
-  "zone_iou_e2e": 0.4615,
-  "correct_at_iou": 0.4545,
-  "end_type_acc": 0.9318,
-  "end_type_evaluated": 44,
-  "aurc": 0.2948,
+  "decided": 45,
+  "false_positives": 63,
+  "precision": 0.4375,
+  "recall": 0.9245,
+  "coverage": 0.8491,
+  "zone_iou_decided": 0.5745,
+  "zone_iou_e2e": 0.4878,
+  "correct_at_iou": 0.4906,
+  "end_type_acc": 0.9778,
+  "end_type_evaluated": 45,
+  "aurc": 0.2897,
   "iou_ok": 0.5,
   "abstain_reasons": {
    "no_zone": 4
   },
   "confidence_missing": 0,
-  "code_acc_matched": 0.7292,
+  "code_acc_matched": 0.7347,
   "end_err_median_abs_s": 2.804,
-  "end_within_tol": 0.5455,
-  "end_early": 0.0455,
-  "end_late_or_open": 0.4091,
+  "end_within_tol": 0.5333,
+  "end_early": 0.0889,
+  "end_late_or_open": 0.3778,
   "open_correct": "0/0",
   "tol_s": 3.0,
   "gate_s": 5.0
  },
  "false_zones": {
-  "n": 24,
-  "false_zones": 2,
-  "rate": 0.0833,
+  "n": 26,
+  "false_zones": 1,
+  "rate": 0.0385,
   "by_reason": {
    "road_entry": {
     "false_zones": 0,
-    "n": 22
+    "n": 25
    },
    "not_ego_road": {
-    "false_zones": 2,
-    "n": 2
+    "false_zones": 1,
+    "n": 1
    }
   },
   "keys": [
-   "MOVI1587|m1",
-   "MOVI1595|r3"
+   "MOVI1587|m1"
   ]
  },
  "applies": {
   "n": 79,
   "answered": 69,
   "coverage": 0.8734,
-  "balanced_acc": 0.899,
-  "mcc": 0.768,
-  "tpr": 0.898,
-  "tnr": 0.9,
+  "balanced_acc": 0.9237,
+  "mcc": 0.803,
+  "tpr": 0.9,
+  "tnr": 0.9474,
   "confusion": {
-   "tp": 44,
+   "tp": 45,
    "tn": 18,
-   "fp": 2,
+   "fp": 1,
    "fn": 5
   }
  },
  "ci95": {
   "zone_iou_e2e": {
-   "point": 0.4615056181232773,
-   "lo": 0.3547,
-   "hi": 0.5758,
-   "n_boot": 1000,
+   "point": 0.4877947647765078,
+   "lo": 0.3909,
+   "hi": 0.5833,
+   "n_boot": 2000,
    "clusters": 16
   },
   "correct_at_iou": {
-   "point": 0.45454545454545453,
-   "lo": 0.3265,
-   "hi": 0.5952,
-   "n_boot": 1000,
+   "point": 0.49056603773584906,
+   "lo": 0.375,
+   "hi": 0.6122,
+   "n_boot": 2000,
    "clusters": 16
   },
   "recall": {
-   "point": 0.8727272727272727,
-   "lo": 0.8036,
-   "hi": 0.9556,
-   "n_boot": 1000,
+   "point": 0.9245283018867925,
+   "lo": 0.8727,
+   "hi": 0.9796,
+   "n_boot": 2000,
    "clusters": 16
   },
   "applies_balanced_acc": {
-   "point": 0.899,
-   "lo": 0.8278,
-   "hi": 0.9605,
-   "n_boot": 1000,
+   "point": 0.9237,
+   "lo": 0.8333,
+   "hi": 0.9792,
+   "n_boot": 2000,
    "clusters": 16
   }
  },

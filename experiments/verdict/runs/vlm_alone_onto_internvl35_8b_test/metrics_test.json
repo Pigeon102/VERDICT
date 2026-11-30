@@ -3,10 +3,10 @@
  "split": "test",
  "n_preds_in_split": 5,
  "zone": {
-  "n_gold": 55,
+  "n_gold": 53,
   "n_pred": 3,
   "matched": 0,
-  "missed": 55,
+  "missed": 53,
   "abstained": 0,
   "decided": 0,
   "false_positives": 3,
@@ -32,17 +32,17 @@
   "gate_s": 5.0
  },
  "false_zones": {
-  "n": 24,
+  "n": 26,
   "false_zones": 0,
   "rate": 0.0,
   "by_reason": {
    "road_entry": {
     "false_zones": 0,
-    "n": 22
+    "n": 25
    },
    "not_ego_road": {
     "false_zones": 0,
-    "n": 2
+    "n": 1
    }
   },
   "keys": []
@@ -67,21 +67,21 @@
    "point": 0.0,
    "lo": 0.0,
    "hi": 0.0,
-   "n_boot": 1000,
+   "n_boot": 2000,
    "clusters": 16
   },
   "correct_at_iou": {
    "point": 0.0,
    "lo": 0.0,
    "hi": 0.0,
-   "n_boot": 1000,
+   "n_boot": 2000,
    "clusters": 16
   },
   "recall": {
    "point": 0.0,
    "lo": 0.0,
    "hi": 0.0,
-   "n_boot": 1000,
+   "n_boot": 2000,
    "clusters": 16
   },
   "applies_balanced_acc": {

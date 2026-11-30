@@ -445,6 +445,20 @@
    "review_round4": {
     "status": "unresolved",
     "source": "inventory_decisions.csv"
+   },
+   "review_checks": [
+    {
+     "change": "review.decision",
+     "before": "keep",
+     "after": "duplicate",
+     "source": "human-nhan (checks 30/11)",
+     "note": "trùng mục MOVI1576|s7 (cùng cột, cách vài chục frame)"
+    }
+   ],
+   "review": {
+    "decision": "duplicate",
+    "reason": "review_28 (human)",
+    "by": "human-nhan (checks 30/11)"
    }
   },
   {

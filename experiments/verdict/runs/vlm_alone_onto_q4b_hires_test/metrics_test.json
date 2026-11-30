@@ -3,19 +3,19 @@
  "split": "test",
  "n_preds_in_split": 77,
  "zone": {
-  "n_gold": 55,
+  "n_gold": 53,
   "n_pred": 50,
   "matched": 18,
-  "missed": 37,
+  "missed": 35,
   "abstained": 5,
   "decided": 13,
   "false_positives": 32,
   "precision": 0.36,
-  "recall": 0.3273,
-  "coverage": 0.2364,
+  "recall": 0.3396,
+  "coverage": 0.2453,
   "zone_iou_decided": 0.2495,
-  "zone_iou_e2e": 0.059,
-  "correct_at_iou": 0.0727,
+  "zone_iou_e2e": 0.0612,
+  "correct_at_iou": 0.0755,
   "end_type_acc": 1.0,
   "end_type_evaluated": 13,
   "aurc": 0.6265,
@@ -34,63 +34,63 @@
   "gate_s": 5.0
  },
  "false_zones": {
-  "n": 24,
+  "n": 26,
   "false_zones": 0,
   "rate": 0.0,
   "by_reason": {
    "road_entry": {
     "false_zones": 0,
-    "n": 22
+    "n": 25
    },
    "not_ego_road": {
     "false_zones": 0,
-    "n": 2
+    "n": 1
    }
   },
   "keys": []
  },
  "applies": {
   "n": 79,
-  "answered": 34,
-  "coverage": 0.4304,
-  "balanced_acc": 0.9404,
-  "mcc": 0.8807,
+  "answered": 35,
+  "coverage": 0.443,
+  "balanced_acc": 0.9424,
+  "mcc": 0.8849,
   "tpr": 0.9474,
-  "tnr": 0.9333,
+  "tnr": 0.9375,
   "confusion": {
    "tp": 18,
-   "tn": 14,
+   "tn": 15,
    "fp": 1,
    "fn": 1
   }
  },
  "ci95": {
   "zone_iou_e2e": {
-   "point": 0.058972885170487474,
-   "lo": 0.0202,
-   "hi": 0.1012,
-   "n_boot": 500,
+   "point": 0.06119827706371342,
+   "lo": 0.0208,
+   "hi": 0.1099,
+   "n_boot": 2000,
    "clusters": 16
   },
   "correct_at_iou": {
-   "point": 0.07272727272727272,
-   "lo": 0.0185,
-   "hi": 0.1364,
-   "n_boot": 500,
+   "point": 0.07547169811320754,
+   "lo": 0.0182,
+   "hi": 0.1429,
+   "n_boot": 2000,
    "clusters": 16
   },
   "recall": {
-   "point": 0.32727272727272727,
-   "lo": 0.25,
-   "hi": 0.4186,
-   "n_boot": 500,
+   "point": 0.33962264150943394,
+   "lo": 0.2745,
+   "hi": 0.42,
+   "n_boot": 2000,
    "clusters": 16
   },
   "applies_balanced_acc": {
-   "point": 0.9404,
-   "lo": 0.7722,
+   "point": 0.9424,
+   "lo": 0.8125,
    "hi": 1.0,
-   "n_boot": 500,
+   "n_boot": 2000,
    "clusters": 16
   }
  },

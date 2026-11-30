@@ -3,19 +3,19 @@
  "split": "test",
  "n_preds_in_split": 73,
  "zone": {
-  "n_gold": 55,
+  "n_gold": 53,
   "n_pred": 61,
   "matched": 7,
-  "missed": 48,
+  "missed": 46,
   "abstained": 0,
   "decided": 7,
   "false_positives": 54,
   "precision": 0.1148,
-  "recall": 0.1273,
-  "coverage": 0.1273,
+  "recall": 0.1321,
+  "coverage": 0.1321,
   "zone_iou_decided": 0.2801,
-  "zone_iou_e2e": 0.0356,
-  "correct_at_iou": 0.0182,
+  "zone_iou_e2e": 0.037,
+  "correct_at_iou": 0.0189,
   "end_type_acc": 0.8571,
   "end_type_evaluated": 7,
   "aurc": 0.6296,
@@ -32,17 +32,17 @@
   "gate_s": 5.0
  },
  "false_zones": {
-  "n": 24,
+  "n": 26,
   "false_zones": 2,
-  "rate": 0.0833,
+  "rate": 0.0769,
   "by_reason": {
    "road_entry": {
     "false_zones": 2,
-    "n": 22
+    "n": 25
    },
    "not_ego_road": {
     "false_zones": 0,
-    "n": 2
+    "n": 1
    }
   },
   "keys": [
@@ -67,31 +67,31 @@
  },
  "ci95": {
   "zone_iou_e2e": {
-   "point": 0.035647087089271515,
+   "point": 0.03699226018697987,
    "lo": 0.0,
-   "hi": 0.0877,
-   "n_boot": 1000,
+   "hi": 0.0905,
+   "n_boot": 2000,
    "clusters": 16
   },
   "correct_at_iou": {
-   "point": 0.01818181818181818,
+   "point": 0.018867924528301886,
    "lo": 0.0,
    "hi": 0.0588,
-   "n_boot": 1000,
+   "n_boot": 2000,
    "clusters": 16
   },
   "recall": {
-   "point": 0.12727272727272726,
+   "point": 0.1320754716981132,
    "lo": 0.0,
-   "hi": 0.2766,
-   "n_boot": 1000,
+   "hi": 0.2982,
+   "n_boot": 2000,
    "clusters": 16
   },
   "applies_balanced_acc": {
    "point": 0.5,
    "lo": 0.5,
    "hi": 0.5,
-   "n_boot": 651,
+   "n_boot": 1269,
    "clusters": 16
   }
  },

@@ -41,16 +41,6 @@
    "end_err": 56.2
   },
   {
-   "key": "MOVI1580|s4",
-   "code": "P.130",
-   "end_reason": "intersection",
-   "open_gold": false,
-   "iou": 0.0,
-   "start_err": null,
-   "outcome": "missed: prediction taken by a neighbouring gold",
-   "detail": "P.131a"
-  },
-  {
    "key": "MOVI1580|s5",
    "code": "P.130",
    "end_reason": "intersection",
@@ -261,16 +251,6 @@
    "end_err": 21.3
   },
   {
-   "key": "MOVI1585|s10",
-   "code": "P.130",
-   "end_reason": "intersection",
-   "open_gold": false,
-   "iou": 0.0,
-   "start_err": null,
-   "outcome": "missed: prediction taken by a neighbouring gold",
-   "detail": "P.130"
-  },
-  {
    "key": "MOVI1585|s12",
    "code": "P.131a",
    "end_reason": "intersection",
@@ -292,12 +272,12 @@
   {
    "key": "MOVI1586|m1",
    "code": "P.131a",
-   "end_reason": "same_family_sign",
+   "end_reason": "intersection",
    "open_gold": false,
-   "iou": 0.31374650139945015,
+   "iou": 0.9895873775808153,
    "start_err": 0.0,
-   "outcome": "zone: end late or open",
-   "end_err": 37.6
+   "outcome": "zone: end correct (\u00b13 s)",
+   "end_err": -0.5
   },
   {
    "key": "MOVI1586|m2",
@@ -381,12 +361,12 @@
   {
    "key": "MOVI1592|m1",
    "code": "P.131a",
-   "end_reason": "same_family_sign",
+   "end_reason": "intersection",
    "open_gold": false,
-   "iou": 0.9882588321856237,
+   "iou": 0.7449670978815893,
    "start_err": 0.1,
-   "outcome": "zone: end correct (\u00b13 s)",
-   "end_err": -1.7
+   "outcome": "zone: end early",
+   "end_err": -52.6
   },
   {
    "key": "MOVI1592|s1",
@@ -397,16 +377,6 @@
    "start_err": -0.2,
    "outcome": "zone: end late or open",
    "end_err": 183.4
-  },
-  {
-   "key": "MOVI1592|s2",
-   "code": "P.130",
-   "end_reason": "intersection",
-   "open_gold": false,
-   "iou": 0.0,
-   "start_err": null,
-   "outcome": "missed: prediction taken by a neighbouring gold",
-   "detail": "P.102,P.131a"
   },
   {
    "key": "MOVI1593|r3",
@@ -457,6 +427,16 @@
    "start_err": 0.2,
    "outcome": "zone: end correct (\u00b13 s)",
    "end_err": -0.7
+  },
+  {
+   "key": "MOVI1595|r3",
+   "code": "P.131a",
+   "end_reason": "intersection",
+   "open_gold": false,
+   "iou": 0.04174829200995809,
+   "start_err": 0.4,
+   "outcome": "zone: end early",
+   "end_err": -36.3
   },
   {
    "key": "MOVI1595|m1",
@@ -588,16 +568,6 @@
    "start_err": -0.1,
    "outcome": "zone: end correct (\u00b13 s)",
    "end_err": 0.4
-  },
-  {
-   "key": "MOVI1580|s4",
-   "code": "P.130",
-   "end_reason": "intersection",
-   "open_gold": false,
-   "iou": 0.0,
-   "start_err": null,
-   "outcome": "missed: prediction taken by a neighbouring gold",
-   "detail": "P.131a"
   },
   {
    "key": "MOVI1580|s5",
@@ -810,16 +780,6 @@
    "end_err": -0.4
   },
   {
-   "key": "MOVI1585|s10",
-   "code": "P.130",
-   "end_reason": "intersection",
-   "open_gold": false,
-   "iou": 0.0,
-   "start_err": null,
-   "outcome": "missed: prediction taken by a neighbouring gold",
-   "detail": "P.130"
-  },
-  {
    "key": "MOVI1585|s12",
    "code": "P.131a",
    "end_reason": "intersection",
@@ -842,12 +802,12 @@
   {
    "key": "MOVI1586|m1",
    "code": "P.131a",
-   "end_reason": "same_family_sign",
+   "end_reason": "intersection",
    "open_gold": false,
-   "iou": 0.30703534628929996,
+   "iou": 0.98766614890262,
    "start_err": 0.0,
-   "outcome": "zone: end late or open",
-   "end_err": 38.8
+   "outcome": "zone: end correct (\u00b13 s)",
+   "end_err": 0.7
   },
   {
    "key": "MOVI1586|m2",
@@ -932,12 +892,12 @@
   {
    "key": "MOVI1592|m1",
    "code": "P.131a",
-   "end_reason": "same_family_sign",
+   "end_reason": "intersection",
    "open_gold": false,
-   "iou": 0.9184013660972777,
+   "iou": 0.6923072965397666,
    "start_err": 0.1,
    "outcome": "zone: end early",
-   "end_err": -12.6
+   "end_err": -63.5
   },
   {
    "key": "MOVI1592|s1",
@@ -948,16 +908,6 @@
    "start_err": -0.2,
    "outcome": "no zone: ASP abstained",
    "detail": "earlier_valid_event_skipped"
-  },
-  {
-   "key": "MOVI1592|s2",
-   "code": "P.130",
-   "end_reason": "intersection",
-   "open_gold": false,
-   "iou": 0.0,
-   "start_err": null,
-   "outcome": "missed: prediction taken by a neighbouring gold",
-   "detail": "P.102,P.131a"
   },
   {
    "key": "MOVI1593|r3",
@@ -1008,6 +958,16 @@
    "start_err": 0.2,
    "outcome": "zone: end correct (\u00b13 s)",
    "end_err": 0.5
+  },
+  {
+   "key": "MOVI1595|r3",
+   "code": "P.131a",
+   "end_reason": "intersection",
+   "open_gold": false,
+   "iou": 0.0313112190074745,
+   "start_err": 0.4,
+   "outcome": "zone: end early",
+   "end_err": -36.7
   },
   {
    "key": "MOVI1595|m1",

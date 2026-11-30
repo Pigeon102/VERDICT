@@ -554,3 +554,15 @@ Mỗi dòng ghi một việc đã làm thật: ngày, id việc trong [PLAN.md](
   - Bảng chính: điền đúng "trong ±3 s" cho 9B 0,500, 27B 0,449, LLaVA 0,458, InternVL 0,417 (trước để trống); hàng "bắt đầu từ lúc thấy biển" dùng run `abl_first_test` 0,298.
   - Thinking cho mọi model có chế độ này (Qwen 4B / 9B / 27B, Gemma-4-E4B; có và không ontology): 7 run đang trong hàng đợi GPU 0 / 1. InternVL3.5, LLaVA-OV, Idefics3 không có công tắc thinking.
   - O3c: Nhân đã đánh dấu `verified: true` 5 mã (commit b2cb66f); `ontology_check.py` đọc cờ này thay vì dòng gõ cứng → O3c đạt. 77 test pass.
+- **[30/11] Áp lượt duyệt cuối của Nhân** (`scripts/streetview_apply_checks.py`, idempotent; chạy lần 2 không đổi gì):
+  - review_28: 10 / 28 mục `ok` (6 trùng, 4 đổi mã: MOVI1540 s4 P.124b, MOVI1555 s3 P.107a, MOVI1556 s4 / s6 P.104); 18 mục skip / unsure giữ nguyên.
+  - Biển chỉ VLM đơn báo: L5, L9, L21 thêm (P.102, không áp; L9 "không áp" lấy từ ghi chú, cột để trống). L14, L15/16, L19, L20 trùng nhãn đã có (cùng mã, lệch điểm đi ngang ≤ 43 frame) → không thêm, chỉ điền bên đường cho MOVI1587 r3.
+  - Điểm đi ngang MOVI1544 r1 569, MOVI1555 n3 3553; MOVI1595 r3 áp = yes (thành vùng test mới).
+  - Điểm kết thúc: MOVI1586 m1 → MOVI1586 f3334 (Nhân). MOVI1572 m3 / s14 → MOVI1573 f2775, MOVI1592 m1 → MOVI1593 f3040: Nhân ghi "vẫn mở" (chưa tới nút giao lúc gặp biển cùng họ); chuỗi clip liên tục nên không bị cắt; biển sau là chồng lấp nên hai vùng kết thúc ở cùng nút giao đầu tiên (QCVN 26.8) = điểm kết thúc đã gán của biển sau.
+  - MOVI1585 s10 = trùng m3 (relations_check, Nhân).
+  - Vi phạm: `violations_review_sheet.py apply` → 77 vùng, yes 3 / no 69 / unsure 5 → không đủ để đánh giá bộ phát hiện.
+  - Sinh lại: data_stats (test 53 vùng, 26 biển không vùng; train 50), gold_relations (62: 49 / 13; test 20), mọi bảng; chấm lại 106 run bằng `score.py`; `verify_results.py` OK (42 / 42).
+  - Số chính: VERDICT 0,496 → 0,524; Perception + luật 0,560 → 0,590; 27B đơn 0,093 → 0,097; MLP latent 0,550 → 0,580 (vs gói văn bản +0,035 có ý nghĩa, vs khớp thông tin +0,020 không). Mọi kết luận giữ nguyên.
+  - Độ phủ ứng viên nút giao ±3 s trên test 1,00 → 0,96 (49 / 51) vì 4 điểm kết thúc dời; paper sửa "every" → "nearly every".
+  - `threshold_sensitivity.py`: câu kết luận cũ lấy min cả cột ngưỡng cố định 0,5 (0,021) mà vẫn ghi "không phụ thuộc ngưỡng" → sửa: min trên các tỉ lệ + chọn trên val (0,370 > 0,097), ngưỡng cố định báo riêng.
+- **[30/11] Hàng đợi GPU:** dừng 27B thinking (rc 143), chèn thử token rỗng / xáo cho MLP latent 3 seed lên đầu; 27B thinking chuyển xuống cuối GPU0.

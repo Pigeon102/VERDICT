@@ -111,7 +111,24 @@
     }
    ],
    "pass_frame_leave_image": 776,
-   "pass_source": "human"
+   "pass_source": "human",
+   "review_checks": [
+    {
+     "change": "side",
+     "before": null,
+     "after": "right",
+     "source": "human-nhan (checks 30/11)",
+     "note": "L19 MOVI1587: side from the review"
+    },
+    {
+     "change": "confirmed",
+     "before": null,
+     "after": "L19 MOVI1587 = this label",
+     "source": "human-nhan (checks 30/11)",
+     "note": ""
+    }
+   ],
+   "side": "right"
   },
   {
    "id": "m1",
@@ -267,7 +284,16 @@
     "frame": 1712,
     "evidence": "stop line/crosswalk of the junction at f~1712"
    },
-   "ego_maneuver": "straight"
+   "ego_maneuver": "straight",
+   "review_checks": [
+    {
+     "change": "confirmed",
+     "before": null,
+     "after": "L20 MOVI1587 = this label",
+     "source": "human-nhan (checks 30/11)",
+     "note": "mã P123a cấm rẽ trái"
+    }
+   ]
   },
   {
    "id": "s3",
@@ -322,6 +348,22 @@
     "reason": "intersection",
     "evidence": "existing MOVI1588 r1/r2 end"
    }
+  },
+  {
+   "id": "c1",
+   "sign": "P.102",
+   "sign_frame": 2820,
+   "frame_start": null,
+   "pass_source": "agent estimate (no pass frame in the review)",
+   "side": null,
+   "applies_to_ego_road": {
+    "value": "no",
+    "evidence": "P102 đúng nhưng áp dụng cho đường vuông góc với đường mình, k phải đường mình",
+    "source": "human-nhan (checks 30/11)"
+   },
+   "end": null,
+   "label_source": "human-nhan-checks",
+   "checks_task": "L21 MOVI1587"
   }
  ],
  "events": [],

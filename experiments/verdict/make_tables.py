@@ -273,16 +273,19 @@ def main():
             md.append(f"| {a_name} | {b_name} | {fmt_pb(pi)} | {fmt_pb(pa) if pa else '–'} |")
     # T5: does the latent path carry information? same trained model, perception tokens replaced at inference
     md += ["", "## T5. Kiểm tra kênh latent có được dùng không (test; cùng model, thay token lúc suy luận)", "",
-           "| Model | Zone IoU bình thường / rỗng / xáo | AUROC bình thường / rỗng / xáo | Δ AUROC bình thường − rỗng |",
-           "| --- | --- | --- | --- |"]
-    for base in ("hub_enc_rb2", "hub_enc_rb2_s1", "hub_enc_rb2_s2", "hub_v3b_rb2"):
+           "| Model | Zone IoU bình thường / rỗng / xáo | AUROC bình thường / rỗng / xáo | Δ AUROC bình thường − rỗng | Δ Zone IoU bình thường − rỗng |",
+           "| --- | --- | --- | --- | --- |"]
+    for base in ("hub_mlp_rb2", "hub_mlp_rb2_s1", "hub_mlp_rb2_s2", "hub_enc_rb2", "hub_enc_rb2_s1", "hub_enc_rb2_s2", "hub_v3b_rb2"):
+        if load(f"{base}_test_null") is None:      # control not run (yet) for this model
+            continue
         runs = [f"{base}_test", f"{base}_test_null", f"{base}_test_shuffle"]
         ious = [fmt(evaluate(load(r))["zone_iou_e2e"]) if load(r) is not None else "missing" for r in runs]
         js = [junction_items(r) for r in runs]
         aucs = [fmt(auroc(j)) if j else "missing" for j in js]
         pb = paired_runs([(js[0], js[1])], "auroc") if js[0] and js[1] else {}
-        out[f"control_{base}"] = {"iou": ious, "auroc": aucs, "normal_minus_null": pb}
-        md.append(f"| {base} | {' / '.join(ious)} | {' / '.join(aucs)} | {fmt_pb(pb) if pb else '–'} |")
+        pz = paired_runs([(evaluate(load(runs[0]))["_rows"], evaluate(load(runs[1]))["_rows"])], "iou")
+        out[f"control_{base}"] = {"iou": ious, "auroc": aucs, "normal_minus_null": pb, "normal_minus_null_iou": pz}
+        md.append(f"| {base} | {' / '.join(ious)} | {' / '.join(aucs)} | {fmt_pb(pb) if pb else '–'} | {fmt_pb(pz)} |")
     # T6: the paired tests behind the claims (RESULTS.md); A - B on the same gold zones, clip bootstrap
     md += ["", "## T6. Kiểm định cho các claim (test, paired clip bootstrap, hiệu A − B [CI95] p)", "",
            "| Claim | A | B | Δ Zone IoU | Δ kết thúc sớm (thấp hơn là tốt) | Δ tỉ lệ biển vàng trả lời đúng \"áp cho đường mình\" |",

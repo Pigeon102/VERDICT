@@ -3,15 +3,15 @@
  "split": "test",
  "n_preds_in_split": 138,
  "zone": {
-  "n_gold": 55,
+  "n_gold": 53,
   "n_pred": 112,
-  "matched": 49,
-  "missed": 6,
-  "abstained": 49,
+  "matched": 50,
+  "missed": 3,
+  "abstained": 50,
   "decided": 0,
-  "false_positives": 63,
-  "precision": 0.4375,
-  "recall": 0.8909,
+  "false_positives": 62,
+  "precision": 0.4464,
+  "recall": 0.9434,
   "coverage": 0.0,
   "zone_iou_decided": null,
   "zone_iou_e2e": 0.0,
@@ -21,11 +21,11 @@
   "aurc": null,
   "iou_ok": 0.5,
   "abstain_reasons": {
-   "no_zone": 20,
+   "no_zone": 21,
    "applies_unknown": 29
   },
   "confidence_missing": 0,
-  "code_acc_matched": 0.7143,
+  "code_acc_matched": 0.72,
   "end_err_median_abs_s": null,
   "end_within_tol": null,
   "end_early": null,
@@ -35,17 +35,17 @@
   "gate_s": 5.0
  },
  "false_zones": {
-  "n": 24,
+  "n": 26,
   "false_zones": 0,
   "rate": 0.0,
   "by_reason": {
    "road_entry": {
     "false_zones": 0,
-    "n": 22
+    "n": 25
    },
    "not_ego_road": {
     "false_zones": 0,
-    "n": 2
+    "n": 1
    }
   },
   "keys": []
@@ -60,9 +60,9 @@
   "tnr": 1.0,
   "confusion": {
    "tp": 0,
-   "tn": 14,
+   "tn": 13,
    "fp": 0,
-   "fn": 21
+   "fn": 22
   }
  },
  "ci95": {
@@ -70,28 +70,28 @@
    "point": 0.0,
    "lo": 0.0,
    "hi": 0.0,
-   "n_boot": 1000,
+   "n_boot": 2000,
    "clusters": 16
   },
   "correct_at_iou": {
    "point": 0.0,
    "lo": 0.0,
    "hi": 0.0,
-   "n_boot": 1000,
+   "n_boot": 2000,
    "clusters": 16
   },
   "recall": {
-   "point": 0.8909090909090909,
-   "lo": 0.8276,
-   "hi": 0.9608,
-   "n_boot": 1000,
+   "point": 0.9433962264150944,
+   "lo": 0.8906,
+   "hi": 1.0,
+   "n_boot": 2000,
    "clusters": 16
   },
   "applies_balanced_acc": {
    "point": 0.5,
    "lo": 0.5,
    "hi": 0.5,
-   "n_boot": 996,
+   "n_boot": 1992,
    "clusters": 16
   }
  },

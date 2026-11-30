@@ -194,10 +194,10 @@
    "sign_frame_first_det": 3168,
    "end": {
     "clip": "MOVI1573",
-    "frame": 2620,
-    "reason": "same_family_sign",
-    "confidence": "medium",
-    "evidence": "Từ f3365 đến hết MOVI1572 và đầu MOVI1573 xe kẹt hàng dài không có giao lộ rõ (có thể chỗ hở bên phải f2400-2500 của MOVI1573, không chắc); P.130 mới ở MOVI1573 (r2, cột f2616) bắt đầu vùng mới."
+    "frame": 2775,
+    "reason": "intersection",
+    "source": "human-nhan (checks 30/11)",
+    "evidence": "Nhân: no intersection before the next sign of the same family (chưa kết thúc, đang kẹt xe chưa tới đc ngã tư nên vẫn open). The later sign MOVI1573 r2 / s2 (P.130 / P.131a, pass f2651) overlaps this zone, so both end at its first intersection (QCVN 26.8)."
    },
    "applies_to_ego_road": {
     "value": "yes",
@@ -215,7 +215,28 @@
    "pass_source": "human",
    "pole": "p15",
    "position": "top",
-   "side": "right"
+   "side": "right",
+   "review_checks": [
+    {
+     "change": "end",
+     "before": {
+      "clip": "MOVI1573",
+      "frame": 2620,
+      "reason": "same_family_sign",
+      "confidence": "medium",
+      "evidence": "Từ f3365 đến hết MOVI1572 và đầu MOVI1573 xe kẹt hàng dài không có giao lộ rõ (có thể chỗ hở bên phải f2400-2500 của MOVI1573, không chắc); P.130 mới ở MOVI1573 (r2, cột f2616) bắt đầu vùng mới."
+     },
+     "after": {
+      "clip": "MOVI1573",
+      "frame": 2775,
+      "reason": "intersection",
+      "source": "human-nhan (checks 30/11)",
+      "evidence": "Nhân: no intersection before the next sign of the same family (chưa kết thúc, đang kẹt xe chưa tới đc ngã tư nên vẫn open). The later sign MOVI1573 r2 / s2 (P.130 / P.131a, pass f2651) overlaps this zone, so both end at its first intersection (QCVN 26.8)."
+     },
+     "source": "human-nhan (checks 30/11)",
+     "note": "chưa kết thúc, đang kẹt xe chưa tới đc ngã tư nên vẫn open"
+    }
+   ]
   },
   {
    "id": "s1",
@@ -609,9 +630,10 @@
    "inventory_agent": "E2",
    "end": {
     "clip": "MOVI1573",
-    "frame": 2620,
-    "reason": "same_family_sign",
-    "evidence": "same as s18"
+    "frame": 2775,
+    "reason": "intersection",
+    "source": "human-nhan (checks 30/11)",
+    "evidence": "Nhân: no intersection before the next sign of the same family (tương tự trước). The later sign MOVI1573 r2 / s2 (P.130 / P.131a, pass f2651) overlaps this zone, so both end at its first intersection (QCVN 26.8)."
    },
    "needs_human": true,
    "review_round4": {
@@ -619,7 +641,27 @@
     "decision": "keep",
     "source": "claude-visual",
     "note": "claude-visual (ảnh crop từ detector, chưa người xác nhận)"
-   }
+   },
+   "review_checks": [
+    {
+     "change": "end",
+     "before": {
+      "clip": "MOVI1573",
+      "frame": 2620,
+      "reason": "same_family_sign",
+      "evidence": "same as s18"
+     },
+     "after": {
+      "clip": "MOVI1573",
+      "frame": 2775,
+      "reason": "intersection",
+      "source": "human-nhan (checks 30/11)",
+      "evidence": "Nhân: no intersection before the next sign of the same family (tương tự trước). The later sign MOVI1573 r2 / s2 (P.130 / P.131a, pass f2651) overlaps this zone, so both end at its first intersection (QCVN 26.8)."
+     },
+     "source": "human-nhan (checks 30/11)",
+     "note": "tương tự trước"
+    }
+   ]
   },
   {
    "id": "s15",

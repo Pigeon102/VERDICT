@@ -2,41 +2,42 @@
  "train": {
   "clips": 34,
   "minutes": 99.9,
-  "regulations_all_codes": 159,
-  "excluded_or_merged": 12,
-  "in_scope": 107,
-  "zones": 51,
+  "regulations_all_codes": 156,
+  "excluded_or_merged": 15,
+  "in_scope": 105,
+  "zones": 50,
   "zones_by_code": {
    "P.130": 24,
    "P.127": 7,
-   "P.131a": 20
+   "P.131a": 19
   },
   "zones_open": 0,
   "zone_signs_not_ego": 4,
-  "zone_signs_unsure": 8,
+  "zone_signs_unsure": 7,
   "p102": 44,
   "applies_question": {
    "no": 47,
-   "yes": 51,
-   "unsure": 9
+   "yes": 50,
+   "unsure": 8
   },
   "out_of_scope_codes": {
    "P.124b": 2,
-   "P.123a": 15,
-   "P.104": 3,
+   "P.123a": 14,
+   "P.104": 5,
    "P.123b": 8,
-   "P.106a": 18,
+   "P.106a": 15,
    "P.117": 3,
    "P.124a": 2,
+   "P.107a": 1,
    "P.137": 1
   }
  },
  "val": {
   "clips": 8,
   "minutes": 24.1,
-  "regulations_all_codes": 63,
-  "excluded_or_merged": 6,
-  "in_scope": 41,
+  "regulations_all_codes": 62,
+  "excluded_or_merged": 7,
+  "in_scope": 40,
   "zones": 23,
   "zones_by_code": {
    "P.131a": 12,
@@ -44,12 +45,12 @@
   },
   "zones_open": 0,
   "zone_signs_not_ego": 0,
-  "zone_signs_unsure": 3,
+  "zone_signs_unsure": 2,
   "p102": 15,
   "applies_question": {
    "no": 15,
    "yes": 23,
-   "unsure": 3
+   "unsure": 2
   },
   "out_of_scope_codes": {
    "P.106a": 7,
@@ -64,20 +65,20 @@
   "clips": 19,
   "minutes": 57.2,
   "regulations_all_codes": 112,
-  "excluded_or_merged": 25,
+  "excluded_or_merged": 28,
   "in_scope": 85,
-  "zones": 55,
+  "zones": 53,
   "zones_by_code": {
-   "P.130": 10,
-   "P.131a": 45
+   "P.130": 7,
+   "P.131a": 46
   },
   "zones_open": 1,
-  "zone_signs_not_ego": 2,
+  "zone_signs_not_ego": 1,
   "zone_signs_unsure": 6,
-  "p102": 22,
+  "p102": 25,
   "applies_question": {
-   "yes": 56,
-   "no": 23,
+   "yes": 54,
+   "no": 25,
    "unsure": 6
   },
   "out_of_scope_codes": {

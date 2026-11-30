@@ -3,29 +3,29 @@
  "split": "test",
  "n_preds_in_split": 666,
  "zone": {
-  "n_gold": 55,
+  "n_gold": 53,
   "n_pred": 497,
-  "matched": 29,
-  "missed": 26,
-  "abstained": 22,
+  "matched": 28,
+  "missed": 25,
+  "abstained": 21,
   "decided": 7,
-  "false_positives": 468,
-  "precision": 0.0584,
-  "recall": 0.5273,
-  "coverage": 0.1273,
+  "false_positives": 469,
+  "precision": 0.0563,
+  "recall": 0.5283,
+  "coverage": 0.1321,
   "zone_iou_decided": 0.2278,
-  "zone_iou_e2e": 0.029,
+  "zone_iou_e2e": 0.0301,
   "correct_at_iou": 0.0,
   "end_type_acc": 1.0,
   "end_type_evaluated": 7,
   "aurc": 1.0,
   "iou_ok": 0.5,
   "abstain_reasons": {
-   "end_type_not_allowed": 16,
+   "end_type_not_allowed": 15,
    "earlier_valid_event_skipped": 6
   },
   "confidence_missing": 0,
-  "code_acc_matched": 0.5862,
+  "code_acc_matched": 0.6071,
   "end_err_median_abs_s": 12.081,
   "end_within_tol": 0.1429,
   "end_early": 0.8571,
@@ -35,63 +35,63 @@
   "gate_s": 5.0
  },
  "false_zones": {
-  "n": 24,
+  "n": 26,
   "false_zones": 0,
   "rate": 0.0,
   "by_reason": {
    "road_entry": {
     "false_zones": 0,
-    "n": 22
+    "n": 25
    },
    "not_ego_road": {
     "false_zones": 0,
-    "n": 2
+    "n": 1
    }
   },
   "keys": []
  },
  "applies": {
   "n": 79,
-  "answered": 40,
-  "coverage": 0.5063,
+  "answered": 41,
+  "coverage": 0.519,
   "balanced_acc": 0.5,
   "mcc": 0.0,
   "tpr": 1.0,
   "tnr": 0.0,
   "confusion": {
-   "tp": 29,
+   "tp": 28,
    "tn": 0,
-   "fp": 11,
+   "fp": 13,
    "fn": 0
   }
  },
  "ci95": {
   "zone_iou_e2e": {
-   "point": 0.028990327142605524,
-   "lo": 0.0044,
-   "hi": 0.0579,
-   "n_boot": 1000,
+   "point": 0.03008430175176045,
+   "lo": 0.0066,
+   "hi": 0.0611,
+   "n_boot": 2000,
    "clusters": 16
   },
   "correct_at_iou": {
    "point": 0.0,
    "lo": 0.0,
    "hi": 0.0,
-   "n_boot": 1000,
+   "n_boot": 2000,
    "clusters": 16
   },
   "recall": {
-   "point": 0.5272727272727272,
-   "lo": 0.3654,
-   "hi": 0.7119,
-   "n_boot": 1000,
+   "point": 0.5283018867924528,
+   "lo": 0.375,
+   "hi": 0.6964,
+   "n_boot": 2000,
    "clusters": 16
   },
   "applies_balanced_acc": {
    "point": 0.5,
    "lo": 0.5,
    "hi": 0.5,
-   "n_boot": 1000,
+   "n_boot": 2000,
    "clusters": 16
   }
  },

@@ -3,98 +3,97 @@
  "split": "test",
  "n_preds_in_split": 138,
  "zone": {
-  "n_gold": 55,
+  "n_gold": 53,
   "n_pred": 112,
-  "matched": 49,
-  "missed": 6,
+  "matched": 50,
+  "missed": 3,
   "abstained": 2,
-  "decided": 47,
-  "false_positives": 63,
-  "precision": 0.4375,
-  "recall": 0.8909,
-  "coverage": 0.8545,
-  "zone_iou_decided": 0.599,
-  "zone_iou_e2e": 0.5119,
-  "correct_at_iou": 0.4909,
-  "end_type_acc": 0.9362,
-  "end_type_evaluated": 47,
-  "aurc": 0.331,
+  "decided": 48,
+  "false_positives": 62,
+  "precision": 0.4464,
+  "recall": 0.9434,
+  "coverage": 0.9057,
+  "zone_iou_decided": 0.5964,
+  "zone_iou_e2e": 0.5401,
+  "correct_at_iou": 0.5283,
+  "end_type_acc": 0.9792,
+  "end_type_evaluated": 48,
+  "aurc": 0.3195,
   "iou_ok": 0.5,
   "abstain_reasons": {
    "earlier_valid_event_skipped": 1,
    "no_zone": 1
   },
   "confidence_missing": 0,
-  "code_acc_matched": 0.7143,
-  "end_err_median_abs_s": 2.631,
-  "end_within_tol": 0.5532,
-  "end_early": 0.0213,
-  "end_late_or_open": 0.4255,
+  "code_acc_matched": 0.72,
+  "end_err_median_abs_s": 2.804,
+  "end_within_tol": 0.5417,
+  "end_early": 0.0625,
+  "end_late_or_open": 0.3958,
   "open_correct": "0/0",
   "tol_s": 3.0,
   "gate_s": 5.0
  },
  "false_zones": {
-  "n": 24,
-  "false_zones": 2,
-  "rate": 0.0833,
+  "n": 26,
+  "false_zones": 1,
+  "rate": 0.0385,
   "by_reason": {
    "road_entry": {
     "false_zones": 0,
-    "n": 22
+    "n": 25
    },
    "not_ego_road": {
-    "false_zones": 2,
-    "n": 2
+    "false_zones": 1,
+    "n": 1
    }
   },
   "keys": [
-   "MOVI1587|m1",
-   "MOVI1595|r3"
+   "MOVI1587|m1"
   ]
  },
  "applies": {
   "n": 79,
   "answered": 70,
   "coverage": 0.8861,
-  "balanced_acc": 0.93,
-  "mcc": 0.86,
-  "tpr": 0.96,
-  "tnr": 0.9,
+  "balanced_acc": 0.9541,
+  "mcc": 0.894,
+  "tpr": 0.9608,
+  "tnr": 0.9474,
   "confusion": {
-   "tp": 48,
+   "tp": 49,
    "tn": 18,
-   "fp": 2,
+   "fp": 1,
    "fn": 2
   }
  },
  "ci95": {
   "zone_iou_e2e": {
-   "point": 0.5118592448488749,
-   "lo": 0.4134,
-   "hi": 0.6256,
-   "n_boot": 1000,
+   "point": 0.5401236962372719,
+   "lo": 0.4456,
+   "hi": 0.6338,
+   "n_boot": 2000,
    "clusters": 16
   },
   "correct_at_iou": {
-   "point": 0.4909090909090909,
-   "lo": 0.375,
-   "hi": 0.6279,
-   "n_boot": 1000,
+   "point": 0.5283018867924528,
+   "lo": 0.4167,
+   "hi": 0.6491,
+   "n_boot": 2000,
    "clusters": 16
   },
   "recall": {
-   "point": 0.8909090909090909,
-   "lo": 0.8276,
-   "hi": 0.9608,
-   "n_boot": 1000,
+   "point": 0.9433962264150944,
+   "lo": 0.8906,
+   "hi": 1.0,
+   "n_boot": 2000,
    "clusters": 16
   },
   "applies_balanced_acc": {
-   "point": 0.93,
-   "lo": 0.8667,
-   "hi": 0.9886,
-   "n_boot": 1000,
+   "point": 0.9541,
+   "lo": 0.875,
+   "hi": 1.0,
+   "n_boot": 2000,
    "clusters": 16
   }
  },

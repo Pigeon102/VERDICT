@@ -312,6 +312,31 @@
     "source": "claude-visual",
     "note": "claude-visual (ảnh crop từ detector, chưa người xác nhận)"
    }
+  },
+  {
+   "id": "c1",
+   "sign": "P.102",
+   "sign_frame": 4376,
+   "frame_start": 4430,
+   "pass_source": "agent estimate (no pass frame in the review)",
+   "side": null,
+   "applies_to_ego_road": {
+    "value": "no",
+    "evidence": "à biển này P102 thật, nhưng k áp dụng cho đường mình mà là đường song song",
+    "source": "human-nhan (checks 30/11)"
+   },
+   "end": null,
+   "label_source": "human-nhan-checks",
+   "checks_task": "L9 MOVI1584",
+   "review_checks": [
+    {
+     "change": "confirmed",
+     "before": null,
+     "after": "L9 MOVI1584 = this label",
+     "source": "human-nhan (checks 30/11)",
+     "note": "à biển này P102 thật, nhưng k áp dụng cho đường mình mà là đường song song"
+    }
+   ]
   }
  ],
  "events": [],

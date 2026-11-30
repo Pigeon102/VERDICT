@@ -116,10 +116,9 @@
    "sign_frame_first_det": 582,
    "pass_frame_confidence": "medium",
    "applies_to_ego_road": {
-    "value": "no",
-    "confidence": "medium",
-    "evidence": "sign governs another lane than the ego lane (pass review)",
-    "source": "human-review-nhan (2026-11-27)"
+    "value": "yes",
+    "evidence": "biển P131a bên phải kia áp dụng cho làn mình nhé",
+    "source": "human-nhan (checks 30/11)"
    },
    "end": {
     "clip": "MOVI1595",
@@ -138,7 +137,21 @@
    },
    "pole": "pR6",
    "position": "top",
-   "side": "right"
+   "side": "right",
+   "review_checks": [
+    {
+     "change": "applies_to_ego_road",
+     "before": {
+      "value": "no",
+      "confidence": "medium",
+      "evidence": "sign governs another lane than the ego lane (pass review)",
+      "source": "human-review-nhan (2026-11-27)"
+     },
+     "after": "yes",
+     "source": "human-nhan (checks 30/11)",
+     "note": "biển P131a bên phải kia áp dụng cho làn mình nhé"
+    }
+   ]
   },
   {
    "id": "m1",

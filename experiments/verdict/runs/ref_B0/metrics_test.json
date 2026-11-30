@@ -1,56 +1,56 @@
 {
  "run": "ref_B0",
  "split": "test",
- "n_preds_in_split": 157,
+ "n_preds_in_split": 165,
  "zone": {
-  "n_gold": 55,
-  "n_pred": 127,
-  "matched": 47,
-  "missed": 8,
+  "n_gold": 53,
+  "n_pred": 135,
+  "matched": 51,
+  "missed": 2,
   "abstained": 0,
-  "decided": 47,
-  "false_positives": 80,
-  "precision": 0.3701,
-  "recall": 0.8545,
-  "coverage": 0.8545,
-  "zone_iou_decided": 0.653,
-  "zone_iou_e2e": 0.558,
-  "correct_at_iou": 0.5636,
-  "end_type_acc": 0.9149,
-  "end_type_evaluated": 47,
-  "aurc": 0.2542,
+  "decided": 51,
+  "false_positives": 84,
+  "precision": 0.3778,
+  "recall": 0.9623,
+  "coverage": 0.9623,
+  "zone_iou_decided": 0.66,
+  "zone_iou_e2e": 0.6351,
+  "correct_at_iou": 0.6415,
+  "end_type_acc": 0.9804,
+  "end_type_evaluated": 51,
+  "aurc": 0.2616,
   "iou_ok": 0.5,
   "abstain_reasons": {},
   "confidence_missing": 0,
-  "code_acc_matched": 0.5319,
+  "code_acc_matched": 0.4706,
   "end_err_median_abs_s": 1.804,
-  "end_within_tol": 0.5957,
-  "end_early": 0.3191,
-  "end_late_or_open": 0.0851,
+  "end_within_tol": 0.5882,
+  "end_early": 0.3333,
+  "end_late_or_open": 0.0784,
   "open_correct": "0/0",
   "tol_s": 3.0,
   "gate_s": 5.0
  },
  "false_zones": {
-  "n": 25,
+  "n": 26,
   "false_zones": 1,
-  "rate": 0.04,
+  "rate": 0.0385,
   "by_reason": {
    "road_entry": {
     "false_zones": 0,
-    "n": 23
+    "n": 25
    },
    "not_ego_road": {
     "false_zones": 1,
-    "n": 2
+    "n": 1
    }
   },
   "keys": [
-   "MOVI1595|r3"
+   "MOVI1587|m1"
   ]
  },
  "applies": {
-  "n": 80,
+  "n": 79,
   "answered": 0,
   "coverage": 0.0,
   "balanced_acc": null,
@@ -66,24 +66,24 @@
  },
  "ci95": {
   "zone_iou_e2e": {
-   "point": 0.5580158510276491,
-   "lo": 0.423,
-   "hi": 0.6717,
-   "n_boot": 300,
+   "point": 0.6350875906075623,
+   "lo": 0.5006,
+   "hi": 0.759,
+   "n_boot": 2000,
    "clusters": 16
   },
   "correct_at_iou": {
-   "point": 0.5636363636363636,
-   "lo": 0.3953,
-   "hi": 0.7049,
-   "n_boot": 300,
+   "point": 0.6415094339622641,
+   "lo": 0.4528,
+   "hi": 0.7963,
+   "n_boot": 2000,
    "clusters": 16
   },
   "recall": {
-   "point": 0.8545454545454545,
-   "lo": 0.7805,
-   "hi": 0.94,
-   "n_boot": 300,
+   "point": 0.9622641509433962,
+   "lo": 0.9167,
+   "hi": 1.0,
+   "n_boot": 2000,
    "clusters": 16
   },
   "applies_balanced_acc": {
@@ -92,5 +92,6 @@
    "hi": null,
    "n_boot": 0
   }
- }
+ },
+ "gate_s": 5.0
 }

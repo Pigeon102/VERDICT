@@ -39,7 +39,16 @@
    "pass_source": "leave_image",
    "pole": "p4",
    "position": "top",
-   "side": "median"
+   "side": "median",
+   "review_checks": [
+    {
+     "change": "confirmed",
+     "before": null,
+     "after": "L15/16 MOVI1586 = this label",
+     "source": "human-nhan (checks 30/11)",
+     "note": ""
+    }
+   ]
   },
   {
    "id": "r3",
@@ -85,7 +94,16 @@
    "pass_source": "human",
    "pole": "p1",
    "position": "top",
-   "side": "right"
+   "side": "right",
+   "review_checks": [
+    {
+     "change": "confirmed",
+     "before": null,
+     "after": "L14 MOVI1586 = this label",
+     "source": "human-nhan (checks 30/11)",
+     "note": ""
+    }
+   ]
   },
   {
    "id": "m1",
@@ -99,10 +117,9 @@
    "end_reason": null,
    "end": {
     "clip": "MOVI1586",
-    "frame": 2383,
-    "reason": "same_family_sign",
-    "confidence": "low",
-    "evidence": "Next sign of the P.130/P.131 family on the same road (pole at the 3T restaurant, f2335-2385, disc with cross -> P.130); no junction between f1925 and f2385."
+    "frame": 3334,
+    "reason": "intersection",
+    "source": "human-nhan (checks 30/11)"
    },
    "supplements": [],
    "lane_scope": [
@@ -128,7 +145,27 @@
    "pass_source": "human",
    "pole": "p2",
    "position": "top",
-   "side": "right"
+   "side": "right",
+   "review_checks": [
+    {
+     "change": "end",
+     "before": {
+      "clip": "MOVI1586",
+      "frame": 2383,
+      "reason": "same_family_sign",
+      "confidence": "low",
+      "evidence": "Next sign of the P.130/P.131 family on the same road (pole at the 3T restaurant, f2335-2385, disc with cross -> P.130); no junction between f1925 and f2385."
+     },
+     "after": {
+      "clip": "MOVI1586",
+      "frame": 3334,
+      "reason": "intersection",
+      "source": "human-nhan (checks 30/11)"
+     },
+     "source": "human-nhan (checks 30/11)",
+     "note": ""
+    }
+   ]
   },
   {
    "id": "m2",

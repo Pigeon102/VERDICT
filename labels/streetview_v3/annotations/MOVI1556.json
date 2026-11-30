@@ -215,7 +215,7 @@
   },
   {
    "id": "s4",
-   "sign": "P.106a",
+   "sign": "P.104",
    "sign_frame": 1260,
    "frame_start": 1610,
    "pass_source": "model",
@@ -240,7 +240,16 @@
    "review_round4": {
     "status": "unresolved",
     "source": "inventory_decisions.csv"
-   }
+   },
+   "review_checks": [
+    {
+     "change": "sign",
+     "before": "P.106a",
+     "after": "P.104",
+     "source": "human-nhan (checks 30/11)",
+     "note": ""
+    }
+   ]
   },
   {
    "id": "s5",
@@ -278,7 +287,7 @@
   },
   {
    "id": "s6",
-   "sign": "P.106a",
+   "sign": "P.104",
    "sign_frame": 1860,
    "frame_start": 1888,
    "pass_source": "model",
@@ -303,7 +312,16 @@
    "review_round4": {
     "status": "unresolved",
     "source": "inventory_decisions.csv"
-   }
+   },
+   "review_checks": [
+    {
+     "change": "sign",
+     "before": "P.106a",
+     "after": "P.104",
+     "source": "human-nhan (checks 30/11)",
+     "note": ""
+    }
+   ]
   },
   {
    "id": "s7",
