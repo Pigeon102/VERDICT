@@ -12,6 +12,7 @@
 \usepackage{xcolor}
 \usepackage{booktabs}
 \usepackage{multirow}
+\usepackage{adjustbox}
 \usepackage{tikz}
 \usetikzlibrary{positioning,arrows.meta,calc,fit,backgrounds}
 \usepackage[hidelinks]{hyperref}
@@ -71,13 +72,13 @@ Our contributions are:
 
 \begin{figure*}[t]
 \centering
-\begin{tikzpicture}[x=1.62cm,y=0.62cm,font=\footnotesize]
+\begin{tikzpicture}[x=1.5cm,y=0.62cm,font=\footnotesize]
   % road / time axis
   \draw[-{Latex[length=2mm]},inkc,thick] (0,0) -- (10.6,0) node[right]{$t$};
   % sign 1
   \fill[zoneA!15] (1.2,0.25) rectangle (7.0,1.05);
   \draw[zoneA,thick] (1.2,0.25) rectangle (7.0,1.05);
-  \node[zoneA,anchor=west] at (1.25,0.65) {zone of $r_1$ (P.131a, no parking)};
+  \node[zoneA,anchor=east] at (6.9,0.65) {zone of $r_1$ (P.131a)};
   \fill[zoneB!15] (4.2,1.35) rectangle (7.0,2.15);
   \draw[zoneB,thick] (4.2,1.35) rectangle (7.0,2.15);
   \node[zoneB,anchor=west] at (4.25,1.75) {zone of $r_2$ (P.131a)};
@@ -87,7 +88,7 @@ Our contributions are:
     \fill[white,draw=red!70!black,line width=1.2pt] (\x,-1.25) circle (0.33);
     \node at (\x,-1.25) {\scriptsize\l};
   }
-  \draw[densely dotted,inkc] (0.35,0) -- (0.35,-0.9) node[below,align=center,text width=2cm]{first seen\\(not the start)};
+  \draw[densely dotted,inkc] (0.3,0) -- (0.3,1.5) node[above,align=center,text width=1.7cm]{first seen\\(not the start)};
   \node[align=center,text width=2.4cm] at (1.2,-2.25) {passed: zone starts};
   \node[align=center,text width=2.6cm] at (4.2,-2.25) {same code: \emph{overlap}};
   % alley
@@ -95,13 +96,13 @@ Our contributions are:
   \node[align=center,text width=2.3cm] at (2.8,-1.45) {alley: does not\\end the zone (Art.~26.9)};
   % intersection
   \draw[okc,very thick] (7.0,-0.1) -- (7.0,2.4);
-  \node[okc,align=center,text width=2.6cm] at (7.0,-1.45) {intersection:\\both zones end};
+  \node[okc,align=center,text width=2.2cm] at (7.0,-1.45) {intersection:\\both zones end};
   % P.102
   \draw[thick] (8.9,-0.15) -- (8.9,-0.9);
   \fill[white,draw=red!70!black,line width=1.2pt] (8.9,-1.25) circle (0.33);
   \node at (8.9,-1.25) {\scriptsize$r_3$};
   \node[align=center,text width=2.6cm] at (8.9,-2.25) {P.102 no entry:\\no zone (Art.~26.3)};
-  \node[inkc,align=left,anchor=west,text width=3.4cm] at (7.4,1.3) {output per regulation:\\ start, end + reason, applies to ego road, relations, or \emph{abstain}};
+  \node[inkc,align=left,anchor=west,text width=3.0cm] at (7.25,1.45) {output per regulation:\\ start, end + reason, applies to ego road, relations, or \emph{abstain}};
 \end{tikzpicture}
 \caption{Regulatory zone scope. A zone starts where the vehicle passes the sign, not where the camera first sees it, persists after the sign leaves the view, and ends at an event allowed by law for that sign (here the next intersection; an alley does not end it). A second sign of the same code overlaps the first; P.102 creates no zone. All of this is fixed by QCVN 41:2024, not by appearance.}
 \label{fig:teaser}
@@ -145,6 +146,7 @@ Our contributions are:
 \label{tab:data}
 \centering
 \setlength{\tabcolsep}{4pt}
+\begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{lrrrr}
 \toprule
  & Train & Val & Test & Total \\
@@ -158,6 +160,7 @@ Applies to ego road (yes/no/unsure) & 51/47/9 & 23/15/3 & 56/23/6 & -- \\
 Gold relations (overlap / suppl.) & 18/10 & 11/1 & 17/1 & 46/12 \\
 \bottomrule
 \end{tabular}
+\end{adjustbox}
 \end{table}
 
 \textbf{Ontology.}
@@ -172,18 +175,17 @@ Each sign of QCVN 41:2024 is a YAML entry with its code, family, extent kind (se
 
 \begin{figure}[t]
 \centering
-\begin{tikzpicture}[font=\scriptsize,node distance=0.32cm,
-  box/.style={draw=inkc,rounded corners=2pt,align=center,inner sep=3pt,text width=#1},
+\begin{tikzpicture}[font=\scriptsize,
+  box/.style={draw=inkc,rounded corners=2pt,align=center,inner sep=3pt,text width=3.3cm,minimum height=1.75cm},
   arr/.style={-{Latex[length=1.6mm]},inkc}]
-  \node[box=1.1cm] (v) {dashcam video};
-  \node[box=2.55cm,right=0.35cm of v,fill=zoneA!8] (p) {\textbf{Perception} (0.27B)\\P0 segmentation\\P1 sign detection + tracks\\P2 code classifier\\P3 pass time\\P4 junction candidates};
-  \node[box=2.35cm,right=0.35cm of p,fill=black!4] (e) {\textbf{Evidence packet}\\sign \code{S12}: P.131a, 0.93,\\$t_\text{pass}$, crops\\junction \code{J7}: 3 frames,\\cue ``crosswalk''};
-  \node[box=3.0cm,below=0.45cm of e,fill=zoneB!8] (l) {\textbf{Small VLM} (4B, zero-shot)\\sign form: applies to ego road?\\plate type, cited ids\\junction form: $P(\text{intersection})$};
-  \node[box=2.55cm,left=0.35cm of l,fill=okc!10] (a) {\textbf{Ontology + ASP}\\\code{zone.lp}, \code{relations.lp}\\earliest valid end, relations,\\no-zone, \emph{abstain}};
-  \node[box=1.1cm,left=0.35cm of a] (o) {zones,\\relations,\\reasons};
+  \node[box,fill=zoneA!8] (p) at (0,0) {\textbf{Perception} (0.27B)\\P0 segmentation, P1 sign\\detection + tracks, P2 code\\classifier, P3 pass time,\\P4 junction candidates};
+  \node[box,fill=black!4] (e) at (4.05,0) {\textbf{Evidence packet}\\sign \code{S12}: P.131a, 0.93,\\$t_\text{pass}$, 2 crops + context\\junction \code{J7}: 3 frames,\\cue ``crosswalk''};
+  \node[box,fill=zoneB!8] (l) at (4.05,-2.35) {\textbf{Small VLM} (4B, zero-shot)\\sign form: applies to ego\\road? plate type, cited ids\\junction form:\\$P(\text{intersection})$};
+  \node[box,fill=okc!10] (a) at (0,-2.35) {\textbf{Ontology + ASP}\\\code{zone.lp}, \code{relations.lp}:\\earliest valid end, relations,\\no-zone, or \emph{abstain}\\with a reason};
+  \node[inkc,above=0.12cm of p] (v) {dashcam video (RGB only)};
+  \node[inkc,below=0.12cm of a] (o) {zones, relations, reasons, evidence ids};
   \draw[arr] (v) -- (p); \draw[arr] (p) -- (e); \draw[arr] (e) -- (l); \draw[arr] (l) -- (a); \draw[arr] (a) -- (o);
-  \draw[arr] (p.south) |- ($(a.north)+(0,0.18)$) -- (a.north);
-  \node[inkc,font=\tiny,align=center] at ($(p.south)!0.5!(a.north)+(0.55,0.05)$) {codes, $t_\text{pass}$};
+  \draw[arr] (p) -- node[left,font=\tiny,align=right]{codes,\\$t_\text{pass}$} (a);
 \end{tikzpicture}
 \caption{\sys{}. Perception decides codes and pass times; the VLM answers only visual questions perception cannot answer, citing evidence ids; the ASP program derives every zone and relation and abstains when premises conflict or are missing.}
 \label{fig:pipeline}
@@ -212,6 +214,7 @@ Table~\ref{tab:alone} shows that no VLM localises zones when used alone: the bes
 \label{tab:alone}
 \centering
 \setlength{\tabcolsep}{3pt}
+\begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{lcccc}
 \toprule
  & \multicolumn{2}{c}{No ontology} & \multicolumn{2}{c}{With ontology} \\
@@ -230,6 +233,7 @@ InternVL3.5-8B & 0.000 & 0.018 & 0.000\ci{0.000}{0.000} & 0.000 \\
 4B, thinking & -- & -- & 0.002\ci{0.000}{0.006} & 0.018 \\
 \bottomrule
 \end{tabular}
+\end{adjustbox}
 \end{table}
 
 \subsection{RQ2: decomposition versus large VLMs}
@@ -239,6 +243,7 @@ InternVL3.5-8B & 0.000 & 0.018 & 0.000\ci{0.000}{0.000} & 0.000 \\
 \label{tab:main}
 \centering
 \setlength{\tabcolsep}{4pt}
+\begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{lccccccc}
 \toprule
 Method & Zone IoU [95\% CI] & $\Delta$ vs.\ VLM alone [95\% CI] & $\pm3$\,s & Early end $\downarrow$ & Applies BA & Junction AUROC & False zones \\
@@ -255,6 +260,7 @@ Perception + rules (no VLM) & \textbf{0.560}\ci{0.449}{0.672} & -- & \textbf{0.6
 \quad with Idefics3-8B & 0.000\ci{0.000}{0.000} & $+0.000$ & -- & -- & 0.500 & 0.714 & -- \\
 \bottomrule
 \end{tabular}
+\end{adjustbox}
 \end{table*}
 
 \begin{figure}[t]
@@ -275,6 +281,7 @@ Two claims we expected did not hold. First, a larger VLM inside \sys{} brings no
 \label{tab:end}
 \centering
 \setlength{\tabcolsep}{3pt}
+\begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{lccc}
 \toprule
 End decision & Zone IoU [95\% CI] & $\pm3$\,s & Early \\
@@ -286,6 +293,7 @@ Zone starts when sign is first seen & 0.312 & -- & -- \\
 \sys{} (ASP, checks + abstention) & 0.496\ci{0.399}{0.604} & 0.556 & 0.022 \\
 \bottomrule
 \end{tabular}
+\end{adjustbox}
 \end{table}
 
 \begin{figure}[t]
@@ -304,6 +312,7 @@ Table~\ref{tab:end} keeps perception and the VLM answers fixed and changes only 
 \label{tab:latent}
 \centering
 \setlength{\tabcolsep}{2.5pt}
+\begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{lccc}
 \toprule
 Channel & Zone IoU & AUROC & $\Delta$ IoU [95\% CI] \\
@@ -315,6 +324,7 @@ Latent v2, encoder & 0.504$\pm$0.016 & 0.791 & $-0.027$\ci{-0.068}{+0.009} \\
 Latent v3b, mid-layer & 0.520$\pm$0.046 & 0.798 & $-0.011$\ci{-0.047}{+0.024} \\
 \bottomrule
 \end{tabular}
+\end{adjustbox}
 \end{table}
 
 We train LoRA~\cite{hu2022lora} adapters on Qwen3.5-4B with perception either written as text or injected as soft tokens from per-module projectors (an MLP, or an encoder with query cross-attention~\cite{li2023blip2}), at the input embedding or at a middle layer. The key control writes into text exactly the information the latent tokens receive. No latent variant beats this control on Zone IoU (Table~\ref{tab:latent}; every interval contains zero), and none improves junction AUROC. Replacing the latent tokens by blank tokens at inference does not lower AUROC (e.g., $+0.002\ci{-0.009}{+0.012}$), so the model barely uses them. Per-module gates and a relational module over all modules (temporal, spatial and role relations, v4) improve only the question ``are these two tracks the same sign'' ($+0.267\ci{+0.091}{+0.408}$), and using it to merge tracks does not improve Zone IoU. At this data scale, text is a sufficient channel.

@@ -9,7 +9,7 @@ Bản nháp chính để nộp URA-Conf26 (8 trang tới hết Conclusion; tài 
 | `figures/*.pdf` | Sinh bởi `python experiments/verdict/make_figures.py --lang en` (chép từ `experiments/verdict/figures/en/`) |
 | `IEEEtran.cls` | Lớp IEEE từ `../IEEE_Conference_Template.zip` |
 
-**Biên dịch:** Overleaf (tải cả thư mục lên), hoặc `pdflatex main && bibtex main && pdflatex main && pdflatex main`.
+**Biên dịch:** Overleaf (tải cả thư mục lên), hoặc `pdflatex main && bibtex main && pdflatex main && pdflatex main`, hoặc `tectonic -X compile main.tex` (đã kiểm: 7 trang gồm tài liệu tham khảo, phần chính tới hết Conclusion khoảng 6 trang). `main.pdf` là bản build mới nhất.
 
 **Nguồn số liệu:** mọi số lấy từ `experiments/verdict/RESULTS_TABLES.md`, `RESULTS.md` và các file `*.md` sinh tự động cạnh đó (bản 30/11). Khi nhãn đổi (việc của Nhân trong `NHAN_TODO.md`), chạy lại `make_tables.py` rồi cập nhật các bảng trong `main.tex`.
 
