@@ -1,0 +1,43 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{mathptmx}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx,xcolor}
+\usetikzlibrary{arrows.meta,calc,positioning,fit}
+\graphicspath{{../../}}
+\hyphenpenalty=10000\exhyphenpenalty=10000
+\definecolor{band}{HTML}{E4EBF7}
+\definecolor{hl}{HTML}{D6322B}
+\tikzset{
+  ttl/.style={font=\scriptsize\bfseries,anchor=north west,inner sep=0pt},
+  job/.style={font=\scriptsize,anchor=north west,align=left,text width=2.95cm,inner sep=0pt},
+  outp/.style={draw=black!70,fill=white,rounded corners=3pt,line width=0.5pt,font=\scriptsize,anchor=north west,align=left,text width=2.8cm,inner sep=3pt}}
+% one panel per module: x0 = left edge, width 3.25 cm
+\newcommand{\panel}[4]{%
+  \fill[band,rounded corners=5pt] (#1,0) rectangle ++(3.25,-4.3);
+  \node[ttl] at ($(#1,0)+(0.15,-0.15)$) {#2};
+  \node[job] at ($(#1,0)+(0.15,-0.5)$) {#3};
+  \node[outp] at ($(#1,0)+(0.15,-3.05)$) {\textbf{output}\enspace #4};}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+% P1
+\panel{0}{P1 Sign detector and tracker}{finds every sign in each frame and links them into tracks}{one track per sign: S24, S25}
+\node[inner sep=0] at (1.625,-2.05) {\includegraphics[width=2.95cm]{figures/m_p1.jpg}};
+% P2
+\panel{3.45}{P2 Code classifier}{re-reads the code from the crops of a track}{S25: P.131a, 0.99 (the detector said P.130)}
+\node[inner sep=0] at (4.55,-2.05) {\includegraphics[height=1.3cm]{figures/p_crop_left.jpg}};
+\node[draw=hl,line width=0.7pt,inner sep=0] at (5.65,-2.05) {\includegraphics[height=1.3cm]{figures/p_crop_right.jpg}};
+% P3
+\panel{6.9}{P3 Pass-frame estimator}{finds when the car passes the pole: last frame of the track plus a learned offset}{S25 passed at frame 738 (29.7 s)}
+\node[inner sep=0] at (8.525,-2.15) {\includegraphics[width=2.95cm]{figures/m_p3.jpg}};
+% P0
+\panel{10.35}{P0 Road segmentation}{labels road, sidewalk and crosswalk in every tenth frame}{road layout per frame}
+\node[inner sep=0] at (11.975,-2.05) {\includegraphics[width=2.95cm]{figures/m_p0.jpg}};
+% P4
+\panel{13.8}{P4 Junction candidates}{proposes a candidate where a crosswalk appears or the road reaches the image edge}{J80 at 46.1 s, J81 at 52.1 s}
+\node[inner sep=0] at (14.7,-2.05) {\includegraphics[width=1.45cm]{figures/p_junction_1150.jpg}};
+\node[inner sep=0] at (16.2,-2.05) {\includegraphics[width=1.45cm]{figures/p_junction_1280.jpg}};
+% data flow between the modules
+\foreach \x in {3.25,6.7}{\draw[-{Latex[length=1.6mm]},black!70,line width=0.8pt] (\x,-2.05) -- ++(0.2,0);}
+\draw[-{Latex[length=1.6mm]},black!70,line width=0.8pt] (13.6,-2.05) -- ++(0.2,0);
+\end{tikzpicture}
+\end{document}

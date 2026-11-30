@@ -274,7 +274,13 @@ def fig7() -> Page:
 
 
 def main() -> None:
-    pages = [fig2(), fig3(), fig5(), fig7()]
+    import drawio_new_pages as N
+    # one page per figure, in the order of the paper; "Old pipeline" is the earlier Fig. 3 kept for reference
+    pages = [N.teaser(), N.onto_overview(), fig2(), N.main_pipeline(), N.perception(), N.qualitative(), fig5(), fig7(), fig3()]
+    names = ["Fig 1 teaser", "Fig 2 ontology overview", "Fig 3 ontology layers", "Fig 4 main pipeline", "Fig 5 perception",
+             "Fig 6 qualitative", "Fig 7 latent channel", "Fig 9 latent variants", "old pipeline (text packet, not in the paper)"]
+    for pg, nm in zip(pages, names):
+        pg.name = nm
     xml = '<mxfile host="app.diagrams.net">' + "".join(pg.xml() for pg in pages) + "</mxfile>"
     out = FIG / "verdict_figures.drawio"
     out.write_text(xml, encoding="utf-8")
