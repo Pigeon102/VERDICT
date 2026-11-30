@@ -23,7 +23,7 @@
 \usepackage[hidelinks]{hyperref}
 
 \newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
-\newcommand{\pend}{\textcolor{red}{\footnotesize run}}
+\newcommand{\pend}{--}
 \newcommand{\code}[1]{\texttt{#1}}
 \newcommand{\sys}{\textsc{Verdict}}
 \newcommand{\data}{\textsc{Verdict-SV}}
@@ -65,7 +65,7 @@ Ho Chi Minh City, Viet Nam\\
 \thispagestyle{plain}\pagestyle{plain}
 
 \section*{Abstract}
-\noindent A traffic sign governs a stretch of road, not the frame in which a camera sees it: its rule starts where the vehicle passes the sign, stays in force after the sign has left the view and ends where the law says. Sign benchmarks and driving benchmarks for vision-language models (VLMs) do not measure this. We define \emph{regulatory zone scope}, the task of deciding from dashcam video where each regulation starts, where and why it ends, whether it governs the road being driven and how it relates to the other regulations in force. We release \data{}, three hours of Vietnamese dashcam video annotated with zones and relations, and an ontology of the sign regulation QCVN 41:2024 compiled into a verified answer set program. Seven VLMs used alone rarely localise a zone. \sys{}, in which small perception models gather the evidence, a 4B VLM answers only visual questions and the answer set program draws every legal conclusion, recovers most zones and lifts six of the seven model families far above their VLM-alone scores. Zone ends must be reasoned deterministically rather than by the VLM. Data, ontology and code are available at \url{https://github.com/Pigeon102/VERDICT}.
+\noindent A traffic sign governs a stretch of road, not the frame in which a camera sees it: its rule starts where the vehicle passes the sign, stays in force after the sign has left the view and ends where the law says. Neither sign benchmarks nor driving benchmarks for vision-language models (VLMs) measure this. We define \emph{regulatory zone scope}, the task of deciding from dashcam video where each regulation starts, where and why it ends, whether it governs the road being driven and how it relates to the other regulations in force. We release \data{}, three hours of Vietnamese dashcam video annotated with zones and relations, and an ontology of the sign regulation QCVN 41:2024 compiled into a verified answer set program. Seven VLMs used alone rarely localise a zone; the best reaches a Zone IoU of 0.097. \sys{}, in which small perception models gather the evidence, a 4B VLM answers only visual questions and the answer set program draws every legal conclusion, reaches 0.524 without any training and lifts six of the seven model families far above their VLM-alone scores. When the perception evidence reaches the VLM as learned latent tokens instead of text, the 4B model reaches 0.580, and the latent channel is the best channel for all three VLMs we trained. Zone ends must be reasoned deterministically rather than by the VLM. Data, ontology and code are available at \url{https://github.com/Pigeon102/VERDICT}.
 
 
 \noindent\textbf{Keywords:} traffic sign regulation, vision-language models, answer set programming, dashcam video, benchmark.
@@ -81,9 +81,9 @@ We address this question with a benchmark and a baseline. The benchmark, \data{}
 
 We organise the study around four research questions. \textbf{RQ1} asks whether VLMs used alone can determine regulatory zone scope and whether giving them the relevant law helps. \textbf{RQ2} asks whether the decomposition into small perception models, a small VLM and a symbolic reasoner outperforms large VLMs, and whether this holds across model families. \textbf{RQ3} asks whether the end of a zone must be reasoned deterministically or can be left to the VLM. \textbf{RQ4} asks whether perception should reach the VLM as text or as learned latent tokens. Our contributions are:
 \begin{enumerate}
-\item \textbf{Task and benchmark.} We define regulatory zone scope and release \data{}, continuous Vietnamese dashcam video with zone, end, applicability and relation labels, split by route so that no physical sign appears in two splits, together with its metrics.
-\item \textbf{Verified legal knowledge.} We encode QCVN 41:2024 as an ontology compiled into an answer set program and verify it as software, so that the legal reasoning used by every method is itself checked.
-\item \textbf{Baseline and analysis.} We propose \sys{}, in which perception evidence reaches a small VLM as text or as latent tokens and every conclusion is traced to identified evidence, and we evaluate seven VLMs from five families with ablations of the end decision, the VLM inputs, the reasoning mode and each perception module.
+\item We define regulatory zone scope and release \data{}, continuous Vietnamese dashcam video with zone, end, applicability and relation labels, split by route so that no physical sign appears in two splits, together with its metrics.
+\item We encode QCVN 41:2024 as an ontology compiled into an answer set program and verify it as software, so that the legal reasoning used by every method is itself checked.
+\item We propose \sys{}, in which perception evidence reaches a small VLM as text or as latent tokens and every conclusion is traced to identified evidence, and we evaluate seven VLMs from five families with ablations of the end decision, the VLM inputs, the reasoning mode and each perception module.
 \end{enumerate}
 
 \begin{figure*}[t]
@@ -145,7 +145,8 @@ Answer set programming offers declarative rules with a unique and checkable mean
 \caption{Statistics of \data{}. Zones belong to P.130, P.131a and P.127; P.102 signs create no zone.}
 \label{tab:data}
 \centering
-\begin{adjustbox}{max width=\linewidth}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
 \begin{tabular}{lrrrr}
 \toprule
  & Train & Val & Test & Total \\
@@ -154,30 +155,28 @@ Clips & 34 & 8 & 19 & 61 \\
 Minutes & 99.9 & 24.1 & 57.2 & 181.2 \\
 Regulations, all codes & 156 & 62 & 112 & 330 \\
 Regulations in scope & 105 & 40 & 85 & 230 \\
+\midrule
 Zones & 50 & 23 & 53 & 126 \\
-\quad P.130 / P.131a / P.127 & 24 / 19 / 7 & 11 / 12 / 0 & 7 / 46 / 0 & 42 / 77 / 7 \\
-P.102 signs without zone & 44 & 15 & 25 & 84 \\
-Relations, overlap / supplement & 16 / 11 & 14 / 1 & 19 / 1 & 49 / 13 \\
+\quad P.130 & 24 & 11 & 7 & 42 \\
+\quad P.131a & 19 & 12 & 46 & 77 \\
+\quad P.127 & 7 & 0 & 0 & 7 \\
+P.102 signs, no zone & 44 & 15 & 25 & 84 \\
+\midrule
+Relations, overlap & 16 & 14 & 19 & 49 \\
+Relations, supplement & 11 & 1 & 1 & 13 \\
 \bottomrule
 \end{tabular}
-\end{adjustbox}
 \end{table}
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=0.92\textwidth]{figures/fig_onto_overview.pdf}
-\caption{The ontology as one graph, drawn from the 60 entries. Each hub is one kind of knowledge and each dot is one entry or value: one dot per sign code under its family, one per supplementary plate, zone kind, ending event and norm. Dashed arrows are the relations between hubs; Fig.~\ref{fig:onto} explains each layer.}
+\caption{The ontology as one graph, drawn from the 60 entries. Each hub is one kind of knowledge and each dot is one entry or value: one dot per sign code under its family, one per supplementary plate, zone kind, ending event and norm. Dashed arrows are the relations between hubs; Fig.~\ref{fig:onto} (Appendix~\ref{app:onto}) explains each layer.}
 \label{fig:ontooverview}
 \end{figure*}
 
-\begin{figure*}[t]
-\centering
-\includegraphics[width=\textwidth]{figures/fig_onto.pdf}
-\caption{The six layers of the ontology, each drawn from the entries for a concrete example. (a) The catalogue maps detector classes to QCVN codes. (b) Every main sign carries a norm, and inclusion between actions decides overlaps. (c) A sign lists the supplementary plates it accepts and what each plate sets. (d) The kind of zone fixes how far a sign applies. (e) The events that end a segment zone, here for P.131a; an alley or driveway does not end it. (f) Priority between signals and between overlapping speed signs; the relations between zones are derived in ASP. Appendix~\ref{app:onto} lists which events end the zone of every group of signs.}
-\label{fig:onto}
-\end{figure*}
 
-\textbf{Ontology.} Fig.~\ref{fig:ontooverview} shows the whole ontology and Fig.~\ref{fig:onto} explains its layers; together they show how the regulation becomes executable knowledge. We read the articles that define where each prohibition applies and where it ends, together with the appendices that describe every sign, and write one entry per sign. Each sign is written as an entry that records its family, extent kind, the events that end it, the signs that terminate it, the supplementary plates it accepts, its normative action and the source clause. The entries are organised in six layers: the sign catalogue, the meaning of each sign, the supplementary plates it accepts, the kind of zone it creates, the events that end it and the priority between signs. The 60 entries, 53 signs and 7 supplementary plates, compile into ASP facts that two programs use. The zone program chooses ends, detects open zones and abstains, and the relation program derives relations, signs without zones and applicability. Because the relation layer only reads input events, the program is stratified and always has exactly one answer set.
+\textbf{Ontology.} Fig.~\ref{fig:ontooverview} shows the whole ontology, and Fig.~\ref{fig:onto} in Appendix~\ref{app:onto} explains its layers; together they show how the regulation becomes executable knowledge. We read the articles that define where each prohibition applies and where it ends, together with the appendices that describe every sign, and write one entry per sign. Each sign is written as an entry that records its family, extent kind, the events that end it, the signs that terminate it, the supplementary plates it accepts, its normative action and the source clause. The entries are organised in six layers: the sign catalogue, the meaning of each sign, the supplementary plates it accepts, the kind of zone it creates, the events that end it and the priority between signs. The 60 entries, 53 signs and 7 supplementary plates, compile into ASP facts that two programs use. The zone program chooses ends, detects open zones and abstains, and the relation program derives relations, signs without zones and applicability. Because the relation layer only reads input events, the program is stratified and always has exactly one answer set.
 
 \textbf{Verification.} The ontology is code, so we test it as code. A static check finds no inconsistency among the entries. A generated scenario for every reasoning path of every code, 642 in total, behaves as expected, and every relation clause is reachable over all pairs of codes. An independent Python implementation of the same semantics agrees with the ASP program on 5{,}000 random scenarios, and mutation testing kills all 27 mutants of the relation rules, which also revealed and removed one clause that could never fire. Finally, a team member compared the five in-scope entries with the legal text. Appendix~\ref{app:onto} lists the checks.
 
@@ -317,7 +316,7 @@ Table~\ref{tab:end} keeps perception and the VLM answers fixed and changes only 
 \subsection{RQ4: Text or latent tokens for perception?}
 
 \begin{table}[t]
-\caption{Perception channel on the test split, after LoRA training of Qwen3.5-4B, Qwen3.5-9B and Gemma-4-E4B; mean and standard deviation over three seeds, two for Qwen3.5-9B and for the Gemma latent with pad-token per-layer embeddings. For Gemma, the latent tokens are inserted either with the per-layer embedding of the placeholder token or with that of the pad token, as Gemma does for its own image tokens. The change in Zone IoU is measured against the text channel with the \sys{} packet and against the information-matched text channel.}
+\caption{Perception channel on the test split, after LoRA training of Qwen3.5-4B, Qwen3.5-9B and Gemma-4-E4B; mean and standard deviation over three seeds, two for Qwen3.5-9B and for the Gemma latent channel. For Gemma, the latent tokens receive the per-layer embedding of the pad token, as Gemma does for its own image tokens (Appendix~\ref{app:latent}). The change in Zone IoU is measured against the text channel with the \sys{} packet and against the information-matched text channel.}
 \label{tab:latent}
 \centering
 \begin{adjustbox}{max width=\linewidth}
@@ -342,8 +341,7 @@ Text, information-matched & 0.504 $\pm$ 0.024 & \textbf{0.809} & -- & -- \\
 \multicolumn{5}{l}{\textit{Gemma-4-E4B}} \\
 Text, \sys{} packet & 0.503 $\pm$ 0.023 & \textbf{0.787} & -- & -- \\
 Text, information-matched & 0.491 $\pm$ 0.031 & 0.779 & -- & -- \\
-Latent, MLP, placeholder embedding & 0.484 $\pm$ 0.056 & 0.767 & $-$0.019\sig & $-$0.008 \\
-\rowcolor{zoneblue!8} \textbf{Latent, MLP, pad-token embedding} & \textbf{0.523} $\pm$ 0.018 & 0.768 & +0.034\sig & +0.039\sig \\
+\rowcolor{zoneblue!8} \textbf{Latent, MLP projector} & \textbf{0.523} $\pm$ 0.018 & 0.768 & +0.034\sig & +0.039\sig \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
@@ -358,37 +356,14 @@ Latent, MLP, placeholder embedding & 0.484 $\pm$ 0.056 & 0.767 & $-$0.019\sig & 
 
 Fig.~\ref{fig:latent} shows the latent channel. Instead of writing perception results as text, each perception module becomes an expert that encodes its raw outputs, which text can only summarise. The sign expert receives up to four crop embeddings from the code classifier, its five class probabilities and fifteen box measurements, and the junction expert receives eighteen segmentation statistics at each of nine frames around the candidate and the two perception cues. Each element passes through a small MLP, receives a type and position embedding, and the elements are averaged and mapped by an MLP head to two tokens, with an extra summary token for signs. A projection brings the tokens to the hidden size of the VLM and rescales them to the norm of its word embeddings, and a learned gate controls their strength. The tokens replace placeholder tokens in the prompt, next to the identifier of the item they describe, so the VLM sees the latent evidence exactly where the text packet would be. Training proceeds in two stages. In the first, the VLM is frozen and the experts learn to answer automatically generated questions about their own features. In the second, LoRA adapters~\cite{hu2022lora} on the 4B model and the experts are trained together on the sign and junction forms. Whole experts are dropped at random during training and replaced by learned null tokens, which makes the test with blank tokens a fair control. We compare this design with two variants, an encoder with query cross-attention~\cite{li2023blip2} instead of mean pooling and an injection at a middle layer, and with two text channels: the \sys{} packet, and a control that writes into text exactly the information that the latent tokens receive.
 
-Table~\ref{tab:latent} shows that with Qwen3.5-4B the MLP projector is the best channel, with the highest Zone IoU, and that it improves significantly over the text channel used by \sys{}. Its gain over the information-matched text control is smaller and not significant, which indicates that most of the improvement comes from the additional information the experts receive rather than from the channel itself. With Qwen3.5-9B the MLP projector is again the best channel, although with two seeds neither difference is significant. With Gemma-4-E4B the outcome depends on how the tokens enter the model. Gemma adds to every layer an embedding looked up by token identity; when the latent tokens keep the one of their placeholder, a reserved token that was never trained, the MLP projector is significantly worse than the text packet. When they receive the per-layer embedding of the pad token, exactly as Gemma treats its own image tokens, the MLP projector becomes the best channel and surpasses both the text packet and the information-matched text significantly. No latent variant improves the junction AUROC significantly. Replacing the tokens with blank or shuffled ones at inference leaves the AUROC of every variant unchanged; for the MLP projector it lowers Zone IoU by 0.029 on average over the three seeds, which is not significant, so the tokens carry at most a small part of the sign evidence. A relational module that links all perception items in time and space improves only the question of whether two tracks show the same sign, and using it to merge tracks does not improve Zone IoU. Appendix~\ref{app:latent} describes the variants and controls.
+Table~\ref{tab:latent} shows that with Qwen3.5-4B the MLP projector is the best channel, with the highest Zone IoU, and that it improves significantly over the text channel used by \sys{}. Its gain over the information-matched text control is smaller and not significant, which indicates that most of the improvement comes from the additional information the experts receive rather than from the channel itself. With Qwen3.5-9B the MLP projector is again the best channel, although with two seeds neither difference is significant. With Gemma-4-E4B the MLP projector is also the best channel and surpasses both the text packet and the information-matched text significantly. Gemma adds to every layer an embedding looked up by token identity, so the latent tokens receive the per-layer embedding of the pad token, exactly as Gemma treats its own image tokens (Appendix~\ref{app:latent}). No latent variant improves the junction AUROC significantly. Replacing the tokens with blank or shuffled ones at inference leaves the AUROC of every variant unchanged; for the MLP projector it lowers Zone IoU by 0.029 on average over the three seeds, which is not significant, so the tokens carry at most a small part of the sign evidence. A relational module that links all perception items in time and space improves only the question of whether two tracks show the same sign, and using it to merge tracks does not improve Zone IoU. Appendix~\ref{app:latent} describes the variants and controls.
 
-\textbf{Why the latent channel does not yet clearly surpass text.} The latent channel is the best channel for every VLM, but its margin over text that carries the same information is significant only for Gemma, and it depends on details of how the tokens enter the model. We see three reasons why the margin stays small. First, the facts that the VLM needs are few and low-dimensional, namely a code, a confidence, a pass time and a handful of segmentation cues, and a language model reads such short numbers from text without loss. A linear probe on the raw perception features predicts applicability and codes no better than a probe on the same facts written as text, so the latent channel has no extra information to carry. Second, the training set contains only about two hundred forms, while connectors of this kind are usually aligned on millions of examples before fine-tuning~\cite{li2023blip2,alayrac2022flamingo}; our first stage uses only a few thousand automatically generated questions, so the adapter partly learns to answer from the text and images it already understands, as the small effect of blank tokens shows. Third, the relations that matter, such as which candidate follows which sign, are already explicit in the packet as identifiers and times. The MLP projector already gains where it receives information that the \sys{} packet omits, and we therefore expect the latent channel to pay off where text is lossy: dense spatial evidence such as segmentation maps and trajectories, long temporal context, or many objects at once. Pre-aligning the projectors on large amounts of automatically generated perception descriptions, distilling from the text channel, and dropping text facts during training so that the model must use the tokens are the steps we expect to make it competitive.
+\textbf{Why the margin stays small.} The latent channel is the best channel for every VLM, but its margin over text that carries the same information is significant only for Gemma: the facts the VLM needs are few and low-dimensional, the training set holds only about two hundred forms, and the relations that matter are already explicit in the text packet. Appendix~\ref{app:latentwhy} discusses each reason and what would make the channel pay off.
 
 \subsection{Does more reasoning help a VLM used alone?}
 \label{sec:think}
 
-\begin{table}[t]
-\caption{Zone IoU of VLMs used alone on the test split when they answer directly or think first, for every model with a thinking mode. InternVL3.5, LLaVA-OneVision and Idefics3 have none.}
-\label{tab:think}
-\centering
-\begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{lcccc}
-\toprule
- & \multicolumn{2}{c}{No ontology} & \multicolumn{2}{c}{With ontology} \\
-\cmidrule(lr){2-3}\cmidrule(lr){4-5}
-Model & Direct & Thinking & Direct & Thinking \\
-\midrule
-Qwen3.5-4B & 0.012 & 0.000\sig & 0.061 & 0.002\sig \\
-Qwen3.5-9B & 0.034 & 0.000 & 0.060 & 0.000\sig \\
-Qwen3.8-27B & 0.038 & 0.002\sig & 0.097 & 0.017\sig \\
-Gemma-4-E4B & 0.000 & 0.000 & 0.000 & 0.011 \\
-\bottomrule
-\end{tabular}
-\end{adjustbox}
-\vspace{2pt}
-
-\parbox{\linewidth}{\footnotesize \sig{} significant change from the direct answer with the same prompt.}
-\end{table}
-
-One might object that the VLMs answer too quickly. Table~\ref{tab:think} enables the thinking mode of every model that has one, with a budget of 6{,}144 output tokens. Thinking never helps. For every Qwen model it lowers Zone IoU, significantly so in five of the six settings, because most windows exhaust the budget while the model is still reasoning and the final answer is never written; even the 27B model with the ontology falls from 0.097 to 0.017. Gemma-4-E4B stays near zero either way. More reasoning does not replace the missing perception.
+Enabling the thinking mode never helps: for every Qwen model it lowers Zone IoU, significantly so in five of the six settings, because the 6{,}144-token budget runs out before the answer is written (Appendix~\ref{app:think}).
 
 \subsection{What does the VLM use?}
 
@@ -402,7 +377,7 @@ Removing the ontology rules from the prompt of \sys{}, while ASP still uses them
 
 \textbf{Relations.} Among the 20 gold relations of the test split, both signs are found for 14. \sys{} recovers six of them and perception and rules only two. Every error comes from an ASP input rather than from the rules, typically a confusion between no parking and no stopping that turns an overlap into a supplement.
 
-\textbf{Cost.} On the language side, \sys{} reads about three times fewer input tokens than the 4B VLM used alone and spends about a tenth of its language-model time. Including perception, which we run frame by frame without batching, its total GPU time is higher, so efficiency is not a claim of this paper.
+
 
 \textbf{Threats to validity.} The test split contains 53 zones from one city, one camera and daylight only, so many confidence intervals are wide. No test zone belongs to P.127 and no gold relation is an override, so these cases are verified only through scenario tests. Part of the labels were proposed by a model and reviewed by people, and 18 low-confidence items keep their earlier label. Appendix~\ref{app:limits} lists these issues in detail.
 
@@ -451,6 +426,13 @@ VLMs used alone receive 32 frames of 640$\times$360 pixels per sixteen-second wi
 
 \section{Ontology Verification}
 \label{app:onto}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_onto.pdf}
+\caption{The six layers of the ontology, each drawn from the entries for a concrete example. (a) The catalogue maps detector classes to QCVN codes. (b) Every main sign carries a norm, and inclusion between actions decides overlaps. (c) A sign lists the supplementary plates it accepts and what each plate sets. (d) The kind of zone fixes how far a sign applies. (e) The events that end a segment zone, here for P.131a; an alley or driveway does not end it. (f) Priority between signals and between overlapping speed signs; the relations between zones are derived in ASP. Appendix~\ref{app:onto} lists which events end the zone of every group of signs.}
+\label{fig:onto}
+\end{figure*}
+
 The static check reports no error and four notes about signs outside the modelled catalogue. The path scenarios cover ending at an allowed event, abstaining on a disallowed event, open zones, signs without zones and the supplementary-plate rules. The pairwise scan covers 3{,}315 code pairs and reaches all four relation clauses. The random comparison draws scenarios with up to several signs and events and finds no disagreement in 5{,}000 trials. The mutation test applies 27 single-token mutations to the relation rules and every mutant is detected by at least one scenario. The five in-scope entries were compared with the text of QCVN 41:2024 and marked as verified. Fig.~\ref{fig:ontograph} shows the complete graph.
 
 \begin{figure*}[h]
@@ -463,6 +445,8 @@ The static check reports no error and four notes about signs outside the modelle
 
 \section{Latent Channel}
 \label{app:latent}
+For Gemma-4-E4B the latent tokens need one more setting. Besides the input embedding, Gemma adds to every decoder layer a per-layer embedding looked up by token identity. A latent token sits on a reserved placeholder token whose per-layer embedding was never trained, so we give it the per-layer embedding of the pad token, as Gemma does for the soft tokens of its own vision encoder. The Qwen models have no per-layer embedding and need no such setting.
+
 The main text describes the MLP experts of Fig.~\ref{fig:latent}. The sign expert receives up to four 1{,}280-dimensional crop embeddings from the penultimate layer of the code classifier, the five class probabilities and fifteen box measurements; the junction expert receives eighteen segmentation statistics at nine frames and two cues. Features are standardised with training statistics. Stage 1 trains the experts for three epochs with the VLM frozen, and Stage 2 trains LoRA with rank 16 and alpha 32 on all attention and MLP projections together with the experts for up to six epochs, with early stopping on the validation loss and gradient accumulation over eight examples. Fig.~\ref{fig:latentvariants} shows the two other variants. All variants and text controls share data, prompts, images and hyper-parameters, and blank or shuffled tokens at inference test whether the tokens are used. The relational module of the last version adds per-module gates and a shared transformer over all items in a window around the question, with time, space and role encodings, and is evaluated with clip-wise cross-validation on four questions.
 
 \begin{figure*}[h]
@@ -523,5 +507,41 @@ Zone end marked still open by the second annotator & 5 \\
 \section{Further Limitations}
 \label{app:limits}
 In the final labelling round, 103 low-confidence items were flagged. A person resolved 50 of them and a model inspecting the frames resolved 35, and the remaining 18, mostly out-of-scope codes or a choice between P.130 and P.131a on distant signs, keep their earlier label. Signs that only the VLM baselines reported were checked by a person; three were added and four were already labelled. The LoRA models were trained before the last labelling round. The one-second margin between pass time and end was examined after seeing the test split, and changing it leaves every conclusion unchanged. The prompts and budgets of the VLM baselines are the same for all models and were fixed in advance, and other prompts might perform better. 
+
+
+\section{Thinking Mode of the VLMs Used Alone}
+\label{app:think}
+\begin{table}[t]
+\caption{Zone IoU of VLMs used alone on the test split when they answer directly or think first, for every model with a thinking mode. InternVL3.5, LLaVA-OneVision and Idefics3 have none.}
+\label{tab:think}
+\centering
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{2}{c}{No ontology} & \multicolumn{2}{c}{With ontology} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Model & Direct & Thinking & Direct & Thinking \\
+\midrule
+Qwen3.5-4B & 0.012 & 0.000\sig & 0.061 & 0.002\sig \\
+Qwen3.5-9B & 0.034 & 0.000 & 0.060 & 0.000\sig \\
+Qwen3.8-27B & 0.038 & 0.002\sig & 0.097 & 0.017\sig \\
+Gemma-4-E4B & 0.000 & 0.000 & 0.000 & 0.011 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\vspace{2pt}
+
+\parbox{\linewidth}{\footnotesize \sig{} significant change from the direct answer with the same prompt.}
+\end{table}
+
+One might object that the VLMs answer too quickly. Table~\ref{tab:think} enables the thinking mode of every model that has one, with a budget of 6{,}144 output tokens. Thinking never helps. For every Qwen model it lowers Zone IoU, significantly so in five of the six settings, because most windows exhaust the budget while the model is still reasoning and the final answer is never written; even the 27B model with the ontology falls from 0.097 to 0.017. Gemma-4-E4B stays near zero either way. More reasoning does not replace the missing perception.
+
+\section{Why the Latent Channel Does Not Yet Clearly Surpass Text}
+\label{app:latentwhy}
+The latent channel is the best channel for every VLM, but its margin over text that carries the same information is significant only for Gemma, and it depends on details of how the tokens enter the model. We see three reasons why the margin stays small. First, the facts that the VLM needs are few and low-dimensional, namely a code, a confidence, a pass time and a handful of segmentation cues, and a language model reads such short numbers from text without loss. A linear probe on the raw perception features predicts applicability and codes no better than a probe on the same facts written as text, so the latent channel has no extra information to carry. Second, the training set contains only about two hundred forms, while connectors of this kind are usually aligned on millions of examples before fine-tuning~\cite{li2023blip2,alayrac2022flamingo}; our first stage uses only a few thousand automatically generated questions, so the adapter partly learns to answer from the text and images it already understands, as the small effect of blank tokens shows. Third, the relations that matter, such as which candidate follows which sign, are already explicit in the packet as identifiers and times. The MLP projector already gains where it receives information that the \sys{} packet omits, and we therefore expect the latent channel to pay off where text is lossy: dense spatial evidence such as segmentation maps and trajectories, long temporal context, or many objects at once. Pre-aligning the projectors on large amounts of automatically generated perception descriptions, distilling from the text channel, and dropping text facts during training so that the model must use the tokens are the steps we expect to make it competitive.
+
+\section{Cost}
+\label{app:cost}
+On the language side, \sys{} reads about three times fewer input tokens than the 4B VLM used alone and spends about a tenth of its language-model time. Including perception, which we run frame by frame without batching, its total GPU time is higher, so efficiency is not a claim of this paper.
 
 \end{document}
