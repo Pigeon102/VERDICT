@@ -1,82 +1,60 @@
 \documentclass[tikz,border=2pt]{standalone}
+\usepackage{mathptmx}
 \usepackage[T1]{fontenc}
 \usepackage{graphicx,xcolor}
-\usetikzlibrary{positioning,arrows.meta,calc,fit,backgrounds}
-\definecolor{endgreen}{HTML}{1BAF7A}
-\definecolor{xorange}{HTML}{EB6834}
-\definecolor{inkc}{HTML}{52514E}
-\definecolor{paper}{HTML}{F6F5F2}
+\usetikzlibrary{arrows.meta,calc,positioning,shapes.arrows,fit}
 \hyphenpenalty=10000\exhyphenpenalty=10000
+\definecolor{bandblue}{HTML}{E4EBF7}
+\definecolor{bandgold}{HTML}{F6EEDC}
+\definecolor{bandgreen}{HTML}{E3F1E6}
+\definecolor{armblue}{HTML}{7FA6D6}
+\definecolor{hl}{HTML}{D6322B}
+\tikzset{
+  txt/.style={font=\scriptsize,align=left,inner sep=1pt,text width=#1,anchor=north west},
+  mono/.style={font=\scriptsize\ttfamily,anchor=west,inner sep=0pt},
+  num/.style={font=\scriptsize\bfseries,text=black!80,inner sep=0pt},
+  card/.style={draw=black!70,fill=white,rounded corners=4pt,line width=0.5pt},
+  thinarr/.style={-{Latex[length=1.8mm,width=1.5mm]},black!70,line width=0.8pt}}
 \begin{document}
-\begin{tikzpicture}[x=1cm,y=1cm,
-  ph/.style={draw=inkc!70,rounded corners=3pt,fill=white,minimum width=5.9cm,minimum height=4.6cm,anchor=north west},
-  phhead/.style={fill=endgreen!85!black,text=white,font=\footnotesize\bfseries,rounded corners=2pt,anchor=north west,minimum width=5.9cm,minimum height=0.48cm,inner sep=3pt,text width=5.7cm},
-  sg/.style={draw=endgreen!80!black,fill=endgreen!10,rounded corners=2pt,font=\scriptsize,align=center,inner sep=2.5pt},
-  sd/.style={draw=black,fill=black!85,text=white,rounded corners=2pt,font=\scriptsize,align=center,inner sep=2.5pt},
-  sp/.style={draw=xorange!80!black,fill=xorange!10,rounded corners=2pt,font=\scriptsize,align=center,inner sep=2.5pt},
-  sgr/.style={draw=inkc!50,fill=inkc!6,text=inkc,rounded corners=2pt,font=\scriptsize,align=center,inner sep=2.5pt},
-  a/.style={-{Latex[length=1.6mm]},inkc,thick},
-  ag/.style={-{Latex[length=1.6mm]},endgreen!70!black,thick},
-  ar/.style={-{Latex[length=1.6mm]},red!70!black,dashed,thick},
-  lab/.style={font=\scriptsize,text=inkc,inner sep=1pt,align=left}]
-% (a) catalogue
-\begin{scope}[shift={(0,0)}]
-\node[ph] {}; \node[phhead] at (0,0) {(a) Layer 1: sign catalogue};
-\node[sg,text width=1.15cm] (a0) at (0.85,-2.4) {82 detector classes};
-\node[sg,text width=1.15cm] (a1) at (2.6,-1.75) {39 mapped to a QCVN code};
-\node[sgr,text width=1.15cm] (a2) at (2.6,-3.35) {43 not modelled, with reasons};
-\node[sg,text width=1.75cm] (a3) at (4.85,-1.0) {\textbf{P} prohibition, 28};
-\node[sg,text width=1.75cm] (a4) at (4.85,-1.75) {\textbf{R} mandatory, 21};
-\node[sd,text width=1.75cm] (a5) at (4.85,-2.5) {\textbf{DP} end of prohibition, 4};
-\node[sp,text width=1.75cm] (a6) at (4.85,-3.4) {\textbf{S} supplementary plates, 7};
-\draw[a] (a0) -- (a1); \draw[a] (a0) -- (a2);
-\foreach \t in {a3,a4,a5,a6} {\draw[a] (a1.east) -- (\t.west);}
-\end{scope}
-% (b) meaning
-\begin{scope}[shift={(6.2,0)}]
-\node[ph] {}; \node[phhead] at (0,0) {(b) Layer 2: what each sign means};
-\node[sgr,text width=4.2cm] (b0) at (2.95,-1.0) {norm = deontic value + action};
-\node[sg,text width=1.5cm] (b1) at (0.95,-2.55) {\textbf{forbidden}, 36\\P.130, P.131a, P.102};
-\node[sg,text width=1.5cm] (b2) at (2.95,-2.55) {\textbf{obligatory}, 3\\R.411 lane direction};
-\node[sd,text width=1.5cm] (b3) at (4.95,-2.55) {\textbf{informative}, 14\\DP.135 end of all};
-\draw[a] (b0) -- (b1); \draw[a] (b0) -- (b2); \draw[a] (b0) -- (b3);
-\node[lab,text width=5.4cm,anchor=north west] at (0.25,-3.55) {An action can include another: stopping or parking includes parking, so a later P.131a inside a P.130 zone is an \textbf{overlap}.};
-\end{scope}
-% (c) plates
-\begin{scope}[shift={(12.4,0)}]
-\node[ph] {}; \node[phhead] at (0,0) {(c) Layer 3: supplementary plates};
-\node[sg,text width=1.2cm] (c0) at (0.95,-2.3) {\textbf{P.130} no stopping or parking};
-\foreach \c/\t/\y/\i in {S.501/zone length/-0.9/1,S.502/distance/-1.4/2,S.503/direction/-1.9/3,S.505a/vehicle type/-2.4/4,S.508/time/-2.9/5,S.509/explanation/-3.4/6}{
-  \node[sp,minimum width=1.05cm] (cp\i) at (2.85,\y) {\textbf{\c}};
-  \node[lab,anchor=west] at (3.45,\y) {sets \t};
-  \draw[a,xorange!80!black] (c0.east) -- (cp\i.west);}
-\node[lab,text width=5.4cm,anchor=north west] at (0.25,-3.85) {Any other plate under P.130 is rejected by the form check.};
-\end{scope}
-% (d) kind of zone
-\begin{scope}[shift={(0,-4.9)}]
-\node[ph] {}; \node[phhead] at (0,0) {(d) Layer 4: kind of zone};
-\foreach \k/\n/\e/\y in {segment/19/{P.125, P.127, P.130, P.131a, lane signs}/-0.95,at junction/10/{turn and U-turn bans}/-1.55,road entry/8/{P.101, P.102, P.103a, P.104, ...}/-2.15,distance/1/{P.128: length on plate S.501}/-2.75,area/1/{R.420 urban area}/-3.35,marker/14/{end signs: DP.135, R.421, ...}/-3.95}{
-  \node[sg,minimum width=2.1cm,anchor=west] at (0.15,\y) {\textbf{\k}, \n};
-  \node[lab,anchor=west,text width=3.3cm] at (2.45,\y) {\e};}
-\end{scope}
-% (e) ending events
-\begin{scope}[shift={(6.2,-4.9)}]
-\node[ph] {}; \node[phhead] at (0,0) {(e) Layer 5: events that end a zone};
-\node[sg,text width=1.15cm] (e0) at (0.95,-2.1) {\textbf{P.131a} no parking, segment};
-\node[sg,text width=2.4cm] (e1) at (4.0,-1.0) {junction};
-\node[sd,text width=2.4cm] (e2) at (4.0,-1.65) {\textbf{DP.135} end of all prohibitions};
-\node[sg,text width=2.4cm] (e3) at (4.0,-2.45) {designated stopping area};
-\node[sgr,draw=red!70!black,dashed,text=red!70!black,text width=2.4cm] (e4) at (4.0,-3.15) {alley or driveway};
-\draw[ag] (e0.east) -- (e1.west); \draw[ag] (e0.east) -- (e2.west); \draw[ag] (e0.east) -- (e3.west);
-\draw[ar] (e0.east) -- (e4.west);
-\node[lab,text width=5.4cm,anchor=north west] at (0.25,-3.6) {\textcolor{endgreen!60!black}{Green: ends the zone at the first one reached (Art. 26.8).} \textcolor{red!70!black}{Red: does not end it (Art. 26.9).}};
-\end{scope}
-% (f) priority and relations
-\begin{scope}[shift={(12.4,-4.9)}]
-\node[ph] {}; \node[phhead] at (0,0) {(f) Layer 6: priority and relations};
-\node[lab,text width=5.4cm,anchor=north west] at (0.25,-0.62) {Art. 4.1: when signals disagree, the higher one wins: officer \textrightarrow{} light \textrightarrow{} sign \textrightarrow{} marking \textrightarrow{} device.};
-\node[lab,text width=5.4cm,anchor=north west] at (0.25,-1.6) {On speed, P.127 beats P.127a (night limit) and R.420 (urban area).};
-\node[lab,text width=5.4cm,anchor=north west] at (0.25,-2.2) {Relations between two zones, derived in ASP:\\\textbf{override}: same family with another parameter, or a terminating sign\\\textbf{overlap}: same rule, or an action already included\\\textbf{supplement}: any other pair of zone signs};
-\end{scope}
+\begin{tikzpicture}[x=1cm,y=1cm]
+% ---------- the regulation
+\fill[bandblue,rounded corners=6pt] (0,0.3) rectangle (3.0,-5.0);
+\node[font=\scriptsize\itshape,anchor=north west] at (0.1,0.25) {The regulation};
+\node[card,minimum width=2.6cm,minimum height=2.9cm,anchor=north west] at (0.2,-0.65) {};
+\node[txt=2.4cm] at (0.3,-0.72) {\textbf{QCVN 41:2024/BGTVT}\\[2pt]26.3 entry bans: no zone\\[2pt]26.8 the zone ends at the next intersection or an end sign\\[2pt]26.9 alleys do not end it};
+\node[txt=2.7cm] at (0.15,-3.85) {read once and written as one entry per sign, 60 entries};
+\draw[thinarr] (3.06,-2.35) -- (3.4,-2.35);
+% ---------- the entry
+\fill[bandgold,rounded corners=6pt] (3.45,0.3) rectangle (9.05,-5.0);
+\node[font=\scriptsize\itshape,anchor=north west] at (3.55,0.25) {One entry of the ontology (P.131a)};
+\node[card,minimum width=5.2cm,minimum height=4.0cm,anchor=north west] at (3.6,-0.65) {};
+\foreach \y/\t in {-1.0/{code: P.131a},-1.4/{family: P (prohibition)},-1.8/{norm: forbidden, action: park},-2.2/{plates: S.501 S.502 S.503 S.508},-2.6/{extent: segment},-3.0/{ends\_at: intersection, DP.135,},-3.4/{\hspace{3.4em}designated\_stop\_area},-3.8/{priority: sign (Art. 4.1)},-4.2/{source: QCVN 41:2024, 26.8}}{
+  \node[mono] at (3.75,\y) {\t};}
+\node[num] at (8.5,-1.0) {(1)};
+\node[num] at (8.5,-1.8) {(2)};
+\node[num] at (8.5,-2.2) {(3)};
+\node[num] at (8.5,-2.6) {(4)};
+\node[num] at (8.5,-3.0) {(5)};
+\node[num] at (8.5,-3.8) {(6)};
+\node[txt=5.0cm] at (3.65,-4.72) {Numbers mark the layers on the right.};
+\draw[thinarr] (9.12,-2.35) -- (9.48,-2.35);
+% ---------- the layers
+\fill[bandgreen,rounded corners=6pt] (9.55,0.3) rectangle (15.45,-5.0);
+\node[font=\scriptsize\itshape,anchor=north west] at (9.65,0.25) {The six layers};
+\foreach \y/\n/\t in {-0.55/1/{\textbf{Catalogue.} 82 detector classes; 39 mapped to a QCVN code, 43 not modelled.},
+ -1.3/2/{\textbf{Meaning.} Deontic value and action; an included action gives an overlap.},
+ -2.05/3/{\textbf{Plates.} The supplementary plates S.501 to S.509 a sign accepts.},
+ -2.8/4/{\textbf{Kind of zone.} Segment, at junction, road entry, distance, area, marker.},
+ -3.55/5/{\textbf{Ending events.} Junction, DP.135, stopping area; alleys do not end a zone.},
+ -4.3/6/{\textbf{Priority, relations.} Higher signal wins; override, overlap, supplement.}}{
+  \node[num] at (9.85,\y-0.25) {(\n)};
+  \node[txt=5.0cm] at (10.2,\y) {\t};}
+\draw[thinarr] (15.52,-2.35) -- (15.88,-2.35);
+% ---------- ASP
+\fill[bandblue,rounded corners=6pt] (15.95,0.3) rectangle (19.3,-5.0);
+\node[font=\scriptsize\itshape,anchor=north west] at (16.05,0.25) {Compiled to ASP};
+\node[card,minimum width=3.0cm,anchor=north west] (facts) at (16.1,-0.65) {\begin{minipage}{2.8cm}\ttfamily\scriptsize\raggedright entry(p131a).\\ extent(p131a,segment).\\ ends\_at(p131a,\\ \ junction).\\ ends\_at(p131a,dp135).\\ \dots\end{minipage}};
+\node[card,minimum width=3.0cm,anchor=north west,align=left,font=\scriptsize,inner sep=3pt,text width=2.8cm] at (16.1,-3.0) {\textbf{Zone program}: chooses the end, detects open zones, abstains.};
+\node[card,minimum width=3.0cm,anchor=north west,align=left,font=\scriptsize,inner sep=3pt,text width=2.8cm] at (16.1,-4.0) {\textbf{Relation program}: relations and applicability.};
 \end{tikzpicture}
 \end{document}

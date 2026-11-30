@@ -1,96 +1,39 @@
-\documentclass[tikz,border=2pt]{standalone}
+\documentclass[border=2pt]{standalone}
+\usepackage{mathptmx}
 \usepackage[T1]{fontenc}
-\usepackage{xcolor}
-\usetikzlibrary{arrows.meta,calc}
-\definecolor{endgreen}{HTML}{1BAF7A}
-\definecolor{inkc}{HTML}{52514E}
+\usepackage{xcolor,booktabs,array,colortbl}
+\renewcommand{\arraystretch}{1.25}
 \hyphenpenalty=10000\exhyphenpenalty=10000
+\newcommand{\bul}{$\bullet$}
 \begin{document}
-\begin{tikzpicture}[x=1cm,y=1cm,
-  hd/.style={font=\scriptsize\bfseries,align=center,text width=1.28cm,inner sep=1pt,anchor=south,text=inkc},
-  rl/.style={font=\scriptsize,align=left,text width=5.2cm,anchor=west,inner sep=2pt},
-  kd/.style={font=\scriptsize,text=inkc!80,align=center,text width=1.45cm,anchor=west,inner sep=1pt}]
-\node[font=\scriptsize\bfseries,text=inkc,anchor=south west] at (0,0.05) {sign group};
-\node[font=\scriptsize\bfseries,text=inkc,anchor=south west] at (5.5,0.05) {kind};
-\node[hd] at (7.55,0.05) {next junction};
-\node[hd] at (8.85,0.05) {designated stopping area};
-\node[hd] at (10.15,0.05) {DP.135 end of all bans};
-\node[hd] at (11.45,0.05) {DP.134 end of speed limit};
-\node[hd] at (12.75,0.05) {DP.133 end of no overtaking};
-\node[hd] at (14.05,0.05) {R.421 urban area ends};
-\node[hd] at (15.35,0.05) {own end sign};
-\node[hd] at (16.65,0.05) {new sign of the same family};
-\node[hd] at (17.95,0.05) {length on plate S.501};
-\fill[endgreen!8] (0,0.0) rectangle (18.60,-0.62);
-\node[rl] at (0,-0.31) {Stopping and parking bans: P.130, P.131a-c (4)};
-\node[kd] at (5.5,-0.31) {segment};
-\fill[endgreen!85!black] (7.55,-0.31) circle (0.17);
-\fill[endgreen!85!black] (8.85,-0.31) circle (0.17);
-\fill[endgreen!85!black] (10.15,-0.31) circle (0.17);
-\fill[endgreen!8] (0,-0.62) rectangle (18.60,-1.24);
-\node[rl] at (0,-0.93) {P.127 speed limit};
-\node[kd] at (5.5,-0.93) {segment};
-\fill[endgreen!85!black] (7.55,-0.93) circle (0.17);
-\fill[endgreen!85!black] (10.15,-0.93) circle (0.17);
-\fill[endgreen!85!black] (11.45,-0.93) circle (0.17);
-\fill[endgreen!85!black] (16.65,-0.93) circle (0.17);
-\fill[endgreen!8] (0,-1.24) rectangle (18.60,-1.8599999999999999);
-\node[rl] at (0,-1.55) {P.127a night speed limit};
-\node[kd] at (5.5,-1.55) {segment};
-\fill[endgreen!85!black] (7.55,-1.55) circle (0.17);
-\fill[endgreen!85!black] (10.15,-1.55) circle (0.17);
-\fill[endgreen!85!black] (14.05,-1.55) circle (0.17);
-\fill[endgreen!8] (0,-1.8599999999999999) rectangle (18.60,-2.48);
-\node[rl] at (0,-2.17) {P.127b, P.127c speed limits (2)};
-\node[kd] at (5.5,-2.17) {segment};
-\fill[endgreen!85!black] (7.55,-2.17) circle (0.17);
-\fill[endgreen!85!black] (10.15,-2.17) circle (0.17);
-\fill[endgreen!85!black] (15.35,-2.17) circle (0.17);
-\fill[endgreen!85!black] (16.65,-2.17) circle (0.17);
-\fill[endgreen!8] (0,-2.48) rectangle (18.60,-3.1);
-\node[rl] at (0,-2.79) {P.125 no overtaking};
-\node[kd] at (5.5,-2.79) {segment};
-\fill[endgreen!85!black] (7.55,-2.79) circle (0.17);
-\fill[endgreen!85!black] (10.15,-2.79) circle (0.17);
-\fill[endgreen!85!black] (12.75,-2.79) circle (0.17);
-\fill[endgreen!8] (0,-3.1) rectangle (18.60,-3.7199999999999998);
-\node[rl] at (0,-3.41) {Lane signs: R.411, R.412a-h, R.415a (10)};
-\node[kd] at (5.5,-3.41) {segment};
-\fill[endgreen!85!black] (7.55,-3.41) circle (0.17);
-\fill[endgreen!85!black] (15.35,-3.41) circle (0.17);
-\fill[white] (0,-3.7199999999999998) rectangle (18.60,-4.34);
-\node[rl] at (0,-4.03) {Turn and U-turn bans (10)};
-\node[kd] at (5.5,-4.03) {at junction};
-\fill[endgreen!85!black] (7.55,-4.03) circle (0.17);
-\fill[black!4] (0,-4.34) rectangle (18.60,-4.96);
-\node[rl] at (0,-4.65) {P.128 no horn};
-\node[kd] at (5.5,-4.65) {distance};
-\fill[endgreen!85!black] (10.15,-4.65) circle (0.17);
-\fill[endgreen!85!black] (17.95,-4.65) circle (0.17);
-\fill[white] (0,-4.96) rectangle (18.60,-5.58);
-\node[rl] at (0,-5.27) {R.420 urban area};
-\node[kd] at (5.5,-5.27) {area};
-\fill[endgreen!85!black] (14.05,-5.27) circle (0.17);
-\fill[black!4] (0,-5.58) rectangle (18.60,-6.2);
-\node[rl] at (0,-5.89) {Entry and vehicle bans: P.101, P.102, P.103a, ... (8)};
-\node[kd] at (5.5,-5.89) {road entry};
-\node[font=\scriptsize\itshape,text=inkc,anchor=west] at (7.0,-5.89) {no zone: the sign acts at the place where it is passed};
-\fill[white] (0,-6.2) rectangle (18.60,-6.82);
-\node[rl] at (0,-6.51) {End signs: DP.133-135, R.421, R.412i-p, ... (14)};
-\node[kd] at (5.5,-6.51) {marker};
-\node[font=\scriptsize\itshape,text=inkc,anchor=west] at (7.0,-6.51) {no zone of their own: they only end other zones};
-\draw[inkc!40] (0,0) -- (18.60,0); \draw[inkc!40] (0,-6.82) -- (18.60,-6.82);
-\draw[inkc!20] (6.90,0) -- (6.90,-6.82);
-\draw[inkc!20] (8.20,0) -- (8.20,-6.82);
-\draw[inkc!20] (9.50,0) -- (9.50,-6.82);
-\draw[inkc!20] (10.80,0) -- (10.80,-6.82);
-\draw[inkc!20] (12.10,0) -- (12.10,-6.82);
-\draw[inkc!20] (13.40,0) -- (13.40,-6.82);
-\draw[inkc!20] (14.70,0) -- (14.70,-6.82);
-\draw[inkc!20] (16.00,0) -- (16.00,-6.82);
-\draw[inkc!20] (17.30,0) -- (17.30,-6.82);
-\draw[inkc!20] (18.60,0) -- (18.60,-6.82);
-\draw[inkc!35] (5.4,0.0) -- (5.4,-6.82);
-\node[font=\scriptsize,text=inkc,anchor=north west,text width=18.60cm,align=left] at (0,-6.97) {\textcolor{endgreen!70!black}{\textbullet} The zone of this group can end at this event, and ends at the first one reached (Art. 26.8). Alleys and driveways never end a zone (Art. 26.9).};
-\end{tikzpicture}
+\footnotesize
+\begin{tabular}{@{}p{5.1cm}l*{9}{>{\centering\arraybackslash}p{1.12cm}}@{}}
+\toprule
+ & & \multicolumn{9}{c}{events that can end the zone} \\
+\cmidrule(l){3-11}
+sign group & kind & \scriptsize next junction & \scriptsize stopping area & \scriptsize DP.135 & \scriptsize DP.134 & \scriptsize DP.133 & \scriptsize R.421 & \scriptsize own end sign & \scriptsize same family & \scriptsize plate S.501 \\
+\midrule
+P.130, P.131a to P.131c, no stopping or parking (4) & segment & \bul & \bul & \bul & & & & & & \\
+\arrayrulecolor{black!28}\hline\arrayrulecolor{black}
+P.127 speed limit & segment & \bul & & \bul & \bul & & & & \bul & \\
+\arrayrulecolor{black!28}\hline\arrayrulecolor{black}
+P.127a night speed limit & segment & \bul & & \bul & & & \bul & & & \\
+\arrayrulecolor{black!28}\hline\arrayrulecolor{black}
+P.127b, P.127c speed limits (2) & segment & \bul & & \bul & & & & \bul & \bul & \\
+\arrayrulecolor{black!28}\hline\arrayrulecolor{black}
+P.125 no overtaking & segment & \bul & & \bul & & \bul & & & & \\
+\arrayrulecolor{black!28}\hline\arrayrulecolor{black}
+R.411, R.412a to h, R.415a lane signs (10) & segment & \bul & & & & & & \bul & & \\
+\arrayrulecolor{black!28}\hline\arrayrulecolor{black}
+Turn and U-turn bans (10) & at junction & \bul & & & & & & & & \\
+\arrayrulecolor{black!28}\hline\arrayrulecolor{black}
+P.128 no horn & distance & & & \bul & & & & & & \bul \\
+\arrayrulecolor{black!28}\hline\arrayrulecolor{black}
+R.420 urban area & area & & & & & & \bul & & & \\
+\midrule
+Entry and vehicle bans, P.101, P.102, P.103a, \dots{} (8) & road entry & \multicolumn{9}{l}{\itshape no zone, the sign acts where it is passed} \\
+\arrayrulecolor{black!28}\hline\arrayrulecolor{black}
+End signs, DP.133 to DP.135, R.421, R.412i to p, \dots{} (14) & marker & \multicolumn{9}{l}{\itshape no zone of their own, they only end other zones} \\
+\bottomrule
+\end{tabular}
 \end{document}

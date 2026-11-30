@@ -161,7 +161,7 @@ Relations, overlap / supplement & 16 / 11 & 14 / 1 & 19 / 1 & 49 / 13 \\
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig_onto.pdf}
-\caption{The six layers of the ontology, built from QCVN 41:2024 one entry per sign and compiled into ASP facts. (a) The catalogue maps detector classes to legal codes. (b) Each sign carries a norm, and inclusion between actions decides overlaps. (c) Every sign lists the supplementary plates it accepts and what each plate sets. (d) The kind of zone fixes how far a rule extends. (e) The events that end a zone, here for P.131a; an alley does not end it. (f) Priority between signals and the relations that ASP derives between zones. Appendix~\ref{app:onto} shows the full graph of all entries.}
+\caption{From the regulation to the program. QCVN 41:2024 is read once and written as one entry per sign, here P.131a, and the entries compile into ASP facts. The numbers mark the six layers in an entry: (1) the catalogue maps detector classes to legal codes, (2) the meaning of the sign, with inclusion between actions deciding overlaps, (3) the supplementary plates it accepts, (4) the kind of zone, which fixes how far a rule extends, (5) the events that end the zone, where an alley does not, and (6) the priority between signals and the relations that ASP derives. Appendix~\ref{app:onto} lists which events end the zone of every group of signs.}
 \label{fig:onto}
 \end{figure*}
 
@@ -321,61 +321,7 @@ Latent, middle-layer injection & 0.550 $\pm$ 0.048 & \textbf{0.816} & +0.005 & $
 
 \begin{figure*}[t]
 \centering
-\begin{adjustbox}{max width=\textwidth}
-\begin{tikzpicture}[x=1cm,y=1cm,
-  region/.style={draw=inkc!60,dashed,rounded corners=4pt,inner sep=5pt},
-  cont/.style={draw=#1!70!black,fill=#1!7,rounded corners=4pt,inner sep=5pt},
-  blk/.style={draw=#1!75!black,fill=#1!22,rounded corners=2pt,font=\scriptsize,align=center,inner sep=2pt,minimum height=0.5cm},
-  tok/.style={draw=#1!75!black,fill=#1!30,rounded corners=1pt,font=\tiny\ttfamily,minimum width=0.5cm,minimum height=0.36cm,inner sep=0pt},
-  txt/.style={draw=inkc!50,fill=white,rounded corners=1pt,font=\tiny\ttfamily,minimum height=0.36cm,inner sep=1.5pt},
-  lcap/.style={font=\scriptsize,text=inkc,align=center,inner sep=1pt}]
-  % ---------------- inputs
-  \node[inner sep=0] (crop) at (0.55,-1.0) {\includegraphics[height=0.75cm]{figures/p_crop_right.jpg}};
-  \node[lcap,text width=2.0cm,anchor=north] at (0.9,-1.4) {sign track S25: up to 4 crops, P2 probabilities, 15 box numbers};
-  \node[inner sep=0] (jimg) at (0.9,-3.8) {\includegraphics[width=1.8cm]{figures/p_junction_1280.jpg}};
-  \node[lcap,text width=2.0cm,anchor=north] at (0.9,-4.25) {junction J81: 18 segmentation statistics at 9 frames, 2 cues};
-  % ---------------- sign expert
-  \node[blk=zoneblue,text width=2.4cm] (se) at (3.75,-0.75) {element MLP\\LN, Linear, GELU, Linear};
-  \node[blk=zoneblue,text width=2.4cm] (sp) at (3.75,-1.75) {+ type and position\\mean over elements};
-  \node[blk=zoneblue,text width=2.4cm] (sh) at (6.65,-0.75) {MLP head\\256 $\rightarrow$ 1024 $\rightarrow$ $2{\times}256$};
-  \node[blk=zoneblue,text width=2.4cm] (ss) at (6.65,-1.75) {summary MLP\\probabilities + crop mean};
-  \draw[arr] (se) -- (sp); \draw[arr] (sp.east) -- (sh.west); \draw[arr] (sp.east) -- (ss.west);
-  \begin{scope}[on background layer]\node[cont=zoneblue,fit=(se)(sp)(sh)(ss),label={[font=\scriptsize\bfseries,text=zoneblue!70!black,anchor=south west]north west:Sign expert}] (cs) {};\end{scope}
-  % ---------------- junction expert
-  \node[blk=xorange,text width=2.4cm] (je) at (3.75,-3.55) {element MLP\\one element per frame};
-  \node[blk=xorange,text width=2.4cm] (jp) at (3.75,-4.55) {+ type and position\\mean over frames};
-  \node[blk=xorange,text width=2.4cm] (jh) at (6.65,-4.05) {MLP head\\256 $\rightarrow$ 1024 $\rightarrow$ $2{\times}256$};
-  \draw[arr] (je) -- (jp); \draw[arr] (jp.east) -- (jh.west);
-  \begin{scope}[on background layer]\node[cont=xorange,fit=(je)(jp)(jh),label={[font=\scriptsize\bfseries,text=xorange!70!black,anchor=south west]north west:Junction expert}] (cj) {};\end{scope}
-  \draw[arr] (crop.east) -- (cs.west |- crop.east);
-  \draw[arr] (jimg.east) -- (cj.west |- jimg.east);
-  % ---------------- projection to the LLM space
-  \node[blk=endgreen,text width=2.2cm,minimum height=2.9cm] (pr) at (9.6,-2.5) {Linear to 2560\\[2pt]LayerNorm, scaled to the norm of word embeddings\\[2pt]gate, initialised at 0.1\\[2pt]expert dropout 0.25 with learned null tokens};
-  \draw[arr] (cs.east) -- (pr.west |- cs.east); \draw[arr] (cj.east) -- (pr.west |- cj.east);
-  % ---------------- prompt with soft tokens
-  \node[txt] (t0) at (11.8,-1.2) {... S25:};
-  \node[tok=zoneblue,right=0.05cm of t0] (t1) {s1};
-  \node[tok=zoneblue,right=0.03cm of t1] (t2) {s2};
-  \node[tok=zoneblue,right=0.03cm of t2] (t3) {$\Sigma$};
-  \node[txt,right=0.05cm of t3] (t4) {crops ...};
-  \node[txt] (u0) at (11.8,-4.05) {... J81:};
-  \node[tok=xorange,right=0.05cm of u0] (u1) {j1};
-  \node[tok=xorange,right=0.03cm of u1] (u2) {j2};
-  \node[txt,right=0.05cm of u2] (u3) {3 frames ...};
-  \node[lcap,text width=4.0cm] at (12.95,-2.5) {soft tokens replace the placeholders \texttt{<|perc\_sign|>} and \texttt{<|perc\_junc|>} in the input embeddings};
-  \draw[arr] (pr.east |- t1) -- (t0.west); \draw[arr] (pr.east |- u1) -- (u0.west);
-  % ---------------- VLM
-  \node[blk=inkc,text width=2.6cm] (l1) at (16.7,-1.05) {Qwen3.5-4B decoder};
-  \node[blk=inkc,text width=2.6cm] (l2) at (16.7,-1.75) {LoRA $r{=}16$ on attention and MLP};
-  \node[blk=inkc,text width=2.6cm] (l3) at (16.7,-2.45) {vision encoder, frozen};
-  \begin{scope}[on background layer]\node[cont=inkc,fit=(l1)(l2)(l3),label={[font=\scriptsize\bfseries,anchor=south west]north west:VLM}] (cv) {};\end{scope}
-  \node[blk=paper,text width=2.6cm] (out) at (16.7,-4.1) {sign and junction forms $\rightarrow$ ASP};
-  \draw[arr] (t4.east) -- (cv.west |- t4.east); \draw[arr] (u3.east) -- ++(0.35,0) |- ($(cv.south west)+(0.35,0)$) -- ++(0,0.01); \draw[arr] (u3.east) -- ++(0.35,0) -- ($(cv.south west)+(0.35,0)$); \draw[arr] (cv) -- (out);
-  % ---------------- training
-  \node[region,fit=(cs)(cj)(pr),label={[font=\scriptsize,text=inkc,anchor=north west]south west:Stage 1: VLM frozen, the experts and projection learn to answer questions that describe their own features}] (r1) {};
-  \node[region,fit=(t0)(t4)(u0)(cv)(out),label={[font=\scriptsize,text=inkc,anchor=north west]south west:Stage 2: LoRA and experts trained on the forms}] (r2) {};
-\end{tikzpicture}
-\end{adjustbox}
+\includegraphics[width=\textwidth]{figures/fig_latent.pdf}
 \caption{Latent perception channel with MLP projectors. Each perception module is an expert that embeds its elements, pools them and maps them to two soft tokens, plus a summary token for signs. A shared projection brings the tokens to the scale of the word embeddings, and they replace placeholder tokens in the prompt next to the item they describe. Stage 1 aligns the experts with the frozen VLM; Stage 2 fine-tunes the VLM with LoRA. The encoder variant replaces mean pooling with a transformer and query attention, v3b injects at a middle layer, and v4 adds a relational step over all items.}
 \label{fig:latent}
 \end{figure*}
@@ -491,41 +437,8 @@ The main text describes the MLP experts of Fig.~\ref{fig:latent}. The sign exper
 
 \begin{figure*}[h]
 \centering
-\begin{adjustbox}{max width=\textwidth}
-\begin{tikzpicture}[x=1cm,y=1cm,
-  cont/.style={draw=#1!70!black,fill=#1!7,rounded corners=4pt,inner sep=5pt},
-  blk/.style={draw=#1!75!black,fill=#1!22,rounded corners=2pt,font=\scriptsize,align=center,inner sep=2pt,minimum height=0.5cm},
-  tok/.style={draw=#1!75!black,fill=#1!30,rounded corners=1pt,font=\tiny\ttfamily,minimum width=0.5cm,minimum height=0.36cm,inner sep=0pt},
-  vcap/.style={font=\scriptsize,text=inkc,align=center,inner sep=1pt}]
-  % ---------------- (a) encoder with queries
-  \node[font=\footnotesize\bfseries,anchor=west] at (0,0.75) {(a) Encoder with query attention};
-  \node[blk=zoneblue,text width=2.3cm] (e1) at (1.3,-0.35) {element tokens\\MLP + type + position};
-  \node[blk=zoneblue,text width=2.3cm] (e2) at (1.3,-1.55) {Transformer encoder\\2 layers, 4 heads, $d{=}256$};
-  \node[tok=zoneblue] (q1) at (3.75,-0.35) {$q_1$}; \node[tok=zoneblue] (q2) at (4.35,-0.35) {$q_2$};
-  \node[vcap,anchor=west] at (4.65,-0.35) {learned queries};
-  \node[blk=zoneblue,text width=2.0cm] (e3) at (4.05,-1.55) {cross-attention\\queries attend to elements};
-  \node[blk=endgreen,text width=2.0cm] (e4) at (4.05,-2.65) {Linear to 2560, LayerNorm, gate};
-  \draw[arr] (e1) -- (e2); \draw[arr] (e2) -- (e3); \draw[arr] (q1) -- (e3); \draw[arr] (q2) -- (e3); \draw[arr] (e3) -- (e4);
-  \node[vcap,text width=5.6cm,anchor=north west] at (0,-3.25) {Replaces the mean pooling of the MLP expert, so the elements of an item can attend to each other before they are compressed into the same number of soft tokens. The tokens enter the prompt as in Fig.~\ref{fig:latent}.};
-  % ---------------- (b) middle-layer injection
-  \node[font=\footnotesize\bfseries,anchor=west] at (7.4,0.75) {(b) Middle-layer injection, junctions only};
-  \node[blk=xorange,text width=2.2cm] (m1) at (8.6,-0.45) {junction table\\$9{\times}18$ statistics + 2 cues};
-  \node[blk=xorange,text width=2.2cm] (m2) at (8.6,-1.75) {MLP, 164 $\rightarrow$ 512 $\rightarrow$ $2{\times}2560$, LayerNorm};
-  \draw[arr] (m1) -- (m2);
-  \node[blk=inkc,text width=2.4cm] (L0) at (12.6,-0.3) {input embeddings};
-  \node[blk=inkc,text width=2.4cm] (L1) at (12.6,-1.0) {decoder layer 11};
-  \node[blk=inkc,text width=2.4cm] (L2) at (12.6,-1.7) {decoder layer 15};
-  \node[blk=inkc,text width=2.4cm] (L3) at (12.6,-2.4) {decoder layer 19};
-  \node[blk=inkc,text width=2.4cm] (L4) at (12.6,-3.1) {remaining layers};
-  \begin{scope}[on background layer]\node[cont=inkc,fit=(L0)(L4),label={[font=\scriptsize\bfseries,anchor=south west]north west:Qwen3.5-4B + LoRA}] {};\end{scope}
-  \draw[arr] (m2.east) -- node[vcap,above,pos=0.8]{0.1} (L0.west);
-  \draw[arr] (m2.east) -- node[vcap,above,pos=0.8]{$g_{11}$} (L1.west);
-  \draw[arr] (m2.east) -- node[vcap,above,pos=0.8]{$g_{15}$} (L2.west);
-  \draw[arr] (m2.east) -- node[vcap,below,pos=0.8]{$g_{19}$} (L3.west);
-  \node[vcap,text width=6.6cm,anchor=north west] at (7.4,-3.65) {The junction tokens replace their placeholders at the input and are added again to the hidden states at those positions in three middle layers, each through a scalar gate initialised at zero, so the latent signal can reach the layers where the decision forms. Signs use the information-matched text. The gates receive a higher learning rate so that the path is not left unused.};
-\end{tikzpicture}
-\end{adjustbox}
-\caption{The two other latent variants of Table~\ref{tab:latent}. (a) The encoder variant changes how an expert pools its elements. (b) The middle-layer variant changes where the tokens enter the VLM.}
+\includegraphics[width=\textwidth]{figures/fig_variants.pdf}
+\caption{The two other latent variants of Table~\ref{tab:latent}. (a) The encoder variant replaces the mean pooling of the MLP expert, so that the elements of an item can attend to each other before they are compressed into the same number of soft tokens; the tokens enter the prompt as in Fig.~\ref{fig:latent}. (b) The middle-layer variant adds the junction tokens again to the hidden states at the placeholder positions in three middle layers, each through a scalar gate initialised at zero, so that the latent signal can reach the layers where the decision forms. Signs use the information-matched text, and the gates receive a higher learning rate so that the path is not left unused.}
 \label{fig:latentvariants}
 \end{figure*}
 
