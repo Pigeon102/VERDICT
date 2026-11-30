@@ -52,3 +52,13 @@ Phím nhanh: mũi tên trái/phải đổi 3 frame (giữ Shift: 15 frame), lên
 | `iaa_results.md` | Bảng kết quả (do `scripts/iaa_compute.py` ghi). |
 
 Ghi chú về cách đo: thời điểm kết thúc tính trên trục liên tục `số clip * 4500 + frame` ở 25 khung hình mỗi giây (sai số tối đa 16 frame mỗi lần qua ranh giới clip, nhỏ hơn nhiều so với ngưỡng 3 s). Chỉ các mục mà cả hai người cùng nói "áp" mới được so frame đi ngang và điểm kết thúc.
+
+## Giải quyết bất đồng (adjudication, Nhân)
+
+Sau khi có `second_annotator_nhut.csv`, các mục hai người gán khác nhau được xem lại để sửa nhãn vàng khi người thứ hai đúng. Số IAA trong bài vẫn là số đo **trước** bước này.
+
+```
+py scripts/streetview_adjudicate_tool.py serve --annotator nhan --videos data --port 8777
+```
+
+Mở http://localhost:8777. Mỗi mục hiện ảnh biển, khung kết thúc theo nhãn vàng và theo người thứ hai, kèm bảng nhãn vàng và nhãn của người thứ hai. Bấm giá trị đúng cho từng trường (hoặc chọn giá trị khác), bấm E để lấy khung đang xem làm điểm kết thúc, Enter để lưu. Kết quả: `adjudication_nhan.csv` (cột `gold_changed` = yes là chỗ nhãn vàng phải sửa). Việc áp vào `annotations/` do người giữ file đó làm.
