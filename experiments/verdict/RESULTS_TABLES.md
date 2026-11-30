@@ -111,6 +111,27 @@
 | Ảnh lớn | 16 frame 1280 × 720 (1 fps) | 0.061 [0.021, 0.110] | 0.340 | 214/214 | +0.001 [-0.073, +0.064] p=0.904 | vlm_alone_onto_q4b_hires_test |
 | Bật thinking (tối đa 6.144 token trả lời) | 32 frame 640 × 360 | 0.002 [0.000, 0.006] | 0.019 | 24/210 | -0.059 [-0.126, -0.004] p=0.023 | vlm_alone_onto_q4b_think_test |
 
+### T2c. Kênh latent so với văn bản ở model khác (test, LoRA; mean ± sd theo seed; hiệu ghép theo seed)
+
+| Model | Kênh | Seed | Zone IoU | AUROC nút giao | Δ IoU so với gói văn bản | Δ IoU so với văn bản khớp thông tin |
+| --- | --- | --- | --- | --- | --- | --- |
+| Gemma-4-E4B | Gói văn bản VERDICT | 3 | 0.503 ± 0.023 | 0.787 | – | – |
+| Gemma-4-E4B | Văn bản khớp thông tin | 3 | 0.491 ± 0.031 | 0.779 | – | – |
+| Gemma-4-E4B | MLP latent | 3 | 0.484 ± 0.056 | 0.767 | -0.019 [-0.034, -0.002] p=0.031 | -0.008 [-0.018, +0.006] p=0.288 |
+
+### T12b. Thinking cho mọi model có chế độ thinking (test, tối đa 6.144 token trả lời)
+
+| Model | Ontology | Trả lời thẳng: Zone IoU | Thinking: Zone IoU [CI] | Thinking: recall | Trả lời đọc được | Δ thinking − thẳng [CI95] p | Run |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Qwen3.5-4B | không | 0.012 | 0.000 [0.000, 0.000] | 0.000 | 47/210 | -0.012 [-0.033, -0.000] p=0.022 | vlm_alone_noonto_q4b_think_test |
+| Qwen3.5-4B | có | 0.061 | 0.002 [0.000, 0.006] | 0.019 | 24/210 | -0.059 [-0.126, -0.004] p=0.023 | vlm_alone_onto_q4b_think_test |
+| Qwen3.5-9B | không | 0.034 | 0.000 [0.000, 0.001] | 0.019 | 24/210 | -0.033 [-0.078, +0.000] p=0.065 | vlm_alone_noonto_q9b_think_test |
+| Qwen3.5-9B | có | 0.060 | 0.000 [0.000, 0.000] | 0.019 | 15/210 | -0.060 [-0.097, -0.021] p=0.0 | vlm_alone_onto_q9b_think_test |
+| Qwen3.8-27B (NVFP4) | không | 0.038 | 0.002 [0.000, 0.005] | 0.132 | 65/210 | -0.036 [-0.076, -0.011] p=0.0 | vlm_alone_noonto_q27b_think_test |
+| Qwen3.8-27B (NVFP4) | có | 0.097 | 0.017 [0.000, 0.052] | 0.038 | 58/210 | -0.080 [-0.137, -0.032] p=0.0 | vlm_alone_onto_q27b_think_test |
+| Gemma-4-E4B | không | 0.000 | 0.000 [0.000, 0.000] | 0.189 | 208/210 | +0.000 [+0.000, +0.000] p=1.0 | vlm_alone_noonto_gemma4e4b_think_test |
+| Gemma-4-E4B | có | 0.000 | 0.011 [0.000, 0.034] | 0.113 | 185/210 | +0.010 [-0.000, +0.034] p=0.112 | vlm_alone_onto_gemma4e4b_think_test |
+
 ## T8. Metric từng bước còn lại của METRICS.md (test)
 
 | Phương pháp | Quan hệ đúng (cặp vàng có cả hai biển được ghép) | Quan hệ đúng khi cả hai mã đúng | Phủ quan hệ | Loại biển phụ đúng, đầu–cuối (biển phụ đã duyệt, biển chính được ghép) | AURC (thấp hơn là tốt) | Run |

@@ -1139,6 +1139,118 @@
    "parsed": "24/210"
   }
  },
+ "latent_other_models": {
+  "gemma4e4b mlp - G\u00f3i v\u0103n b\u1ea3n VERDICT": {
+   "diff": -0.0189,
+   "lo": -0.0342,
+   "hi": -0.0018,
+   "p": 0.031
+  },
+  "gemma4e4b mlp - V\u0103n b\u1ea3n kh\u1edbp th\u00f4ng tin": {
+   "diff": -0.0076,
+   "lo": -0.018,
+   "hi": 0.0061,
+   "p": 0.288
+  }
+ },
+ "thinking": {
+  "vlm_alone_noonto_q4b_think_test": {
+   "direct": 0.0122,
+   "thinking": 0.0,
+   "recall": 0.0,
+   "parsed": "47/210",
+   "diff": {
+    "diff": -0.0122,
+    "lo": -0.0326,
+    "hi": -0.0,
+    "p": 0.022
+   }
+  },
+  "vlm_alone_onto_q4b_think_test": {
+   "direct": 0.0606,
+   "thinking": 0.0016,
+   "recall": 0.0189,
+   "parsed": "24/210",
+   "diff": {
+    "diff": -0.0589,
+    "lo": -0.1258,
+    "hi": -0.0039,
+    "p": 0.023
+   }
+  },
+  "vlm_alone_noonto_q9b_think_test": {
+   "direct": 0.0336,
+   "thinking": 0.0002,
+   "recall": 0.0189,
+   "parsed": "24/210",
+   "diff": {
+    "diff": -0.0334,
+    "lo": -0.0777,
+    "hi": 0.0001,
+    "p": 0.065
+   }
+  },
+  "vlm_alone_onto_q9b_think_test": {
+   "direct": 0.0604,
+   "thinking": 0.0,
+   "recall": 0.0189,
+   "parsed": "15/210",
+   "diff": {
+    "diff": -0.0604,
+    "lo": -0.0972,
+    "hi": -0.0207,
+    "p": 0.0
+   }
+  },
+  "vlm_alone_noonto_q27b_think_test": {
+   "direct": 0.0377,
+   "thinking": 0.0017,
+   "recall": 0.1321,
+   "parsed": "65/210",
+   "diff": {
+    "diff": -0.036,
+    "lo": -0.0757,
+    "hi": -0.011,
+    "p": 0.0
+   }
+  },
+  "vlm_alone_onto_q27b_think_test": {
+   "direct": 0.0968,
+   "thinking": 0.0166,
+   "recall": 0.0377,
+   "parsed": "58/210",
+   "diff": {
+    "diff": -0.0801,
+    "lo": -0.1371,
+    "hi": -0.0323,
+    "p": 0.0
+   }
+  },
+  "vlm_alone_noonto_gemma4e4b_think_test": {
+   "direct": 0.0,
+   "thinking": 0.0,
+   "recall": 0.1887,
+   "parsed": "208/210",
+   "diff": {
+    "diff": 0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "p": 1.0
+   }
+  },
+  "vlm_alone_onto_gemma4e4b_think_test": {
+   "direct": 0.0003,
+   "thinking": 0.0105,
+   "recall": 0.1132,
+   "parsed": "185/210",
+   "diff": {
+    "diff": 0.0102,
+    "lo": -0.0003,
+    "hi": 0.034,
+    "p": 0.112
+   }
+  }
+ },
  "stage_metrics": {
   "perc_rules_cls_test": {
    "relation_acc": 0.143,

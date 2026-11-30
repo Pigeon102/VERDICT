@@ -401,6 +401,61 @@ def main():
         out["vlm_alone_variants"][run] = {"zone_iou_e2e": e["zone_iou_e2e"], "recall": e["recall"], "parsed": f"{ok}/{len(rows_)}"}
         md.append(f"| {name} | {frames} | {fmt(e['zone_iou_e2e'])} {ci(e['_rows'])} | {fmt(e['recall'])} | {ok}/{len(rows_)} | "
                   f"{fmt_pb(pb) if pb else '–'} | {run} |")
+    # T2c: latent vs text channels for the other VLMs (paper Table V); seeds 0..2 where present, paired by seed
+    md += ["", "### T2c. Kênh latent so với văn bản ở model khác (test, LoRA; mean ± sd theo seed; hiệu ghép theo seed)", "",
+           "| Model | Kênh | Seed | Zone IoU | AUROC nút giao | Δ IoU so với gói văn bản | Δ IoU so với văn bản khớp thông tin |",
+           "| --- | --- | --- | --- | --- | --- | --- |"]
+    out["latent_other_models"] = {}
+
+    def seeds_of(base):
+        return [r for r in (f"{base}_test", f"{base}_s1_test", f"{base}_s2_test") if load(r) is not None]
+    for mname, tag, mlp_tag in (("Gemma-4-E4B", "gemma4e4b", "gemma4e4b"),
+                                ("Gemma-4-E4B, latent với PLE của token pad", "gemma4e4b", "gemma4e4b_ple"),
+                                ("Qwen3.5-9B", "q9b", "q9b")):
+        chans = {"Gói văn bản VERDICT": seeds_of(f"hub_text_rb2_{tag}"),
+                 "Văn bản khớp thông tin": seeds_of(f"hub_serial2_rb2_{tag}"),
+                 "MLP latent": seeds_of(f"hub_mlp_rb2_{mlp_tag}")}
+        if not chans["MLP latent"]:
+            continue
+        ev = {c: [evaluate(load(r)) for r in rs] for c, rs in chans.items()}
+        for c, rs in chans.items():
+            if not rs:
+                continue
+            ious = [e["zone_iou_e2e"] for e in ev[c]]
+            aucs = [auroc(junction_items(r)) for r in rs]
+            sd = statistics.stdev(ious) if len(ious) > 1 else 0.0
+            diffs = []
+            if c == "MLP latent":
+                for ref in ("Gói văn bản VERDICT", "Văn bản khớp thông tin"):
+                    k = min(len(rs), len(chans[ref]))
+                    pb = paired_runs([(ev[c][i]["_rows"], ev[ref][i]["_rows"]) for i in range(k)], "iou") if k else {}
+                    diffs.append(fmt_pb(pb) if pb else "–")
+                    out["latent_other_models"][f"{mlp_tag} mlp - {ref}"] = pb
+            else:
+                diffs = ["–", "–"]
+            md.append(f"| {mname} | {c} | {len(rs)} | {fmt(statistics.mean(ious))} ± {sd:.3f} | "
+                      f"{fmt(statistics.mean(aucs))} | {diffs[0]} | {diffs[1]} |")
+    # T12b: thinking for every model with a thinking mode, with and without the ontology (paper Table VI)
+    md += ["", "### T12b. Thinking cho mọi model có chế độ thinking (test, tối đa 6.144 token trả lời)", "",
+           "| Model | Ontology | Trả lời thẳng: Zone IoU | Thinking: Zone IoU [CI] | Thinking: recall | Trả lời đọc được | Δ thinking − thẳng [CI95] p | Run |",
+           "| --- | --- | --- | --- | --- | --- | --- | --- |"]
+    out["thinking"] = {}
+    from verdict.sv import vlm_window as W
+    for mname, tag in (("Qwen3.5-4B", "q4b"), ("Qwen3.5-9B", "q9b"), ("Qwen3.8-27B (NVFP4)", "q27b"), ("Gemma-4-E4B", "gemma4e4b")):
+        for onto, label in (("noonto", "không"), ("onto", "có")):
+            d, t = load(f"vlm_alone_{onto}_{tag}_test"), load(f"vlm_alone_{onto}_{tag}_think_test")
+            run = f"vlm_alone_{onto}_{tag}_think_test"
+            if d is None or t is None:
+                md.append(f"| {mname} | {label} | | missing | | | | {run} |"); continue
+            ed, et = evaluate(d), evaluate(t)
+            rawf = os.path.join(R, run, "raw.jsonl")
+            rows_ = [json.loads(l) for l in open(rawf, encoding="utf-8")] if os.path.exists(rawf) else []
+            ok = sum(W.parse_json(x["answer"]) is not None for x in rows_)
+            pb = paired_runs([(et["_rows"], ed["_rows"])], "iou")
+            out["thinking"][run] = {"direct": ed["zone_iou_e2e"], "thinking": et["zone_iou_e2e"], "recall": et["recall"],
+                                    "parsed": f"{ok}/{len(rows_)}", "diff": pb}
+            md.append(f"| {mname} | {label} | {fmt(ed['zone_iou_e2e'])} | {fmt(et['zone_iou_e2e'])} {ci(et['_rows'])} | "
+                      f"{fmt(et['recall'])} | {ok}/{len(rows_)} | {fmt_pb(pb)} | {run} |")
     # T8: the stage metrics of METRICS.md not reported before: relations, plate type end to end, AURC
     md += ["", "## T8. Metric từng bước còn lại của METRICS.md (test)", "",
            "| Phương pháp | Quan hệ đúng (cặp vàng có cả hai biển được ghép) | Quan hệ đúng khi cả hai mã đúng | Phủ quan hệ | Loại biển phụ đúng, đầu–cuối (biển phụ đã duyệt, biển chính được ghép) | AURC (thấp hơn là tốt) | Run |",

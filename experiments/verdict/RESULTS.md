@@ -2,7 +2,7 @@
 
 Tài liệu này tổng hợp từ các bảng sinh tự động; **mọi số lấy nguyên từ các file đó** (đường dẫn so với `experiments/verdict/`):
 
-- `RESULTS_TABLES.md` (T1–T11, `make_tables.py`);
+- `RESULTS_TABLES.md` (T1–T12, gồm T2c latent ở model khác và T12b thinking 8 cấu hình, `make_tables.py`);
 - `ABLATION_PERCEPTION.md`, `EXTENT_ABLATION.md`, `COST_HALLUCINATION.md`, `ONTOLOGY_CHECK.md`, `LATENT_V4_MERGE.md`;
 - `latent_v4_r1_all.json`, `latent_g1.json`, `../../results/verdict/perception/*.json`.
 
