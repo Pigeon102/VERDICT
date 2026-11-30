@@ -2,11 +2,15 @@
 
     python scripts/streetview_checks_tool.py serve --v3 labels/streetview_v3 --videos data --relations experiments/verdict/relations_check.csv [--port 8775]
 
-Three kinds of task (NHAN_TODO items 3, 5 and 6), shown in this order:
+Four kinds of task (NHAN_TODO items 3, 4, 5 and 6), shown in this order:
   missing  : a sign the single VLM reported that the gold labels do not have (4 sure + 4 possible). Is a real sign there, is it
              already labelled, or absent? If real: set the pass frame (vehicle level with the pole), the side and "applies to my road".
   pass     : 3 labelled signs the agent disagrees with (MOVI1544 r1, MOVI1555 n3, MOVI1595 r3). Keep the label or give the new
              pass frame / applies value.
+  end      : 4 P.130 / P.131a zones whose end is "next sign of the same family". By the ontology (QCVN 26.8, 26.9, B.30 b) the zone runs
+             to the first intersection (or DP.135). The two panes show the sign and the current end; find the first intersection
+             after the sign (it can be in the next clip: the pane keeps the clip of its frame), press P there, then Y. Enter = keep the
+             current end (say why in the note). pass_frame is saved as CLIP:frame.
   relation : 16 sign pairs with an automatic relation (overlap / supplement). Two frames are shown, one per sign. Y = relation right.
 Frame keys: Left/Right = -/+ 3 frames (Shift = 15), Up/Down = +/-1, click a pane to make it the active pane (the keys move that one).
   P = the vehicle passes the pole at the frame on the active pane (saved as pass_frame).   R = back to the starting frame.
@@ -41,6 +45,7 @@ PASS = [
     ("MOVI1555", "n3", "P.127 trên giàn. Đang là f3565 (khớp cột n4). Agent: giàn ra khỏi mép trên khoảng f3515."),
     ("MOVI1595", "r3", "P.131a đang ghi 'không áp' (theo làn). Agent thấy biển quay mặt về xe, trên cột lề phải (f500-700), nghĩ là 'có áp'."),
 ]
+END = [("MOVI1572", "m3"), ("MOVI1572", "s14"), ("MOVI1586", "m1"), ("MOVI1592", "m1")]
 FIELDS = ["task", "kind", "decision", "pass_frame", "side", "applies", "status", "note"]
 
 PAGE = """<!doctype html><meta charset=utf-8><title>Street-view checks</title>
@@ -70,13 +75,14 @@ function show(){const t=T[i];if(!t){document.body.innerHTML='<h2>Xong.</h2>';ret
  document.getElementById('side').value=t.side||'';document.getElementById('applies').value=t.applies||'';document.getElementById('pf').value=t.pass_frame||'';document.getElementById('note').value=t.note_h||'';
  const B={missing:[['Có biển thật, chưa có nhãn (Y)','real','ok'],['Đã có nhãn rồi (D)','labelled','ok'],['Không có biển (N)','absent','no']],
   pass:[['Giữ nhãn hiện tại (Enter)','keep','ok'],['Đổi: dùng frame đi ngang + áp ở các ô (Y)','change','ok']],
+  end:[['Kết thúc ở nút giao tôi chọn (Y)','intersection','ok'],['Giữ kết thúc hiện tại, ghi lý do (Enter)','keep','ok']],
   relation:[['Quan hệ đúng (Y)','y','ok'],['Quan hệ sai (N)','n','no']]}[t.kind];
  document.getElementById('btns').innerHTML=B.map(b=>`<button class="${b[2]}" onclick="decide('${b[1]}')">${b[0]}</button>`).join('')+'<button class=un onclick="decide(\\'unsure\\')">Chưa chắc (U)</button><button onclick="decide(\\'skip\\')">Bỏ qua (S)</button><button onclick="go(i-1)">&larr; trước</button>';
  drawPanes();window.scrollTo(0,0)}
 function drawPanes(){const t=T[i];document.getElementById('panes').innerHTML=t.panes.map((p,k)=>`<div class="pane ${k===act?'act':''}" onclick="act=${k};drawPanes()"><img src="/frame/${i}/${k}/${fr[k]}.jpg"><span>${p.label}: frame ${fr[k]} (${fr[k]-p.frame>=0?'+':''}${fr[k]-p.frame})</span></div>`).join('')}
 function mv(d){fr[act]=Math.max(0,fr[act]+d);drawPanes()}
 function resetF(){fr[act]=T[i].panes[act].frame;drawPanes()}
-function setPass(){document.getElementById('pf').value=fr[act];document.getElementById('pp').textContent='pass_frame = '+fr[act]}
+function setPass(){const t=T[i],v=t.kind==='end'?t.panes[act].clip+':'+fr[act]:fr[act];document.getElementById('pf').value=v;document.getElementById('pp').textContent='pass_frame = '+v}
 async function decide(d){const t=T[i];t.note_h=document.getElementById('note').value;t.side=document.getElementById('side').value;t.applies=document.getElementById('applies').value;t.pass_frame=document.getElementById('pf').value;
  if(d==='skip'){t.status='skip'}else{t.status=d==='unsure'?'unsure':'ok';t.decision=d}
  await fetch('/api/save',{method:'POST',body:JSON.stringify(t)});go(i+1)}
@@ -86,6 +92,7 @@ addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'||e.target.tagName==
  else if(k==='p'||k==='P')setPass();else if(k==='r'||k==='R')resetF();else if(k==='u'||k==='U')decide('unsure');else if(k==='s'||k==='S')decide('skip');
  else if(t.kind==='missing'){if(k==='y'||k==='Y')decide('real');else if(k==='d'||k==='D')decide('labelled');else if(k==='n'||k==='N')decide('absent')}
  else if(t.kind==='pass'){if(k==='Enter')decide('keep');else if(k==='y'||k==='Y')decide('change')}
+ else if(t.kind==='end'){if(k==='Enter')decide('keep');else if(k==='y'||k==='Y')decide('intersection')}
  else{if(k==='y'||k==='Y')decide('y');else if(k==='n'||k==='N')decide('n')}});
 init();
 </script>"""
@@ -104,6 +111,13 @@ def serve(v3: Path, videos: Path, relations: Path | None, port: int) -> None:
         tasks.append({"task": f"{clip} {rid}", "kind": "pass", "question": q + f" [hiện tại: sign_frame {r.get('sign_frame')}, frame_start {r.get('frame_start')}, applies {json.dumps(r.get('applies_to_ego_road'), ensure_ascii=False)[:120]}]",
                       "panes": [{"clip": clip, "frame": int(r.get("frame_start") or r["sign_frame"]), "label": f"{clip} {rid} {r['sign']} (frame_start)"},
                                 {"clip": clip, "frame": int(r["sign_frame"]), "label": f"{clip} {rid} (sign_frame)"}]})
+    for clip, rid in END:
+        r = ann[clip][rid]
+        e = r["end"]
+        tasks.append({"task": f"{clip} {rid} end", "kind": "end",
+                      "question": f"{r['sign']}: vùng đang kết thúc ở biển cùng họ ({e['clip']} f{e['frame']}, {e['reason']}). Ontology: kết thúc ở nút giao đầu tiên hoặc DP.135. Tìm nút giao đầu tiên sau biển (có thể ở clip kế), bấm P ở frame xe tới nút giao, rồi Y. Bằng chứng agent: {e.get('evidence', '')[:300]}",
+                      "panes": [{"clip": clip, "frame": int(r.get("frame_start") or r["sign_frame"]), "label": f"{clip} {rid} frame_start"},
+                                {"clip": e["clip"], "frame": int(e["frame"]), "label": f"{e['clip']} end hiện tại"}]})
     rel_rows: list[dict] = []
     fields_rel: list[str] = []
     if relations and relations.exists():

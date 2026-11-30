@@ -7,23 +7,23 @@ MOVI1555|s4,P.106a,,,,skip,
 MOVI1555|s5,P.106a,,,,skip,"cái này biển khác mà, đâu có liên quan gì biển cấm xe"
 MOVI1556|s4,P.106a,,other,P.104,ok,
 MOVI1556|s6,P.106a,,other,P.104,ok,
-MOVI1557|s1,P.123a,,,,,
-MOVI1557|s2,P.123a,,,,,
-MOVI1566|s4,P.130,,,,,
-MOVI1568|s5,P.131a,,,,,
-MOVI1568|s6,P.131a,,,,,
-MOVI1569|s3,P.131a,,,,,
-MOVI1572|s8,P.131a,,,,,
-MOVI1573|s12,P.131a,,,,,
-MOVI1576|s7,P.123a,,,,,
-MOVI1576|s8,P.131a,,,,,
-MOVI1578|s3,P.124a,,,,,
-MOVI1580|s3,P.130,,,,,
-MOVI1580|s4,P.130,,,,,
-MOVI1580|s5,P.130,,,,,
-MOVI1581|s1,P.130,,,,,
-MOVI1587|s1,P.131a,,,,,
-MOVI1591|s1,P.103a,,,,,
-MOVI1592|s1,P.131a,,,,,
-MOVI1592|s2,P.130,,,,,
-MOVI1592|s3,P.123a,,,,,
+MOVI1557|s1,P.123a,,,,skip,P103b cấm ô tô rẽ phải
+MOVI1557|s2,P.123a,,,,skip,
+MOVI1566|s4,P.130,,,,skip,P107a cấm xe khách
+MOVI1568|s5,P.131a,,,,skip,khả năng cũng là cấm ô tô rẽ phải P103a
+MOVI1568|s6,P.131a,,,,skip,
+MOVI1569|s3,P.131a,,,,skip,trên 130 dưới 131a
+MOVI1572|s8,P.131a,,,,skip,
+MOVI1573|s12,P.131a,,,,skip,130
+MOVI1576|s7,P.123a,,,,skip,P112 cấm người đi bộ
+MOVI1576|s8,P.131a,,,,skip,
+MOVI1578|s3,P.124a,,,,unsure,
+MOVI1580|s3,P.130,,,,skip,trên 130 dưới 131a
+MOVI1580|s4,P.130,,,,skip,
+MOVI1580|s5,P.130,,,,skip,
+MOVI1581|s1,P.130,,,,skip,
+MOVI1587|s1,P.131a,,,,skip,
+MOVI1591|s1,P.103a,,,,unsure,
+MOVI1592|s1,P.131a,,,,unsure,
+MOVI1592|s2,P.130,,,,unsure,
+MOVI1592|s3,P.123a,,,,skip,khả năng P106a cấm xe tải

@@ -9,3 +9,7 @@ L20 MOVI1587,missing,real,,right,yes,ok,mã P123a cấm rẽ trái
 MOVI1544 r1,pass,change,569,,,ok,đi ngang qua là qua những landmark gióng với chân giàn ấy
 MOVI1555 n3,pass,change,3553,,,ok,
 MOVI1595 r3,pass,change,,,yes,ok,biển P131a bên phải kia áp dụng cho làn mình nhé
+MOVI1572 m3 end,end,keep,,,,ok,"chưa kết thúc, đang kẹt xe chưa tới đc ngã tư nên vẫn open"
+MOVI1572 s14 end,end,,,,,skip,tương tự trước
+MOVI1586 m1 end,end,intersection,MOVI1586:3334,,,ok,
+MOVI1592 m1 end,end,,,,,skip,có vẻ vẫn open?
