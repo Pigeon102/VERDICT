@@ -268,7 +268,11 @@ def load(channel, hub_kind, emb_dtype=None):
         inj = H.LayerInjector(model, proc.tokenizer, hub, H.PLACEHOLDER["junction"])
         return model, proc, hub, inj
     if channel == "latent" and not is_qwen():
-        # reserved tokens, no resize; the norm is measured on the embedding OUTPUT (Gemma scales embeddings in forward)
+        # reserved tokens, no resize; the norm is measured on the embedding OUTPUT (Gemma scales embeddings in forward).
+        # The reserved tokens exist in the vocabulary but are split as plain text unless declared special (30/11).
+        n = len(proc.tokenizer)
+        proc.tokenizer.add_special_tokens({"additional_special_tokens": list(H.PLACEHOLDER.values())})
+        assert len(proc.tokenizer) == n, "placeholders must be existing tokens (no vocabulary growth)"
         with torch.no_grad():
             ids = torch.arange(1000, 3000, device="cuda:0")[None]
             emb_norm = float(model.get_input_embeddings()(ids)[0].float().norm(dim=1).mean())
