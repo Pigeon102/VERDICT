@@ -45,6 +45,7 @@ PASS = [
     ("MOVI1555", "n3", "P.127 trên giàn. Đang là f3565 (khớp cột n4). Agent: giàn ra khỏi mép trên khoảng f3515."),
     ("MOVI1595", "r3", "P.131a đang ghi 'không áp' (theo làn). Agent thấy biển quay mặt về xe, trên cột lề phải (f500-700), nghĩ là 'có áp'."),
 ]
+SCAN = {"L9", "L19", "L20"}  # show three frames (-100, 0, +100) so the sign can be found, and reopen until a pass frame is set
 END = [("MOVI1572", "m3"), ("MOVI1572", "s14"), ("MOVI1586", "m1"), ("MOVI1592", "m1")]
 FIELDS = ["task", "kind", "decision", "pass_frame", "side", "applies", "status", "note"]
 
@@ -105,7 +106,7 @@ def serve(v3: Path, videos: Path, relations: Path | None, port: int) -> None:
     tasks: list[dict] = []
     for tid, clip, fr, code, cert, hint in MISSING:
         tasks.append({"task": f"{tid} {clip}", "kind": "missing", "question": f"VLM đơn báo {code} ({cert}) quanh f{fr}. Gợi ý của agent: {hint}. Có biển thật mà đáp án chưa có không?",
-                      "panes": [{"clip": clip, "frame": fr, "label": f"{clip} {code}"}]})
+                      "panes": [{"clip": clip, "frame": fr + d, "label": f"{clip} {code} ({d:+d})"} for d in ((-100, 0, 100) if tid in SCAN else (0,))]})
     for clip, rid, q in PASS:
         r = ann[clip][rid]
         tasks.append({"task": f"{clip} {rid}", "kind": "pass", "question": q + f" [hiện tại: sign_frame {r.get('sign_frame')}, frame_start {r.get('frame_start')}, applies {json.dumps(r.get('applies_to_ego_road'), ensure_ascii=False)[:120]}]",
@@ -138,6 +139,8 @@ def serve(v3: Path, videos: Path, relations: Path | None, port: int) -> None:
         o = old.get(t["task"])
         if o and t["kind"] != "relation":
             t.update({"status": o["status"], "decision": o["decision"], "pass_frame": o["pass_frame"], "side": o["side"], "applies": o["applies"], "note_h": o["note"]})
+            if t["kind"] == "missing" and t["task"].split()[0] in SCAN and (o["status"] == "unsure" or (o["decision"] == "real" and o["applies"] != "no" and not o["pass_frame"])):
+                t["status"] = ""  # not finished: no pass frame yet
 
     def store() -> None:
         tmp = out.with_suffix(".tmp")
@@ -177,7 +180,7 @@ def serve(v3: Path, videos: Path, relations: Path | None, port: int) -> None:
             ok, fr = caps[clip].read()
             if not ok:
                 return b""
-            w = 760 if len(tasks[i]["panes"]) > 1 else 1100
+            w = {1: 1100, 2: 760}.get(len(tasks[i]["panes"]), 600)
             fr = cv2.resize(fr, (w, int(fr.shape[0] * w / fr.shape[1])))
             data = cv2.imencode(".jpg", fr, [cv2.IMWRITE_JPEG_QUALITY, 88])[1].tobytes()
             if len(cache) > 300:
