@@ -44,7 +44,21 @@ from verdict.sv import forms as FM  # noqa: E402
 from verdict.sv import hub as H  # noqa: E402
 from verdict.sv import vlm_window as W  # noqa: E402
 
-MODEL = "Qwen/Qwen3.5-4B"
+MODEL = os.environ.get("VERDICT_HUB_MODEL", "Qwen/Qwen3.5-4B")   # 30/11: other VLMs (Gemma-4-E4B); Qwen path unchanged
+PLACEHOLDERS_SET = False
+
+
+def is_qwen():
+    return "qwen" in MODEL.lower()
+
+
+def use_reserved_placeholders():
+    """Models with per-layer embedding tables over the vocabulary (Gemma-4 E-series) must not grow the vocabulary;
+    their reserved <unusedN> tokens serve as placeholders instead."""
+    global PLACEHOLDERS_SET
+    if not is_qwen() and not PLACEHOLDERS_SET:
+        H.PLACEHOLDER = {"sign": "<unused0>", "junction": "<unused1>", "traffic": "<unused2>"}
+        PLACEHOLDERS_SET = True
 HUBDIR = "results/verdict/hub"
 CLS_W = "runs/classify/results/verdict/perception/cls/weights/best.pt"
 CLASS_NAMES = ("P.102", "P.127", "P.130", "P.131a", "other")
@@ -240,6 +254,7 @@ def caption_qa(expert, f):
 def load(channel, hub_kind, emb_dtype=None):
     import torch
     from transformers import AutoModelForImageTextToText, AutoProcessor
+    use_reserved_placeholders()
     proc = AutoProcessor.from_pretrained(MODEL)
     model = AutoModelForImageTextToText.from_pretrained(MODEL, dtype=torch.bfloat16, device_map="cuda:0")
     hub = inj = None
@@ -251,6 +266,14 @@ def load(channel, hub_kind, emb_dtype=None):
         layers = tuple(int(x) for x in os.environ.get("VERDICT_V3_LAYERS", "11,15,19").split(",") if x)
         hub = H.JunctionAdapterV3(model.config.text_config.hidden_size, emb_norm, layers=layers).to("cuda:0")
         inj = H.LayerInjector(model, proc.tokenizer, hub, H.PLACEHOLDER["junction"])
+        return model, proc, hub, inj
+    if channel == "latent" and not is_qwen():
+        # reserved tokens, no resize; the norm is measured on the embedding OUTPUT (Gemma scales embeddings in forward)
+        with torch.no_grad():
+            ids = torch.arange(1000, 3000, device="cuda:0")[None]
+            emb_norm = float(model.get_input_embeddings()(ids)[0].float().norm(dim=1).mean())
+        hub = H.Hub(model.config.text_config.hidden_size, emb_norm, ["sign", "junction"], kind=hub_kind).to("cuda:0")
+        inj = H.Injector(model, proc.tokenizer)
         return model, proc, hub, inj
     if channel == "latent":
         proc.tokenizer.add_special_tokens({"additional_special_tokens": list(H.PLACEHOLDER.values())})
@@ -267,7 +290,13 @@ def encode(proc, msgs, target=None):
     imgs = [c["image"] for m in msgs for c in m["content"] if c.get("type") == "image"] or None
     if target is None:
         return proc(text=[prompt], images=imgs, return_tensors="pt"), None
-    enc = proc(text=[prompt + target + "<|im_end|>"], images=imgs, return_tensors="pt")
+    if is_qwen():
+        full = prompt + target + "<|im_end|>"
+    else:                                   # end-of-turn marker from the model's own chat template
+        full = proc.apply_chat_template(msgs + [{"role": "assistant", "content": [{"type": "text", "text": target}]}],
+                                        tokenize=False, enable_thinking=False)
+        assert full.startswith(prompt), "chat template does not extend the generation prompt"
+    enc = proc(text=[full], images=imgs, return_tensors="pt")
     n = proc(text=[prompt], images=imgs, return_tensors="pt")["input_ids"].shape[1]
     labels = enc["input_ids"].clone()
     labels[:, :n] = -100
@@ -438,6 +467,8 @@ def infer(a):
     from peft import PeftModel
     import run_vlm_perception as RV
     cfg = json.load(open(os.path.join("results/verdict", a.run, "config.json")))
+    global MODEL
+    MODEL = cfg.get("model", MODEL)                 # infer with the model the run was trained with
     model, proc, hub, inj = load(cfg["channel"], cfg["hub"])
     model = PeftModel.from_pretrained(model, os.path.join("results/verdict", a.run, "lora")).eval()
     if hub is not None:

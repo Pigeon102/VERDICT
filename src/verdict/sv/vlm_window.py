@@ -123,13 +123,25 @@ def parse_json(text: str) -> Optional[Dict[str, Any]]:
         return None
 
 
+def _items(x, info) -> List[Dict[str, Any]]:
+    """Entries of a list field that are objects. A model can write placeholders such as `...` inside a list (Qwen3.5-9B
+    with thinking, 30/11), which the Python-literal fallback reads as Ellipsis; such entries are counted as dropped."""
+    out = []
+    for v in (x if isinstance(x, list) else []):
+        if isinstance(v, dict):
+            out.append(v)
+        else:
+            info["dropped"] += 1
+    return out
+
+
 def update(state: State, ans: Optional[Dict[str, Any]], variant: str, t0: float, t1: float) -> Dict[str, Any]:
     """Apply one window answer. Returns bookkeeping (parse ok, out-of-window times, unknown ids)."""
     info = {"parsed": ans is not None, "dropped": 0, "unknown_ids": 0}
     if ans is None:
         return info
     idmap = {}
-    for s in ans.get("new_signs") or []:
+    for s in _items(ans.get("new_signs"), info):
         t = _num(s.get("t_pass"))
         if s.get("code") not in SCOPE or t is None or not (t0 - 1 <= t <= t1 + 1):
             info["dropped"] += 1
@@ -141,7 +153,7 @@ def update(state: State, ans: Optional[Dict[str, Any]], variant: str, t0: float,
                          "has_zone": bool(s.get("has_zone", True)), "t_end": None, "end_event": None,
                          "reason": None}
     if variant == "ontology":
-        for e in ans.get("events") or []:
+        for e in _items(ans.get("events"), info):
             t = _num(e.get("t"))
             if t is None or not (t0 - 1 <= t <= t1 + 1):
                 info["dropped"] += 1
@@ -149,7 +161,7 @@ def update(state: State, ans: Optional[Dict[str, Any]], variant: str, t0: float,
             k = f"e{state.next_e}"; state.next_e += 1
             idmap[str(e.get("id"))] = k
             state.events[k] = {"type": str(e.get("type", "")), "t": t}
-    for z in ans.get("zone_ends") or []:
+    for z in _items(ans.get("zone_ends"), info):
         rid = idmap.get(str(z.get("id")), str(z.get("id")))
         if rid not in state.regs:
             info["unknown_ids"] += 1

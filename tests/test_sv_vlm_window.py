@@ -62,3 +62,12 @@ def test_parse_json_python_literal_fallback():
         {"code": "P.131a", "speed_kmh": None, "evidence": ["S1"]}
     assert W.parse_json("{'a': null, 'b': 'nullable', 'c': true}") == {"a": None, "b": "nullable", "c": True}
     assert W.parse_json(" no.") is None
+
+
+def test_update_skips_placeholder_entries():
+    """A model may write `...` inside a list (Qwen3.5-9B with thinking); the literal fallback reads it as Ellipsis."""
+    from verdict.sv import vlm_window as W
+    ans = W.parse_json("{'new_signs': [{'id': 's1', 'code': 'P.130', 't_pass': 5.0}, ...], 'events': [...], 'zone_ends': []}")
+    st = W.State()
+    info = W.update(st, ans, "ontology", 0.0, 16.0)
+    assert len(st.regs) == 1 and info["dropped"] == 2
