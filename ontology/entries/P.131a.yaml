@@ -33,6 +33,6 @@ source:
   - 94
   quote: B.31 a) Biển số P.131a có hiệu lực cấm các loại xe cơ giới đỗ ở phía đường có đặt biển. b) Hiệu lực cấm
     và thời gian cấm đỗ xe áp dụng theo quy định tại điểm b, c mục B.30 đối với biển số P.130.
-verified: false
+verified: true
 notes:
 - detector_classes xác nhận từ checkpoint e1_yolo26m_best.pt (thành viên A, commit fcc0437).

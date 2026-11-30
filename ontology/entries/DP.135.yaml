@@ -35,6 +35,6 @@ source:
   - 95
   quote: B.35 b) Biển có giá trị báo cho người tham gia giao thông biết hiệu lực của biển số P.121 và nhiều biển
     cấm khác từ biển số P.125 đến biển số P.131 (a,b,c) được đặt trước đó cùng hết tác dụng.
-verified: false
+verified: true
 notes:
 - detector_classes xác nhận từ checkpoint e1_yolo26m_best.pt (thành viên A, commit fcc0437).

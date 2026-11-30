@@ -29,7 +29,7 @@ source:
   quote: Các biển báo cấm từ biển số P.101 đến biển số P.120 không cần quy định phạm vi có hiệu lực của biển, không
     có biển báo hết cấm. / B.2 a) Để báo đường cấm các loại xe (cơ giới và thô sơ) đi vào theo chiều đặt biển, trừ
     các xe được ưu tiên theo quy định, đặt biển số P.102 "Cấm đi ngược chiều".
-verified: false
+verified: true
 notes:
 - detector_classes xác nhận từ checkpoint e1_yolo26m_best.pt (thành viên A, commit fcc0437).
 review_notes:

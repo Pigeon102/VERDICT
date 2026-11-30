@@ -77,11 +77,12 @@ source:
     đến vị trí đặt biển hết cấm (các biển số DP.133, DP.134, DP.135, DP.127d). Các biển số P.130 và P.131(a,b,c)
     còn căn cứ vào các biển phụ. / B.34 b) Biển có giá trị báo cho người tham gia giao thông biết hiệu lực của biển
     số P.127 hết tác dụng.
-verified: false
+verified: true
 notes:
 - detector_classes xác nhận từ checkpoint e1_yolo26m_best.pt (thành viên A, commit fcc0437).
 review_notes:
-- 'ĐÃ KIỂM (27/09): GIỮ same_family_sign. Điều 26.8 không liệt kê, nhưng B.27 e (tr. 89) yêu cầu ''đặt biển tốc
-  độ tối đa trung gian'' với đoạn chuyển tiếp tối thiểu 150-250 m khi hạ tốc độ — chỉ có nghĩa nếu biển P.127 mới
-  thay giá trị cũ từ vị trí đặt biển. Là suy luận (inferred), không phải quy định trực tiếp. A review.'
+- 'ĐÃ KIỂM VĂN BẢN (30/11, Nhân): Điều 26.8 (tr. 23) CÓ liệt kê P.127(a,b,c): hiệu lực đến nơi đường giao nhau tiếp giáp
+  hoặc đến biển hết cấm (DP.133, DP.134, DP.135, DP.127d); B.34 b (tr. 95) xác nhận DP.134 báo hết hiệu lực của P.127.
+  Ghi chú cũ "26.8 không liệt kê" là sai. Điều B.27 e (tr. 89) về biển tốc độ trung gian chỉ là suy luận (inferred)
+  cho trường hợp biển P.127 mới thay giá trị cũ; quy chuẩn không nói trực tiếp.'
 - S.509 'Lối vào/Lối ra' dùng với P.127 ở đoạn nhập/tách làn (B.27 i).

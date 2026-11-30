@@ -34,7 +34,7 @@ source:
   quote: B.30 b) Hiệu lực cấm của biển bắt đầu từ vị trí đặt biển đến nơi đường giao nhau hoặc đến vị trí quy định
     đỗ xe, dừng xe (hoặc đến vị trí đặt biển số DP.135 "Hết tất cả các lệnh cấm" nếu đồng thời có nhiều biển cấm
     khác hết tác dụng).
-verified: false
+verified: true
 notes:
 - detector_classes xác nhận từ checkpoint e1_yolo26m_best.pt (thành viên A, commit fcc0437).
 review_notes:
