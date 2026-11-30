@@ -1,0 +1,19 @@
+{
+ "model": "google/gemma-4-E4B-it",
+ "variant": "no_ontology",
+ "split": "test",
+ "run": "vlm_alone_noonto_gemma4e4b_think_test",
+ "frames": "results/verdict/frames_2fps",
+ "win_s": 16.0,
+ "max_frames": 32,
+ "max_model_len": 32768,
+ "tp": 1,
+ "quantization": null,
+ "mm_kwargs": null,
+ "thinking": true,
+ "max_tokens": 6144,
+ "max_num_seqs": 8,
+ "limit_windows": 0,
+ "commit": "5ff59b7",
+ "started": "2026-11-30 03:46:00"
+}

@@ -1,0 +1,42 @@
+[
+ {
+  "clip_id": "chain3",
+  "sign": "P.102",
+  "start_s": 2852.5,
+  "zone": null,
+  "applies": "no",
+  "end_type": "open",
+  "confidence": 1.0,
+  "rid": "s1"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.127",
+  "start_s": 3804.5,
+  "zone": null,
+  "applies": "yes",
+  "end_type": "open",
+  "confidence": 1.0,
+  "rid": "s2"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.102",
+  "start_s": 5553.9,
+  "zone": null,
+  "applies": "no",
+  "end_type": "open",
+  "confidence": 1.0,
+  "rid": "s3"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.102",
+  "start_s": 5574.1,
+  "zone": null,
+  "applies": "no",
+  "end_type": "open",
+  "confidence": 1.0,
+  "rid": "s4"
+ }
+]
