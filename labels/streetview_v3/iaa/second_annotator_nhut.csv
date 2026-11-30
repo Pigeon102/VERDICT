@@ -1,0 +1,31 @@
+﻿item,annotator,code,applies,pass_frame,end_kind,end_clip,end_frame,status,note
+MOVI1580|m1,nhut,P.130,yes,3847,open,,,ok,
+MOVI1595|m1,nhut,P.131a,yes,2327,intersection,MOVI1595,3338,ok,
+MOVI1573|s2,nhut,P.130,,2637,intersection,MOVI1573,2796,ok,
+MOVI1571|r4,nhut,,no,,,,,ok,biển này không phải làn của mình nên coi như không dùng tới
+MOVI1555|m1,nhut,P.131a,yes,852,intersection,MOVI1555,996,ok,
+MOVI1596|m2,nhut,P.131a,yes,4337,open,,,ok,
+MOVI1555|n4,nhut,P.130,yes,3549,open,,,ok,"chỗ này có 2 biển lận, thêm biển cấm nữa"
+MOVI1587|r3,nhut,P.131a,yes,801,intersection,MOVI1587,1776,ok,
+MOVI1572|r3,nhut,P.131a,yes,772,intersection,MOVI1572,1117,ok,
+MOVI1597|r3,nhut,P.131a,yes,660,same_family,MOVI1597,1197,ok,
+MOVI1582|c1,nhut,P.130,yes,424,stop_area,MOVI1582,1828,ok,
+MOVI1542|r1,nhut,P.102,yes,192,no zone,,,ok,
+MOVI1572|s9,nhut,other sign,yes,2043,no zone,,,ok,đây là mã biển P.108a
+MOVI1539|s3,nhut,P.102,yes,3031,no zone,,,ok,
+MOVI1574|s2,nhut,P.131a,yes,2643,open,,,ok,
+MOVI1576|s4,nhut,P.130,yes,2278,intersection,MOVI1576,2593,ok,
+MOVI1543|r2,nhut,P.127,yes,3405,open,,,ok,
+MOVI1586|m1,nhut,P.131a,yes,1926,same_family,MOVI1586,2376,ok,
+MOVI1556|s2,nhut,,yes,1602,same_family,MOVI1556,1857,ok,"chỗ này nhiều biển, vừa giới hạn tốc độ P.127, vừa P.130 vừa biển cấm."
+MOVI1572|m2,nhut,P.130,yes,2047,intersection,MOVI1572,3082,ok,ở đây cũng tổ hợp 2 biển là P.130 và P.131a theo giờ
+MOVI1579|r1,nhut,P.102,yes,4508,no zone,,,ok,
+MOVI1586|m3,nhut,P.131a,yes,3464,intersection,MOVI1586,3950,ok,đây có tổ hợp 2 biển là P.131a và P.108a
+MOVI1584|s4,nhut,P.131a,yes,4432,open,MOVI1584,4510,ok,ở đây có thêm biển P.111b cấm xe lam
+MOVI1555|r2,nhut,P.130,yes,1714,intersection,MOVI1555,2344,ok,có thêm biển giới hạn tốc độ P.127
+MOVI1542|r3,nhut,P.130,yes,480,intersection,MOVI1542,1620,ok,
+MOVI1537|s1,nhut,P.102,yes,144,no zone,,,ok,
+MOVI1576|s2,nhut,P.130,yes,1806,intersection,MOVI1576,1902,ok,
+MOVI1556|r1,nhut,P.102,yes,1868,no zone,,,ok,
+MOVI1585|m2,nhut,P.131a,yes,1903,intersection,MOVI1585,2248,ok,
+MOVI1573|s6,nhut,P.131a,yes,3799,same_family,MOVI1573,4279,ok,

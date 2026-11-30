@@ -108,6 +108,31 @@ def main() -> None:
         f"| End time within 3 s | {fmt(end_t_k, end_n)} |",
         "",
     ]
+    # Breakdown (added 30/11 after the pass, to explain the disagreements; the second annotator's file is not changed)
+    def app(k):
+        ga = gold[k].get("applies_to_ego_road")
+        return (ga.get("value") if isinstance(ga, dict) else ga), second[k]["applies"]
+    zone = [k for k in done if gold[k]["sign"] in ZONE_CODES and all(v in ("yes", "no") for v in app(k))]
+    nozone = [k for k in done if gold[k]["sign"] not in ZONE_CODES and all(v in ("yes", "no") for v in app(k))]
+    fam = {"P.130": "stop", "P.131a": "stop"}
+    code_fam = sum(fam.get(second[k]["code"], second[k]["code"]) == fam.get(gold[k]["sign"], gold[k]["sign"]) for k in done)
+    end_both = [k for k in done if gold[k]["sign"] in ZONE_CODES and app(k) == ("yes", "yes")
+                and isinstance(gold[k].get("end"), dict) and second[k]["end_clip"] and second[k]["end_frame"]]
+    open_vs_end = sum(1 for k in done if gold[k]["sign"] in ZONE_CODES and app(k) == ("yes", "yes")
+                      and second[k]["end_kind"] == "open" and isinstance(gold[k].get("end"), dict))
+    blank_code = sum(1 for k in done if not second[k]["code"])
+    lines += [
+        "## Breakdown",
+        "",
+        "| Field | Agreement |",
+        "| --- | --- |",
+        f"| Applies, signs that create a zone (P.130, P.131a, P.127) | {fmt(sum(x == y for x, y in map(app, zone)), len(zone))} |",
+        f"| Applies, signs without a zone (P.102 and other entry bans) | {fmt(sum(x == y for x, y in map(app, nozone)), len(nozone))} |",
+        f"| Sign code, P.130 and P.131a counted as one family | {fmt(code_fam, code_n)}; {blank_code} items without a code from the second annotator |",
+        f"| End time within 3 s, where both gave an end time | {fmt(end_t_k, len(end_both))} |",
+        f"| Second annotator chose \"still open\" where the gold has an end | {open_vs_end} |",
+        "",
+    ]
     text = "\n".join(lines)
     print(text)
     out = a.out or a.second.with_name("iaa_results.md")

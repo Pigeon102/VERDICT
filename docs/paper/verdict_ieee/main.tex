@@ -5,6 +5,11 @@
 % \todo{} = decision or missing item for the authors; \pend = result of a run still in the GPU queue.
 \documentclass[conference]{IEEEtran}
 \IEEEoverridecommandlockouts
+\usepackage{iftex}
+\ifXeTeX
+  \usepackage{fontspec}
+  \setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]  % pdfLaTeX (Overleaf, MiKTeX) uses Times from IEEEtran; XeTeX/Tectonic needs the same face explicitly
+\fi
 \usepackage{cite}
 \usepackage{amsmath,amssymb,amsfonts}
 \usepackage{graphicx}
@@ -129,7 +134,7 @@ We organise the study around four research questions. \textbf{RQ1} asks whether 
 
 \textbf{Collection.} We recorded 61 three-minute clips with a dashcam in Ho Chi Minh City at 1280$\times$720 pixels and about 25 frames per second. The clips form three continuous drives through mixed traffic dominated by motorbikes, totalling 181 minutes. We split the drives into contiguous route segments, so that no physical sign appears in two splits, and Table~\ref{tab:data} summarises the result. Thresholds, prompts and checkpoints are selected on the validation split, and every locked method is run once on the test split.
 
-\textbf{Annotation.} Labels were produced in four rounds. A detector first proposed sign tracks, and annotators then removed false and duplicate signs, re-examined blurry signs at full resolution and inventoried every sign code along the drives. For each in-scope regulation we annotate the frame in which the sign is read, the frame in which the vehicle passes it, its applicability to the ego road, the end frame with its reason and any supplementary plates. In the final round, a model proposed values for low-confidence items and a reviewer checked them against the frames, adding signs the earlier rounds had missed, correcting pass frames and zone ends, and removing duplicate labels. Gold relations are derived from the gold facts by the verified relation rules, and a sample of them was checked by hand.
+\textbf{Annotation.} Labels were produced in four rounds. A detector first proposed sign tracks, and annotators then removed false and duplicate signs, re-examined blurry signs at full resolution and inventoried every sign code along the drives. For each in-scope regulation we annotate the frame in which the sign is read, the frame in which the vehicle passes it, its applicability to the ego road, the end frame with its reason and any supplementary plates. In the final round, a model proposed values for low-confidence items and a reviewer checked them against the frames, adding signs the earlier rounds had missed, correcting pass frames and zone ends, and removing duplicate labels. Gold relations are derived from the gold facts by the verified relation rules, and a sample of them was checked by hand. A second, blind pass on 30 regulations agrees on applicability for 19 of 20 zone signs but on only 8 of 15 zone ends within three seconds (Appendix~\ref{app:iaa}).
 
 \begin{table}[t]
 \caption{Statistics of \data{}. Zones belong to P.130, P.131a and P.127; P.102 signs create no zone.}
@@ -547,8 +552,33 @@ Vehicle tracks & not used & no measurable effect \\
 \end{adjustbox}
 \end{table}
 
+\section{Inter-Annotator Agreement}
+\label{app:iaa}
+The sample contains 12 P.131a, 6 P.130, 3 P.127, 6 P.102 and 3 other entry bans, drawn with a fixed seed. The second annotator saw only the clip, the frame and the detector box, and used the same tool and instructions. Table~\ref{tab:iaa} compares the two passes. The sign code agrees for 22 of the 30 regulations, and for 23 when P.130 and P.131a are counted as one family; most other disagreements occur on poles that carry several signs, where the detector box does not single out one of them. Applicability agrees for 19 of 20 zone signs but for only 3 of 9 entry bans: the gold labels mark a no-entry sign as not applying when it closes a road the vehicle does not enter, while the second annotator marked whether the sign faces the vehicle. The definition in the guideline needs to be explicit on this point. For zone ends, the second annotator marked five zones as still open where the gold end lies just after the clip boundary, and placed 8 of the remaining 15 ends within three seconds of the gold end.
+
+\begin{table}[h]
+\caption{Agreement between the gold labels and a second annotator on 30 regulations.}
+\label{tab:iaa}
+\centering
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lc}
+\toprule
+Field & Agreement \\
+\midrule
+Sign code & 22 / 30 \\
+Sign code, P.130 and P.131a as one family & 23 / 30 \\
+Applies to the ego road, zone signs & 19 / 20 \\
+Applies to the ego road, entry bans & 3 / 9 \\
+Pass frame within 1 s & 18 / 22 \\
+Zone end within 3 s, both annotators gave an end & 8 / 15 \\
+Zone end marked still open by the second annotator & 5 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
 \section{Further Limitations}
 \label{app:limits}
-In the final labelling round, 103 low-confidence items were flagged. A person resolved 50 of them and a model inspecting the frames resolved 35, and the remaining 18, mostly out-of-scope codes or a choice between P.130 and P.131a on distant signs, keep their earlier label. Signs that only the VLM baselines reported were checked by a person; three were added and four were already labelled. The LoRA models were trained before the last labelling round. The one-second margin between pass time and end was examined after seeing the test split, and changing it leaves every conclusion unchanged. The prompts and budgets of the VLM baselines are the same for all models and were fixed in advance, and other prompts might perform better. \todo{Inter-annotator agreement on a second pass.}
+In the final labelling round, 103 low-confidence items were flagged. A person resolved 50 of them and a model inspecting the frames resolved 35, and the remaining 18, mostly out-of-scope codes or a choice between P.130 and P.131a on distant signs, keep their earlier label. Signs that only the VLM baselines reported were checked by a person; three were added and four were already labelled. The LoRA models were trained before the last labelling round. The one-second margin between pass time and end was examined after seeing the test split, and changing it leaves every conclusion unchanged. The prompts and budgets of the VLM baselines are the same for all models and were fixed in advance, and other prompts might perform better. 
 
 \end{document}
