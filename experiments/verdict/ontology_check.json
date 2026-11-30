@@ -42,30 +42,30 @@
  },
  "O2b": {
   "gold_end": {
-   "P.102 | no zone": 82,
+   "P.102 | no zone": 81,
    "P.127 | intersection": 7,
-   "P.127 | intersection (assumed, speed zone end not seen)": 1,
    "P.127 | no zone": 1,
-   "P.130 | intersection": 40,
+   "P.130 | intersection": 44,
    "P.130 | no zone": 2,
    "P.130 | same_family_sign": 1,
-   "P.131a | intersection": 77,
+   "P.131a | intersection": 72,
+   "P.131a | intersection (assumed, speed zone end not seen)": 1,
    "P.131a | no zone": 3,
-   "P.131a | same_family_sign": 3,
-   "P.131a | unsure": 1
+   "P.131a | open": 1,
+   "P.131a | same_family_sign": 3
   },
   "gold_end_not_allowed": {
    "P.130 | same_family_sign": 1,
-   "P.131a | same_family_sign": 3
+   "P.131a | same_family_sign": 3,
+   "P.131a | open": 1
   },
   "gold_relation_mismatch": {},
   "gold_relations": {
    "overlap: P.127 → P.127": 3,
-   "overlap: P.130 → P.130": 11,
-   "overlap: P.130 → P.131a": 5,
-   "overlap: P.131a → P.131a": 26,
+   "overlap: P.130 → P.130": 12,
+   "overlap: P.130 → P.131a": 4,
+   "overlap: P.131a → P.131a": 27,
    "supplement: P.127 → P.130": 6,
-   "supplement: P.127 → P.131a": 2,
    "supplement: P.130 → P.127": 2,
    "supplement: P.131a → P.130": 4
   },

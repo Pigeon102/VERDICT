@@ -548,3 +548,9 @@ Mỗi dòng ghi một việc đã làm thật: ngày, id việc trong [PLAN.md](
   - Chạy lại `verdict_data_stats.py`: `data_stats.json` còn số trước vòng 4 → nay train / val / test 51 / 23 / 55 vùng, 233 quy định trong phạm vi, 181,2 phút. Sửa số cũ trong README, DESIGN, PLAN (quan hệ 46 / 12, không phải 45 / 14).
   - `make_cost_table.py`: câu "Zone IoU 0,449" gõ cứng → đọc từ run (0,496); bảng thời gian job chỉ lấy đúng cấu hình mặc định (không lẫn thinking / ảnh lớn / model khác).
   - Chưa biên dịch PDF trên máy (không có TeX); số trang ước lượng khoảng 7 trang (4.100 từ + 9 hình / bảng).
+- **[30/11] Viết lại paper theo góp ý** (văn xuôi kiểu 2311.17948, bảng bỏ CI, chỉ đánh dấu † khi hiệu có ý nghĩa; phần chi tiết chuyển xuống Appendix A–G):
+  - Hình từ video thật (MOVI1585, test, vùng r2 / s2 P.131a): `make_paper_scenes.py` (server: frame, Mask2Former, YOLO26-M, P2; chạy CPU khi GPU bận) → `results/verdict/paper_scenes/MOVI1585/`; `make_paper_figures.py` tô mặt đường (mask P0) ở frame mà luật đang có hiệu lực → `docs/paper/verdict_ieee/figures/`.
+  - Cảnh: vùng vàng f747–f1255; VERDICT f709–f1300 (J81, trễ 1,8 s); Perception + luật kết thúc ở J80 f1151 (vạch qua đường giữa dãy, VLM cho P = 0,12 < 0,27); VLM đơn 27B không ra vùng. ASP thật: `relation(s24,s25,overlap)`, `zone_end_event(s24,j81)`.
+  - Bảng chính: điền đúng "trong ±3 s" cho 9B 0,500, 27B 0,449, LLaVA 0,458, InternVL 0,417 (trước để trống); hàng "bắt đầu từ lúc thấy biển" dùng run `abl_first_test` 0,298.
+  - Thinking cho mọi model có chế độ này (Qwen 4B / 9B / 27B, Gemma-4-E4B; có và không ontology): 7 run đang trong hàng đợi GPU 0 / 1. InternVL3.5, LLaVA-OV, Idefics3 không có công tắc thinking.
+  - O3c: Nhân đã đánh dấu `verified: true` 5 mã (commit b2cb66f); `ontology_check.py` đọc cờ này thay vì dòng gõ cứng → O3c đạt. 77 test pass.

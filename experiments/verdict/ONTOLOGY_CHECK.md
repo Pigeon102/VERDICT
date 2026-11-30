@@ -11,7 +11,7 @@ Chương trình kiểm: `asp/zone.lp` + `asp/relations.lp` + ontology đã biên
 | O2a. Mệnh đề quan hệ đi tới được | 4/4 mệnh đề có ca (3315 cặp mã; 0 cặp ASP ≠ tham chiếu) | đạt |
 | O3b. So sánh ngẫu nhiên với bản Python độc lập | 0/5000 khác biệt | đạt |
 | O3a. Mutation | 27/27 mutants killed; survivors: []; unexpected: [] | đạt |
-| O3c. Đối chiếu văn bản luật (người) | chưa: cần Nhân ghi `verified: true` cho P.130, P.131a, P.127, P.102, DP.135 | — |
+| O3c. Đối chiếu văn bản luật (người) | 5/5 mục `verified: true` (P.130, P.131a, P.127, P.102, DP.135) | đạt |
 
 ## O1. Nhất quán tĩnh
 
@@ -49,30 +49,29 @@ Nhãn vàng (train + val + test), mã | lý do kết thúc:
 
 | Mã \| lý do | Số |
 | --- | --- |
-| P.102 | no zone | 82 |
+| P.102 | no zone | 81 |
 | P.127 | intersection | 7 |
-| P.127 | intersection (assumed, speed zone end not seen) | 1 |
 | P.127 | no zone | 1 |
-| P.130 | intersection | 40 |
+| P.130 | intersection | 44 |
 | P.130 | no zone | 2 |
 | P.130 | same_family_sign | 1 |
-| P.131a | intersection | 77 |
+| P.131a | intersection | 72 |
+| P.131a | intersection (assumed, speed zone end not seen) | 1 |
 | P.131a | no zone | 3 |
+| P.131a | open | 1 |
 | P.131a | same_family_sign | 3 |
-| P.131a | unsure | 1 |
 
-**Nhãn vàng trái ontology:** lý do kết thúc không có trong `ends_at` của mã: {'P.130 | same_family_sign': 1, 'P.131a | same_family_sign': 3}; quan hệ vàng khác quy tắc 28/11: không có.
+**Nhãn vàng trái ontology:** lý do kết thúc không có trong `ends_at` của mã: {'P.130 | same_family_sign': 1, 'P.131a | same_family_sign': 3, 'P.131a | open': 1}; quan hệ vàng khác quy tắc 28/11: không có.
 
 Quan hệ vàng:
 
 | Quan hệ: trước → sau | Số |
 | --- | --- |
 | overlap: P.127 → P.127 | 3 |
-| overlap: P.130 → P.130 | 11 |
-| overlap: P.130 → P.131a | 5 |
-| overlap: P.131a → P.131a | 26 |
+| overlap: P.130 → P.130 | 12 |
+| overlap: P.130 → P.131a | 4 |
+| overlap: P.131a → P.131a | 27 |
 | supplement: P.127 → P.130 | 6 |
-| supplement: P.127 → P.131a | 2 |
 | supplement: P.130 → P.127 | 2 |
 | supplement: P.131a → P.130 | 4 |
 

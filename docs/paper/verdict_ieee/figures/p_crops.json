@@ -1,0 +1,16 @@
+{
+ "left": {
+  "frame": 672,
+  "det_cls": "No Parking",
+  "det_score": 0.878,
+  "p2_code": "P.131a",
+  "p2_conf": 0.993
+ },
+ "right": {
+  "frame": 700,
+  "det_cls": "No Stopping & No Parking",
+  "det_score": 0.719,
+  "p2_code": "P.131a",
+  "p2_conf": 0.999
+ }
+}

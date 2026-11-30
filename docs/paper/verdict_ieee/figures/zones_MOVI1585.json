@@ -1,0 +1,17 @@
+{
+ "gold": [
+  747,
+  1255
+ ],
+ "t0": 3615.359999999999,
+ "VERDICT": [
+  709,
+  1300
+ ],
+ "Perception + rules": [
+  739,
+  1151
+ ],
+ "VLM alone (27B)": null,
+ "VLM alone (4B)": null
+}

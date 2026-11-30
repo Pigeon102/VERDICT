@@ -207,7 +207,14 @@ def write_md(res):
     if "O3a" in res:
         last = res["O3a"]["output"][-1] if res["O3a"]["output"] else ""
         md.append(f"| O3a. Mutation | {last} | {'đạt' if res['O3a']['rc'] == 0 else '**không**'} |")
-    md += ["| O3c. Đối chiếu văn bản luật (người) | chưa: cần Nhân ghi `verified: true` cho P.130, P.131a, P.127, P.102, DP.135 | — |", ""]
+    # O3c: read the `verified` flag of the in-scope entries (set by the person who compared them with the legal text)
+    import yaml
+    o3c = {c: bool((yaml.safe_load(open(os.path.join("ontology", "entries", f"{c}.yaml"), encoding="utf-8")) or {}).get("verified"))
+           for c in ("P.130", "P.131a", "P.127", "P.102", "DP.135")}
+    done = [c for c, v in o3c.items() if v]
+    todo = [c for c, v in o3c.items() if not v]
+    md += [f"| O3c. Đối chiếu văn bản luật (người) | {len(done)}/{len(o3c)} mục `verified: true`"
+           + (f"; còn: {', '.join(todo)}" if todo else f" ({', '.join(done)})") + f" | {'đạt' if not todo else '—'} |", ""]
     md += ["## O1. Nhất quán tĩnh", ""] + [f"- **Lỗi:** {x}" for x in r1["issues"]] + [f"- Ghi chú: {x}" for x in r1["notes"]]
     md += ["", "## O2a. Tình huống theo path", "", "| Loại path | Số tình huống |", "| --- | --- |"]
     md += [f"| {k} | {n} |" for k, n in r2["paths"].items()]
