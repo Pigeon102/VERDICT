@@ -118,6 +118,12 @@
 | Gemma-4-E4B | Gói văn bản VERDICT | 3 | 0.503 ± 0.023 | 0.787 | – | – |
 | Gemma-4-E4B | Văn bản khớp thông tin | 3 | 0.491 ± 0.031 | 0.779 | – | – |
 | Gemma-4-E4B | MLP latent | 3 | 0.484 ± 0.056 | 0.767 | -0.019 [-0.034, -0.002] p=0.031 | -0.008 [-0.018, +0.006] p=0.288 |
+| Gemma-4-E4B, latent với PLE của token pad | Gói văn bản VERDICT | 3 | 0.503 ± 0.023 | 0.787 | – | – |
+| Gemma-4-E4B, latent với PLE của token pad | Văn bản khớp thông tin | 3 | 0.491 ± 0.031 | 0.779 | – | – |
+| Gemma-4-E4B, latent với PLE của token pad | MLP latent | 2 | 0.523 ± 0.018 | 0.768 | +0.034 [+0.013, +0.060] p=0.0 | +0.039 [+0.016, +0.073] p=0.0 |
+| Qwen3.5-9B | Gói văn bản VERDICT | 2 | 0.519 ± 0.026 | 0.795 | – | – |
+| Qwen3.5-9B | Văn bản khớp thông tin | 2 | 0.504 ± 0.024 | 0.809 | – | – |
+| Qwen3.5-9B | MLP latent | 2 | 0.529 ± 0.011 | 0.791 | +0.010 [-0.023, +0.039] p=0.494 | +0.025 [-0.014, +0.066] p=0.186 |
 
 ### T12b. Thinking cho mọi model có chế độ thinking (test, tối đa 6.144 token trả lời)
 

@@ -1,0 +1,22 @@
+{
+ "cmd": "train",
+ "channel": "text",
+ "hub": "encoder",
+ "run": "hub_text_rb2_q9b",
+ "seed": 0,
+ "epochs": 6,
+ "stage1_epochs": 3,
+ "accum": 8,
+ "with_rb": true,
+ "distill_from": null,
+ "distill_w": 1.0,
+ "feat_drop": 0.3,
+ "img_drop": 0.3,
+ "gate_lr": 0.01,
+ "adapter_lr": 0.001,
+ "commit": "5ff59b7",
+ "model": "Qwen/Qwen3.5-9B",
+ "infer_split": "test",
+ "thr": 0.15,
+ "feat": "normal"
+}
