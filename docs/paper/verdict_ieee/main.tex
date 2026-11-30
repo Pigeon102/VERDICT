@@ -316,7 +316,7 @@ Table~\ref{tab:end} keeps perception and the VLM answers fixed and changes only 
 \subsection{RQ4: Text or latent tokens for perception?}
 
 \begin{table}[t]
-\caption{Perception channel on the test split, after LoRA training of Qwen3.5-4B, Qwen3.5-9B and Gemma-4-E4B; mean and standard deviation over three seeds, two for Qwen3.5-9B and for the Gemma latent channel. For Gemma, the latent tokens receive the per-layer embedding of the pad token, as Gemma does for its own image tokens (Appendix~\ref{app:latent}). The change in Zone IoU is measured against the text channel with the \sys{} packet and against the information-matched text channel.}
+\caption{Perception channel on the test split, after LoRA training of Qwen3.5-4B, Qwen3.5-9B and Gemma-4-E4B; mean and standard deviation over three seeds, two for Qwen3.5-9B. For Gemma, the latent tokens receive the per-layer embedding of the pad token, as Gemma does for its own image tokens (Appendix~\ref{app:latent}). The change in Zone IoU is measured against the text channel with the \sys{} packet and against the information-matched text channel.}
 \label{tab:latent}
 \centering
 \begin{adjustbox}{max width=\linewidth}
@@ -341,7 +341,7 @@ Text, information-matched & 0.504 $\pm$ 0.024 & \textbf{0.809} & -- & -- \\
 \multicolumn{5}{l}{\textit{Gemma-4-E4B}} \\
 Text, \sys{} packet & 0.503 $\pm$ 0.023 & \textbf{0.787} & -- & -- \\
 Text, information-matched & 0.491 $\pm$ 0.031 & 0.779 & -- & -- \\
-\rowcolor{zoneblue!8} \textbf{Latent, MLP projector} & \textbf{0.523} $\pm$ 0.018 & 0.768 & +0.034\sig & +0.039\sig \\
+\rowcolor{zoneblue!8} \textbf{Latent, MLP projector} & \textbf{0.556} $\pm$ 0.059 & 0.775 & +0.054\sig & +0.065\sig \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
