@@ -1,0 +1,22 @@
+{
+ "cmd": "train",
+ "channel": "text_serial",
+ "hub": "encoder",
+ "run": "hub_serial2_rb2_gemma4e4b_s2",
+ "seed": 2,
+ "epochs": 6,
+ "stage1_epochs": 3,
+ "accum": 8,
+ "with_rb": true,
+ "distill_from": null,
+ "distill_w": 1.0,
+ "feat_drop": 0.3,
+ "img_drop": 0.3,
+ "gate_lr": 0.01,
+ "adapter_lr": 0.001,
+ "commit": "",
+ "model": "google/gemma-4-E4B-it",
+ "infer_split": "val",
+ "thr": 0.15,
+ "feat": "normal"
+}

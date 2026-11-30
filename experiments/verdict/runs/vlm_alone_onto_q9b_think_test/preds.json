@@ -1,0 +1,30 @@
+[
+ {
+  "clip_id": "chain3",
+  "sign": "P.130",
+  "start_s": 5193.0,
+  "zone": [
+   5193.0,
+   5193.5
+  ],
+  "applies": "yes",
+  "end_type": "intersection",
+  "abstain": null,
+  "confidence": 1.0,
+  "rid": "s1"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.131a",
+  "start_s": 6048.6,
+  "zone": [
+   6048.6,
+   null
+  ],
+  "applies": "yes",
+  "end_type": "open",
+  "abstain": null,
+  "confidence": 1.0,
+  "rid": "s2"
+ }
+]

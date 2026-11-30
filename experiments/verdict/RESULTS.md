@@ -67,8 +67,8 @@ Quy ước:
 | C3e | Perception giúp nhiều họ VLM (7 model, T9) | **Đứng cho 6 / 7** | Δ IoU (đều có ý nghĩa): Qwen 4B +0,463, 9B +0,479, 27B +0,413, Gemma +0,575, LLaVA-OV +0,513, InternVL3.5 +0,481. Idefics3 +0,000 (mục 5) |
 | C3f | VLM thật sự dùng ảnh | **Đứng cho nút giao, không cho IoU** (T11, 2 model) | Bỏ ảnh, AUROC nút giao: Qwen 0,846 → 0,684, Gemma 0,822 → 0,699. Qwen: kết thúc sớm 0,065 → 0,265, đúng ±3 s 0,543 → 0,245. Zone IoU không khác có ý nghĩa: Qwen −0,051 [−0,160; +0,037], Gemma −0,122 [−0,277; +0,018]. "Áp" không cần ảnh |
 | C3g | VLM đơn kém không phải vì ảnh nhỏ (phản biện AUDIT C3) | **Đứng** (T12) | Qwen 4B có ontology, ảnh 1280 × 720 (16 frame): 0,061 so với 0,061 ở 640 × 360 (+0,001 [−0,073; +0,064]) |
-| C3h | Cho VLM suy luận nhiều hơn (thinking) không cứu được VLM đơn | **Đứng cho 4B có ontology; các model khác đang chạy** (T12) | Bật thinking (tối đa 6.144 token): 0,002, recall 0,019, so với 0,061 (−0,059 [−0,126; −0,004], p = 0,023: kém hơn có ý nghĩa). Chỉ 57 / 210 cửa sổ suy nghĩ xong; 153 cửa sổ dùng hết token khi vẫn đang suy nghĩ; đọc được 24 / 210 câu; 33 s / cửa sổ. 4B không ontology + thinking: 0,000, recall 0 (−0,012 [−0,033; −0,000], p = 0,022); Gemma không ontology + thinking: 0,000 (recall 0,189, như bản thường 0,000). 9B, 27B, Gemma có ontology đang chạy |
-| C4 | Latent hiệu quả hơn văn bản | **Đứng một phần** (mục 3) | MLP latent hơn kênh văn bản của gói VERDICT +0,035 [+0,012; +0,060]; so với văn bản cùng lượng thông tin +0,020 [−0,022; +0,077] (không có ý nghĩa): phần lớn lợi ích đến từ thông tin thêm, không từ kênh |
+| C3h | Cho VLM suy luận nhiều hơn (thinking) không cứu được VLM đơn | **Đứng** (8 cấu hình) | Thinking (tối đa 6.144 token) làm mọi model Qwen tệ đi, có ý nghĩa ở 5 / 6 cấu hình: 4B 0,012 → 0,000 và 0,061 → 0,002; 9B 0,034 → 0,000 (p = 0,065) và 0,060 → 0,000; 27B 0,038 → 0,002 và 0,097 → 0,017. Gemma 0,000 → 0,000 và 0,000 → 0,011 (không khác). Phần lớn cửa sổ hết token khi còn đang suy nghĩ |
+| C4 | Latent hiệu quả hơn văn bản | **Không tổng quát** (mục 3) | Qwen3.5-4B: MLP latent hơn gói văn bản VERDICT +0,035 [+0,012; +0,060], so với văn bản khớp thông tin +0,020 (không). Gemma-4-E4B (cùng dữ liệu, loss, siêu tham số): MLP latent 0,484 ± 0,056 **kém** gói văn bản 0,503 ± 0,023 (−0,019 [−0,034; −0,002]), ngang văn bản khớp thông tin 0,491 ± 0,031 (−0,008, không) |
 | C5 | Suy luận tất định giảm hallucination | **Đứng về cấu trúc, đo được một phần** | VLM đơn: trong 51 vị trí dự đoán thừa, 5 bịa hoàn toàn, 27 sai mã; LLaVA báo biển ở 210 / 210 cửa sổ (795 biển). Pipeline: 0 id bịa, 0 trả lời hỏng; VLM không tạo được mốc biển mới; vùng do ASP suy ra |
 | C6 | Phát hiện xe vi phạm | **Không đánh giá được** | Nhãn người duyệt: 77 vùng, chỉ 3 có vi phạm (69 không, 5 chưa chắc); quá ít để đánh giá bộ phát hiện, chỉ báo như thống kê dataset |
 
@@ -146,11 +146,12 @@ Theo mã: P.130 (7 vùng) 0,742; P.131a (46 vùng) 0,490. Test không có vùng 
 | Phiên bản | Kết quả |
 | --- | --- |
 | v2 MLP (biến thể chính trong paper) | Hơn văn bản gói VERDICT +0,035 [+0,012; +0,060] (có ý nghĩa); so với văn bản cùng lượng thông tin +0,020 [−0,022; +0,077] (không). Thử token rỗng / xáo (T5, gộp 3 seed): Zone IoU giảm +0,029 [−0,052; +0,121] (không có ý nghĩa; seed 0 / 1 −0,043, seed 2 ≈ 0), AUROC không đổi, 3–8 / 145 câu trả lời biển đổi: token được dùng ít |
+| Gemma-4-E4B (3 seed, chạy trên edr-server 30/11) | Gói văn bản 0,503 ± 0,023 (AUROC 0,787), khớp thông tin 0,491 ± 0,031 (0,779), MLP latent 0,484 ± 0,056 (0,767): MLP kém gói văn bản −0,019 [−0,034; −0,002], ngang khớp thông tin −0,008 [−0,018; +0,006]. Cả 3 kênh LoRA trên Gemma có kết thúc sớm khoảng 0,50 (Qwen 0,12–0,19) và thấp hơn Gemma zero-shot (0,575) |
 | encoder; v3b; v3b + chưng cất | Không hơn văn bản cùng lượng thông tin (T2b: mọi CI về Zone IoU chứa 0); token rỗng không làm kém đi (T5, encoder và v3b) |
 | Theo từng bộ (cổng G1–G3) | Biển + biển phụ không qua G1; nút giao không qua G2 / G3; P7, P3 không cần |
 | v4: adapter từng bộ + bước quan hệ chung (thời gian, không gian, vai trò) | R1 (CV theo clip): nút giao +0,012, áp +0,029, mã 0,000: không qua. "Cùng một biển?" +0,267 [+0,091; +0,408]: qua; nhưng dùng làm bộ nối mốc không cải thiện Zone IoU (`LATENT_V4_MERGE.md`) |
 
-**Kết luận:** MLP latent tốt nhất nhưng lợi ích chủ yếu đến từ thông tin thêm (khớp thông tin bằng văn bản lấy lại gần hết); kênh văn bản là đủ ở quy mô này.
+**Kết luận:** MLP latent tốt nhất trên Qwen4B nhưng lợi ích chủ yếu đến từ thông tin thêm, và không lặp lại trên Gemma-4-E4B; kênh văn bản là đủ ở quy mô này.
 
 ## 4. Ablation và chất lượng perception
 

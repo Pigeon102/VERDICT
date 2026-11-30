@@ -1,0 +1,1045 @@
+[
+ {
+  "clip_id": "chain3",
+  "sign": "P.130",
+  "start_s": 2825.1,
+  "zone": null,
+  "applies": "yes",
+  "end_type": null,
+  "abstain": [
+   "end_type_not_allowed"
+  ],
+  "confidence": 1.0,
+  "rid": "s1"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.102",
+  "start_s": 2826.1,
+  "zone": null,
+  "applies": "no",
+  "end_type": "road_entry",
+  "abstain": null,
+  "confidence": 1.0,
+  "rid": "s2"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.127",
+  "start_s": 3162.3,
+  "zone": [
+   3162.3,
+   3983.2
+  ],
+  "applies": "yes",
+  "end_type": "intersection",
+  "abstain": null,
+  "confidence": 1.0,
+  "rid": "s3"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.131a",
+  "start_s": 3841.2,
+  "zone": [
+   3841.2,
+   3983.2
+  ],
+  "applies": "yes",
+  "end_type": "intersection",
+  "abstain": null,
+  "confidence": 1.0,
+  "rid": "s4"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.131a",
+  "start_s": 3842.6,
+  "zone": [
+   3842.6,
+   3983.2
+  ],
+  "applies": "yes",
+  "end_type": "intersection",
+  "abstain": null,
+  "confidence": 1.0,
+  "rid": "s5"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.131a",
+  "start_s": 3854.2,
+  "zone": [
+   3854.2,
+   3983.2
+  ],
+  "applies": "yes",
+  "end_type": "intersection",
+  "abstain": null,
+  "confidence": 1.0,
+  "rid": "s6"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.131a",
+  "start_s": 3855.6,
+  "zone": [
+   3855.6,
+   3983.2
+  ],
+  "applies": "yes",
+  "end_type": "intersection",
+  "abstain": null,
+  "confidence": 1.0,
+  "rid": "s7"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.131a",
+  "start_s": 3857.1,
+  "zone": [
+   3857.1,
+   3983.2
+  ],
+  "applies": "yes",
+  "end_type": "intersection",
+  "abstain": null,
+  "confidence": 1.0,
+  "rid": "s8"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.131a",
+  "start_s": 4004.4,
+  "zone": null,
+  "applies": "yes",
+  "end_type": null,
+  "abstain": [
+   "earlier_valid_event_skipped"
+  ],
+  "confidence": 1.0,
+  "rid": "s9"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.102",
+  "start_s": 4041.5,
+  "zone": null,
+  "applies": "no",
+  "end_type": "road_entry",
+  "abstain": null,
+  "confidence": 1.0,
+  "rid": "s10"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.102",
+  "start_s": 4042.0,
+  "zone": null,
+  "applies": "no",
+  "end_type": "road_entry",
+  "abstain": null,
+  "confidence": 1.0,
+  "rid": "s11"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.102",
+  "start_s": 4045.3,
+  "zone": null,
+  "applies": "no",
+  "end_type": "road_entry",
+  "abstain": null,
+  "confidence": 1.0,
+  "rid": "s12"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.127",
+  "start_s": 4854.7,
+  "zone": [
+   4854.7,
+   4903.5
+  ],
+  "applies": "yes",
+  "end_type": "intersection",
+  "abstain": null,
+  "confidence": 1.0,
+  "rid": "s13"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.127",
+  "start_s": 4871.1,
+  "zone": [
+   4871.1,
+   4903.5
+  ],
+  "applies": "yes",
+  "end_type": "intersection",
+  "abstain": null,
+  "confidence": 1.0,
+  "rid": "s14"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.127",
+  "start_s": 4903.5,
+  "zone": [
+   4903.5,
+   5147.2
+  ],
+  "applies": "yes",
+  "end_type": "intersection",
+  "abstain": null,
+  "confidence": 1.0,
+  "rid": "s15"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.131a",
+  "start_s": 5264.1,
+  "zone": [
+   5264.1,
+   5490.9
+  ],
+  "applies": "yes",
+  "end_type": "intersection",
+  "abstain": null,
+  "confidence": 1.0,
+  "rid": "s16"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.102",
+  "start_s": 5456.7,
+  "zone": null,
+  "applies": "no",
+  "end_type": "road_entry",
+  "abstain": null,
+  "confidence": 1.0,
+  "rid": "s17"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.102",
+  "start_s": 5493.3,
+  "zone": null,
+  "applies": "no",
+  "end_type": "road_entry",
+  "abstain": null,
+  "confidence": 1.0,
+  "rid": "s18"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.131a",
+  "start_s": 5493.3,
+  "zone": null,
+  "applies": "yes",
+  "end_type": null,
+  "abstain": [
+   "open_but_valid_end_observed"
+  ],
+  "confidence": 1.0,
+  "rid": "s19"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.130",
+  "start_s": 5701.4,
+  "zone": [
+   5701.4,
+   5703.8
+  ],
+  "applies": "yes",
+  "end_type": "intersection",
+  "abstain": null,
+  "confidence": 1.0,
+  "rid": "s20"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.131a",
+  "start_s": 5852.1,
+  "zone": [
+   5852.1,
+   null
+  ],
+  "applies": "yes",
+  "end_type": "open",
+  "abstain": null,
+  "confidence": 1.0,
+  "rid": "s21"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.130",
+  "start_s": 5852.1,
+  "zone": [
+   5852.1,
+   null
+  ],
+  "applies": "yes",
+  "end_type": "open",
+  "abstain": null,
+  "confidence": 1.0,
+  "rid": "s22"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.131a",
+  "start_s": 5868.4,
+  "zone": [
+   5868.4,
+   null
+  ],
+  "applies": "yes",
+  "end_type": "open",
+  "abstain": null,
+  "confidence": 1.0,
+  "rid": "s23"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.130",
+  "start_s": 5990.3,
+  "zone": [
+   5990.3,
+   null
+  ],
+  "applies": "yes",
+  "end_type": "open",
+  "abstain": null,
+  "confidence": 1.0,
+  "rid": "s24"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.130",
+  "start_s": 5991.7,
+  "zone": [
+   5991.7,
+   null
+  ],
+  "applies": "yes",
+  "end_type": "open",
+  "abstain": null,
+  "confidence": 1.0,
+  "rid": "s25"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.130",
+  "start_s": 5992.7,
+  "zone": [
+   5992.7,
+   null
+  ],
+  "applies": "yes",
+  "end_type": "open",
+  "abstain": null,
+  "confidence": 1.0,
+  "rid": "s26"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.130",
+  "start_s": 5993.6,
+  "zone": [
+   5993.6,
+   null
+  ],
+  "applies": "yes",
+  "end_type": "open",
+  "abstain": null,
+  "confidence": 1.0,
+  "rid": "s27"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.130",
+  "start_s": 5994.6,
+  "zone": [
+   5994.6,
+   null
+  ],
+  "applies": "yes",
+  "end_type": "open",
+  "abstain": null,
+  "confidence": 1.0,
+  "rid": "s28"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.130",
+  "start_s": 5995.6,
+  "zone": [
+   5995.6,
+   null
+  ],
+  "applies": "yes",
+  "end_type": "open",
+  "abstain": null,
+  "confidence": 1.0,
+  "rid": "s29"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.130",
+  "start_s": 5996.5,
+  "zone": [
+   5996.5,
+   null
+  ],
+  "applies": "yes",
+  "end_type": "open",
+  "abstain": null,
+  "confidence": 1.0,
+  "rid": "s30"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.130",
+  "start_s": 5997.5,
+  "zone": [
+   5997.5,
+   null
+  ],
+  "applies": "yes",
+  "end_type": "open",
+  "abstain": null,
+  "confidence": 1.0,
+  "rid": "s31"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.130",
+  "start_s": 5998.5,
+  "zone": [
+   5998.5,
+   null
+  ],
+  "applies": "yes",
+  "end_type": "open",
+  "abstain": null,
+  "confidence": 1.0,
+  "rid": "s32"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.130",
+  "start_s": 6000.4,
+  "zone": [
+   6000.4,
+   null
+  ],
+  "applies": "yes",
+  "end_type": "open",
+  "abstain": null,
+  "confidence": 1.0,
+  "rid": "s33"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.130",
+  "start_s": 6001.3,
+  "zone": [
+   6001.3,
+   null
+  ],
+  "applies": "yes",
+  "end_type": "open",
+  "abstain": null,
+  "confidence": 1.0,
+  "rid": "s34"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.130",
+  "start_s": 6002.3,
+  "zone": [
+   6002.3,
+   null
+  ],
+  "applies": "yes",
+  "end_type": "open",
+  "abstain": null,
+  "confidence": 1.0,
+  "rid": "s35"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.130",
+  "start_s": 6003.3,
+  "zone": [
+   6003.3,
+   null
+  ],
+  "applies": "yes",
+  "end_type": "open",
+  "abstain": null,
+  "confidence": 1.0,
+  "rid": "s36"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.130",
+  "start_s": 6004.2,
+  "zone": [
+   6004.2,
+   null
+  ],
+  "applies": "yes",
+  "end_type": "open",
+  "abstain": null,
+  "confidence": 1.0,
+  "rid": "s37"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.130",
+  "start_s": 6004.7,
+  "zone": [
+   6004.7,
+   null
+  ],
+  "applies": "yes",
+  "end_type": "open",
+  "abstain": null,
+  "confidence": 1.0,
+  "rid": "s38"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.130",
+  "start_s": 6005.2,
+  "zone": [
+   6005.2,
+   null
+  ],
+  "applies": "yes",
+  "end_type": "open",
+  "abstain": null,
+  "confidence": 1.0,
+  "rid": "s39"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.130",
+  "start_s": 6005.7,
+  "zone": [
+   6005.7,
+   null
+  ],
+  "applies": "yes",
+  "end_type": "open",
+  "abstain": null,
+  "confidence": 1.0,
+  "rid": "s40"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.130",
+  "start_s": 6006.2,
+  "zone": [
+   6006.2,
+   null
+  ],
+  "applies": "yes",
+  "end_type": "open",
+  "abstain": null,
+  "confidence": 1.0,
+  "rid": "s41"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.130",
+  "start_s": 6006.6,
+  "zone": [
+   6006.6,
+   null
+  ],
+  "applies": "yes",
+  "end_type": "open",
+  "abstain": null,
+  "confidence": 1.0,
+  "rid": "s42"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.130",
+  "start_s": 6007.6,
+  "zone": [
+   6007.6,
+   null
+  ],
+  "applies": "yes",
+  "end_type": "open",
+  "abstain": null,
+  "confidence": 1.0,
+  "rid": "s43"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.130",
+  "start_s": 6008.1,
+  "zone": [
+   6008.1,
+   null
+  ],
+  "applies": "yes",
+  "end_type": "open",
+  "abstain": null,
+  "confidence": 1.0,
+  "rid": "s44"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.130",
+  "start_s": 6008.6,
+  "zone": [
+   6008.6,
+   null
+  ],
+  "applies": "yes",
+  "end_type": "open",
+  "abstain": null,
+  "confidence": 1.0,
+  "rid": "s45"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.130",
+  "start_s": 6009.1,
+  "zone": [
+   6009.1,
+   null
+  ],
+  "applies": "yes",
+  "end_type": "open",
+  "abstain": null,
+  "confidence": 1.0,
+  "rid": "s46"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.130",
+  "start_s": 6009.5,
+  "zone": [
+   6009.5,
+   null
+  ],
+  "applies": "yes",
+  "end_type": "open",
+  "abstain": null,
+  "confidence": 1.0,
+  "rid": "s47"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.130",
+  "start_s": 6010.0,
+  "zone": [
+   6010.0,
+   null
+  ],
+  "applies": "yes",
+  "end_type": "open",
+  "abstain": null,
+  "confidence": 1.0,
+  "rid": "s48"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.130",
+  "start_s": 6010.5,
+  "zone": [
+   6010.5,
+   null
+  ],
+  "applies": "yes",
+  "end_type": "open",
+  "abstain": null,
+  "confidence": 1.0,
+  "rid": "s49"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.130",
+  "start_s": 6011.0,
+  "zone": [
+   6011.0,
+   null
+  ],
+  "applies": "yes",
+  "end_type": "open",
+  "abstain": null,
+  "confidence": 1.0,
+  "rid": "s50"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.130",
+  "start_s": 6011.5,
+  "zone": [
+   6011.5,
+   null
+  ],
+  "applies": "yes",
+  "end_type": "open",
+  "abstain": null,
+  "confidence": 1.0,
+  "rid": "s51"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.130",
+  "start_s": 6011.9,
+  "zone": [
+   6011.9,
+   null
+  ],
+  "applies": "yes",
+  "end_type": "open",
+  "abstain": null,
+  "confidence": 1.0,
+  "rid": "s52"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.130",
+  "start_s": 6012.4,
+  "zone": [
+   6012.4,
+   null
+  ],
+  "applies": "yes",
+  "end_type": "open",
+  "abstain": null,
+  "confidence": 1.0,
+  "rid": "s53"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.130",
+  "start_s": 6012.9,
+  "zone": [
+   6012.9,
+   null
+  ],
+  "applies": "yes",
+  "end_type": "open",
+  "abstain": null,
+  "confidence": 1.0,
+  "rid": "s54"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.130",
+  "start_s": 6013.4,
+  "zone": [
+   6013.4,
+   null
+  ],
+  "applies": "yes",
+  "end_type": "open",
+  "abstain": null,
+  "confidence": 1.0,
+  "rid": "s55"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.130",
+  "start_s": 6013.9,
+  "zone": [
+   6013.9,
+   null
+  ],
+  "applies": "yes",
+  "end_type": "open",
+  "abstain": null,
+  "confidence": 1.0,
+  "rid": "s56"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.130",
+  "start_s": 6014.4,
+  "zone": [
+   6014.4,
+   null
+  ],
+  "applies": "yes",
+  "end_type": "open",
+  "abstain": null,
+  "confidence": 1.0,
+  "rid": "s57"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.130",
+  "start_s": 6014.8,
+  "zone": [
+   6014.8,
+   null
+  ],
+  "applies": "yes",
+  "end_type": "open",
+  "abstain": null,
+  "confidence": 1.0,
+  "rid": "s58"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.130",
+  "start_s": 6015.8,
+  "zone": [
+   6015.8,
+   null
+  ],
+  "applies": "yes",
+  "end_type": "open",
+  "abstain": null,
+  "confidence": 1.0,
+  "rid": "s59"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.130",
+  "start_s": 6032.2,
+  "zone": [
+   6032.2,
+   null
+  ],
+  "applies": "yes",
+  "end_type": "open",
+  "abstain": null,
+  "confidence": 1.0,
+  "rid": "s60"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.130",
+  "start_s": 6033.2,
+  "zone": [
+   6033.2,
+   null
+  ],
+  "applies": "yes",
+  "end_type": "open",
+  "abstain": null,
+  "confidence": 1.0,
+  "rid": "s61"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.130",
+  "start_s": 6034.1,
+  "zone": [
+   6034.1,
+   null
+  ],
+  "applies": "yes",
+  "end_type": "open",
+  "abstain": null,
+  "confidence": 1.0,
+  "rid": "s62"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.130",
+  "start_s": 6035.1,
+  "zone": [
+   6035.1,
+   null
+  ],
+  "applies": "yes",
+  "end_type": "open",
+  "abstain": null,
+  "confidence": 1.0,
+  "rid": "s63"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.130",
+  "start_s": 6036.0,
+  "zone": [
+   6036.0,
+   null
+  ],
+  "applies": "yes",
+  "end_type": "open",
+  "abstain": null,
+  "confidence": 1.0,
+  "rid": "s64"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.130",
+  "start_s": 6037.0,
+  "zone": [
+   6037.0,
+   null
+  ],
+  "applies": "yes",
+  "end_type": "open",
+  "abstain": null,
+  "confidence": 1.0,
+  "rid": "s65"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.130",
+  "start_s": 6038.0,
+  "zone": [
+   6038.0,
+   null
+  ],
+  "applies": "yes",
+  "end_type": "open",
+  "abstain": null,
+  "confidence": 1.0,
+  "rid": "s66"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.130",
+  "start_s": 6039.4,
+  "zone": [
+   6039.4,
+   null
+  ],
+  "applies": "yes",
+  "end_type": "open",
+  "abstain": null,
+  "confidence": 1.0,
+  "rid": "s67"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.130",
+  "start_s": 6040.4,
+  "zone": [
+   6040.4,
+   null
+  ],
+  "applies": "yes",
+  "end_type": "open",
+  "abstain": null,
+  "confidence": 1.0,
+  "rid": "s68"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.130",
+  "start_s": 6041.3,
+  "zone": [
+   6041.3,
+   null
+  ],
+  "applies": "yes",
+  "end_type": "open",
+  "abstain": null,
+  "confidence": 1.0,
+  "rid": "s69"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.130",
+  "start_s": 6042.3,
+  "zone": [
+   6042.3,
+   null
+  ],
+  "applies": "yes",
+  "end_type": "open",
+  "abstain": null,
+  "confidence": 1.0,
+  "rid": "s70"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.130",
+  "start_s": 6043.3,
+  "zone": [
+   6043.3,
+   null
+  ],
+  "applies": "yes",
+  "end_type": "open",
+  "abstain": null,
+  "confidence": 1.0,
+  "rid": "s71"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.130",
+  "start_s": 6044.2,
+  "zone": [
+   6044.2,
+   null
+  ],
+  "applies": "yes",
+  "end_type": "open",
+  "abstain": null,
+  "confidence": 1.0,
+  "rid": "s72"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.130",
+  "start_s": 6045.2,
+  "zone": [
+   6045.2,
+   null
+  ],
+  "applies": "yes",
+  "end_type": "open",
+  "abstain": null,
+  "confidence": 1.0,
+  "rid": "s73"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.130",
+  "start_s": 6046.2,
+  "zone": [
+   6046.2,
+   null
+  ],
+  "applies": "yes",
+  "end_type": "open",
+  "abstain": null,
+  "confidence": 1.0,
+  "rid": "s74"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.130",
+  "start_s": 6081.3,
+  "zone": [
+   6081.3,
+   null
+  ],
+  "applies": "yes",
+  "end_type": "open",
+  "abstain": null,
+  "confidence": 1.0,
+  "rid": "s75"
+ },
+ {
+  "clip_id": "chain3",
+  "sign": "P.130",
+  "start_s": 6099.2,
+  "zone": [
+   6099.2,
+   null
+  ],
+  "applies": "yes",
+  "end_type": "open",
+  "abstain": null,
+  "confidence": 1.0,
+  "rid": "s76"
+ }
+]
