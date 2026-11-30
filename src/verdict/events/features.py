@@ -11,4 +11,4 @@ from typing import Any
 
 
 def extract(video: str, feature_fps: float = 5.0, backbone: str = "clip") -> Any:
-    raise NotImplementedError("frame features: see docs/VERDICT_roadmap_nguoi_B.md (X5)")
+    raise NotImplementedError("frame features are not implemented in this version")

@@ -1,6 +1,6 @@
 # src/verdict/
 
-Package Python của pipeline M1 (`pip install -e .` → `import verdict`). Mỗi subpackage ứng với một khối trong [kiến trúc M1](../../docs/VERDICT_architecture_M1.md) và có README riêng. Bản đồ phụ thuộc giữa các module: [docs/CODEGRAPH.md](../../docs/CODEGRAPH.md) (viết tay, giải thích) và [docs/codegraph.generated.md](../../docs/codegraph.generated.md) (sinh tự động bằng `make codegraph`).
+Package Python của pipeline M1 (`pip install -e .` → `import verdict`). Mỗi subpackage ứng với một khối trong kiến trúc M1 ([CODEGRAPH](../../docs/CODEGRAPH.md)) và có README riêng. Bản đồ phụ thuộc giữa các module: [docs/CODEGRAPH.md](../../docs/CODEGRAPH.md) (viết tay, giải thích) và [docs/codegraph.generated.md](../../docs/codegraph.generated.md) (sinh tự động bằng `make codegraph`).
 
 ## Luồng dữ liệu
 

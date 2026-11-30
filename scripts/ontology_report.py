@@ -27,7 +27,7 @@ GROUP_VI = {"prohibition": "Cấm (P)", "end_prohibition": "Hết cấm (DP)", "
             "warning": "Nguy hiểm (W)", "information": "Chỉ dẫn (I)", "supplement": "Biển phụ (S)"}
 OBS_VI = {"observable": "Quan sát được từ camera", "estimable_with_uncertainty": "Ước lượng được, có bất định",
           "not_observable": "Không kiểm chứng được từ camera (luôn abstain)"}
-E1_NAMES = ROOT / "traffic-sign-dath-backup" / "configs" / "vn_bbox_data.yaml"
+E1_NAMES = ROOT / "configs" / "detector" / "vn_bbox_data.yaml"
 
 
 def cite(e: Dict) -> str:

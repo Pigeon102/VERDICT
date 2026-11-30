@@ -1,17 +1,12 @@
-"""MLLM client and smoke script against a stub OpenAI-compatible server (no GPU, no vLLM)."""
+"""MLLM client against a stub OpenAI-compatible server (no GPU, no vLLM)."""
 import json
-import os
-import subprocess
-import sys
 import threading
 from http.server import BaseHTTPRequestHandler, HTTPServer
-from pathlib import Path
 
 import pytest
 
 from verdict.mllm.client import chat, schema_fields
 
-ROOT = Path(__file__).resolve().parents[1]
 ANSWER = {"regulation_id": "S1", "semantic": {"sign": "P.123a"},
           "termination": {"type": "intersection", "event": "E1"}, "evidence": ["S1", "E1"],
           "condition": {"time": {"from": "06:00", "to": "22:00"}}}
@@ -55,15 +50,3 @@ def test_chat_sends_schema(server):
     out = chat([{"role": "user", "content": "hi"}], url, "m", json_schema={"type": "object"}, n=2)
     assert len(out) == 2 and json.loads(out[0])["semantic"]["sign"] == "P.123a"
     assert seen[0]["response_format"]["json_schema"]["schema"] == {"type": "object"}
-
-
-def test_smoke_script_synthetic(server, tmp_path):
-    url, _ = server
-    r = subprocess.run([sys.executable, str(ROOT / "experiments/x3_mllm/smoke.py"), "--model", "stub",
-                        "--endpoint", url, "--synthetic", "--results-root", str(tmp_path)],
-                       capture_output=True, text=True, cwd=ROOT,
-                       env={**os.environ, "PYTHONPATH": str(ROOT / "src")})
-    assert r.returncode == 0, r.stderr
-    m = json.loads((tmp_path / "x3_mllm" / "smoke_stub" / "metrics.json").read_text(encoding="utf-8"))
-    assert m["I4"]["n"] == 3 and m["I4"]["json_ok"] == 1.0
-    assert (tmp_path / "x3_mllm" / "smoke_stub" / "report.md").exists()

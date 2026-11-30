@@ -2,7 +2,7 @@
 # Run a long job so it survives disconnects and restarts after crashes.
 #
 #   scripts/run_resumable.sh <name> <command...>
-#   scripts/run_resumable.sh x1a python experiments/x1_detector/run.py --variant x1a_main
+#   scripts/run_resumable.sh latent python experiments/verdict/latent_hub.py
 #
 # - runs inside tmux session <name> (reattach: tmux attach -t <name>)
 # - logs to logs/<name>.log

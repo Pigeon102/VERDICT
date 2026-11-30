@@ -31,7 +31,7 @@ def constant_speed(num_frames: int, fps: float = 30.0, speed_mps: float = 8.0,
 def estimate(video: str, method: str = "vo_depth", **kwargs) -> List[EgoState]:
     if method == "constant_speed":
         return constant_speed(**kwargs)
-    raise NotImplementedError(f"ego_s method {method!r} not implemented yet (see docs/VERDICT_roadmap_nguoi_B.md)")
+    raise NotImplementedError(f"ego_s method {method!r} not implemented yet")
 
 
 def s_at(states: List[EgoState], frame: int) -> EgoState:

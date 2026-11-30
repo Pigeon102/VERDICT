@@ -1,78 +1,75 @@
-# VERDICT — Đồ án Tổng hợp (DATH 261, Nhóm 6)
+# VERDICT: Where Does a Traffic Sign Apply?
 
-Nhận diện biển báo giao thông Việt Nam từ video dashcam, làm nền cho bước suy
-luận luật giao thông (Regulatory Zone → ASP). Repo này gom tài liệu đề tài, code
-thí nghiệm, kết quả và log từ các lần chạy trên server GPU.
+Code, data labels and results for the paper **"Where Does a Traffic Sign Apply? A Dashcam Benchmark and a Verifiable Baseline for Regulatory Zone Scope"** (Thien-Nhan Nguyen, Vo-Minh-Nhut Dang, Tho Quan; Faculty of Computer Science and Engineering, HCMUT, VNU-HCM). The paper source and PDF are in [`docs/paper/verdict_ieee/`](docs/paper/verdict_ieee/).
 
-**Tài liệu đầy đủ** (tổng quan, thuật ngữ, nhật ký thí nghiệm, kiến trúc M1, kế hoạch,
-dữ liệu, hướng dẫn repo): bắt đầu từ [docs/README.md](docs/README.md).
+A traffic sign governs a stretch of road, not the frame in which a camera sees it: its rule starts where the vehicle passes the sign, stays in force after the sign has left the view and ends where the law says. **Regulatory zone scope** is the task of deciding, from dashcam video alone, where each regulation starts, where and why it ends, whether it governs the road being driven and how it relates to the other regulations in force.
 
-## Cấu trúc
+This repository contains:
 
-| Đường dẫn | Nội dung |
-|---|---|
-| [`docs/`](docs/README.md) | Toàn bộ tài liệu; bản đồ code ở [`docs/CODEGRAPH.md`](docs/CODEGRAPH.md) |
-| [`src/verdict/`](src/verdict/README.md) | Code pipeline M1 (perception → events → scene → packet → MLLM → validator → ASP) |
-| [`ontology/`](ontology/README.md) | Ontology QCVN 41:2024 dạng YAML, biên dịch ra `ontology/build/` |
-| [`asp/`](asp/README.md) | Rule clingo tính Regulatory Zone + test tình huống |
-| [`configs/`](configs/README.md) | Đường dẫn, tham số pipeline, config thí nghiệm, môi trường |
-| [`experiments/`](experiments/README.md) | X1–X6: README + script chạy cho từng thí nghiệm |
-| [`scripts/`](scripts/README.md) | Sinh codegraph, cài môi trường, chạy job chịu ngắt, sao lưu kết quả |
-| [`tests/`](tests/README.md) | Unit test chạy trên laptop (`make check`) |
-| [`data/`](data/README.md), [`results/`](results/README.md) | Quy ước dữ liệu và kết quả (nội dung không nằm trong git) |
-| `proposal.md`, `proposal dath.md`, `*.pdf`, `literature_review.md` | Proposal, báo cáo nhóm, related work |
-| `traffic-sign-dath-backup/` | Code, config, log, kết quả E1/E2 từ server GPU cũ (mỗi thư mục kết quả có README riêng) |
+- **VERDICT-SV**, three hours of continuous Vietnamese dashcam video (61 clips, 181 minutes, Ho Chi Minh City) annotated with regulation zones, ends, applicability and relations. The labels are in [`labels/streetview_v3/`](labels/streetview_v3/); the videos are not in git (see [Data](#data)).
+- **An ontology of QCVN 41:2024**, the Vietnamese road-sign regulation, one YAML entry per sign, compiled into a verified answer set program ([`ontology/`](ontology/), [`asp/`](asp/)).
+- **VERDICT**, the baseline: small perception models gather identified evidence, a small vision-language model (VLM) answers only visual questions, and the answer set program draws every legal conclusion ([`src/verdict/`](src/verdict/), [`experiments/verdict/`](experiments/verdict/)).
 
-Bắt đầu nhanh: `pip install -e ".[dev]"` rồi `make check` (xem [docs/04_huong_dan_repo.md](docs/04_huong_dan_repo.md)). Việc chạy được ngay với dữ liệu hiện có, từng lệnh cho từng người: [docs/06_viec_lam_ngay.md](docs/06_viec_lam_ngay.md).
+## Main results (test split)
 
-## Kết quả
+| Method | Zone IoU |
+| --- | --- |
+| Best VLM used alone (Qwen3.8-27B, ontology in the prompt) | 0.097 |
+| VERDICT, Qwen3.5-4B, text evidence, no training | 0.524 |
+| VERDICT, Qwen3.5-4B, latent evidence (MLP projectors, LoRA) | 0.580 |
 
-### E1 — So sánh detector (82 lớp biển báo VN, tập test)
-Chi tiết: [`results/E1_detector_bakeoff/README.md`](traffic-sign-dath-backup/results/E1_detector_bakeoff/README.md)
+Every number in the paper is generated from stored runs; the full tables are in [`experiments/verdict/RESULTS_TABLES.md`](experiments/verdict/RESULTS_TABLES.md) and the summary in [`experiments/verdict/RESULTS.md`](experiments/verdict/RESULTS.md).
 
-| Model | mAP50 | mAP50:95 | Precision | Recall | F1 | Recall biển nhỏ | Latency |
-|---|---|---|---|---|---|---|---|
-| **YOLO26-M** | 0.987 | **0.865** | 0.976 | 0.978 | **0.977** | **0.815** | **36 ms** |
-| RF-DETR-M | 0.987 | 0.839 | 0.972 | 0.972 | 0.972 | 0.760 | 140 ms |
-| RT-DETRv4-M | 0.964 | 0.800 | 0.915 | 0.919 | 0.917 | 0.753 | 135 ms |
+## Repository layout
 
-D-FINE-M dừng ở epoch 4 vì train quá chậm, không đưa vào so sánh. Cả ba model
-đều được đo bằng cùng một pipeline (`scripts/compute_metrics.py`).
+| Path | Content |
+| --- | --- |
+| [`src/verdict/`](src/verdict/) | Python package: perception, evidence packets, VLM client and forms, latent hub (`sv/`), ontology loader and compiler, ASP runner, metrics |
+| [`ontology/`](ontology/) | QCVN 41:2024 ontology: `entries/*.yaml` (one per sign), `schema.yaml`, compiled facts in `build/` |
+| [`asp/`](asp/) | clingo programs for zones (`zone.lp`), relations (`relations.lp`) and priority (`priority.lp`), with scenario tests |
+| [`experiments/verdict/`](experiments/verdict/) | Every experiment of the paper: runners, scoring, table generation, stored runs (`runs/`), results and logs |
+| [`labels/`](labels/) | Gold labels of VERDICT-SV (`streetview_v3/`), inter-annotator agreement (`streetview_v3/iaa/`), vehicle-violation review (`violations/`) |
+| [`configs/`](configs/) | Dataset splits, pipeline parameters, experiment configs, server environments, detector class list |
+| [`scripts/`](scripts/) | Data preparation, label processing, ontology checks and reports, utilities (see [`scripts/README.md`](scripts/README.md)) |
+| [`tools/ontology_browser/`](tools/ontology_browser/) | Static HTML browser for the ontology |
+| [`tests/`](tests/) | Unit, ASP and ontology tests |
+| [`docs/`](docs/) | Paper, project documentation (mostly in Vietnamese), QCVN 41:2024 text, ontology report |
 
-### E2 — Gộp biển báo + đèn giao thông vào một model
-Chi tiết: [`results/E2_merged_sign_tl/README.md`](traffic-sign-dath-backup/results/E2_merged_sign_tl/README.md)
+## Quick start
 
-Kết luận: **tách module riêng**. Model gộp vẫn nhận biển báo tốt, nhưng recall
-đèn giao thông chỉ đạt 0.31. Nguyên nhân là đèn trong ảnh BDD100K (1280×720) bị
-thu nhỏ còn khoảng 8–10px khi train ở 640. Lần chạy imgsz=960 để kiểm chứng
-chưa hoàn tất vì server hết hạn giữa chừng.
+```bash
+pip install -e ".[dev]"          # core package + pytest + clingo
+make check                       # tests and code-graph freshness
+make onto-build                  # compile ontology/entries/*.yaml into ontology/build/
+```
 
-## Checkpoint
+On Windows without `make`, run the commands of each target in the [`Makefile`](Makefile) by hand, with `PYTHONPATH=src`.
 
-Weight không nằm trong git. Checkpoint tốt nhất của mỗi model được đính kèm ở
-Release [`checkpoints-v1`](https://github.com/Pigeon102/VERDICT/releases/tag/checkpoints-v1):
+## Reproducing the paper tables
 
-| File | Model |
-|---|---|
-| `e1_yolo26m_best.pt` | E1 YOLO26-M |
-| `e1_rfdetr_m_best_total.pth` | E1 RF-DETR-M |
-| `e1_rtdetrv4_m_best_stg1.pth` | E1 RT-DETRv4-M |
-| `e1_dfine_m_best_stg1_unconverged.pth` | E1 D-FINE-M (dừng ở epoch 4, chưa hội tụ) |
-| `e2_yolo26m_imgsz640_best.pt` | E2 model gộp, imgsz=640 (đã train xong) |
-| `e2_yolo26m_imgsz960_epoch29_best.pt` | E2 model gộp, imgsz=960 (dừng ở epoch 29) |
+The stored runs in `experiments/verdict/runs/` contain the predictions, metrics, configs and raw VLM answers of every run, so all tables can be rescored without a GPU:
 
-Muốn tải bằng CLI: `gh release download checkpoints-v1 -R Pigeon102/VERDICT`.
+```bash
+export PYTHONPATH=src
+python experiments/verdict/make_tables.py      # experiments/verdict/RESULTS_TABLES.md
+python experiments/verdict/verify_results.py   # checks the tables against the stored runs
+python scripts/ontology_check.py --n 5000 --mutation   # ontology verification (needs clingo)
+```
 
-## Môi trường
+[`experiments/verdict/README.md`](experiments/verdict/README.md) maps every table and figure of the paper to the script and run that produce it, and [`experiments/verdict/EXPERIMENTS.md`](experiments/verdict/EXPERIMENTS.md) lists how to rerun each experiment on a GPU.
 
-Các lần chạy dùng container NVIDIA NGC (torch `2.4.0a0+…nv24.07`, CUDA 12.5) trên
-một MIG slice H100 20GB. Khi cài thêm gói, luôn kèm
-`pip install -c configs/torch_constraints.txt …`. Nếu numpy bị nâng lên 2.x,
-`torch.from_numpy()` sẽ hỏng. Với RF-DETR, D-FINE và RT-DETRv4, chạy qua
-`scripts/patched_run.py` để né lỗi đọc phiên bản torch. Dataset không nằm trong
-repo; nguồn và cách dựng được ghi trong README của từng thí nghiệm.
+## Data
 
-## Việc còn lại
-- Detector đèn giao thông riêng (BDD100K, độ phân giải gốc hoặc chia tile), sau đó phân loại màu đèn trên crop.
-- Nhận diện làn đường với UFLDv2 trên CULane (code đã sẵn, cần tải lại dataset).
-- Temporal localization (E2–E4 theo roadmap): tool gán nhãn đã có, chưa có nhãn.
+- **VERDICT-SV videos.** Recorded by the authors on 9 September 2026 on public roads in Ho Chi Minh City (1280×720, about 25 fps). The videos are not in git; the labels refer to them by clip name (`MOVI1536` to `MOVI1598`). They are not anonymised, because vehicles at the kerb are part of what the task observes; faces and plate numbers are not legible at this resolution, and any clip is removed on request.
+- **Sign detector training data.** The public [Traffic-sign-detection-VietNam](https://huggingface.co/datasets/star092304/Traffic-sign-detection-VietNam) dataset (CC-BY-4.0); class list in [`configs/detector/vn_bbox_data.yaml`](configs/detector/vn_bbox_data.yaml).
+- **Checkpoints.** Weights are not in git. The sign detector (`e1_yolo26m_best.pt`, YOLO26-M, mAP50:95 0.865 on the detector test set) and the other detector checkpoints are attached to the release [`checkpoints-v1`](https://github.com/Pigeon102/VERDICT/releases/tag/checkpoints-v1): `gh release download checkpoints-v1 -R Pigeon102/VERDICT`.
+
+## Citation
+
+```bibtex
+@inproceedings{nguyen2026verdict,
+  title     = {Where Does a Traffic Sign Apply? A Dashcam Benchmark and a Verifiable Baseline for Regulatory Zone Scope},
+  author    = {Nguyen, Thien-Nhan and Dang, Vo-Minh-Nhut and Quan, Tho},
+  year      = {2026}
+}
+```

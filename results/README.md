@@ -1,23 +1,11 @@
 # results/
 
-Kết quả thí nghiệm M1 (X1–X6). Nội dung **không nằm trong git** (trừ file này); sao lưu ra ngoài bằng `scripts/sync_results.sh`. Kết quả E1, E2 trước M1 vẫn được commit ở `traffic-sign-dath-backup/results/`.
-
-## Cấu trúc
+Output of the runs. The content is **not in git** (except this file); copy it off the GPU server with `scripts/sync_results.sh`.
 
 ```text
 results/
-├── <exp>/<run>/            # tạo bởi verdict.utils.rundir.start_run
-│   ├── config.yaml         # config thực dùng (sau khi gộp override)
-│   ├── commit.txt          # hash git, có hậu tố -dirty nếu code chưa commit
-│   ├── metrics.json        # số liệu đưa vào báo cáo
-│   └── ...                 # predictions.jsonl, plot, weights train/…
-└── work/<clip_id>/         # thư mục làm việc của pipeline cho từng clip (cache theo stage, không sync)
+├── verdict/<run>/          # experiments of the paper (experiments/verdict/), exported to experiments/verdict/runs/
+└── work/<clip_id>/         # per-clip working folders of the pipeline (stage cache, not synced)
 ```
 
-`<exp>` là `x1_detector` … `x6_zone`; `<run>` là tên đặt bằng `--run-name` (ví dụ `i4_q3b`) hoặc thời điểm chạy.
-
-## Quy tắc
-
-- Số nào vào báo cáo cũng phải truy được về một thư mục run có `commit.txt` không `-dirty`.
-- Ghi một dòng cho mỗi run quan trọng vào [docs/02_nhat_ky_thi_nghiem.md](../docs/02_nhat_ky_thi_nghiem.md).
-- Không xoá run thất bại khi chưa ghi lý do vào nhật ký.
+The runs that the paper tables are computed from are exported into [`../experiments/verdict/runs/`](../experiments/verdict/runs/) with `experiments/verdict/export_runs.py`, so the tables can be rescored without the server. Every reported number must trace back to a run whose `config.json` records a clean commit.

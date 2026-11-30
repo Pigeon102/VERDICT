@@ -88,7 +88,7 @@ def test_rejects_inconsistent_entries(repo_root, tmp_path, code, fn, msg):
 def test_every_detector_class_is_mapped_or_explained(onto, repo_root):
     """Doc thiết kế, bước 5: lớp detector nào cũng có ánh xạ (hoặc lý do trong ontology/unmapped.yaml)."""
     from verdict.utils.config import load_yaml
-    names = set(load_yaml(repo_root / "traffic-sign-dath-backup" / "configs" / "vn_bbox_data.yaml")["names"].values())
+    names = set(load_yaml(repo_root / "configs" / "detector" / "vn_bbox_data.yaml")["names"].values())
     u = load_yaml(repo_root / "ontology" / "unmapped.yaml")
     explained = set(u["needs_code"]) | set(u["out_of_scope_m1"]) | set(u["not_a_sign"])
     mapped = set(onto.class_map())

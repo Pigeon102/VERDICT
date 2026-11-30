@@ -44,7 +44,7 @@ RGB dashcam
 
 Nguyên tắc: **Perception không suy luận. MLLM không phán xử. ASP không nhìn ảnh.** Mọi kết luận đều truy ngược được về bằng chứng và điều khoản luật.
 
-Chi tiết kiến trúc đã chốt cho M1: [VERDICT_architecture_M1.md](VERDICT_architecture_M1.md).
+Kiến trúc hiện hành: [final/02_luong_he_thong.md](final/02_luong_he_thong.md).
 
 ## 4. Câu hỏi nghiên cứu
 
@@ -54,11 +54,11 @@ Theo slide báo cáo 13/09/2026:
 - **RQ2** — Kiến trúc "Scope-then-Detect" kết hợp VLM để phân tích biển phụ có cải thiện đáng kể độ chính xác xác định zone và giải mã ngữ nghĩa quy định so với mô hình end-to-end truyền thống không?
 - **RQ3** — Bộ suy luận defeasible dựa trên ASP xử lý các quy định QCVN 41 chồng lấn thế nào, đưa ra chuỗi bằng chứng giải thích được, và thực hiện cơ chế từ chối quyết định khi dữ liệu bị che khuất hoặc thiếu ra sao?
 
-Bản proposal mở rộng ([proposal.md](../proposal.md)) tách thành 5 câu hỏi (regulatory grounding, regulatory state, symbolic reasoning, evidence và abstention, geometric representation).
+Bản proposal mở rộng  tách thành 5 câu hỏi (regulatory grounding, regulatory state, symbolic reasoning, evidence và abstention, geometric representation).
 
 ## 5. Đóng góp dự kiến
 
-Sau khi rà literature ([literature_review.md](../literature_review.md)), nhóm **không** claim các điểm sau là mới, vì đã có công trình làm: nhận diện biển báo (rất nhiều benchmark), "biển → quy định → làn" (MapDR, CVPR 2025), giữ quy định sau khi biển khuất (PAMR, AAAI 2026), đưa kết quả perception vào MLLM (DriveLM, TOKEN…), suy luận luật giao thông bằng logic (DDL, Traffic Scenario Logic).
+Sau khi rà literature , nhóm **không** claim các điểm sau là mới, vì đã có công trình làm: nhận diện biển báo (rất nhiều benchmark), "biển → quy định → làn" (MapDR, CVPR 2025), giữ quy định sau khi biển khuất (PAMR, AAAI 2026), đưa kết quả perception vào MLLM (DriveLM, TOKEN…), suy luận luật giao thông bằng logic (DDL, Traffic Scenario Logic).
 
 Đóng góp nhóm giữ lại:
 
