@@ -2,66 +2,97 @@
 \usepackage{mathptmx}
 \usepackage[T1]{fontenc}
 \usepackage{graphicx,xcolor}
-\usetikzlibrary{arrows.meta,calc,positioning,shapes.arrows,fit}
+\usetikzlibrary{arrows.meta,calc,positioning,fit}
 \graphicspath{{../../}}
 \hyphenpenalty=10000\exhyphenpenalty=10000
 \definecolor{bandblue}{HTML}{E4EBF7}
 \definecolor{bandgold}{HTML}{F6EEDC}
 \definecolor{bandgreen}{HTML}{E3F1E6}
-\definecolor{armblue}{HTML}{7FA6D6}
 \definecolor{hl}{HTML}{D6322B}
-\newcommand{\ay}{-1.95}% vertical centre of the bands, every arrow sits on it
 \tikzset{
   txt/.style={font=\scriptsize,align=center,inner sep=1pt,text width=#1},
+  ttl/.style={font=\scriptsize\bfseries,align=center,inner sep=1pt,text width=1.95cm,anchor=north},
+  comp/.style={draw=black!70,fill=white,rounded corners=4pt,line width=0.5pt,minimum width=2.1cm,minimum height=2.2cm,anchor=north west},
   card/.style={draw=black!70,fill=white,rounded corners=4pt,line width=0.5pt,font=\scriptsize,inner sep=3pt},
+  band/.style={rounded corners=6pt,fill=#1},
+  lab/.style={font=\scriptsize\itshape,anchor=north west},
   thinarr/.style={-{Latex[length=1.8mm,width=1.5mm]},black!70,line width=0.8pt},
+  plainline/.style={black!70,line width=0.8pt},
   redbox/.style={draw=hl,line width=0.7pt}}
+% row centres: A = -1.75, B = -4.35 ; band centre = -2.75
 \begin{document}
 \begin{tikzpicture}[x=1cm,y=1cm]
-% ---------- video (centre x = 1.0)
-\node[inner sep=0,anchor=north west] at (0.00,-0.45) {\includegraphics[width=1.7cm]{figures/v_600.jpg}};
-\node[inner sep=0,anchor=north west] at (0.12,-0.62) {\includegraphics[width=1.7cm]{figures/v_672.jpg}};
-\node[inner sep=0,anchor=north west] at (0.24,-0.79) {\includegraphics[width=1.7cm]{figures/v_747.jpg}};
-\node[txt=1.9cm,anchor=north] at (1.0,-1.95) {RGB video from one dashcam};
-\draw[thinarr] (2.03,\ay) -- (2.4,\ay);
-% ---------- stage 1, a 2 x 2 grid of modules (band x 2.45 to 7.9)
-\fill[bandblue,rounded corners=6pt] (2.45,0.25) rectangle (7.9,-4.15);
-\node[font=\scriptsize\itshape,anchor=north west] at (2.55,0.2) {Stage 1: perception, 0.27B parameters};
+% ---------- video and the split into the two perception chains
+\node[inner sep=0,anchor=north west] at (0.00,-2.1) {\includegraphics[width=1.6cm]{figures/v_600.jpg}};
+\node[inner sep=0,anchor=north west] at (0.1,-2.25) {\includegraphics[width=1.6cm]{figures/v_672.jpg}};
+\node[inner sep=0,anchor=north west] at (0.2,-2.4) {\includegraphics[width=1.6cm]{figures/v_747.jpg}};
+\node[txt=1.9cm,anchor=north] at (1.0,-3.6) {RGB video from one dashcam};
+\draw[plainline] (1.85,-2.75) -- (2.15,-2.75);
+\draw[plainline] (2.15,-1.75) -- (2.15,-4.35);
+% ---------- stage 1, one box per component
+\fill[band=bandblue] (2.4,0.25) rectangle (9.75,-5.75);
+\node[lab] at (2.5,0.2) {Stage 1: perception, 0.27B parameters in total};
 % P1
-\node[inner sep=0,anchor=north west] at (2.6,-0.55) {\includegraphics[width=2.4cm]{figures/m_p1.jpg}};
-\node[txt=2.4cm,anchor=north] at (3.8,-1.62) {P1 find and track the signs};
+\node[comp] (p1) at (2.55,-0.65) {};
+\node[ttl] at (3.6,-0.7) {P1 sign detector and tracker};
+\node[inner sep=0] at (3.6,-1.6) {\includegraphics[width=1.9cm]{figures/m_p1.jpg}};
+\node[txt=1.95cm,anchor=north] at (3.6,-2.05) {tracks S24 and S25};
 % P2
-\node[inner sep=0,anchor=north west] (c1) at (5.25,-0.55) {\includegraphics[height=0.95cm]{figures/p_crop_left.jpg}};
-\node[inner sep=0,anchor=north west] (c2) at (6.25,-0.55) {\includegraphics[height=0.95cm]{figures/p_crop_right.jpg}};
+\node[comp] (p2) at (5.05,-0.65) {};
+\node[ttl] at (6.1,-0.7) {P2 code classifier on crops};
+\node[inner sep=0] (c1) at (5.7,-1.8) {\includegraphics[height=0.85cm]{figures/p_crop_left.jpg}};
+\node[inner sep=0] (c2) at (6.5,-1.8) {\includegraphics[height=0.85cm]{figures/p_crop_right.jpg}};
 \node[redbox,fit=(c2),inner sep=0pt] {};
-\node[txt=2.4cm,anchor=north] at (6.4,-1.62) {P2 re-read the codes, both P.131a};
+\node[txt=1.95cm,anchor=north] at (6.1,-2.3) {both P.131a; the detector said P.130};
 % P3
-\node[inner sep=0,anchor=north west] at (2.6,-2.45) {\includegraphics[width=2.4cm]{figures/m_p3.jpg}};
-\node[txt=2.4cm,anchor=north] at (3.8,-3.05) {P3 pass frame 702 + 36 = 738};
-% P4
-\node[inner sep=0,anchor=north west] at (5.25,-2.45) {\includegraphics[width=1.2cm]{figures/p_junction_1150.jpg}};
-\node[inner sep=0,anchor=north west] at (6.5,-2.45) {\includegraphics[width=1.2cm]{figures/p_junction_1280.jpg}};
-\node[txt=2.4cm,anchor=north] at (6.4,-3.2) {P4 junction candidates J80 and J81};
-\draw[thinarr] (7.97,\ay) -- (8.34,\ay);
-% ---------- evidence packet
-\node[card,anchor=west,align=left,font=\scriptsize\ttfamily,text width=2.1cm] (ev) at (8.4,\ay) {S24 P.131a 0.91\\S25 P.131a 0.85\\J80 at 46.1 s\\J81 at 52.1 s};
-\node[txt=2.2cm,anchor=north] at ($(ev.south)+(0,-0.08)$) {Evidence packet, every item has an identifier};
-\draw[thinarr] (10.8,\ay) -- (11.1,\ay);
-% ---------- stage 2 (band x 11.15 to 13.85)
-\fill[bandgold,rounded corners=6pt] (11.15,0.25) rectangle (13.85,-4.15);
-\node[font=\scriptsize\itshape,anchor=north west] at (11.25,0.2) {Stage 2: small VLM};
-\node[card,anchor=north west,text width=2.1cm,align=left] at (11.25,-0.6) {\textbf{Sign form}\\governs the ego road: yes\\plate: text};
-\node[card,anchor=north west,text width=2.1cm,align=left] at (11.25,-2.0) {\textbf{Junction form}\\J80: 0.12, \textcolor{hl}{rejected}\\J81: 0.41, accepted};
-\node[txt=2.4cm,anchor=north] at (12.5,-3.35) {answers visual questions only};
-\draw[thinarr] (13.92,\ay) -- (14.3,\ay);
-% ---------- stage 3 (band x 14.35 to 17.55)
-\fill[bandgreen,rounded corners=6pt] (14.35,0.25) rectangle (17.55,-4.15);
-\node[font=\scriptsize\itshape,anchor=north west] at (14.45,0.2) {Stage 3: ontology and ASP};
-\node[card,anchor=north west,align=left,font=\scriptsize\ttfamily,text width=2.75cm] at (14.45,-0.6) {zone(s24,28.4,52.1)\\zone(s25,29.7,52.1)\\relation(s24,s25,\\ overlap)};
-\node[inner sep=0,anchor=north west] (o1) at (14.5,-2.0) {\includegraphics[width=2.85cm]{figures/q_verdict_1000.jpg}};
-\node[txt=2.9cm,anchor=north] at ($(o1.south)+(0,-0.03)$) {zone in force, painted on the road};
-% ---------- direct path from perception to ASP
-\draw[hl,dashed,line width=0.7pt,-{Latex[length=1.6mm]}] (6.9,-4.15) .. controls (6.9,-5.3) and (15.95,-5.3) .. (15.95,-4.15);
-\node[font=\scriptsize,text=hl,fill=white,inner sep=1pt] at (11.4,-4.95) {codes and pass frames go straight to ASP; the VLM cannot change them};
+\node[comp] (p3) at (7.55,-0.65) {};
+\node[ttl] at (8.6,-0.7) {P3 pass-frame estimator};
+\node[inner sep=0] at (8.6,-1.6) {\includegraphics[width=1.9cm]{figures/m_p3.jpg}};
+\node[txt=1.95cm,anchor=north] at (8.6,-2.05) {last seen 702, plus 36: frame 738};
+% P0 and P4
+\node[comp] (p0) at (2.55,-3.25) {};
+\node[ttl] at (3.6,-3.3) {P0 road segmentation};
+\node[inner sep=0] at (3.6,-4.2) {\includegraphics[width=1.9cm]{figures/m_p0.jpg}};
+\node[txt=1.95cm,anchor=north] at (3.6,-4.7) {every tenth frame};
+\node[comp] (p4) at (5.05,-3.25) {};
+\node[ttl] at (6.1,-3.3) {P4 junction candidates};
+\node[inner sep=0] at (5.65,-4.2) {\includegraphics[width=0.92cm]{figures/p_junction_1150.jpg}};
+\node[inner sep=0] at (6.6,-4.2) {\includegraphics[width=0.92cm]{figures/p_junction_1280.jpg}};
+\node[txt=1.95cm,anchor=north] at (6.1,-4.7) {J80 and J81};
+\node[txt=2.0cm,font=\scriptsize\itshape] at (8.6,-3.55) {each module has one job};
+% ---------- evidence packet, a tall card fed by both chains
+\node[card,anchor=north west,minimum width=2.3cm,minimum height=4.8cm] (ev) at (10.2,-0.35) {};
+\node[ttl] at (11.35,-0.45) {Evidence packet};
+\node[font=\scriptsize\ttfamily,align=left,inner sep=0] at (11.35,-2.0) {S24 P.131a 0.91\\S25 P.131a 0.85\\J80 at 46.1 s\\J81 at 52.1 s};
+\node[txt=1.7cm,anchor=north] at (11.35,-3.2) {every item has an identifier, crops and frames};
+\draw[thinarr] (2.15,-1.75) -- (p1.west);
+\draw[thinarr] (2.15,-4.35) -- (p0.west);
+\draw[thinarr] (p1.east) -- (p2.west);
+\draw[thinarr] (p2.east) -- (p3.west);
+\draw[thinarr] (p0.east) -- (p4.west);
+\draw[thinarr] (p3.east) -- (p3.east -| ev.west);
+\draw[thinarr] (p4.east) -- (p4.east -| ev.west);
+% ---------- stage 2 and 3, shifted by 0.4 to make room for the wider packet
+\draw[thinarr] (ev.east) -- (12.93,-2.75);
+\begin{scope}[shift={(0.4,0)}]
+\fill[band=bandgold] (12.55,0.25) rectangle (15.15,-5.75);
+\node[lab] at (12.65,0.2) {Stage 2: small VLM};
+\node[comp,minimum width=2.3cm] (f1) at (12.7,-0.65) {};
+\node[txt=2.1cm,anchor=north,align=left] at (13.85,-0.75) {\textbf{Sign form}\\S24 and S25\\governs the ego road: yes\\plate: text};
+\node[comp,minimum width=2.3cm] (f2) at (12.7,-3.25) {};
+\node[txt=2.1cm,anchor=north,align=left] at (13.85,-3.35) {\textbf{Junction form}\\J80: 0.12, \textcolor{hl}{rejected}\\J81: 0.41, accepted\\threshold 0.27};
+% ---------- stage 3
+\draw[thinarr] (15.17,-2.75) -- (15.55,-2.75);
+\fill[band=bandgreen] (15.6,0.25) rectangle (18.7,-5.75);
+\node[lab] at (15.7,0.2) {Stage 3: ontology and ASP};
+\node[comp,minimum width=2.9cm] (a1) at (15.7,-0.65) {};
+\node[font=\scriptsize\ttfamily,align=left,inner sep=0,anchor=north west] at (15.8,-0.85) {zone(s24,28.4,52.1)\\zone(s25,29.7,52.1)\\zone\_end(s24,j81)\\relation(s24,s25,\\ overlap)};
+\node[comp,minimum width=2.9cm] (a2) at (15.7,-3.25) {};
+\node[inner sep=0] at (17.15,-3.95) {\includegraphics[width=2.7cm]{figures/q_verdict_1000.jpg}};
+\node[txt=2.7cm,anchor=north] at (17.15,-4.6) {zone in force, painted on the road};
+% ---------- direct path from the code and pass-frame estimators to ASP
+\end{scope}
+\draw[hl,dashed,line width=0.7pt,-{Latex[length=1.6mm]}] (8.6,-5.75) .. controls (8.6,-6.7) and (17.5,-6.7) .. (17.5,-5.75);
+\node[font=\scriptsize,text=hl,fill=white,inner sep=1pt] at (13.1,-6.75) {codes and pass frames go straight to ASP; the VLM cannot change them};
 \end{tikzpicture}
 \end{document}

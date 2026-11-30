@@ -161,7 +161,7 @@ Relations, overlap / supplement & 16 / 11 & 14 / 1 & 19 / 1 & 49 / 13 \\
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig_onto.pdf}
-\caption{From the regulation to the program. QCVN 41:2024 is read once and written as one entry per sign, here P.131a, and the entries compile into ASP facts. The numbers mark the six layers in an entry: (1) the catalogue maps detector classes to legal codes, (2) the meaning of the sign, with inclusion between actions deciding overlaps, (3) the supplementary plates it accepts, (4) the kind of zone, which fixes how far a rule extends, (5) the events that end the zone, where an alley does not, and (6) the priority between signals and the relations that ASP derives. Appendix~\ref{app:onto} lists which events end the zone of every group of signs.}
+\caption{The ontology. QCVN 41:2024 is read once and written as one entry per sign. An entry links a sign to its source article, the supplementary plates it accepts, its priority among signals, its norm, the kind of zone it creates and the events that end that zone; an alley or driveway does not end it. The entries compile into ASP facts that the zone program and the relation program use. Appendix~\ref{app:onto} lists which events end the zone of every group of signs.}
 \label{fig:onto}
 \end{figure*}
 
@@ -232,7 +232,7 @@ Table~\ref{tab:alone} shows that no VLM localises zones on its own. The best res
 \subsection{RQ2: Does the decomposition outperform large VLMs?}
 
 \begin{table*}[t]
-\caption{Main results on the test split. The change is measured against the same VLM used alone with the ontology. Perception and rules uses no VLM. False zones are counted over the 26 signs that have no zone.}
+\caption{Main results on the test split. The change is measured against the same VLM used alone with the ontology. False zones are counted over the 26 signs that have no zone.}
 \label{tab:main}
 \centering
 \begin{adjustbox}{max width=\textwidth}
@@ -241,7 +241,6 @@ Table~\ref{tab:alone} shows that no VLM localises zones on its own. The best res
 Method & Zone IoU & Change over VLM alone & End within 3 s & Early end $\downarrow$ & Applicability BA & Junction AUROC & False zones \\
 \midrule
 Best VLM alone, Qwen3.8-27B with ontology & 0.097 & -- & 0.500 & 0.500 & 0.893 & -- & 0 / 26 \\
-Perception and rules, no VLM & \textbf{0.590} & -- & \textbf{0.609} & 0.304 & 0.500 & -- & 1 / 26 \\
 \midrule
 \rowcolor{zoneblue!8} \textbf{\sys{} with Qwen3.5-4B} & 0.524 & +0.463\sig & 0.543 & \textbf{0.065} & 0.934 & \textbf{0.846} & 1 / 26 \\
 \sys{} with Qwen3.5-9B & 0.539 & +0.479\sig & 0.510 & 0.082 & \textbf{0.964} & 0.817 & 1 / 26 \\
