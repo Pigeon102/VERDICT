@@ -26,10 +26,11 @@ dist/
 *.so
 
 # Datasets (downloaded on the training server, never committed).
-# Only the layout docs and the manifest template under /data are tracked.
+# Only the layout docs, the manifest template and the video checksums under /data are tracked.
 /data/*
 !/data/README.md
 !/data/manifest.template.json
+!/data/streetview_videos.sha256
 datasets/
 
 # Experiment outputs

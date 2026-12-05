@@ -60,7 +60,7 @@ python scripts/ontology_check.py --n 5000 --mutation   # ontology verification (
 
 ## Data
 
-- **VERDICT-SV videos.** Recorded by the authors on 9 September 2026 on public roads in Ho Chi Minh City (1280×720, about 25 fps). The videos are not in git; the labels refer to them by clip name (`MOVI1536` to `MOVI1598`). They are not anonymised, because vehicles at the kerb are part of what the task observes; faces and plate numbers are not legible at this resolution, and any clip is removed on request.
+- **VERDICT-SV videos.** Recorded by the authors on 9 September 2026 on public roads in Ho Chi Minh City (1280×720, about 25 fps). The videos are not in git; the labels refer to them by clip name (`MOVI1536` to `MOVI1598`). Download and verify them with `python scripts/get_data.py`, as described in [`data/README.md`](data/README.md). They are not anonymised, because vehicles at the kerb are part of what the task observes; faces and plate numbers are not legible at this resolution, and any clip is removed on request.
 - **Sign detector training data.** The public [Traffic-sign-detection-VietNam](https://huggingface.co/datasets/star092304/Traffic-sign-detection-VietNam) dataset (CC-BY-4.0); class list in [`configs/detector/vn_bbox_data.yaml`](configs/detector/vn_bbox_data.yaml).
 - **Checkpoints.** Weights are not in git. The sign detector (`e1_yolo26m_best.pt`, YOLO26-M, mAP50:95 0.865 on the detector test set) and the other detector checkpoints are attached to the release [`checkpoints-v1`](https://github.com/Pigeon102/VERDICT/releases/tag/checkpoints-v1): `gh release download checkpoints-v1 -R Pigeon102/VERDICT`.
 

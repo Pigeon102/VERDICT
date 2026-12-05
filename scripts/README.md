@@ -32,6 +32,7 @@ Utilities for data, labels, the ontology and the GPU server. Experiment logic li
 
 | Script | What it does |
 | --- | --- |
+| `get_data.py` | Downloads the VERDICT-SV videos from Google Drive into `data/` and verifies them against `data/streetview_videos.sha256` |
 | `download_public_data.py` | Downloads the public datasets into `data/00_raw/` |
 | `prepare_roadbuddy.py`, `scope_filter_roadbuddy.py` | RoadBuddy clip folders and scope filter (used for training data only; RoadBuddy is CC-BY-NC-4.0 and is not redistributed) |
 | `supp_find_star092304.py` | Supplementary-plate crops from the public detector dataset |

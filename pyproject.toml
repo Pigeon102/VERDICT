@@ -25,6 +25,7 @@ asp = ["clingo>=5.6"]
 train = ["ultralytics", "vietocr", "opencv-python-headless", "torch", "torchvision"]
 mllm = ["vllm", "transformers", "peft"]
 dev = ["pytest>=7", "clingo>=5.6"]
+data = ["gdown", "opencv-python-headless"]
 
 [project.scripts]
 verdict-onto-build = "verdict.ontology.compiler:main"
