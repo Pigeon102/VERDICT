@@ -28,7 +28,7 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from verdict.utils.config import project_paths  # noqa: E402
 
-DRIVE_ID = "TODO_DRIVE_FILE_ID"  # Google Drive file ID of VERDICT-SV_videos.zip
+DRIVE_ID = "1-1Sk1WxJRUDF76F7WyKS9q_2bxMMA8pc"  # Google Drive file ID of VERDICT-SV_videos.zip
 SHA_FILE = ROOT / "data" / "streetview_videos.sha256"
 CONFIG = ROOT / "configs" / "datasets" / "streetview.yaml"
 

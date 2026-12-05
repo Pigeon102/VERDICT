@@ -6,7 +6,7 @@ Data is **not in git**: only this file, `manifest.template.json` and `streetview
 
 The 61 dashcam clips of VERDICT-SV (recorded 9 September 2026 in Ho Chi Minh City, 1280×720) are shared as one zip of about 3 GB on Google Drive:
 
-**Download:** TODO_DRIVE_LINK
+**Download:** [VERDICT-SV_videos.zip](https://drive.google.com/file/d/1-1Sk1WxJRUDF76F7WyKS9q_2bxMMA8pc/view?usp=sharing) (Google Drive)
 
 ```bash
 pip install -e ".[data]"                                  # gdown + OpenCV
